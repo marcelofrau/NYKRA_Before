@@ -88,6 +88,24 @@ class OriginDrawTests(unittest.TestCase):
         self.assertIn("START_GAME = 0;", create)
         self.assertRegex(create, r"game_start = START_GAME;\s+game_start = 1;")
 
+    def test_explode_small_matches_the_yyc(self):
+        create = active(code("objects/oExplode_small/Create_0.gml"))
+        for fragment in ("image_speed = 1;", "f = choose(-1, 1);", "ff = choose(-1, 1);", "r = 0;", "image_blend = 16777215;"):
+            self.assertIn(fragment, create)
+        self.assertIn("instance_destroy();", active(code("objects/oExplode_small/Other_7.gml")))
+        draw = active(code("objects/oExplode_small/Draw_0.gml"))
+        for fragment in ("if (image_blend != c_ink) {", "gpu_set_blendmode(bm_add);",
+                         "var _t = (7 - round(real(image_index))) / 7;",
+                         "draw_sprite_ext(sprite_index, image_index, x, y, f, ff, r, image_blend, _t * 1.8);",
+                         "image_speed = (0.11 + _t) * 3.5;",
+                         "draw_circle_colour(x, y, 16, merge_colour(0, merge_colour(16776960, 16711680, 0.5), _t), 0, false);",
+                         "gpu_set_blendmode(bm_normal);"):
+            self.assertIn(fragment, draw)
+        yy = code("objects/oExplode_small/oExplode_small.yy")
+        for fragment in ('"name":"parFX"', '"name":"sExplode_small"'):
+            self.assertIn(fragment.replace('":"', '": "') if fragment not in yy else fragment, yy)
+        self.assertTrue((PROJECT / "sprites/sExplode_small/sExplode_small.yy").exists())
+
     def test_origin_spawn_sounds_are_in_the_project(self):
         yyp = code("NYKRA_VerticalSlice.yyp")
         for name in ("sndSpawn_1", "sndSpawn_2", "sndSpawn_3", "sndSpawn_4"):

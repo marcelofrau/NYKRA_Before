@@ -1,0 +1,5 @@
+gml_Object_oExplode_small_Create_0	0x141312400
+gml_Object_oExplode_small_Other_7	0x141313030
+gml_Object_oExplode_small_Draw_0	0x141313820
+gml_Object_oExplode_small_PreCreate_0	0x141316450
+gml_Object_parFX_PreCreate_0	0x14108e130

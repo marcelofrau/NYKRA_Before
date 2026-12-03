@@ -48,6 +48,7 @@ HAND_WRITTEN = {
     "parDoor_Flat", "oMal_Door_Flat",
     "oDoor_chunky",  # chunky door: Create_0, Step_1, Draw_0 + linked sprite
     "oFade_in",  # Draw_73 cover restored 22/11/2026
+    "oExplode_small",  # 03/12, plan 0.7 item 7: Create_0, Other_7, Draw_0 (generate_reconstructed_objects.py)
     "oBook",  # 26/11, plan 0.7 item 5a: Create_0, Alarm_0, Draw_0, Draw_73 (generate_reconstructed_objects.py)
     "oBook_UI",  # 26/11, plan 0.7 item 5b: Create_0, Destroy_0, temporary Draw_73 viewer (the real Draw_73 and Alarm_0 come in 5c)
 }

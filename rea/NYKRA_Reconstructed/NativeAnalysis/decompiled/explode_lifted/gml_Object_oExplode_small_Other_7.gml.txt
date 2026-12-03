@@ -1,0 +1,9 @@
+// lifted from gml_Object_oExplode_small_Other_7.c
+// ?? void gml_Object_oExplode_small_Other_7(undefined8 param_1,undefined8 param_2)
+{
+    // ?? puStack_168 = &UNK_141996696;
+    // ?? puRam0000000142182d78 = &uStack_170;
+    // ?? uRam0000000142182d90 = param_1;
+    // ?? FUN_1416f8210(param_1,param_2,0,0);
+    // ?? puRam0000000142182d78 = (undefined8 *)uStack_170;
+}

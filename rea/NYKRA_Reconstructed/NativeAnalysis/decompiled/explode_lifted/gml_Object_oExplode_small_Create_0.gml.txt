@@ -1,0 +1,26 @@
+// lifted from gml_Object_oExplode_small_Create_0.c
+// ?? void gml_Object_oExplode_small_Create_0(longlong *param_1)
+{
+    // ?? puStack_98 = &UNK_141996673;
+    // ?? puRam0000000142182d78 = &uStack_a0;
+    // ?? uStack_40._4_4_ = 0xffffff;
+    // ?? plRam0000000142182d90 = param_1;
+    // ?? FUN_1416cfae0(param_1,uRam00000001420d5af8,0x80000000,&uStack_68);
+    // ?? FUN_140002730(&uStack_88,0x1420c9608);
+    // ?? puStack_b8 = &uStack_88;
+    // ?? FUN_140002730(&uStack_78,0x1420c9618);
+    // ?? puStack_b0 = &uStack_78;
+    // ?? uVar2 = FUN_1416cd660(&uStack_48,2,&puStack_b8);
+    f = uVar2;
+    // ?? func_0x0001416a8c00(1);
+    // ?? FUN_140002730(&uStack_88,0x1420c9608);
+    // ?? puStack_b8 = &uStack_88;
+    // ?? FUN_140002730(&uStack_78,0x1420c9618);
+    // ?? puStack_b0 = &uStack_78;
+    // ?? uVar2 = FUN_1416cd660(&uStack_48,2,&puStack_b8);
+    ff = uVar2;
+    // ?? func_0x0001416a8c00(1);
+    r = 0;
+    // ?? FUN_1416cfae0(param_1,uRam00000001420d5b18,0x80000000,&uStack_58);
+    // ?? puRam0000000142182d78 = (undefined8 *)uStack_a0;
+}
