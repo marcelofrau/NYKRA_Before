@@ -32,8 +32,21 @@ OBJECTS = {
 # stays byte for byte at the end of the file; the block only reads state and logs, it never changes it.
 DEBUG_PREFIX = {
     ("parDialogue", "Draw_73.gml"): (
-        "// P48 debug (not original): logs when a dialogue opens, changes line or closes. Remove when no longer needed.\n"
-        'if (!variable_instance_exists(id, "dbg_on")) { dbg_on = 0; dbg_t = -1; }\n'
+        "// P48 debug (not original): logs range enter/leave, open, line changes, voice and close. Remove when no longer needed.\n"
+        'if (!variable_instance_exists(id, "dbg_on")) { dbg_on = 0; dbg_t = -1; dbg_near = 0; dbg_sp = 0; }\n'
+        "if (instance_exists(oPlayer)) {\n"
+        "    var _dbg_d = point_distance(x, y, oPlayer.x, oPlayer.y);\n"
+        "    var _dbg_near = (_dbg_d <= trigger_distance);\n"
+        "    if (_dbg_near != dbg_near) {\n"
+        "        dbg_near = _dbg_near;\n"
+        '        log_note("dialogue: " + object_get_name(object_index) + (_dbg_near ? " player in range" : " player left range")\n'
+        '            + " d=" + string(floor(_dbg_d)) + " player=(" + string(floor(oPlayer.x)) + "," + string(floor(oPlayer.y)) + ")"\n'
+        '            + " game_dialogue=" + string(oControl.game_dialogue) + " DIALOGUE_OPEN=" + string(DIALOGUE_OPEN)\n'
+        '            + " trigger=" + string(trigger) + " end_exit=" + string(end_exit));\n'
+        "    }\n"
+        "}\n"
+        "if (sound_playing > dbg_sp) log_note(\"dialogue: \" + object_get_name(object_index) + \" voice started, line \" + string(dlg_t));\n"
+        "dbg_sp = sound_playing;\n"
         "if (on != dbg_on) {\n"
         "    dbg_on = on;\n"
         '    log_note("dialogue: " + object_get_name(object_index) + (on ? " opened" : " closed"));\n'

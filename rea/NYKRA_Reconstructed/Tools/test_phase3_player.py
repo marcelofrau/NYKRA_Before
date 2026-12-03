@@ -156,6 +156,8 @@ class PlayerObjectTests(unittest.TestCase):
         draw = (PROJECT / "objects" / "parDialogue" / "Draw_73.gml").read_text(encoding="utf-8")
         self.assertIn("// P48 debug", draw)
         self.assertIn('" opened"', draw)
+        self.assertIn("player in range", draw)
+        self.assertIn("voice started", draw)
         self.assertLess(draw.index("// end of P48 debug"), draw.index("draw_set_font(fnt7);"))
         for f in original.glob("*.gml"):
             if f.name != "Draw_73.gml":

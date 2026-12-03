@@ -64,4 +64,5 @@ if (global.LOG_LEVEL >= 1) {
     if (keyboard_check_pressed(global.key_telarod)) log_note("input: telarod");
     if (keyboard_check_pressed(global.key_eo)) log_note("input: eo");
     if (keyboard_check_pressed(global.key_inv)) log_note("input: inventory");
+    if (keyboard_check_pressed(vk_f6)) log_note("input: F6 (game_dialogue is " + string(game_dialogue) + " before KeyRelease_117)");
 }
