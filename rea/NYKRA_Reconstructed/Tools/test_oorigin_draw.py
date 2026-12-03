@@ -45,6 +45,20 @@ class OriginDrawTests(unittest.TestCase):
         self.assertEqual(draw.count("draw_polygon("), 4)
         self.assertTrue(draw.rstrip().endswith("draw_set_alpha(1);"))  # statement 0x1e, outside the anim block
 
+    def test_origin_step_starts_the_cutscene_like_the_yyc(self):
+        step = active(code("objects/oOrigin/Step_1.gml"))
+        for fragment in ("_x = xstart + (mean(xstart, _cx + _cw / 2) - xstart) / 9;", "if (oControl.mode == 3) {",
+                         "start = 1;", "oCamera.y = y - 200;", "alarm[0] = 300;", "if (end_hit <= 1) {",
+                         "oCamera.y = (y - 60) - (in_fade * 240);", "cam_shake = max(cam_shake, 0.1);",
+                         "if (anim == 6) {", "audio_sound_get_track_position(snd_spawn) >= 7.141",
+                         "fade_out = 1;", "anim = 5;", "cam_shake += 4;"):
+            self.assertIn(fragment, step)
+        self.assertEqual(step.count("camera_set_view_pos("), 2)
+        # P51: provisional switch, START_GAME untouched
+        create = active(code("objects/oControl/Create_0.gml"))
+        self.assertIn("START_GAME = 0;", create)
+        self.assertRegex(create, r"game_start = START_GAME;\s+game_start = 1;")
+
     def test_origin_spawn_sounds_are_in_the_project(self):
         yyp = code("NYKRA_VerticalSlice.yyp")
         for name in ("sndSpawn_1", "sndSpawn_2", "sndSpawn_3", "sndSpawn_4"):

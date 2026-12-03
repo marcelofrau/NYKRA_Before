@@ -231,3 +231,12 @@ Modelo e regras: `MASTER_RECONSTRUCTION_PLAN.md` §0.6. Um bloco é escrito **du
 - Desvios / atalhos: P49 (bloco), P50 (`draw_polygon`).
 - Teste: `test_oorigin_draw.py` (3 testes). Suíte: 82 testes, único erro o import de `test_save_v1_format`.
 - F5 — o usuário deve ver: **nada novo com `START_GAME = 0`** (este bloco só roda com `game_start == 1`). Para ver a cutscene é preciso ligar `START_GAME = 1` no `oControl` provisório (P6), ainda não feito.
+
+### oOrigin/Step_1 (cutscene) e `game_start = 1` provisório (item 7) — 03/12/2026 — commit não commitado
+- Fontes: as do bloco anterior (raiz não, YYC `gml_Object_oOrigin_Step_1` @ `0x140a01ab0`, `Events` com `Step 1`). Lote `oorigin_annotated` (`.c:150-605`).
+- Porte: parallax (já existia) + `if game_start == 1 && start == 0 && oControl.mode == 3` → `start = 1`, `oCamera.x = x`, `oCamera.y = y - 200`, `camera_set_view_pos`, `alarm[0] = 300`; `if start == 1 && end_hit <= 1` → câmera segue o arco (`oCamera.y = y - 60 - in_fade*240`), `cam_shake = max(cam_shake, 0.1)` com `0 < anim < 5`, `anim == 6` repete a câmera; `anim == 4` e `audio_sound_get_track_position(snd_spawn) >= 7.141` → `fade_out = 1`, `anim = 5`, `cam_shake += 4`.
+- Ids e constantes: `0x4e` = 78 = `oCamera`, `0x4f` = 79 = `oControl` (`objects-metadata.json`); `DAT_1420da3a0` = `camera_set_view_pos`, `da4a0/da560` = `camera_get_view_x/y`, `dacd0` = `audio_sound_get_track_position`, `da0c0` = `mean`; `0x1420bbf20` = 0.1 (bytes do `.exe`); 7.141 = `0x401c90624dd2f1aa`; `FUN_1416cd900` = `max`, `FUN_140001c50` = `+=` (`YYC_HELPERS.md`, linhas novas).
+- `??` do lifter: não usei o lifted; li o `.c` anotado. Abertos: nenhum.
+- Desvios: **P51** (`game_start = 1` no `oControl/Create_0` provisório; `START_GAME` continua 0).
+- Teste: `test_oorigin_draw.test_origin_step_starts_the_cutscene_like_the_yyc`.
+- F5 — o usuário deve ver, em `rmMal_Origin`: letterbox ligado; ~5 s (`alarm[0] = 300`) depois, anéis coloridos crescendo a partir do arco com 4 sons de spawn; depois `anim = 2`, `alarm[1]` (180 quadros) → `anim = 3` (tremor) → `alarm[2]` → `anim = 4`. O bloco `anim >= 2` do `Draw_0` e o `Draw_73` ainda não existem, então nada novo é desenhado depois dos anéis. Com `anim == 4` o `Step_1` chama `audio_sound_get_track_position(snd_spawn)` com `snd_spawn = -1` (o `play_sound` do `Draw_0` que o define ainda não foi portado): pode aparecer erro ou aviso no log. A câmera segue o jogador (modo dev, `START_GAME = 0`), não o arco. Resultado: pendente.

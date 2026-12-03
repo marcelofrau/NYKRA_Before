@@ -7,6 +7,10 @@
 START_GAME = 0;            // P6: load_game/save_game stay disabled (old save format)
 globalvar game_start;      // the original reads it as a global (scope 0x4f in oOrigin)
 game_start = START_GAME;
+// PROVISIONAL (plan P51, user ok 03/12): turns the oOrigin intro cutscene on for the F5 proof of the
+// oOrigin port. START_GAME stays 0 (saves, P6). oOrigin/Alarm_0 clears game_start when anim reaches 6;
+// delete this line when the original oControl (milestone 4.1) decides game_start per new/loaded game.
+game_start = 1;
 CONTROL_MODE = 0;
 planet = 0;
 horizon = 0;

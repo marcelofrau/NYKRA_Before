@@ -15,6 +15,8 @@ Tipos: 0 real, 1 string, 2 array, 3 ponteiro, 5 indefinido, 6 objeto/instância,
 | `FUN_140004620(a, b)` | `a /= b` | alta |
 | `FUN_140003f30(a, x)` | `a += x` (x é um `double`) | alta |
 | `FUN_140001c50(a, n)` | `a += n` (n é int) | alta |
+| `FUN_140003ba0(d, s, x)` | `d = s - x` (x é `double` em XMM2): copia `s` em `d` e chama `0x140003e00` (`-=`) | `h_3ba0.asm` (03/12, `oOrigin`); média-alta |
+| `FUN_1416cd900(&ret, n, args)` / `FUN_1416cda40(...)` | `max(...)` / `min(...)` variádicos (como `FUN_1416cd660` = `choose`): no `gml_Script_reach`, o ramo `value - step` chama `cd900` e o `value + step` chama `cda40` | `camera_annotated/gml_Script_reach.c:134,174` (03/12); média-alta |
 | `FUN_140001a50(d, s, n)` | `d = s * n` | alta |
 | `FUN_140009980(d, s, x)` | `d = s * x` (x é `double`) | alta |
 | `FUN_140004520(d, s, x)` | `d = s / x` (x é `double`) | alta |
