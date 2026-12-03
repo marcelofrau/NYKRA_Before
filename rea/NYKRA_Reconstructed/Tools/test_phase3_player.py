@@ -152,6 +152,15 @@ class PlayerObjectTests(unittest.TestCase):
         for f in original.glob("*.gml"):
             ours = (PROJECT / "objects" / "parDialogue" / f.name).read_text(encoding="utf-8")
             self.assertTrue(ours.endswith(f.read_text(encoding="utf-8")), f.name)
+        # P48: only Draw_73 carries the debug block, and it sits before the verbatim original
+        draw = (PROJECT / "objects" / "parDialogue" / "Draw_73.gml").read_text(encoding="utf-8")
+        self.assertIn("// P48 debug", draw)
+        self.assertIn('" opened"', draw)
+        self.assertLess(draw.index("// end of P48 debug"), draw.index("draw_set_font(fnt7);"))
+        for f in original.glob("*.gml"):
+            if f.name != "Draw_73.gml":
+                ours = (PROJECT / "objects" / "parDialogue" / f.name).read_text(encoding="utf-8")
+                self.assertNotIn("P48", ours, f.name)
 
     def test_oDlg_Mal_literals_agree_with_the_language_file_and_load_dialogue_reads_it(self):
         lang = (PROJECT / "datafiles" / "dlg_eng.lang").read_text(encoding="utf-8")

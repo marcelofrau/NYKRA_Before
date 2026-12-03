@@ -28,6 +28,25 @@ OBJECTS = {
 }
 
 
+# (object, event file) -> debug block placed between the header and the verbatim original (P48). The original text
+# stays byte for byte at the end of the file; the block only reads state and logs, it never changes it.
+DEBUG_PREFIX = {
+    ("parDialogue", "Draw_73.gml"): (
+        "// P48 debug (not original): logs when a dialogue opens, changes line or closes. Remove when no longer needed.\n"
+        'if (!variable_instance_exists(id, "dbg_on")) { dbg_on = 0; dbg_t = -1; }\n'
+        "if (on != dbg_on) {\n"
+        "    dbg_on = on;\n"
+        '    log_note("dialogue: " + object_get_name(object_index) + (on ? " opened" : " closed"));\n'
+        "}\n"
+        "if (on && dlg_t >= 0 && dlg_t != dbg_t) {\n"
+        '    log_note("dialogue: " + object_get_name(object_index) + " line " + string(dlg_t) + " by " + string(dlg[dlg_t, 0]));\n'
+        "}\n"
+        "dbg_t = on ? dlg_t : -1;\n"
+        "// end of P48 debug; the original follows\n"
+    ),
+}
+
+
 def event_of(path):
     kind, _, num = path.stem.partition("_")
     if kind == "Collision":
@@ -77,7 +96,8 @@ def generate(name, parent, sprite, mask, persistent):
     events = []
     for path in files:
         text = path.read_text(encoding="utf-8")
-        (out / path.name).write_text(f"// Original {name}/{path.name}, copied verbatim by Tools/generate_player_object.py\n{text}",
+        debug = DEBUG_PREFIX.get((name, path.name), "")
+        (out / path.name).write_text(f"// Original {name}/{path.name}, copied verbatim by Tools/generate_player_object.py\n{debug}{text}",
                                      encoding="utf-8", newline="\n")
         events.append(event_yy(path))
     (out / f"{name}.yy").write_text(object_yy(name, events, parent, sprite, mask, persistent), encoding="utf-8", newline="\n")

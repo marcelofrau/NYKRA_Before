@@ -214,3 +214,8 @@ Modelo e regras: `MASTER_RECONSTRUCTION_PLAN.md` §0.6. Um bloco é escrito **du
 - **F5 pendente:** entrar em `rmMal_1`: o log deve ter `load_dialogue: oDlg_Mal1 rows 2 | row0 arrow 1 goto -1 follow <id de oPlayer> voice sound_voice_Keu` e o mesmo para `oDlg_Mal2` com `rows 3`; aproximar-se (32 px) mostra a seta e a tecla de cima abre a fala.
 
 - **Complemento (27/11, após o F5):** `oControl/KeyRelease_117` (F6) copiado da raiz para ligar `game_dialogue` com `START_GAME = 0`; `EVENT_TYPES` do gerador ganhou `KeyRelease`: 10. Teste `test_oControl_F6_event_is_the_original_and_turns_dialogue_on`. Log do F5 sem exceção; P47(a) confirmado.
+
+### parDialogue: validação do F5 e log de abertura (item 6) — 03/12/2026
+- **F5 do usuário (03/12, build do `8bc6bc3`):** a fala apareceu no topo como no original, com a voz da Keu. O `f5.log` ficou sem `EXCEPTION`, mas sem nenhuma linha sobre a fala (nada em `parDialogue` chamava `log_note`). Os `input: up` sem `interact:` aos 13043 e 14776 ms são provavelmente as duas aberturas, mas isso é inferência.
+- **Mudança (P48):** `DEBUG_PREFIX` em `Tools/generate_player_object.py` põe um bloco antes do original do `parDialogue/Draw_73`: loga `dialogue: <objeto> opened`, `line N by <nome>` e `closed`. Só lê `on` e `dlg_t` (variáveis próprias `dbg_on`/`dbg_t`). O original fica byte a byte no fim; `test_parDialogue_uses_the_six_original_events` confere isso e que os outros 5 eventos não têm o bloco.
+- **F5 pendente:** abrir a fala de `oDlg_Mal1` e de `oDlg_Mal2` em `rmMal_1` (F6, aproximar, "cima"); o log deve ter `dialogue: oDlg_Mal1 opened`, `line 0 by Keu`, … `closed`, e o mesmo para `oDlg_Mal2` (3 linhas).

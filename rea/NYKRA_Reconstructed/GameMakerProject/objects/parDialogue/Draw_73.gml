@@ -1,4 +1,15 @@
 // Original parDialogue/Draw_73.gml, copied verbatim by Tools/generate_player_object.py
+// P48 debug (not original): logs when a dialogue opens, changes line or closes. Remove when no longer needed.
+if (!variable_instance_exists(id, "dbg_on")) { dbg_on = 0; dbg_t = -1; }
+if (on != dbg_on) {
+    dbg_on = on;
+    log_note("dialogue: " + object_get_name(object_index) + (on ? " opened" : " closed"));
+}
+if (on && dlg_t >= 0 && dlg_t != dbg_t) {
+    log_note("dialogue: " + object_get_name(object_index) + " line " + string(dlg_t) + " by " + string(dlg[dlg_t, 0]));
+}
+dbg_t = on ? dlg_t : -1;
+// end of P48 debug; the original follows
 
 //trigger = 0;
 //load_dialogue();
