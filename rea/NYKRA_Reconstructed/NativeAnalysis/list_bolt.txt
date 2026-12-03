@@ -1,0 +1,4 @@
+gml_Object_oBolt_Colour_Create_0	0x1412f5810
+gml_Object_oBolt_Colour_Draw_0	0x1412f6640
+gml_Object_oBolt_Colour_PreCreate_0	0x1412fe8e0
+gml_Object_parFX_PreCreate_0	0x14108e130

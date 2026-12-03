@@ -1,0 +1,41 @@
+// lifted from gml_Object_oBolt_Colour_Create_0.c
+// ?? void gml_Object_oBolt_Colour_Create_0(longlong *param_1)
+{
+    // ?? puStack_50 = &UNK_141996435;
+    // ?? puRam0000000142182d78 = &uStack_58;
+    // ?? plRam0000000142182d90 = param_1;
+    anim = 0x3ff0000000000000/*1 (obj:oDlg_Quo_Radio3)*/;
+    anim_t = 0;
+    // ?? plRam0000000142182d90 = (longlong *)0x2879a;
+    // ?? puVar2 = (undefined8 *)FUN_1416924a0(b,0);
+    // ?? *puVar2 = 0;
+    // ?? func_0x0001416a8c00(2);
+    // ?? uVar4 = FUN_1416cdc60(0xbffc000000000000/*-1.75*/,0x3ffc000000000000/*1.75*/);
+    // ?? puVar2 = (undefined8 *)FUN_1416924a0(b,1);
+    // ?? *puVar2 = uVar4;
+    // ?? func_0x0001416a8c00(2);
+    // ?? uVar4 = FUN_1416cdc60(0xbff199999999999a/*-1.1*/,0x3ff199999999999a/*1.1*/);
+    // ?? puVar2 = (undefined8 *)FUN_1416924a0(b,2);
+    // ?? *puVar2 = uVar4;
+    // ?? func_0x0001416a8c00(2);
+    // ?? uVar4 = FUN_1416cdc60(0xbfe0000000000000/*-0.5*/,0x3fe0000000000000/*0.5*/);
+    // ?? puVar2 = (undefined8 *)FUN_1416924a0(b,3);
+    // ?? *puVar2 = uVar4;
+    // ?? func_0x0001416a8c00(2);
+    // ?? puVar2 = (undefined8 *)FUN_1416924a0(b,4);
+    // ?? *puVar2 = 0;
+    // ?? func_0x0001416a8c00(2);
+    // ?? uVar4 = FUN_1416cd770(100);
+    t = uVar4;
+    // ?? dVar5 = (double)FUN_1416cdc60(0xc008000000000000/*-3*/,0x4026000000000000/*11 (obj:oEvokreathe_door)*/);
+    md = dVar5 * 0.5 + 2.0;
+    // ?? func_0x0001416a8c00(1);
+    // ?? dVar5 = (double)FUN_1416cdc60(0x3fe7ae147ae147ae/*0.74*/,0x3feeb851eb851eb8/*0.96*/);
+    adr = dVar5 * 0.901 + 0.01;
+    // ?? func_0x0001416a8c00(1);
+    amp = 0x3ff0000000000000/*1 (obj:oDlg_Quo_Radio3)*/;
+    colour = 0x416fffffe0000000/*1.67772e+07*/;
+    colour2 = 0xbff0000000000000/*-1*/;
+    colour3 = 0xbff0000000000000/*-1*/;
+    // ?? puRam0000000142182d78 = (undefined8 *)uStack_58;
+}

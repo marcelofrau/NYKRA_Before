@@ -36,3 +36,25 @@ Resto do `Draw_0` (`decompiled/oorigin/`, 5.535 linhas) e do `Draw_73` (448 linh
 - **Não commitar `rea/NYKRA_steam.zip`** (395 MB, fora do `.gitignore`). Use `git add` com caminhos explícitos.
 - `rea/NYKRA.zip` e `RuntimeBaseline/data.win` ficam fora do Git; o `NYKRA.exe` e os metadados estão versionados.
 - "Aceito" só quando o usuário disser, com o hash do commit que ele validou (AGENTS.md regra 8).
+
+## 6. Atualização do fim de 03/12 (item 7, `oOrigin`) — leia antes do resto deste arquivo
+
+**Commits da sessão (todos na branch `reconstruction-attempt-pickle`, sem push):** `7fc55c9` (`draw_polygon` + `Draw_0` bloco 1), `eeaf188` (`Step_1` + `game_start = 1`), `7173ce2` (log P52 + som do spawn), `dc9f693` (bloco 2: barras, anel e decaimento), `79041dd` (`oExplode_small`), `92cef25` (statements `0x2e-0x3b`: explosões e raios criados). Os `9b69cff`/`2dc4308` são só docs.
+
+**Provado no F5 do usuário (palavras dele no `PORT_LOG.md`):** `oOrigin/Step_1` inteiro, `Draw_0` statements 2, 4, 7-0x3b e 0x5b-0x60, `draw_polygon` real, `oExplode_small`. A cutscene roda em `rmMal_Origin` com `anim` 0→5 e o `f5.log` mostra cada passo (`oOrigin: anim=...`).
+
+**Provisórios que precisam sair (§7 do plano):** P51 (`game_start = 1` em `oControl/Create_0`; **não** mexer em `START_GAME`), P52 (bloco de log no fim do `oOrigin/Step_1`), P54 (`.bss` lido como 0 em `oExplode_small`), P49/P50 (atalhos do `Draw_0`/`draw_polygon`). P53 foi resolvido.
+
+**Fila do item 7, na ordem:**
+1. `oBolt_Colour` (Index 599, pai `parFX`): hoje é **casca** e o `Draw_0` já o cria (`colour/colour2/colour3/xd/yd`). Lote `decompiled/bolt_annotated` pronto (`Create_0` 294 linhas, `Draw_0` 1.366 linhas, 202 statements). **Li o `Create_0`** (anim=1, anim_t=0, `b[0..4]` = 0, `random_range(-1.75,1.75)`, `random_range(-1.1,1.1)`, `random_range(-0.5,0.5)`, 0; `t = irandom(100)`; `md = random_range(-3,11)*0.5+2`; `adr = random_range(0.74,0.96)*0.901+0.01`; `amp = 1`; `colour = 16777215`; `colour2 = colour3 = -1`; **confira `FUN_1416cd770(100)` = `irandom`** e se os literais de `random_range` batem com o `.asm` antes de gravar). O `Draw_0` começa (statements 1-3) com `colour2/colour3 == -1 → = colour`, `t += 1`, `fmod(t,5)` e `gpu_set_blendmode`, e usa `FUN_1416cdb80` (provável `point_distance`, não confirmado). Para sair de casca: mover de `generate_object_shells.py` (lista de cascas) para `generate_reconstructed_objects.py` (`OBJECTS`) e `HAND_WRITTEN`.
+2. `oOrigin/Draw_0`: resto do meio do bloco `anim 2..5` (statements `0x45`-`0x5a`, `.c:2529-3209`; começa com `if (anim == 5)` e `draw_primitive_begin(5)`).
+3. `oOrigin/Draw_0` statements `0x64`-`0xd4` (`.c:3281-5530`), incluindo os diálogos `oDlg_start1` (380) e `oDlg_EO_boot1` (477), **ausentes** no projeto.
+4. `oOrigin/Draw_73` (448 linhas), `anim == 6` desligando `game_start` (`Alarm_0` já está portado), depois tirar P51 e P52.
+
+**Como o trabalho foi feito (reaproveite):**
+- Decompilar um objeto: `list_object_functions.py` → Ghidra `DecompileFunctionList` → `annotate_yyc_c.py` → `lift_yyc.py`, tudo pelo `nykra-runner`.
+- **Argumentos perdidos do Ghidra:** o `.asm` do `Draw_0` do `oOrigin` está em `F:\temp\oorigin_draw0.asm` e a lista de `random`/`random_range` com `xmm0/xmm1` em `F:\temp\oorigin_random.txt` (fora do Git; refaça com `DisassembleRange.java` se sumirem; ver `YYC_HELPERS.md`). Padrão: `random_range(-v, v)` aparece como `FUN_1416cdc60((int)v, v)` no `.c`.
+- **O lifter erra o nome `anim`** (reaproveita locais do Ghidra): leia o `.c` anotado.
+- O `nykra-runner` não consegue `Remove-Item` em `F:\temp` (guarda do PowerShell) e o Bash às vezes pede para reemitir o comando (hook `rtk`); use pastas em `%LOCALAPPDATA%\nykra-tools` e PowerShell.
+- Um commit por mudança lógica; o usuário valida cada parte com um F5 e escreve o resultado; só ele diz "aceito".
+- Caminho do GameMaker confirmado pelo usuário: `F:\Program Files\GameMaker-LTS2026` (o `CLAUDE.md` ainda cita `C:\Program Files\...`).
