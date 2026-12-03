@@ -48,3 +48,20 @@ if (anim == 4) {
         cam_shake += 4;                                                      // 0x1e; FUN_140001c50 = `+=` int
     }
 }
+
+// PROVISIONAL DEBUG (plan P52, not in the YYC): logs the cutscene state changes to f5.log. It only reads state
+// (dbg_* are its own variables) and runs after everything above. Delete the whole block to remove it.
+if (!variable_instance_exists(id, "dbg_state")) {
+    dbg_state = "";
+    log_note("oOrigin: cutscene debug on; game_start=" + string(game_start) + " mode=" + string(oControl.mode) + " at (" + string(x) + "," + string(y) + ")");
+}
+var _dbg = "anim=" + string(anim) + " start=" + string(start) + " game_start=" + string(game_start) + " fade_out=" + string(fade_out)
+    + " charge=" + string(charge) + " end_hit=" + string(end_hit) + " snd=" + string(sound_1) + string(sound_2) + string(sound_3) + string(sound_4)
+    + " snd_spawn=" + string(snd_spawn) + " LETTERBOX=" + string(LETTERBOX) + " alarms=" + string(alarm[0]) + "," + string(alarm[1]) + "," + string(alarm[2]) + "," + string(alarm[3]);
+if (_dbg != dbg_state) {
+    // alarm counters change every frame, so the line is only written when something other than the alarms changed or one fired
+    var _core = string_copy(_dbg, 1, string_pos(" alarms=", _dbg));
+    var _old = string_copy(dbg_state, 1, string_pos(" alarms=", dbg_state));
+    if (_core != _old || dbg_state == "") log_note("oOrigin: " + _dbg + " | cam_shake=" + string(cam_shake) + " tick=" + string(tick));
+    dbg_state = _dbg;
+}

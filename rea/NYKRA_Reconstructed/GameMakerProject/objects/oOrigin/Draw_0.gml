@@ -77,3 +77,16 @@ if (anim == 1 || anim == 2) {
 
 // statement 0x1e (.c:1343-1344): FUN_1416f1550(1.0f) = draw_set_alpha(1); runs for every anim value
 draw_set_alpha(1);
+
+// block 2, part 1 (.c:1350-1408): anim 2..5. Only the spawn sound is ported so far; the rest of this block
+// (statements 0x22 on: gpu_set_blendmode(bm_add) and the drawing, .c:1405-5530) is pending (P21).
+// The Step_1 waits for audio_sound_get_track_position(snd_spawn) >= 7.141 to leave anim 4, so snd_spawn matters.
+if (anim > 1) {
+    if (anim < 6) {
+        if (charge == 0) {                                                  // statement 0x20, var 0x187f5
+            // statement 0x21: constants 417 (0x1420bbfc0), 10 (bbf50), .bss 0, 1.0 (bbf30), 1.0 (bbf30), .bss 0
+            snd_spawn = play_sound(sndSpawn, 10, 0, 1, 1, 0);
+            charge = 1;
+        }
+    }
+}

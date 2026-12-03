@@ -43,7 +43,13 @@ class OriginDrawTests(unittest.TestCase):
             self.assertIn(fragment, draw)
         self.assertEqual(draw.count("make_colour_hsv(random(255), 255, 160)"), 4)
         self.assertEqual(draw.count("draw_polygon("), 4)
-        self.assertTrue(draw.rstrip().endswith("draw_set_alpha(1);"))  # statement 0x1e, outside the anim block
+        # statement 0x1e (draw_set_alpha(1)) is outside the anim 1/2 block and before the anim 2..5 sound block
+        self.assertEqual(draw.count("draw_set_alpha(1);"), 1)
+        self.assertLess(draw.index("draw_set_alpha(1);"), draw.index("if (anim > 1) {"))
+        for fragment in ("if (anim < 6) {", "if (charge == 0) {", "snd_spawn = play_sound(sndSpawn, 10, 0, 1, 1, 0);", "charge = 1;"):
+            self.assertIn(fragment, draw)
+        # the additive blend of the pending part (statement 0x22) must not be ported without its reset
+        self.assertEqual(draw.count("gpu_set_blendmode(bm_add);"), 1)
 
     def test_origin_step_starts_the_cutscene_like_the_yyc(self):
         step = active(code("objects/oOrigin/Step_1.gml"))
@@ -54,6 +60,10 @@ class OriginDrawTests(unittest.TestCase):
                          "fade_out = 1;", "anim = 5;", "cam_shake += 4;"):
             self.assertIn(fragment, step)
         self.assertEqual(step.count("camera_set_view_pos("), 2)
+        # P52: the debug block is last, only logs and reads state
+        raw = code("objects/oOrigin/Step_1.gml")
+        self.assertIn("PROVISIONAL DEBUG (plan P52", raw)
+        self.assertGreater(raw.index("PROVISIONAL DEBUG (plan P52"), raw.index("cam_shake += 4;"))
         # P51: provisional switch, START_GAME untouched
         create = active(code("objects/oControl/Create_0.gml"))
         self.assertIn("START_GAME = 0;", create)
