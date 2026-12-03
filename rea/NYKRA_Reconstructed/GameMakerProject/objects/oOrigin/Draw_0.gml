@@ -88,5 +88,48 @@ if (anim > 1) {
             snd_spawn = play_sound(sndSpawn, 10, 0, 1, 1, 0);
             charge = 1;
         }
+
+        // block 2, part 2 (.c:1399-2045, statements 0x22-0x2e): two light beams and one ring.
+        gpu_set_blendmode(bm_add);                                          // 0x22, constant 1.0 @ 0x1420bbf30
+        var _a = (1 - anim_t) * anim_t5;                                    // 0x23
+        var _b = (((1 - anim_t3) * 6) + ((1 - anim_t4) * 7)) * anim_t5;     // 0x24
+        draw_set_colour(make_colour_hsv(random(255), 255, 160));            // 0x25; random(255): xmm0 = [0x141981c00] (asm 0x140a08579)
+
+        // 0x26 and 0x27: two vertical bars from the top of the view down to y - 15; the horizontal extent is jittered with
+        // random_range(-v, v) (asm 0x140a08842..0x140a09321: xmm0 = -v via XORPD with the sign mask, xmm1 = v).
+        // The YYC evaluates the right edge first, then the left one. draw_rectangle(x1, y1, x2, y2, outline) = xmm0..xmm3, [rsp+0x20].
+        var _v = 0.5 + (1 - anim_t3);
+        var _x2 = x + (((random_range(-_v, _v) + 1) * _a + _b) * anim_t5);
+        var _y1 = camera_get_view_y(cam) - 2;
+        var _x1 = x + (((random_range(-_v, _v) - 1) * _a - _b) * anim_t5);
+        draw_rectangle(_x1, _y1, _x2, y - 15, false);                       // 0x26
+        _v = 0.5 + (1 - anim_t3);
+        _x2 = x + (((random_range(-_v, _v) + 2) * _a + _b) * anim_t5);
+        _y1 = camera_get_view_y(cam) - 2;
+        _x1 = x + (((random_range(-_v, _v) - 2) * _a - _b) * anim_t5);
+        draw_rectangle(_x1, _y1, _x2, y - 15, false);                       // 0x27
+
+        draw_set_alpha(anim_t);                                             // 0x28 (.c:1924)
+        // 0x2d (.c:1925-2043): draw_polygon(x, y, sides, ang, radius, colour, alpha, outline?, width?, drawn)
+        // sqr / sqrt calls: DAT_1420d9ff0 = sqr, DAT_1420d9fe0 = sqrt; 90 = FUN_140001c50(.., 0x5a); 7 = 0x1420bbfd0; 128 = 0x1420bbfe0
+        draw_polygon(x, y - 60, 7, (360 * sqr(1 - anim_t)) + 90, 49 * (1 - anim_t),
+            make_colour_hsv(random(255), 255, 128), 1, 1, sqrt(anim_t) * 2, 1);
+        draw_set_alpha(1);                                                  // 0x2e (.c:2045)
+
+        // block 2, middle (.c:2046-3209, statements 0x2e-0x5a) pending. Without it nothing else draws in anim 2..5.
+        // (.c:3206-3209 also compares anim with 4.0 and discards the result; nothing to port.)
+
+        // block 2, end (.c:3210-3275, statements 0x5b-0x60): additive blend off, then the decay that drives all of the above.
+        gpu_set_blendmode(bm_normal);                                       // 0x5b, .bss 0x142180f38 = 0
+        anim_t *= 0.98;                                                     // 0x5d
+        if (anim == 3) {
+            anim_t3 *= 0.98;                                                // 0x5e (the YYC also reads anim_t here, unused)
+        }
+        if (anim == 4) {
+            anim_t4 *= 0.98;                                                // 0x5f
+        }
+        if (anim == 5) {
+            anim_t5 *= 0.89;                                                // 0x60
+        }
     }
 }

@@ -41,15 +41,34 @@ class OriginDrawTests(unittest.TestCase):
                          "8 * (_t + 0.4) * anim_t", "anim_t2 *= 0.975;", "if (anim_t2 - 0.0001 <= 0) {",
                          "anim = 2;", "cam_p_dir = 90;", "cam_push = 6;", "alarm[1] = 180;"):
             self.assertIn(fragment, draw)
-        self.assertEqual(draw.count("make_colour_hsv(random(255), 255, 160)"), 4)
-        self.assertEqual(draw.count("draw_polygon("), 4)
+        self.assertEqual(draw.count("make_colour_hsv(random(255), 255, 160)"), 5)  # 4 rings + the draw_set_colour of statement 0x25
+        self.assertEqual(draw.count("draw_polygon("), 5)  # 4 rings of the anim 1/2 block + 1 of statement 0x2d
         # statement 0x1e (draw_set_alpha(1)) is outside the anim 1/2 block and before the anim 2..5 sound block
-        self.assertEqual(draw.count("draw_set_alpha(1);"), 1)
         self.assertLess(draw.index("draw_set_alpha(1);"), draw.index("if (anim > 1) {"))
         for fragment in ("if (anim < 6) {", "if (charge == 0) {", "snd_spawn = play_sound(sndSpawn, 10, 0, 1, 1, 0);", "charge = 1;"):
             self.assertIn(fragment, draw)
-        # the additive blend of the pending part (statement 0x22) must not be ported without its reset
-        self.assertEqual(draw.count("gpu_set_blendmode(bm_add);"), 1)
+        # block 2 part 2 (statements 0x22-0x2e): constants read from the .c / asm
+        for fragment in ("var _a = (1 - anim_t) * anim_t5;",
+                         "var _b = (((1 - anim_t3) * 6) + ((1 - anim_t4) * 7)) * anim_t5;",
+                         "draw_set_colour(make_colour_hsv(random(255), 255, 160));",
+                         "var _v = 0.5 + (1 - anim_t3);",
+                         "var _x2 = x + (((random_range(-_v, _v) + 1) * _a + _b) * anim_t5);",
+                         "var _x1 = x + (((random_range(-_v, _v) - 1) * _a - _b) * anim_t5);",
+                         "_x2 = x + (((random_range(-_v, _v) + 2) * _a + _b) * anim_t5);",
+                         "_x1 = x + (((random_range(-_v, _v) - 2) * _a - _b) * anim_t5);",
+                         "var _y1 = camera_get_view_y(cam) - 2;", "draw_rectangle(_x1, _y1, _x2, y - 15, false);",
+                         "draw_set_alpha(anim_t);",
+                         "draw_polygon(x, y - 60, 7, (360 * sqr(1 - anim_t)) + 90, 49 * (1 - anim_t),",
+                         "make_colour_hsv(random(255), 255, 128), 1, 1, sqrt(anim_t) * 2, 1);"):
+            self.assertIn(fragment, draw)
+        self.assertEqual(draw.count("draw_rectangle("), 2)
+        # statements 0x5b-0x60 (.c:3210-3275): the decay of anim_t / anim_t3 / anim_t4 / anim_t5 drives the effect above
+        for fragment in ("anim_t *= 0.98;", "if (anim == 3) {", "anim_t3 *= 0.98;", "if (anim == 4) {", "anim_t4 *= 0.98;",
+                         "if (anim == 5) {", "anim_t5 *= 0.89;"):
+            self.assertIn(fragment, draw)
+        # the additive blend is switched off after the drawing and alpha is back to 1 before it
+        self.assertLess(draw.index("draw_set_alpha(anim_t);"), draw.rindex("draw_set_alpha(1);"))
+        self.assertLess(draw.rindex("draw_set_alpha(1);"), draw.rindex("gpu_set_blendmode(bm_normal);"))
 
     def test_origin_step_starts_the_cutscene_like_the_yyc(self):
         step = active(code("objects/oOrigin/Step_1.gml"))
