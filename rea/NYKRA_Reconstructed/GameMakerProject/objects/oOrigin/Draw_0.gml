@@ -1,5 +1,79 @@
-// Reconstructed from gml_Object_oOrigin_Draw_0 @ 0x140a04cd0 (NativeAnalysis/decompiled/oorigin, lines 449-519).
-// When game_start == 0 (normal gameplay), anim stays 0 and this is the only draw call in the event.
-// The intro cutscene animation (anim >= 1) is still pending (P21).
+// Reconstructed from gml_Object_oOrigin_Draw_0 @ 0x140a04cd0 (NativeAnalysis/decompiled/oorigin_annotated).
+// Ported so far (P21, block 1 of the intro cutscene): statements 2, 4 (the arch), 7-0x1c (anim 1 and 2) and 0x1e.
+// Source line numbers below are the YYC's `uStack_1a0` statement counter (.c line in oorigin_annotated).
+// Everything with `anim > 1` after statement 0x1e is still pending; with game_start == 0 (normal play) anim stays 0
+// and only statements 2, 4 and 0x1e run.
+
+// statement 2 (.c:439-447)
+if (game_start == 1) {
+    LETTERBOX = 1;
+}
+
+// statement 4 (.c:449-519): the arch
 var _dx = (_x == 0) ? xstart : _x;
 draw_sprite_ext(sprite_index, 0, _dx, y - 1, image_xscale, image_yscale, image_angle, c_white, 1);
+
+// anim 1 and 2 (.c:519-1342; anim == 2 enters at the label code_r0x000140a0576d)
+if (anim == 1 || anim == 2) {
+    gpu_set_blendmode(bm_add);                                              // statement 7, constant 1.0 @ 0x1420bbf30
+    var _cw = camera_get_view_width(cam) / 2;                               // statement 8..0xc
+    var _ch = camera_get_view_height(cam) / 2;
+    var _dist = sqrt(sqr(_cw) + sqr(_ch)) * 0.9;
+    var _t = anim_t2 * anim_t;                                              // statement 0xd
+
+    // statements 0xe..0x14: four spawn sounds, each once, when K * _t drops below the screen half-diagonal * 0.9.
+    // loops and gain time are .bss 0x142180f38 (read as 0, same as P45/P46).
+    if (sound_1 == 0) {
+        if (195 * _t < _dist) {
+            play_sound(sndSpawn_1, 10, 0, 1, 0.666666666666667, 0);          // 413 / 10 / 0x1420bbf60
+            sound_1 = 1;
+        }
+    }
+    if (sound_2 == 0) {
+        if (400 * _t < _dist) {
+            play_sound(sndSpawn_2, 10, 0, 1, 0.666666666666667, 0);          // 414
+            sound_2 = 1;
+        }
+    }
+    if (sound_3 == 0) {
+        if (1000 * _t < _dist) {
+            play_sound(sndSpawn_3, 10, 0, 1, 0.666666666666667, 0);          // 415
+            sound_3 = 1;
+        }
+    }
+    if (sound_4 == 0) {
+        if (3000 * _t < _dist) {
+            play_sound(sndSpawn_4, 10, 0, 1, 0.666666666666667, 0);          // 416
+            sound_4 = 1;
+        }
+    }
+
+    // statements 0x15..0x18 (.c:789-1274): four rings. draw_polygon(x, y, sides, ang, radius, colour, alpha, outline?, width?, drawn)
+    // hue is random(255) (xmm0 read from [0x141981c00] = 255.0 at 0x140a06612, 0x140a06bd5, 0x140a07179, 0x140a07727).
+    // "sides" is 7 * anim_t exactly as compiled (anim_t is 1 at this point, so 7).
+    draw_polygon(x, y - 60, 7 * anim_t, (10 * _t) + (tick * 100), 195 * _t,
+        make_colour_hsv(random(255), 255, 160), anim_t, 1, 6 * (_t + 0.4) * anim_t, 1);
+    draw_polygon(x, y - 60, 7 * anim_t, (400 * _t) - (tick * 200), 400 * _t,
+        make_colour_hsv(random(255), 255, 160), anim_t, 1, 5 * (_t + 0.4) * anim_t, 1);
+    draw_polygon(x, y - 60, 7 * anim_t, (100 * _t) + (tick * 300), 3000 * _t,
+        make_colour_hsv(random(255), 255, 160), anim_t, 1, ((30 * _t) + 0.1) * anim_t, 1);
+    draw_polygon(x, y - 60, 7 * anim_t, (-300 * _t) + (tick * 50), 1000 * _t,
+        make_colour_hsv(random(255), 255, 160), anim_t, 1, 8 * (_t + 0.4) * anim_t, 1);
+
+    gpu_set_blendmode(bm_normal);                                           // statement 0x1a (.bss 0)
+    anim_t2 *= 0.975;                                                       // statement 0x1b
+
+    if (anim == 1) {                                                        // .c:1294-1297
+        // FUN_140003ba0(d, s, x) is d = s - x (it copies s and calls 0x140003e00 = `-=`, h_3ba0.asm);
+        // the YYC also reads anim_t here and discards it.
+        if (anim_t2 - 0.0001 <= 0) {                                        // statement 0x1c
+            anim = 2;
+            cam_p_dir = 90;
+            cam_push = 6;
+            alarm[1] = 180;
+        }
+    }
+}
+
+// statement 0x1e (.c:1343-1344): FUN_1416f1550(1.0f) = draw_set_alpha(1); runs for every anim value
+draw_set_alpha(1);

@@ -1,0 +1,14 @@
+// lifted from gml_Object_oOrigin_Alarm_0.c
+// ?? void gml_Object_oOrigin_Alarm_0(longlong *param_1)
+{
+    // ?? puStack_28 = &UNK_14198a867;
+    // ?? puRam0000000142182d78 = &uStack_30;
+    // ?? plRam0000000142182d90 = param_1;
+    if (anim == uStack_180) {
+        // ?? FUN_1416d0790(0x4f,0x18966/*var:game_start*/,0x80000000,&uStack_180);
+    }
+    else {
+        anim = 0x3ff0000000000000/*1 (obj:oDlg_Quo_Radio3)*/;
+    }
+    // ?? puRam0000000142182d78 = (undefined8 *)uStack_30;
+}

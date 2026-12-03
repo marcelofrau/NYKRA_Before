@@ -1,0 +1,56 @@
+"""Static checks for oOrigin/Draw_0 block 1 and the draw_polygon port (P21). F5 visual proof stays with the user."""
+import re
+import unittest
+from pathlib import Path
+
+REA = Path(__file__).resolve().parents[1]
+PROJECT = REA / "GameMakerProject"
+
+
+def code(rel):
+    return (PROJECT / rel).read_text(encoding="utf-8")
+
+
+def active(text):
+    return "\n".join(re.sub(r"//.*", "", line) for line in text.split("\n"))
+
+
+class OriginDrawTests(unittest.TestCase):
+    def test_draw_polygon_is_the_ported_script_not_a_stub(self):
+        script = active(code("scripts/draw_polygon/draw_polygon.gml"))
+        for fragment in ("draw_primitive_begin(pr_trianglestrip);", "draw_primitive_begin(pr_trianglefan);",
+                         "!(__tsid > ceil(_sides * _drawn))", "__tsid < round(_sides * _drawn)",
+                         "((360 / _sides * __tsid) + _ang) - (360 / _sides)",
+                         "clamp((_drawn * _sides) - (__tsid - 1), 0, 1)", "exit;"):
+            self.assertIn(fragment, script)
+        # draw_set_alpha(1) only after the fan, never after the ring (the YYC exits first)
+        self.assertEqual(script.count("draw_set_alpha(1);"), 1)
+        self.assertLess(script.index("exit;"), script.index("draw_set_alpha(1);"))
+        self.assertNotIn("function draw_polygon", code("scripts/provisional_player_stubs/provisional_player_stubs.gml"))
+
+    def test_origin_draw_block_matches_the_yyc_constants(self):
+        draw = active(code("objects/oOrigin/Draw_0.gml"))
+        for fragment in ("if (game_start == 1) {", "LETTERBOX = 1;", "gpu_set_blendmode(bm_add);",
+                         "var _dist = sqrt(sqr(_cw) + sqr(_ch)) * 0.9;", "var _t = anim_t2 * anim_t;",
+                         "if (195 * _t < _dist)", "if (400 * _t < _dist)", "if (1000 * _t < _dist)", "if (3000 * _t < _dist)",
+                         "play_sound(sndSpawn_1, 10, 0, 1, 0.666666666666667, 0);",
+                         "play_sound(sndSpawn_2,", "play_sound(sndSpawn_3,", "play_sound(sndSpawn_4,",
+                         "(10 * _t) + (tick * 100), 195 * _t", "(400 * _t) - (tick * 200), 400 * _t",
+                         "(100 * _t) + (tick * 300), 3000 * _t", "(-300 * _t) + (tick * 50), 1000 * _t",
+                         "6 * (_t + 0.4) * anim_t", "5 * (_t + 0.4) * anim_t", "((30 * _t) + 0.1) * anim_t",
+                         "8 * (_t + 0.4) * anim_t", "anim_t2 *= 0.975;", "if (anim_t2 - 0.0001 <= 0) {",
+                         "anim = 2;", "cam_p_dir = 90;", "cam_push = 6;", "alarm[1] = 180;"):
+            self.assertIn(fragment, draw)
+        self.assertEqual(draw.count("make_colour_hsv(random(255), 255, 160)"), 4)
+        self.assertEqual(draw.count("draw_polygon("), 4)
+        self.assertTrue(draw.rstrip().endswith("draw_set_alpha(1);"))  # statement 0x1e, outside the anim block
+
+    def test_origin_spawn_sounds_are_in_the_project(self):
+        yyp = code("NYKRA_VerticalSlice.yyp")
+        for name in ("sndSpawn_1", "sndSpawn_2", "sndSpawn_3", "sndSpawn_4"):
+            self.assertIn(f"sounds/{name}/{name}.yy", yyp)
+            self.assertTrue((PROJECT / "sounds" / name / f"{name}.yy").exists())
+
+
+if __name__ == "__main__":
+    unittest.main()

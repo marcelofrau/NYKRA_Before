@@ -38,12 +38,6 @@ function create_spark(_a0 = undefined, _a1 = undefined, _a2 = undefined, _a3 = u
     return noone;
 }
 
-/// @description draw_polygon(...): STUB, effect (stage 2)
-function draw_polygon(_a0 = undefined, _a1 = undefined, _a2 = undefined, _a3 = undefined, _a4 = undefined, _a5 = undefined, _a6 = undefined, _a7 = undefined, _a8 = undefined, _a9 = undefined) {
-    stub_log("draw_polygon", "effect (stage 2)");
-    return 0;
-}
-
 /// @description draw_sprite_glitch(...): STUB, effect (stage 2)
 function draw_sprite_glitch(_a0 = undefined, _a1 = undefined, _a2 = undefined, _a3 = undefined, _a4 = undefined, _a5 = undefined, _a6 = undefined, _a7 = undefined, _a8 = undefined, _a9 = undefined) {
     stub_log("draw_sprite_glitch", "effect (stage 2)");

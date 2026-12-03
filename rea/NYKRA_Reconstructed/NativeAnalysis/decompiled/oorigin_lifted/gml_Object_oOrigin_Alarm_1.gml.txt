@@ -1,0 +1,12 @@
+// lifted from gml_Object_oOrigin_Alarm_1.c
+// ?? void gml_Object_oOrigin_Alarm_1(longlong *param_1)
+{
+    // ?? puStack_190 = &UNK_14198a882;
+    // ?? puRam0000000142182d78 = &uStack_198;
+    // ?? plRam0000000142182d90 = param_1;
+    anim = 0x4008000000000000/*3 (obj:oKS_Reality)*/;
+    cam_shake = 0x3fe0000000000000/*0.5*/;
+    // ?? plRam0000000142182d90 = (longlong *)0x109fa;
+    // ?? FUN_1416cfae0(param_1,uRam00000001420d5a48,2,&uStack_40);
+    // ?? puRam0000000142182d78 = (undefined8 *)uStack_198;
+}

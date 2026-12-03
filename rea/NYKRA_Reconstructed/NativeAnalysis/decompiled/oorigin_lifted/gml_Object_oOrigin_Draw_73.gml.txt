@@ -1,0 +1,101 @@
+// lifted from gml_Object_oOrigin_Draw_73.c
+// ?? void gml_Object_oOrigin_Draw_73(longlong *param_1,undefined8 param_2)
+{
+    // ?? puStack_a0 = &UNK_14198a932;
+    // ?? puRam0000000142182d78 = &uStack_a8;
+    // ?? uStack_60._4_4_ = 0xffffff;
+    // ?? plRam0000000142182d90 = param_1;
+    // ?? cVar1 = FUN_1416927d0(fade_out);
+    if (cVar1 == '\0') {
+        if (fade < uStack_58) {
+            if (fade_out == uStack_58) {
+                uStack_138 = fade;
+                // ?? puStack_d8 = &uStack_138;
+                // ?? FUN_140002730(&uStack_128,0x1420bc120);
+                // ?? puStack_d0 = &uStack_128;
+                uStack_90 -= fade;
+                // ?? FUN_140004520(&uStack_58,&uStack_90,_UNK_141987d40);
+                uStack_118 = uStack_58;
+                // ?? puStack_c8 = &uStack_118;
+                // ?? uVar5 = FUN_14003b450(param_1,uStack_80,&uStack_68,3,&puStack_d8);
+                fade = uVar5;
+                // ?? func_0x0001416a8c00(1);
+                // ?? uStack_60._0_4_ = 0;
+                // ?? uStack_60._4_4_ = 5;
+                // ?? FUN_140002730(&uStack_138,0x1420bc110);
+                // ?? puStack_d8 = &uStack_138;
+                uStack_58 -= fade;
+                uStack_128 = uStack_58;
+                // ?? puStack_d0 = &uStack_128;
+                // ?? FUN_14003ee60(param_1,uStack_80,&uStack_68,2,&puStack_d8);
+            }
+        }
+    }
+    else {
+        if (anim_t5 < uStack_58) {
+            fade *= uStack_58;
+        }
+        // ?? uStack_60._0_4_ = 0;
+        // ?? uStack_60._4_4_ = 5;
+        // ?? FUN_140002730(&uStack_138,0x1420bc110);
+        // ?? puStack_d8 = &uStack_138;
+        uStack_58 -= fade;
+        uStack_128 = uStack_58;
+        // ?? puStack_d0 = &uStack_128;
+        // ?? FUN_14003ee60(param_1,uStack_80,&uStack_68,2,&puStack_d8);
+        // ?? FUN_140003ba0(&uStack_90,fade,_UNK_141985af0);
+        if (uStack_90 < uStack_58) {
+            // ?? (**(code **)(*param_1 + 0x10))(param_1,0x1890a/*var:fade*/);
+            fade_out = 0;
+            anim = 0x4018000000000000/*6 (obj:oKS_Evokreathe)*/;
+            start = 0;
+        }
+    }
+    if (in_fade > uStack_58) {
+        uStack_138 = in_fade;
+        // ?? puStack_d8 = &uStack_138;
+        // ?? FUN_140002730(&uStack_128,0x1420bc120);
+        // ?? puStack_d0 = &uStack_128;
+        // ?? FUN_140002730(&uStack_118,0x1420bc110);
+        // ?? puStack_c8 = &uStack_118;
+        // ?? in_fade = FUN_1416cda40(&uStack_78,2,&puStack_d8);
+        uStack_108 = in_fade;
+        // ?? puStack_c0 = &uStack_108;
+        // ?? FUN_14003ee60(param_1,uStack_80,&uStack_68,2,&puStack_c8);
+        // ?? uStack_60._0_4_ = 0;
+        // ?? uStack_60._4_4_ = 5;
+        // ?? FUN_140004520(&uStack_58,in_fade,_UNK_141986e28);
+        uStack_138 = uStack_58;
+        // ?? puStack_d8 = &uStack_138;
+        // ?? FUN_140002730(&uStack_128,0x1420bc120);
+        // ?? puStack_d0 = &uStack_128;
+        // ?? FUN_140002730(&uStack_118,0x1420bc110);
+        // ?? puStack_c8 = &uStack_118;
+        // ?? in_fade = FUN_1416cda40(&uStack_78,2,&puStack_d8);
+        uStack_108 = in_fade;
+        // ?? puStack_c0 = &uStack_108;
+        // ?? FUN_14003ee60(param_1,uStack_80,&uStack_68,2,&puStack_c8);
+        in_fade *= uStack_58;
+        if (in_fade < uStack_58) {
+            if (sound_choir == uStack_58) {
+                // ?? uStack_60._0_4_ = 0;
+                // ?? uStack_60._4_4_ = 5;
+                // ?? FUN_140002730(&uStack_138,0x1420bc130);
+                // ?? puStack_d8 = &uStack_138;
+                // ?? FUN_140002730(&uStack_128,0x1420bc140);
+                // ?? puStack_d0 = &uStack_128;
+                // ?? FUN_140002730(&uStack_118,0x142180f48);
+                // ?? puStack_c8 = &uStack_118;
+                // ?? FUN_140002730(&uStack_108,0x1420bc120);
+                // ?? puStack_c0 = &uStack_108;
+                // ?? FUN_140002730(&uStack_f8,0x1420bc120);
+                // ?? puStack_b8 = &uStack_f8;
+                // ?? FUN_140002730(&uStack_e8,0x1420bc120);
+                // ?? puStack_b0 = &uStack_e8;
+                // ?? FUN_1400d2410(param_1,uStack_80,&uStack_68,6,&puStack_d8);
+                sound_choir = 0x3ff0000000000000/*1 (obj:oDlg_Quo_Radio3)*/;
+            }
+        }
+    }
+    // ?? puRam0000000142182d78 = (undefined8 *)uStack_a8;
+}
