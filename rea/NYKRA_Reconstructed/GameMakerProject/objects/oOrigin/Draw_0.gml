@@ -116,7 +116,29 @@ if (anim > 1) {
             make_colour_hsv(random(255), 255, 128), 1, 1, sqrt(anim_t) * 2, 1);
         draw_set_alpha(1);                                                  // 0x2e (.c:2045)
 
-        // block 2, middle (.c:2046-3209, statements 0x2e-0x5a) pending. Without it nothing else draws in anim 2..5.
+        // block 2, middle part 1 (.c:2046-2528, statements 0x2e-0x3b): two bursts of spawned effect objects.
+        // FUN_1416cd660 = choose; FUN_1416927d0 = "is true" of the product. DAT_1420da400 = instance_create_depth.
+        // 0x2e/0x2f/0x31: oExplode_small (604, constant 0x1420bbff0) in anim 4, never in anim 5.
+        // random_range(-1.2*_b, 1.2*_b): asm 0x140a0a061 (xmm0 = -v via XORPD, xmm1 = v); random_range(-1, 1): asm 0x140a0a156
+        // (xmm0 = [0x141982ea0] = -1.0, xmm1 = [0x141981e30] = 1.0), both lost by Ghidra.
+        if (choose(0, 0, 0, 1, (anim == 4)) * (anim != 5)) {
+            with (instance_create_depth(x + random_range(-(_b * 1.2), _b * 1.2), (y - 16) + random_range(-1, 1), depth + 1, oExplode_small)) {
+                image_blend = make_colour_hsv(random(255), 255, 128);       // 0x31 (random(255): xmm6 = [0x141981c00] at 0x140a0a336)
+            }
+        }
+        // 0x35-0x3b: oBolt_Colour (599, constant 0x1420bc000) in anim 3 and 4, never in anim 5. FUN_1416cd7b0 = irandom_range.
+        // random_range(-_b, _b): asm 0x140a0a8f8; the xd range is 13 + _b / 1.5 (asm 0x140a0b083).
+        if (choose(0, 0, 0, 1, (anim == 3), (anim == 3), (anim == 4)) * (anim != 5)) {
+            with (instance_create_depth(x + random_range(-_b, _b), (y - 109) + (irandom_range(-48, 32) * _a), depth - 1, oBolt_Colour)) {
+                colour = make_colour_hsv(random(255), 255, 160);            // 0x37
+                colour2 = make_colour_hsv(random(255), 255, 160);           // 0x38
+                colour3 = make_colour_hsv(random(255), 255, 160);           // 0x39
+                // 0x3a: other.x / other.y are the oOrigin (the YYC reads them through the `other` slot, uStack_150)
+                xd = other.x + (random_range(-(13 + (_b / 1.5)), 13 + (_b / 1.5)) * _a);
+                yd = other.y - 15;                                          // 0x3b
+            }
+        }
+        // block 2, middle (.c:2529-3209, statements 0x45-0x5a) pending. anim == 5 is handled there.
         // (.c:3206-3209 also compares anim with 4.0 and discards the result; nothing to port.)
 
         // block 2, end (.c:3210-3275, statements 0x5b-0x60): additive blend off, then the decay that drives all of the above.

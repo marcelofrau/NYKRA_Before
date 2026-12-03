@@ -41,7 +41,7 @@ class OriginDrawTests(unittest.TestCase):
                          "8 * (_t + 0.4) * anim_t", "anim_t2 *= 0.975;", "if (anim_t2 - 0.0001 <= 0) {",
                          "anim = 2;", "cam_p_dir = 90;", "cam_push = 6;", "alarm[1] = 180;"):
             self.assertIn(fragment, draw)
-        self.assertEqual(draw.count("make_colour_hsv(random(255), 255, 160)"), 5)  # 4 rings + the draw_set_colour of statement 0x25
+        self.assertEqual(draw.count("make_colour_hsv(random(255), 255, 160)"), 8)  # 4 rings + statement 0x25 + colour/colour2/colour3 of oBolt_Colour
         self.assertEqual(draw.count("draw_polygon("), 5)  # 4 rings of the anim 1/2 block + 1 of statement 0x2d
         # statement 0x1e (draw_set_alpha(1)) is outside the anim 1/2 block and before the anim 2..5 sound block
         self.assertLess(draw.index("draw_set_alpha(1);"), draw.index("if (anim > 1) {"))
@@ -62,6 +62,15 @@ class OriginDrawTests(unittest.TestCase):
                          "make_colour_hsv(random(255), 255, 128), 1, 1, sqrt(anim_t) * 2, 1);"):
             self.assertIn(fragment, draw)
         self.assertEqual(draw.count("draw_rectangle("), 2)
+        # statements 0x2e-0x3b (.c:2046-2528): the spawned oExplode_small (604) and oBolt_Colour (599)
+        for fragment in ("if (choose(0, 0, 0, 1, (anim == 4)) * (anim != 5)) {",
+                         "with (instance_create_depth(x + random_range(-(_b * 1.2), _b * 1.2), (y - 16) + random_range(-1, 1), depth + 1, oExplode_small)) {",
+                         "image_blend = make_colour_hsv(random(255), 255, 128);",
+                         "if (choose(0, 0, 0, 1, (anim == 3), (anim == 3), (anim == 4)) * (anim != 5)) {",
+                         "with (instance_create_depth(x + random_range(-_b, _b), (y - 109) + (irandom_range(-48, 32) * _a), depth - 1, oBolt_Colour)) {",
+                         "colour2 = make_colour_hsv(random(255), 255, 160);", "colour3 = make_colour_hsv(random(255), 255, 160);",
+                         "xd = other.x + (random_range(-(13 + (_b / 1.5)), 13 + (_b / 1.5)) * _a);", "yd = other.y - 15;"):
+            self.assertIn(fragment, draw)
         # statements 0x5b-0x60 (.c:3210-3275): the decay of anim_t / anim_t3 / anim_t4 / anim_t5 drives the effect above
         for fragment in ("anim_t *= 0.98;", "if (anim == 3) {", "anim_t3 *= 0.98;", "if (anim == 4) {", "anim_t4 *= 0.98;",
                          "if (anim == 5) {", "anim_t5 *= 0.89;"):
