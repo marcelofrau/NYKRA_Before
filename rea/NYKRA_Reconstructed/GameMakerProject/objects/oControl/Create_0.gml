@@ -4,13 +4,13 @@
 // replaces this object in Phase 4 "Base global". Values are copied from the
 // original oControl/Create_0.gml unless a comment says otherwise.
 
-START_GAME = 0;            // P6: load_game/save_game stay disabled (old save format)
+// The shipped build sets START_GAME = 1 (YYC gml_Object_oControl_Create_0, decompiled/ocontrol_create_annotated .c:406-411,
+// 0x3ff0000000000000); the 0 in the author's root Create_0.gml is the editor value. game_start, game_dialogue and
+// main_menu copy it, so the intro (game_start) and the dialogue overlay (game_dialogue) are on from the start.
+// Saves stay off: load_game/save_game are loud stubs that write nothing (P6), until Save V1 (3.4).
+START_GAME = 1;
 globalvar game_start;      // the original reads it as a global (scope 0x4f in oOrigin)
-game_start = START_GAME;
-// PROVISIONAL (plan P51, user ok 03/12): turns the oOrigin intro cutscene on for the F5 proof of the
-// oOrigin port. START_GAME stays 0 (saves, P6). oOrigin/Alarm_0 clears game_start when anim reaches 6;
-// delete this line when the original oControl (milestone 4.1) decides game_start per new/loaded game.
-game_start = 1;
+game_start = START_GAME;   // oOrigin/Alarm_0 clears it when anim reaches 6; a loaded game (4.1) sets it by game_start_rm
 CONTROL_MODE = 0;
 planet = 0;
 horizon = 0;

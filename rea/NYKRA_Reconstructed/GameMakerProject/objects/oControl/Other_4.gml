@@ -1,12 +1,12 @@
 // Room Start of the PROVISIONAL oControl (plan section 7, P1): load rmMal_Origin through
 // the reconstructed map_load, the way oControl/Other_4.gml does for a new game.
-// Saves stay off (START_GAME = 0), so load_game() is never called.
+// START_GAME = 1 (as shipped), so map_load calls load_game(), a loud stub that reads nothing (P6).
 if (boot_done) exit;
 boot_done = true;
 
 // The original calls set_game_screen at Game Start (oControl/Other_2.gml). It builds the camera, sets
-// the window and creates oCamera when there is no player yet. With START_GAME = 0 the original keeps
-// mode = 0, so oCamera runs its free-camera branch: W A S D scroll the view.
+// the window and creates oCamera when there is no player yet. The original Other_4 also sets mode = 3
+// for a new game (below, provisional) because oControl/Draw_73:105 forces mode = 3 when START_GAME == 1.
 set_game_screen();
 
 var _room_name = "rmMal_Origin";

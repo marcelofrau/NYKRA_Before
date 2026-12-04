@@ -1,0 +1,82 @@
+// lifted from gml_Object_oControl_Other_4.c
+// ?? void gml_Object_oControl_Other_4(longlong *param_1,undefined8 param_2)
+{
+    // ?? undefined1 auStack_118 [12];
+    // ?? undefined1 auStack_b8 [12];
+    // ?? puStack_90 = &UNK_141987c4a;
+    // ?? puRam0000000142182d78 = &uStack_98;
+    // ?? plRam0000000142182d90 = param_1;
+    if (START_GAME == uStack_50) {
+        goto joined_r0x0001406726b9;
+    }
+    // ?? func_0x0001416ce870(param_1,uRam00000001420d5d38,0x80000000,&uStack_d8);
+    if (uStack_d8 == uStack_50) {
+        // ?? code_r0x0001406722c2:
+        // ?? func_0x000141706f60(param_1,param_2,1);
+        mode = 0xbff0000000000000/*-1*/;
+    }
+    else {
+        if (game_start == uStack_50) goto code_r0x0001406722c2;
+        if (main_menu != uStack_50) goto code_r0x0001406722c2;
+    }
+    // ?? func_0x0001416ce870(param_1,uRam00000001420d5d38,0x80000000,&uStack_d8);
+    if (uStack_d8 == uStack_50) {
+        // ?? FUN_1401c3a90(param_1,param_2,&uStack_60,0,0);
+        game_start_rm = CURRENTROOM;
+        // ?? func_0x0001416a8c00(1);
+        planet = CURRENT_PLANET;
+        // ?? func_0x0001416a8c00(1);
+        if (game_start == uStack_50) {
+            // ?? code_r0x0001406724ee:
+            // ?? FUN_1416ac010(&uStack_50,0x142180830);
+            if (game_start_rm == uStack_50) {
+                // ?? func_0x0001416ce870(param_1,uRam00000001420d59d8,0x80000000,&uStack_a8);
+                // ?? FUN_1416ac010(auStack_b8,0x1420b8fe0);
+                // ?? FUN_1416ac010(&uStack_80,0x1420b8fd0);
+                uStack_70 = uStack_a8;
+                uStack_70 += uStack_80;
+                uStack_50 = uStack_70;
+                uStack_50 += auStack_b8;
+                uStack_f8 = uStack_50;
+                // ?? puStack_108 = &uStack_f8;
+                // ?? FUN_1416ab000(&uStack_e8,0x1420b8ff3);
+                // ?? puStack_100 = &uStack_e8;
+                // ?? FUN_14004bac0(param_1,param_2,&uStack_60,2,&puStack_108);
+            }
+            else {
+                mode = 0x4008000000000000/*3 (obj:oKS_Reality)*/;
+                file_input = 0;
+                // ?? func_0x0001416ce870(param_1,uRam00000001420d59d8,0x80000000,&uStack_a8);
+                // ?? FUN_1416ac010(auStack_b8,0x1420b9000);
+                // ?? FUN_1416ac010(auStack_118,0x1420b8fd0);
+                uStack_80 = uStack_a8;
+                uStack_80 += auStack_118;
+                uStack_70 = uStack_80;
+                uStack_70 += game_start_rm;
+                uStack_50 = uStack_70;
+                uStack_50 += auStack_b8;
+                uStack_f8 = uStack_50;
+                // ?? puStack_108 = &uStack_f8;
+                uStack_e8 = game_start_rm;
+                // ?? puStack_100 = &uStack_e8;
+                // ?? FUN_14004bac0(param_1,param_2,&uStack_60,2,&puStack_108);
+                // ?? FUN_1401aabe0(param_1,param_2,&uStack_60,0,0);
+                // ?? FUN_1401b9a50(param_1,param_2,&uStack_60,0,0);
+                // ?? FUN_140047690(param_1,param_2,&uStack_60,0,0);
+                // ?? FUN_1416ab000(lVar6,0x142180830);
+            }
+            mode = 0x4008000000000000/*3 (obj:oKS_Reality)*/;
+            file_input = 0;
+        }
+        else {
+            // ?? FUN_1416ac010(&uStack_50,0x142180830);
+            if (game_start_rm != uStack_50) goto code_r0x0001406724ee;
+        }
+        game_loadchapter = 0xbff0000000000000/*-1*/;
+    }
+    // ?? FUN_140174f80(param_1,param_2,&uStack_60,0,0);
+    // ?? plRam0000000142182d90 = (longlong *)0x109fa;
+    // ?? FUN_1416cfae0(param_1,uRam00000001420d5a48,2,&uStack_c8);
+    // ?? joined_r0x0001406726b9:
+    // ?? puRam0000000142182d78 = (undefined8 *)uStack_98;
+}

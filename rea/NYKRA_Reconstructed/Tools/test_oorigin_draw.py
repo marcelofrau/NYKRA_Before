@@ -93,10 +93,11 @@ class OriginDrawTests(unittest.TestCase):
         raw = code("objects/oOrigin/Step_1.gml")
         self.assertIn("PROVISIONAL DEBUG (plan P52", raw)
         self.assertGreater(raw.index("PROVISIONAL DEBUG (plan P52"), raw.index("cam_shake += 4;"))
-        # P51: provisional switch, START_GAME untouched
+        # The YYC sets START_GAME = 1 and game_start = START_GAME; no extra override (P51 is gone)
         create = active(code("objects/oControl/Create_0.gml"))
-        self.assertIn("START_GAME = 0;", create)
-        self.assertRegex(create, r"game_start = START_GAME;\s+game_start = 1;")
+        self.assertIn("START_GAME = 1;", create)
+        self.assertIn("game_start = START_GAME;", create)
+        self.assertNotIn("game_start = 1;", create)
 
     def test_explode_small_matches_the_yyc(self):
         create = active(code("objects/oExplode_small/Create_0.gml"))

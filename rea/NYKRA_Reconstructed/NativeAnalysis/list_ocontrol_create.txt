@@ -1,0 +1,5 @@
+gml_Object_oControl_Create_0	0x140648dc0
+gml_Object_oControl_Other_2	0x140670e50
+gml_Object_oControl_Other_4	0x140671f60
+gml_Object_oControl_Other_12	0x140673d80
+gml_Object_oControl_PreCreate_0	0x140710c60

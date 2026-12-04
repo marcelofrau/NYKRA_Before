@@ -67,8 +67,9 @@ class PortedScriptsTests(unittest.TestCase):
 
 class ProvisionalControllerTests(unittest.TestCase):
     def test_saves_stay_disabled_and_stubs_are_loud(self):
+        # START_GAME = 1 as in the shipped YYC; saves are off because the stubs write nothing.
         create = read(PROJECT / "objects" / "oControl" / "Create_0.gml")
-        self.assertIn("START_GAME = 0;", create)
+        self.assertIn("START_GAME = 1;", create)
         stubs = read(PROJECT / "scripts" / "provisional_stubs" / "provisional_stubs.gml")
         functions = re.findall(r"^function (\w+)\([^)]*\)", stubs, re.M)
         # Every stub declares its parameters (GM1019 rejects extra arguments otherwise).
