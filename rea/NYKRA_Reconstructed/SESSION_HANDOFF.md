@@ -58,3 +58,27 @@ Resto do `Draw_0` (`decompiled/oorigin/`, 5.535 linhas) e do `Draw_73` (448 linh
 - O `nykra-runner` não consegue `Remove-Item` em `F:\temp` (guarda do PowerShell) e o Bash às vezes pede para reemitir o comando (hook `rtk`); use pastas em `%LOCALAPPDATA%\nykra-tools` e PowerShell.
 - Um commit por mudança lógica; o usuário valida cada parte com um F5 e escreve o resultado; só ele diz "aceito".
 - Caminho do GameMaker confirmado pelo usuário: `F:\Program Files\GameMaker-LTS2026` (o `CLAUDE.md` ainda cita `C:\Program Files\...`).
+
+## 7. Atualização do fim de 04/12 (item 7, `oOrigin`) — leia antes da §6
+
+**Commits da sessão** (branch `reconstruction-attempt-pickle`, sem push): `0fe1b90` e `279f130` (`oBolt_Colour`: `Create_0` e `Draw_0` completos), `385ae39` (`oOrigin/Draw_0` bloco `anim == 5`, statements `0x46-0x53`), `43187cf` (`create_spark` e `oFx_Spark`) e o commit deste handoff (`Draw_73` do `oOrigin` + som `sndKeu_Arrives`).
+
+**Provado no F5 do usuário (palavras dele no `PORT_LOG.md`):** `oBolt_Colour` inteiro, o bloco `anim == 5`, `create_spark`/`oFx_Spark` e o `oOrigin/Draw_73` ("ficou fantástico, validado"). A cena inteira roda até `anim = 6` e para; depois fica vazia.
+
+**Descoberta que muda a ordem:** é o `oOrigin/Draw_73` (`.c:245-267`) que leva `anim` de 5 a 6 (`fade *= 0.96` até `fade - 0.01 < 0`, então `fade_out = 0; anim = 6; start = 0`). Já está portado.
+
+**Pendências, nesta ordem:**
+1. **A câmera não segue mais o jogador depois do `anim = 6`** (observação do usuário, 04/12). Hipótese sem prova: o `oOrigin/Step_1` só move `oCamera` com `start == 1`, e `start` virou 0; quem devolve a câmera deve ser o fim do `Draw_0` (statements `0x96-0x9e`, `.c:4468-4540`: `oPlayer.control = 0`, `UI_OPEN = 1`, `anim = 0`, `start = 0`, `oControl.game_start = 0`, `dark_fade = 1`) ou a retirada do P51. **Leia `oCamera/Step_*` (original na raiz) para ver o que ele testa antes de mexer.**
+2. **`oOrigin/Draw_0` statements `0x64-0xd4` (`.c:3281-5530`), só com `anim == 6`.** Esboço lido (não portado): `0x64-0x66` `gpu_set_blendmode` + `draw_polygon` com `anim_end` (`FUN_14008d490`); `0x67-0xb6` `anim_end`/`anim_end2`/`anim_fall` (laços de `draw_sprite`-like `FUN_1416b8480`); `0x6c-0x95` `end_hit`/`getupan`; `0xa1-0xa6` `oControl.xx/yy/cam_scale` (`0x4f` = `oControl`, `0x40` = `oPlayer`); `0x96-0x9e` o fim (`anim = 0`, `start = 0`, `game_start = 0`); `0xbb-0xc8` desenhos (`FUN_1416b84f0`) e `snd_spawn`; `0xc9-0xd4` `dark_fade` e devolver `control`/`UI_OPEN`. Funções ainda sem nome: `FUN_1400b9c80`, `FUN_140101340`, `FUN_140106850`, `FUN_140105ef0`, `FUN_1400d2410` (esta é `play_sound`). **`oDlg_start1` (380) e `oDlg_EO_boot1` (477) não aparecem por id neste trecho**: ache onde os diálogos são criados antes de assumir que estão aqui. Divida por blocos de statements (`0x64-0x6b`, `0xb2-0xb6`, `0x6c-0x95`, `0xa1-0xa6`, `0x96-0x9e`, `0xbb-0xc8`, `0xc9-0xd4`) e peça F5 em cada um. Um script Python que gera o esboço por statement (marcador `uStack_1a0 = N`, variáveis `var:` e constantes) está na conversa; refaça lendo o `.c`.
+3. Tirar P51 (`game_start = 1` em `oControl/Create_0`), P52 (log no fim do `oOrigin/Step_1`), P54-P57, P49 e P50 quando o fim estiver portado.
+
+**Truques desta sessão (reaproveite):**
+- Argumentos perdidos do Ghidra: peça ao `nykra-runner` a lista de `CALL 0x1416cdc30/cdc60/cd7b0` entre dois marcadores de statement (`MOV [RBP+x],0x46` ... `0x5b`) com `xmm0/xmm1` resolvidos lendo o `.exe` pelo mapa de seções do PE. Divisores perdidos (`FUN_140004520`, `xmm2`) saem do `.asm` do mesmo jeito. `F:\temp\oorigin_draw0.asm` e `oorigin_random.txt` ainda existem; os `.asm` novos estão em `%LOCALAPPDATA%\nykra-tools` (`bolt_*`, `spark_*`, `cd450`, `cd770`).
+- Nomes de builtins: `RecoveredAssets/Metadata/yyc-dat-symbols.json` (`dat_map`) resolve `DAT_1420...` para o nome (`dae00` = `draw_line_width_colour`, `da710` = `make_colour_hsv`, `da0c0` = `mean`...). O `uRam00000001420...` do `.c` é o mesmo endereço sem anotação.
+- `FUN_1416cd770` = `irandom` (inteiro em ECX), não `round`; `FUN_1416cd450` = `abs`; `func_0x0001416f15a0` = `draw_set_colour`. Todos em `YYC_HELPERS.md`.
+- Sons: `Tools/ExportSounds.csx` com `SOUNDS_OUT`/`SOUNDS_LIST` e `generate_sounds.py <pasta>`, pelo runner, com caminhos absolutos.
+- `oOrigin` está em `HAND_WRITTEN`: evento novo entra à mão em `oOrigin.yy` (`eventNum`/`eventType`).
+- O hook `rtk` às vezes muda o comando do Bash e o auto mode pede para reemitir idêntico; reemita uma vez.
+- Depois de rodar um gerador, o usuário abre e salva o projeto na IDE antes do F5.
+
+**Regras que o usuário reforçou:** peça o ok para cada commit (o ok vale só para o commit nomeado), diga em poucas linhas o que entendeu antes de mexer, rode tudo que executa pelo `nykra-runner`, e anote o resultado do F5 com as palavras dele.

@@ -132,6 +132,21 @@ class OriginDrawTests(unittest.TestCase):
         self.assertLess(draw.index("draw_primitive_begin"), draw.index("create_spark"))
         self.assertLess(draw.index("create_spark"), draw.index("draw_primitive_end"))
 
+    def test_origin_draw_73_matches_the_yyc(self):
+        """gml_Object_oOrigin_Draw_73 @ 0x140a35bc0: the white covers and the anim 5 -> 6 hand-over."""
+        d73 = active(code("objects/oOrigin/Draw_73.gml"))
+        for fragment in ("if (!fade_out) {", "if (fade < 1) {", "fade = reach(fade, 1, (1 - fade) / 9);",
+                         "draw_rectangle_view(16777215, 1 - fade);", "if (anim_t5 < 0.1) {", "fade *= 0.96;",
+                         "if ((fade - 0.01) < 0) {", "fade_out = 0;", "anim = 6;", "start = 0;",
+                         "if (in_fade > 0) {", "draw_rectangle_view(16777215, min(in_fade, 1));",
+                         "draw_rectangle_view(16777215, min(in_fade / pi, 1));", "in_fade *= 0.987654;",
+                         "if (in_fade < 0.999) {", "if (sound_choir == 0) {",
+                         "play_sound(sndKeu_Arrives, 10, 0, 1, 1, 1);", "sound_choir = 1;"):
+            self.assertIn(fragment, d73)
+        yy = code("objects/oOrigin/oOrigin.yy")
+        self.assertIn('"eventNum":73,"eventType":8', yy)
+        self.assertTrue((PROJECT / "sounds/sndKeu_Arrives/sndKeu_Arrives.yy").exists())
+
     def test_create_spark_and_fx_spark_match_the_yyc(self):
         script = active(code("scripts/create_spark/create_spark.gml"))
         for fragment in ("var _sp = instance_create_depth(_a[0], _a[1], _a[2], oFx_Spark);", "_sp.direction = _a[3];",

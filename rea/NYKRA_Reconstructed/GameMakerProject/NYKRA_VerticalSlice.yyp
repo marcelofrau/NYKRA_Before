@@ -268,6 +268,7 @@
     {"id":{"name":"sndHit_Gnar2","path":"sounds/sndHit_Gnar2/sndHit_Gnar2.yy",},},
     {"id":{"name":"sndHit_Gnar3","path":"sounds/sndHit_Gnar3/sndHit_Gnar3.yy",},},
     {"id":{"name":"sndHit_Gnar4","path":"sounds/sndHit_Gnar4/sndHit_Gnar4.yy",},},
+    {"id":{"name":"sndKeu_Arrives","path":"sounds/sndKeu_Arrives/sndKeu_Arrives.yy",},},
     {"id":{"name":"sndMove_leather1","path":"sounds/sndMove_leather1/sndMove_leather1.yy",},},
     {"id":{"name":"sndMove_leather2","path":"sounds/sndMove_leather2/sndMove_leather2.yy",},},
     {"id":{"name":"sndMove_leather3","path":"sounds/sndMove_leather3/sndMove_leather3.yy",},},
