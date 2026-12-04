@@ -181,3 +181,51 @@ if (anim > 1) {
         }
     }
 }
+
+// anim == 6 (.c:3277-5256, statements 0x64-0xc8). Ported so far (block A, plan P58): 0x64-0x6b and 0xb2-0xb6.
+// Pending: the else of 0x6b (0x6c-0x95, anim_fall > 44), 0xa1-0xa6, 0x96-0x9e, 0xbb-0xc8 and 0xc9-0xd4.
+// Constants read from NYKRA.exe: 0x1420bbf30 = 1, bbfa0 = 255, bbfb0 = 160, bbfd0 = 7, bc010 = 5, bc020 = 8, bc0e0 = 6.
+if (anim == 6) {
+    gpu_set_blendmode(bm_add);                                              // 0x64 (da090 = gpu_set_blendmode, arg 0x1420bbf30 = 1)
+
+    // 0x65 (.c:3294-3461) and 0x66 (.c:3462-3672): two polygons that close in as anim_end goes 0 -> 1.
+    // draw_polygon(x, y, sides, ang, radius, colour, alpha, outline?, width?, drawn). random(255): asm 140a0da03 and 140a0e366.
+    draw_polygon(x, y - 60, 7, 90 + (2000 * anim_end),
+        sqrt(900 * sqr(1 - anim_end)) + (20 * (1 - anim_end2)),
+        make_colour_hsv(random(255), 255, 160), (1 - anim_end) * anim_end2, 1,
+        (1 - anim_end) * pi * anim_end2, 1);
+    draw_polygon(x, y - 60, 7, 90 - (900 * anim_end),
+        (60 - sqrt(900 * sqr(sqr(sqr(1 - anim_end))))) + (20 * (1 - anim_end2)),
+        make_colour_hsv(random(255), 255, 160), (1 - anim_end) * anim_end2, 1,
+        sqr(sqr(1 - anim_end)) * pi * anim_end2, 1);
+
+    gpu_set_blendmode(bm_normal);                                           // 0x67, .bss 0x142180f38 = 0 (as 0x5b)
+    draw_set_alpha(1);                                                      // 0x69 (FUN_1416f1550(1.0f))
+    if (anim_end2 < 0.01) {                                                 // 0x6a: the compare tests anim_end2 (uVar4 from .c:3316)
+        anim_fall += (((anim_fall / 2) + 0.001) / 3);
+    }
+
+    if (anim_fall <= 44) {                                                  // 0x6b: FUN_1416d9df0(.., 44.0, 1e-5, 1) < 1
+        // 0xb2 (.c:3722-3794): FUN_1416b8480 = draw_sprite, 0x119 = 281 = sPlayer_float, da230 = round, FUN_1416cda40 = min
+        draw_sprite(sPlayer_float, round(tick * 10), x, min((y - 60) + anim_fall, y - 16));
+        if (anim_end > 0.014) {                                             // 0xb3 (.c:3795-3799)
+            repeat (choose(5, 6, 7, 8)) {                                   // 0xb3: choose(bc010, bc0e0, bbfd0, bc020)
+                // 0xb4 (.c:3823-3885): random(..) < 1 is the YYC's `random(..) - 1 < -1e-5`; da0c0 = mean
+                if (random(100 * (1 - anim_end) * mean(1 - sqr(anim_end), 1)) - 1 < -0.00001) {
+                    if (choose(0, 0, 1, 1, 1)) {                            // .c:3891-3902 (.bss 0x142180f38 = 0)
+                        // 0xb6 (.c:3904-4012): FUN_140105ef0 = create_flashline (a stub, P27).
+                        // lost Ghidra arguments, read from the asm (lines of oorigin_draw0.asm): random(255) 8726, random_range(0.95, 0.995) 8764, random(360) 8826
+                        var _hue = random(255);
+                        var _len = random_range(0.95, 0.995) * 0.95;
+                        var _ang = random(360);
+                        create_flashline(x, y - 60, _ang, depth + 1, make_colour_hsv(_hue, 255, 255), choose(1, 1, 0),
+                            mean(_len, 1, 1, 1, 1, 1, 1));
+                    }
+                }
+            }
+        }
+    } else {
+        // 0x6c-0x95 (.c:4018-4540) not ported yet: anim_fall only grows once anim_end2 < 0.01, which nothing ported causes yet.
+        log_once("oOrigin_anim6_else", "oOrigin Draw_0 anim == 6, anim_fall > 44 branch (0x6c-0x95) is not ported");
+    }
+}

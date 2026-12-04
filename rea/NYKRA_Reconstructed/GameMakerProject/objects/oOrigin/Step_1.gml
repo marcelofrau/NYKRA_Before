@@ -65,3 +65,22 @@ if (_dbg != dbg_state) {
     if (_core != _old || dbg_state == "") log_note("oOrigin: " + _dbg + " | cam_shake=" + string(cam_shake) + " tick=" + string(tick));
     dbg_state = _dbg;
 }
+
+// PROVISIONAL DEBUG (plan P52b, not in the YYC): camera hand-over after anim == 6. Logs oCamera/oPlayer state every
+// 60 frames while anim == 6 and whenever follow, mode or the player's control change. Only reads state. Delete with P52.
+if (anim == 6) {
+    if (!variable_instance_exists(id, "dbg_cam_t")) { dbg_cam_t = 0; dbg_cam_key = ""; }
+    dbg_cam_t += 1;
+    var _pl = instance_exists(oPlayer);
+    var _key = string(oCamera.follow) + "|" + string(oControl.mode) + "|" + string(oControl.START_GAME)
+        + "|" + (_pl ? string(oPlayer.control) + string(oPlayer.UI_OPEN) : "noplayer");
+    if (_key != dbg_cam_key || dbg_cam_t mod 60 == 1) {
+        dbg_cam_key = _key;
+        log_note("oOrigin cam: t=" + string(dbg_cam_t) + " follow=" + string(oCamera.follow) + " mode=" + string(oControl.mode)
+            + " START_GAME=" + string(oControl.START_GAME) + " start=" + string(start) + " game_start=" + string(game_start)
+            + " cam x,y=" + string(oCamera.x) + "," + string(oCamera.y) + " xx,yy=" + string(oCamera.xx) + "," + string(oCamera.yy)
+            + " | player " + (_pl ? string(oPlayer.x) + "," + string(oPlayer.y) + " control=" + string(oPlayer.control)
+            + " UI_OPEN=" + string(oPlayer.UI_OPEN) + " hsp=" + string(oPlayer.hsp) : "none")
+            + " view=" + string(camera_get_view_x(cam)) + "," + string(camera_get_view_y(cam)));
+    }
+}

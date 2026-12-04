@@ -41,8 +41,8 @@ class OriginDrawTests(unittest.TestCase):
                          "8 * (_t + 0.4) * anim_t", "anim_t2 *= 0.975;", "if (anim_t2 - 0.0001 <= 0) {",
                          "anim = 2;", "cam_p_dir = 90;", "cam_push = 6;", "alarm[1] = 180;"):
             self.assertIn(fragment, draw)
-        self.assertEqual(draw.count("make_colour_hsv(random(255), 255, 160)"), 11)  # 4 rings + statement 0x25 + colour/colour2/colour3 of oBolt_Colour + 0x48, 0x49, 0x53 of the anim == 5 block
-        self.assertEqual(draw.count("draw_polygon("), 5)  # 4 rings of the anim 1/2 block + 1 of statement 0x2d
+        self.assertEqual(draw.count("make_colour_hsv(random(255), 255, 160)"), 13)  # 4 rings + statement 0x25 + colour/colour2/colour3 of oBolt_Colour + 0x48, 0x49, 0x53 of the anim == 5 block + 0x65, 0x66 of the anim == 6 block
+        self.assertEqual(draw.count("draw_polygon("), 7)  # 4 rings of the anim 1/2 block + 1 of statement 0x2d + 0x65, 0x66 of the anim == 6 block
         # statement 0x1e (draw_set_alpha(1)) is outside the anim 1/2 block and before the anim 2..5 sound block
         self.assertLess(draw.index("draw_set_alpha(1);"), draw.index("if (anim > 1) {"))
         for fragment in ("if (anim < 6) {", "if (charge == 0) {", "snd_spawn = play_sound(sndSpawn, 10, 0, 1, 1, 0);", "charge = 1;"):
@@ -76,8 +76,9 @@ class OriginDrawTests(unittest.TestCase):
                          "if (anim == 5) {", "anim_t5 *= 0.89;"):
             self.assertIn(fragment, draw)
         # the additive blend is switched off after the drawing and alpha is back to 1 before it
-        self.assertLess(draw.index("draw_set_alpha(anim_t);"), draw.rindex("draw_set_alpha(1);"))
-        self.assertLess(draw.rindex("draw_set_alpha(1);"), draw.rindex("gpu_set_blendmode(bm_normal);"))
+        before6 = draw[:draw.index("if (anim == 6) {")]  # the anim == 6 block has its own alpha/blend reset (0x67, 0x69)
+        self.assertLess(before6.index("draw_set_alpha(anim_t);"), before6.rindex("draw_set_alpha(1);"))
+        self.assertLess(before6.rindex("draw_set_alpha(1);"), before6.rindex("gpu_set_blendmode(bm_normal);"))
 
     def test_origin_step_starts_the_cutscene_like_the_yyc(self):
         step = active(code("objects/oOrigin/Step_1.gml"))
@@ -131,6 +132,29 @@ class OriginDrawTests(unittest.TestCase):
             self.assertIn(fragment, draw)
         self.assertLess(draw.index("draw_primitive_begin"), draw.index("create_spark"))
         self.assertLess(draw.index("create_spark"), draw.index("draw_primitive_end"))
+
+    def test_origin_anim6_block_a_matches_the_yyc(self):
+        """Statements 0x64-0x6b and 0xb2-0xb6 (.c:3281-4013); constants from the exe, lost random arguments from the asm."""
+        draw = active(code("objects/oOrigin/Draw_0.gml"))
+        for fragment in ("if (anim == 6) {",
+                         "draw_polygon(x, y - 60, 7, 90 + (2000 * anim_end),",
+                         "sqrt(900 * sqr(1 - anim_end)) + (20 * (1 - anim_end2)),",
+                         "make_colour_hsv(random(255), 255, 160), (1 - anim_end) * anim_end2, 1,",
+                         "(1 - anim_end) * pi * anim_end2, 1);",
+                         "draw_polygon(x, y - 60, 7, 90 - (900 * anim_end),",
+                         "(60 - sqrt(900 * sqr(sqr(sqr(1 - anim_end))))) + (20 * (1 - anim_end2)),",
+                         "sqr(sqr(1 - anim_end)) * pi * anim_end2, 1);",
+                         "draw_set_alpha(1);", "if (anim_end2 < 0.01) {",
+                         "anim_fall += (((anim_fall / 2) + 0.001) / 3);", "if (anim_fall <= 44) {",
+                         "draw_sprite(sPlayer_float, round(tick * 10), x, min((y - 60) + anim_fall, y - 16));",
+                         "if (anim_end > 0.014) {", "repeat (choose(5, 6, 7, 8)) {",
+                         "if (random(100 * (1 - anim_end) * mean(1 - sqr(anim_end), 1)) - 1 < -0.00001) {",
+                         "if (choose(0, 0, 1, 1, 1)) {",
+                         "var _len = random_range(0.95, 0.995) * 0.95;",
+                         "create_flashline(x, y - 60, _ang, depth + 1, make_colour_hsv(_hue, 255, 255), choose(1, 1, 0),",
+                         "mean(_len, 1, 1, 1, 1, 1, 1));"):
+            self.assertIn(fragment, draw)
+        self.assertGreater(draw.index("if (anim == 6) {"), draw.index("anim_t5 *= 0.89;"))
 
     def test_origin_draw_73_matches_the_yyc(self):
         """gml_Object_oOrigin_Draw_73 @ 0x140a35bc0: the white covers and the anim 5 -> 6 hand-over."""
