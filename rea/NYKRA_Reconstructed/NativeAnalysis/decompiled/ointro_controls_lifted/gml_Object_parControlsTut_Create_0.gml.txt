@@ -1,0 +1,15 @@
+// lifted from gml_Object_parControlsTut_Create_0.c
+// ?? void gml_Object_parControlsTut_Create_0(longlong *param_1)
+{
+    // ?? puStack_30 = &UNK_141997e3c;
+    // ?? puRam0000000142182d78 = &uStack_38;
+    // ?? plRam0000000142182d90 = param_1;
+    fade = 0;
+    anim = 0;
+    t = 0;
+    fade_n = 0;
+    // ?? FUN_1416ab000(lVar2,0x142182958);
+    // ?? FUN_1416ab000(lVar2,0x142182958);
+    key = 0xbff0000000000000/*-1*/;
+    // ?? puRam0000000142182d78 = (undefined8 *)uStack_38;
+}

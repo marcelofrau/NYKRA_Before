@@ -1,0 +1,9 @@
+// lifted from gml_Object_parControlsTut_Alarm_0.c
+// ?? void gml_Object_parControlsTut_Alarm_0(longlong *param_1)
+{
+    // ?? puStack_170 = &UNK_141997e5f;
+    // ?? puRam0000000142182d78 = &uStack_178;
+    // ?? plRam0000000142182d90 = param_1;
+    anim = 0x4000000000000000/*2 (obj:oDlg_Iie_GatnaGone)*/;
+    // ?? puRam0000000142182d78 = (undefined8 *)uStack_178;
+}

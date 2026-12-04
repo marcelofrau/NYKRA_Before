@@ -129,3 +129,36 @@ Resto do `Draw_0` (`decompiled/oorigin/`, 5.535 linhas) e do `Draw_73` (448 linh
 **Truques desta sessão:** o `nykra-runner` roda tudo (testes, geradores, Ghidra: lote `odlg_start1` em `decompiled/`); `read_strings.py` e `read_doubles.py` em `%LOCALAPPDATA%\nykra-tools` leem strings e doubles do `.exe` por VA; o hook `rtk` do Bash às vezes exige reemitir o comando uma vez; o GameMaker salva o log completo em `F:\dumps\nykra\dump.log` quando o usuário o copia (mostra warnings e erros que o `f5.log` não tem); depois de rodar gerador o usuário abre e salva o projeto na IDE antes do F5.
 
 **Como retomar:** leia esta §10, depois §9/§8 só se precisar de detalhe do pouso, `MASTER_RECONSTRUCTION_PLAN.md` §0.7 item 7 e §7 (P59-P61), o fim do `PORT_LOG.md` e o `AGENTS.md`. Antes de mexer no código, diga ao usuário em poucas linhas o que entendeu e o primeiro passo. Peça o ok para cada commit.
+
+## 11. Fim de 04/12, parte 3 — leia antes da §10 (itens 1 e 2 fechados; item 3 `oIntro_Controls` começando)
+
+**Commits (branch `reconstruction-attempt-pickle`, sem push):** `7f9742b` (`START_GAME = 1` como no YYC, P51 resolvido, lote `ocontrol_create`), `7b4f2f6` (logs P52/P52b removidos), `cd1a610` (`oControl/Other_4` com `if (game_start == 1) { mode = 3; file_input = 0; }`, P62), e o commit do lote `ointro_controls` (`git log -4`). Todos com F5 do usuário ("ficou tudo perfeito", "tudo normal"). Suíte: 92 testes, só o erro conhecido de `test_save_v1_format`.
+
+**Decidido nesta sessão (usuário):**
+- O build publicado tem `START_GAME = 1` (YYC `oControl/Create_0`, `.c:406-411`); o `0` da raiz é o do editor. Por isso a fala abre sem F6, o F6 não faz mais nada, o jogador nasce sem `aenox`/`telarod`/`boldemo` e as saves seguem desligadas só porque `load_game`/`save_game` são stubs (P6).
+- **P60 (guarda `audio_is_playing(snd_spawn)`) fica.** P49, P50 e P54-P58 ficam no registro (guardam atalhos reais, não debug).
+- **P61** (seta da fala à direita do círculo) segue aberto: não mexer em número até o usuário comparar com o build original.
+
+**Item 3: `oIntro_Controls` (646), objeto criado pelo `oDlg_start1/Other_10`. Hoje é casca (P59). O usuário quer o port em duas partes, com F5 entre elas.**
+
+Lookups da regra 2 (feitos): a raiz não tem `oIntro_Controls`; pai `parControlsTut` (outros filhos: `oControls_OLDTELA` 14, `oControls_EO` 36, `oControls_bag` 647 [já existe como casca], `oControls_Telarod` 648, `oControls_Aenox` 649, `oControls_Aenox_Respawn` 650); eventos `Create_0`, `Alarm_0`, `Draw_73` (+ `PreCreate_0`, boilerplate); YYC `Create_0` `0x14145cfd0`, `Alarm_0` `0x14145d850`, `Draw_73` `0x14145e060`. Lote pronto em `NativeAnalysis/decompiled/ointro_controls` (+ `_annotated`, `_lifted`, `list_ointro_controls.txt`; 8 funções, as 4 do filho e as 4 do pai). **Leia o `_annotated`; o `_lifted` do `Draw_73` é inútil (367 de 522 linhas são `// ??`).**
+
+Já lido:
+- `Create_0` (filho): `fade = 0; anim = 0; t = 0;`. O YYC do filho **não** chama o pai (o `Create_0` do pai também define `fade_n = 0`, `T1`, `T2` e `key = -1`; o filho não os cria, então confira se o `Draw_73` do filho os lê antes de decidir).
+- `Alarm_0`: `anim = 2;` (igual ao do pai).
+- `Draw_73` (`.c` com 1611 linhas, cerca de 750 sem ruído), statements numerados por `uStack_120 = N` (hex, `0xb` = 11): **1** lê `camera_get_view_x/y/width/height` e calcula limites; **4** `gpu_set_blendmode`; **5** `draw_set_alpha(fade)` (`FUN_1416f1550`, a confirmar); **6, 7, 8** três faixas `draw_rectangle_color` (9 argumentos) com `sqr`, `mean`, `merge_colour`; **9** `gpu_set_blendmode`; **10, 11, 12** texto colorido: `FUN_1416cdc30(0)`, `make_colour_hsv`, `merge_colour`, `mean` e a chamada `FUN_1400d9120(..., 5 args)` (provavelmente um `draw_text_*`; **identifique**); **13-15** `draw_set_font(FONT_MAIN)`, `halign 1`, `valign 2` (`func_0x0001416b8450/8460/8470`); **16 em diante** (ainda não lido) mais faixas e texto, e um ramo que lê `CONTROL_MODE` (`FUN_1416d0010(0x4f, 0x18839 /*CONTROL_MODE*/, ...)`).
+- Constantes de texto ainda por ler: `0x1420cb3e0`, `0x1420cb3f0`, `0x1420cb400`, `0x1420cb410`, `0x1420cb420`, `0x1420cb430`, `0x1420cb440`, `0x142182970` (esta última aparece como "0" ou "1" em vários lugares; leia do `.exe`).
+
+**Como ler o `Draw_73` sem o ruído** (de `rea/NYKRA_Reconstructed/NativeAnalysis`, no Git Bash; o hook `rtk` às vezes exige reemitir o comando uma vez):
+```
+bash scripts/view_c.sh decompiled/ointro_controls_annotated/gml_Object_oIntro_Controls_Draw_73.c | grep -v -E '^\s*(undefined[0-9]* |uint |ulonglong |longlong |code |char |float |double |int |byte |\}$|uStack_[0-9a-f]+ = 0;)' > $(cygpath -m /tmp)/ic_draw.txt
+python -B -P scripts/resolve_ram_names.py $(cygpath -m /tmp)/ic_draw.txt $(cygpath -m /tmp)/ic_draw2.txt
+```
+`resolve_ram_names.py` (novo, só leitura) escreve o nome do built-in ao lado de cada `uRam...` (por exemplo `CONCAT44(x,uRam00000001420da4a0/*camera_get_view_x*/)` dentro de `FUN_1416ab210(self, other, &frame, argc, id, &args)`). Os argumentos de cada chamada vêm das variáveis `puStack_/plStack_` montadas antes, em ordem; os literais são `0x...` (consulte `YYC_HELPERS.md`) e os doubles se leem do `.exe` com `%LOCALAPPDATA%\nykra-tools\read_doubles.py`/`read_strings.py`. Para o que o resolvedor não conhece (`FUN_1400d9120`, `FUN_1416cdc30`, `func_0x0001416b84x0`), use o `.asm` (`DisassembleRange.java`) e registre cada identificação em `YYC_HELPERS.md` com a evidência. Compare com os outros objetos do mesmo tipo já portados (`oOrigin/Draw_73`, `oDlg_start1`) para o padrão de `draw_text` e de `Draw_73` com `cam`.
+
+**Plano (parte A, parte B):**
+1. **Parte A:** `Create_0`, `Alarm_0` e `Draw_73` statements 1-12 (faixas e texto de abertura). Gerar o `.yy` e os eventos pelo gerador certo (`generate_object_shells.py` / `HAND_WRITTEN`, ver `oDlg_start1` no `generate_player_object.py` ou como o shell `oIntro_Controls` foi gerado em P59); **o objeto tem de entrar em `HAND_WRITTEN`**, senão o próximo gerador de shells apaga os eventos. Testes, plano §7 (linha P nova, ou atualizar P59), `PORT_LOG.md`. Peça o F5 e o ok antes de commitar.
+2. **Parte B:** `Draw_73` statements 13 em diante, incluindo o ramo de `CONTROL_MODE` (leia de onde vem: o projeto tem `CONTROL_MODE = 0` no `oControl/Create_0`).
+3. Descobrir **quando** o `oIntro_Controls` aparece e some (`anim`, `t`, `fade`, `Alarm_0`): o `oDlg_start1/Other_10` o cria; verifique no `Draw_73` quem faz `instance_destroy` e quando `alarm[0]` é armado.
+
+**Pendências de outros itens (não fazer sem o usuário pedir):** `oDlg_EO_boot1` (477) nasce no `oEo/Draw_73:632` (item do `oEo`); marco 4.1 (`oControl` original: `load_GENERAL`, `game_start_rm`, P62); P61.

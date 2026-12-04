@@ -1,0 +1,11 @@
+// lifted from gml_Object_oIntro_Controls_Create_0.c
+// ?? void gml_Object_oIntro_Controls_Create_0(longlong *param_1)
+{
+    // ?? puStack_170 = &UNK_141997ec9;
+    // ?? puRam0000000142182d78 = &uStack_178;
+    // ?? plRam0000000142182d90 = param_1;
+    fade = 0;
+    anim = 0;
+    t = 0;
+    // ?? puRam0000000142182d78 = (undefined8 *)uStack_178;
+}
