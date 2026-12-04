@@ -50,6 +50,8 @@ OBJECTS = {
     # 27/11 (plan 0.7 item 6): the two lines of Keu in rmMal_1; only a Create_0 each, the rest is parDialogue.
     "oDlg_Mal1": ("parDialogue", None, False, None),
     "oDlg_Mal2": ("parDialogue", None, False, None),
+    # 04/12 (plan 0.7 item 7): the wake-up line of Keu, created by the end of oOrigin/Draw_0 (0xd0). Index 380; Create_0, Destroy_0, Other_10.
+    "oDlg_start1": ("parDialogue", None, False, None),
 }
 
 

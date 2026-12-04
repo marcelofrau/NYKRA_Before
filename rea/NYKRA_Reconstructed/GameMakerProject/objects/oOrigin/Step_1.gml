@@ -56,7 +56,7 @@ if (!variable_instance_exists(id, "dbg_state")) {
     log_note("oOrigin: cutscene debug on; game_start=" + string(game_start) + " mode=" + string(oControl.mode) + " at (" + string(x) + "," + string(y) + ")");
 }
 var _dbg = "anim=" + string(anim) + " start=" + string(start) + " game_start=" + string(game_start) + " fade_out=" + string(fade_out)
-    + " charge=" + string(charge) + " end_hit=" + string(end_hit) + " snd=" + string(sound_1) + string(sound_2) + string(sound_3) + string(sound_4)
+    + " charge=" + string(charge) + " end_hit=" + string(floor(end_hit)) + " dark_fade/50=" + string(floor(dark_fade / 50)) + " snd=" + string(sound_1) + string(sound_2) + string(sound_3) + string(sound_4)
     + " snd_spawn=" + string(snd_spawn) + " LETTERBOX=" + string(LETTERBOX) + " alarms=" + string(alarm[0]) + "," + string(alarm[1]) + "," + string(alarm[2]) + "," + string(alarm[3]);
 if (_dbg != dbg_state) {
     // alarm counters change every frame, so the line is only written when something other than the alarms changed or one fired

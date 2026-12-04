@@ -164,7 +164,8 @@ class OriginDrawTests(unittest.TestCase):
                          "var _fy = random_range(-0.5, 0.5);", "var _fx = random_range(-0.5, 0.5);",
                          "_fy = random_range(-3, 3) * anim_end;", "_fx = random_range(-4, 4) * anim_end;",
                          "anim_end *= 0.976;",
-                         "if (audio_sound_get_track_position(snd_spawn) >= 15.025) {", "anim_end2 *= 0.9;",
+                         "if (audio_is_playing(snd_spawn) && audio_sound_get_track_position(snd_spawn) >= 15.025) {",  # P60 guard
+                         "anim_end2 *= 0.9;",
                          "gpu_set_fog(false, 0, 0, 0);",
                          "var _fc = make_colour_hsv(random(255), 255, 64);", "_fx = random_range(-7, 7) * anim_end;",
                          "x + _fx, (y - 60) + _fy, 1, 1, 0, _fc, sqrt(anim_end));"):
@@ -201,6 +202,34 @@ class OriginDrawTests(unittest.TestCase):
         self.assertLess(draw.index("instance_create_one(x - 4"), draw.index("if (end_hit >= 2) {"))
         for name in ("sprites/sPlayer_getup/sPlayer_getup.yy", "sounds/sndKeu_fallland/sndKeu_fallland.yy"):
             self.assertTrue((PROJECT / name).exists(), name)
+
+    def test_origin_tail_and_dlg_start1_match_the_yyc(self):
+        """Draw_0 tail 0xcb-0xd4 (.c:5256-5324) and the three events of oDlg_start1 (Index 380, 0x140f53320/55480/554b0)."""
+        draw = active(code("objects/oOrigin/Draw_0.gml"))
+        tail = draw[draw.index("if (dark_fade >= 1) {"):]
+        for fragment in ("if (dark_fade < 62) {", "LETTERBOX = 1;", "if (dark_fade <= 60) {", "dark_fade += 1;",
+                         "if (dark_fade >= 60) {", "instance_create_one(x, y, -1, oDlg_start1);", "dark_fade = 100;",
+                         "oPlayer.control = 0;", "oPlayer.UI_OPEN = 1;"):
+            self.assertIn(fragment, tail)
+        self.assertGreater(draw.index("if (dark_fade >= 1) {"), draw.index("if (anim == 6) {"))
+        self.assertEqual(draw.count("instance_create_one(x - 4, y - 26.5, 0, oPlayer);"), 1)
+        create = active(code("objects/oDlg_start1/Create_0.gml"))
+        for fragment in ("event_inherited();", "trigger = 1;", "if (trigger == 2) {", "trigger_distance = 64;",
+                         "stop_player = 1;", "one_off = 1;", "Wh-what just happened|v?", "|sOw, my head!|s |hFar out...",
+                         "dlg[n, 3] = \"s1a1\";", "|ceKeu|c. Is... is that my name?", "dlg[n, 0] = \"Keu\";",
+                         "I guess I better figure out where I am before I start questioning everything|v...",
+                         "dlg[n, 7] = -2;", "load_dialogue();"):
+            self.assertIn(fragment, create)
+        self.assertEqual(create.count("n += 1;"), 4)
+        self.assertEqual(create.count("dlg[n, 16] = \"sound_voice_Keu\";"), 4)
+        self.assertEqual(active(code("objects/oDlg_start1/Destroy_0.gml")).strip(), "")  # empty in the YYC, no event_inherited
+        other = active(code("objects/oDlg_start1/Other_10.gml"))
+        self.assertIn("if (instance_number(oIntro_Controls) < 1) {", other)
+        self.assertIn("instance_create_depth(x, y, -200, oIntro_Controls);", other)
+        self.assertNotIn("event_inherited", other)
+        yy = code("objects/oDlg_start1/oDlg_start1.yy") if (PROJECT / "objects/oDlg_start1/oDlg_start1.yy").exists() else ""
+        if yy:  # only after generate_reconstructed_objects.py has run
+            self.assertIn("parDialogue", yy)
 
     def test_origin_draw_73_matches_the_yyc(self):
         """gml_Object_oOrigin_Draw_73 @ 0x140a35bc0: the white covers and the anim 5 -> 6 hand-over."""

@@ -184,7 +184,7 @@ if (anim > 1) {
 
 // anim == 6 (.c:3277-5256, statements 0x64-0xc9). Ported so far (plan P58): block A 0x64-0x6b and 0xb2-0xb6, block C 0xbb-0xc9,
 // and the else of 0x6b (0x6c-0xaa, anim_fall > 44: landing, end_hit, getupan, camera hand-over, creates the oPlayer).
-// Pending: 0xca-0xd4 (dark_fade, outside this if).
+// And the tail 0xcb-0xd4 (dark_fade, outside this if, at the end of the event): holds the player and creates oDlg_start1.
 // Constants read from NYKRA.exe: 0x1420bbf30 = 1, bbfa0 = 255, bbfb0 = 160, bbfd0 = 7, bc010 = 5, bc020 = 8, bc0e0 = 6.
 if (anim == 6) {
     gpu_set_blendmode(bm_add);                                              // 0x64 (da090 = gpu_set_blendmode, arg 0x1420bbf30 = 1)
@@ -302,7 +302,11 @@ if (anim == 6) {
     _fx = random_range(-4, 4) * anim_end;
     draw_sprite_ext(sPlayer_float, round(tick * 10), x + _fx, (y - 60) + _fy, 1, 1, 0, c_white, sqrt(anim_end));
     anim_end *= 0.976;                                                      // 0xc2
-    if (audio_sound_get_track_position(snd_spawn) >= 15.025) {              // 0xc3 (dacd0), FUN_1416d9df0 result >= 0
+    // 0xc3 (dacd0), FUN_1416d9df0 result >= 0. DEVIATION (plan P60): the `audio_is_playing(snd_spawn) &&` guard is not in the YYC.
+    // Once sndSpawn has ended, the original call makes the runtime warn "Index did not map to an existing sound instance" every frame
+    // (485 times in the 04/12 dump, all during the landing). By then anim_end2 is already below 0.01 (the landing needs it), so the
+    // extra `*= 0.9` the original might still apply is invisible.
+    if (audio_is_playing(snd_spawn) && audio_sound_get_track_position(snd_spawn) >= 15.025) {
         anim_end2 *= 0.9;
     }
     gpu_set_fog(false, 0, 0, 0);                                            // 0xc4: all four are .bss 0x142180f38 = 0
@@ -315,4 +319,22 @@ if (anim == 6) {
     _fx = random_range(-7, 7) * anim_end;
     draw_sprite_ext(sPlayer_float, round(tick * 10), x + _fx, (y - 60) + _fy, 1, 1, 0, _fc, sqrt(anim_end));
     gpu_set_blendmode(bm_normal);                                           // 0xc9, .bss 0x142180f38 = 0
+}
+
+// 0xcb-0xd4 (.c:5256-5324, label code_r0x000140a1347a): outside the anim == 6 block, at the level of the event.
+// The end of the landing sets dark_fade = 1. For one second the player is held, then the first line of Keu (Index 380) is created.
+// FUN_1416d9df0 mode 1: `-1 < v` is >=, `v < 0` is <, `v < 1` is <=. 0x1420bc050 = -1 (depth), 0x1420bc100 = 380 = oDlg_start1.
+if (dark_fade >= 1) {                                                       // .c:5260
+    if (dark_fade < 62) {                                                   // .c:5265
+        LETTERBOX = 1;                                                      // 0xcd (puStack_5f8)
+        if (dark_fade <= 60) {                                              // .c:5276
+            dark_fade += 1;                                                 // 0xce (FUN_140001c50)
+        }
+        if (dark_fade >= 60) {                                              // .c:5285
+            instance_create_one(x, y, -1, oDlg_start1);                     // 0xd0 (FUN_140101340)
+            dark_fade = 100;                                                // 0xd1
+        }
+        oPlayer.control = 0;                                                // 0xd3
+        oPlayer.UI_OPEN = 1;                                                // 0xd4
+    }
 }

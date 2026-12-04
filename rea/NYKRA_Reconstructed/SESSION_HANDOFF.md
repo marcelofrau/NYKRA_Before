@@ -111,3 +111,21 @@ Resto do `Draw_0` (`decompiled/oorigin/`, 5.535 linhas) e do `Draw_73` (448 linh
 **Commits:** `830980a` (ativos `sPlayer_getup` e `sndKeu_fallland`). **Escrito, sem F5 e sem commit:** o pouso inteiro (`0x6c-0xaa`) em `oOrigin/Draw_0` (o usuário pediu os 3 blocos juntos), e o `oControl/Other_4` sem o jogador provisório (P21 fechado; só `mode = 3`). Detalhes, ids, limites dos `random` (relidos do `.asm`) e o que ver no F5: `PORT_LOG.md` ("pouso") e plano §7 P58b. Suíte: 91 testes, só o erro conhecido de `test_save_v1_format`.
 
 **Falta:** (1) F5 do usuário no pouso; (2) rabo `0xc9-0xd4` (`.c:5256-5535`, `dark_fade`, devolver `control`/`UI_OPEN`; sem ele o jogador fica parado depois do pouso) e achar onde nascem `oDlg_start1` (380) e `oDlg_EO_boot1` (477); (3) tirar P51, P52, P52b, P54-P58, P49, P50.
+
+**Mais tarde em 04/12 (noite):** commit `e10c969` (pouso, validado no F5 pelo usuário). Escrito, sem F5 e sem commit: rabo `0xcb-0xd4` + `oDlg_start1` (3 eventos) + shell `oIntro_Controls` (P59); geradores já rodados pelo runner (o usuário precisa abrir e salvar o projeto na IDE antes do F5). `oDlg_EO_boot1` nasce no `oEo/Draw_73:632`. Falta depois do F5: tirar P51, P52, P52b, P54-P58, P49, P50, e portar `oIntro_Controls`.
+
+## 10. Fim de 04/12 — leia antes da §9 (item 7, `oOrigin`)
+
+**Commits (branch `reconstruction-attempt-pickle`, sem push):** `830980a` (ativos `sPlayer_getup`, `sndKeu_fallland`), `e10c969` (pouso `0x6c-0xaa`, jogador provisório removido, P58b/P21) e o commit do rabo (`git log -3`): rabo `0xcb-0xd4` do `oOrigin/Draw_0`, `oDlg_start1` (3 eventos), shell `oIntro_Controls`, guarda do som (P60), log P48 corrigido, notas.
+
+**Provado no F5 do usuário:** a cutscene inteira até o fim, o jogador de verdade nascendo no fim (`0x96-0x9e`), a fala da Keu (7 linhas, voz, abre e fecha), log sem `EXCEPTION`. **A fala só abre depois de F6** (`game_dialogue = START_GAME = 0`, P6; o F6 também põe `START_GAME = 1`, que para o `oCamera` de seguir o jogador). O original da raiz também faz `game_dialogue = START_GAME` (`oControl/Create_0.gml:137`); como um jogo novo liga isso sem F6 ainda é desconhecido.
+
+**Pendências, nesta ordem (o usuário decide):**
+1. Como o `oControl` real liga `game_dialogue` (ou `START_GAME`) num jogo novo. Procure em `oControl/Draw_73.gml:100-105` (`START_GAME==0 && game_start==0 && file_input==0` ... `mode = 3`) e no que cria o `oOrigin`/novo jogo; nada aqui até ser lido. **Não invente**: se faltar a fonte, atalho com linha P.
+2. Tirar os provisórios: **P51** (`game_start = 1` em `oControl/Create_0`; nunca mexer em `START_GAME`), **P52/P52b** (blocos de log no fim do `oOrigin/Step_1`), **P54-P58**, **P49**, **P50**. Decidir **P60** (guarda `audio_is_playing(snd_spawn)` na linha do `0xc3`, em vez de aceitar 485 avisos `Index did not map to an existing sound instance`). O `mode = 3` do `oControl/Other_4` continua provisório. Cuidado: ao tirar P51 a cutscene deixa de rodar no F5; combine com o usuário como ligá-la (o plano diz que o `oControl` original define `game_start` por jogo novo).
+3. `oIntro_Controls` (646, criado pelo `oDlg_start1/Other_10`): hoje casca (P59); decompilar e portar quando o usuário pedir. `oDlg_EO_boot1` (477) nasce no `oEo/Draw_73:632` (item do `oEo`, não do `oOrigin`).
+4. **P61:** a seta de "próxima linha" da fala está levemente à direita do círculo; código e sprite batem com a fonte. O usuário não conseguiu abrir o build original para comparar. **Não mexa em número**; peça a comparação quando ele puder.
+
+**Truques desta sessão:** o `nykra-runner` roda tudo (testes, geradores, Ghidra: lote `odlg_start1` em `decompiled/`); `read_strings.py` e `read_doubles.py` em `%LOCALAPPDATA%\nykra-tools` leem strings e doubles do `.exe` por VA; o hook `rtk` do Bash às vezes exige reemitir o comando uma vez; o GameMaker salva o log completo em `F:\dumps\nykra\dump.log` quando o usuário o copia (mostra warnings e erros que o `f5.log` não tem); depois de rodar gerador o usuário abre e salva o projeto na IDE antes do F5.
+
+**Como retomar:** leia esta §10, depois §9/§8 só se precisar de detalhe do pouso, `MASTER_RECONSTRUCTION_PLAN.md` §0.7 item 7 e §7 (P59-P61), o fim do `PORT_LOG.md` e o `AGENTS.md`. Antes de mexer no código, diga ao usuário em poucas linhas o que entendeu e o primeiro passo. Peça o ok para cada commit.

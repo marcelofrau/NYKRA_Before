@@ -3,7 +3,7 @@
 if (!variable_instance_exists(id, "dbg_on")) { dbg_on = 0; dbg_t = -1; dbg_near = 0; dbg_sp = 0; }
 if (instance_exists(oPlayer)) {
     var _dbg_d = point_distance(x, y, oPlayer.x, oPlayer.y);
-    var _dbg_near = (_dbg_d <= trigger_distance);
+    var _dbg_near = variable_instance_exists(id, "trigger_distance") && (_dbg_d <= trigger_distance);  // oDlg_start1 has trigger 1: no distance
     if (_dbg_near != dbg_near) {
         dbg_near = _dbg_near;
         log_note("dialogue: " + object_get_name(object_index) + (_dbg_near ? " player in range" : " player left range")

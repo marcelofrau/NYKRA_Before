@@ -41,6 +41,7 @@ HAND_WRITTEN = {
     "oPlayer",  # player stage 1: the 21 original events (Tools/generate_player_object.py)
     "oFx",  # player stage 2: the particle create_fx spawns (reconstructed events)
     "oDlg_Mal1", "oDlg_Mal2",  # 27/11, plan 0.7 item 6: Create_0 from the YYC (generate_reconstructed_objects.py)
+    "oDlg_start1",  # 04/12, plan 0.7 item 7: Create_0, Destroy_0, Other_10 from the YYC (generate_reconstructed_objects.py)
     "parDialogue",  # plan 0.7 item 6: the 6 original events (Tools/generate_player_object.py)
     "parNote", "oNote",  # stage 3: parNote's 4 original events; oNote only links the sprite (generate_player_object.py)
     # stage 3: reconstructed from the decompilation (Tools/generate_reconstructed_objects.py)
@@ -67,6 +68,7 @@ EXTRA = [
     "oFx_OBSERVER", "oHeavybox_s", "oPod7_KS", "parAENOX", "parBreakable", "parDust", "parMob",
     "oFx",  # parent parDust is created by the closure
     "oControls_bag",  # created by oBook_UI/Draw_73 (5c); its YYC Create_0/PreCreate_0 are not decompiled yet
+    "oIntro_Controls",  # created by oDlg_start1/Other_10 (Index 646); a shell until it is ported (P59)
 ]
 FOLDER = ("Shells", "folders/Objects/Shells.yy")
 

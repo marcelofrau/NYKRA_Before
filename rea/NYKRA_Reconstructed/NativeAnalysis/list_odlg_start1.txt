@@ -1,0 +1,3 @@
+gml_Object_oDlg_start1_Create_0	0x140f53320
+gml_Object_oDlg_start1_Destroy_0	0x140f55480
+gml_Object_oDlg_start1_Other_10	0x140f554b0
