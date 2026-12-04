@@ -1,0 +1,80 @@
+"""Static checks for oIntro_Controls (Index 646): Create_0 0x14145cfd0, Alarm_0 0x14145d850, Draw_73 0x14145e060 (YYC only).
+Parts A and B of Draw_73. F5 visual proof stays with the user."""
+import re
+import unittest
+from pathlib import Path
+
+REA = Path(__file__).resolve().parents[1]
+PROJECT = REA / "GameMakerProject"
+
+
+def code(rel):
+    return (PROJECT / rel).read_text(encoding="utf-8")
+
+
+def active(text):
+    return "\n".join(re.sub(r"//.*", "", line) for line in text.split("\n"))
+
+
+class IntroControlsTests(unittest.TestCase):
+    def test_create_and_alarm_match_the_yyc(self):
+        create = active(code("objects/oIntro_Controls/Create_0.gml"))
+        self.assertEqual([l.strip() for l in create.split("\n") if l.strip()], ["fade = 0;", "anim = 0;", "t = 0;"])
+        alarm = active(code("objects/oIntro_Controls/Alarm_0.gml"))
+        self.assertEqual([l.strip() for l in alarm.split("\n") if l.strip()], ["anim = 2;"])
+
+    def test_draw_73_part_a_matches_the_yyc(self):
+        d73 = active(code("objects/oIntro_Controls/Draw_73.gml"))
+        for fragment in (
+                "var _vx = camera_get_view_x(cam), _vy = camera_get_view_y(cam);",
+                "var _vw = camera_get_view_width(cam), _vh = camera_get_view_height(cam);",
+                "var _cx = _vx + _vw / 2, _cy = _vy + _vh / 2;",
+                "gpu_set_blendmode(bm_subtract);", "draw_set_alpha(fade);",
+                "var _g = merge_colour(0, 8421504, sqr(fade));",
+                "draw_rectangle_color(_vx - 1, _vy - 1, mean(_cx, _vx), _vy + _vh, _g, 0, 0, _g, false);",
+                "draw_rectangle_color(_vx + _vw + 1, _vy - 1, mean(_cx, _vx), _vy + _vh, 0, _g, _g, 0, false);",
+                "draw_rectangle_color(_vx - 1, mean(_cy, _vy + _vh), _vx + _vw + 1, _vy + _vh + 1, 0, 0, _g, _g, false);",
+                "gpu_set_blendmode(bm_add);",
+                "draw_ui_arrow(0, mean(_cx, _vx, _vx, _vx), _cy, 3, _a);",
+                "draw_ui_arrow(0, mean(_cx, _vx + _vw, _vx + _vw, _vx + _vw), _cy, 1, _a);",
+                "gpu_set_blendmode(bm_normal);", "draw_set_alpha(1);"):
+            self.assertIn(fragment, d73)
+        # two arrow colours, each with its own random hue (random(255), the 0x141981c00 double)
+        self.assertEqual(d73.count("0.666666666666667"), 2)
+
+    def test_draw_73_part_b_matches_the_yyc(self):
+        d73 = active(code("objects/oIntro_Controls/Draw_73.gml"))
+        for fragment in (
+                "draw_set_font(FONT_MAIN);", "draw_set_halign(fa_center);", "draw_set_valign(fa_bottom);",
+                "var _b = _vy + _vh;",
+                'var _s = (oControl.CONTROL_MODE > 0.5) ? (chr(703) + "   - jump") : "spacebar";',
+                "draw_text_color(_cx, mean(_cy, _b, _b, _b, _b, _b, _b) + 1, _s, _c1, _c2, _c3, _c4, fade);",
+                "fade = reach_tween(fade, (anim == 0) ? 1 : 0, 32);",
+                "if (fade == 1) {", "if (t == 0) {", "t = 1;", "alarm[0] = 230;",
+                "if (fade <= 0) {", "if (anim == 2) {", "instance_destroy();"):
+            self.assertIn(fragment, d73)
+        for n in (1, 2, 3, 4):
+            self.assertIn(f"var _c{n} = merge_colour(0, merge_colour(c_white, make_colour_hsv(random(255), 255, 255), 0.5), fade);", d73)
+        # six hues in all: two arrows and four text corners
+        self.assertEqual(d73.count("make_colour_hsv(random(255), 255, 255)"), 6)
+        # order: text, then blend reset, then fade/alarm/destroy, then the final alpha
+        order = [d73.index(s) for s in ("draw_text_color(", "gpu_set_blendmode(bm_normal);", "fade = reach_tween(",
+                                        "alarm[0] = 230;", "instance_destroy();", "draw_set_alpha(1);")]
+        self.assertEqual(order, sorted(order))
+
+    def test_object_is_wired_into_the_generators(self):
+        gen = (REA / "Tools/generate_reconstructed_objects.py").read_text(encoding="utf-8")
+        self.assertIn('"oIntro_Controls": ("parControlsTut", None, False, None),', gen)
+        shells = (REA / "Tools/generate_object_shells.py").read_text(encoding="utf-8")
+        hand = shells[shells.index("HAND_WRITTEN = {"):shells.index("EXTRA = [")]
+        self.assertIn('"oIntro_Controls"', hand)
+        yy = PROJECT / "objects/oIntro_Controls/oIntro_Controls.yy"
+        if '"eventNum"' in yy.read_text(encoding="utf-8"):  # only after generate_reconstructed_objects.py has run
+            text = yy.read_text(encoding="utf-8")
+            self.assertIn("parControlsTut", text)
+            self.assertIn('"eventNum":73,"eventType":8', text)
+            self.assertIn('"eventNum":0,"eventType":2', text)
+
+
+if __name__ == "__main__":
+    unittest.main()

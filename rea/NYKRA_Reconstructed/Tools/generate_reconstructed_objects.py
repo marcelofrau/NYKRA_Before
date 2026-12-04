@@ -52,6 +52,9 @@ OBJECTS = {
     "oDlg_Mal2": ("parDialogue", None, False, None),
     # 04/12 (plan 0.7 item 7): the wake-up line of Keu, created by the end of oOrigin/Draw_0 (0xd0). Index 380; Create_0, Destroy_0, Other_10.
     "oDlg_start1": ("parDialogue", None, False, None),
+    # 04/12 (plan 0.7 item 3): the controls overlay oDlg_start1/Other_10 creates (Index 646, no sprite); Create_0, Alarm_0, Draw_73.
+    # Own events only: the YYC never calls the parent parControlsTut (an event-less shell).
+    "oIntro_Controls": ("parControlsTut", None, False, None),
 }
 
 

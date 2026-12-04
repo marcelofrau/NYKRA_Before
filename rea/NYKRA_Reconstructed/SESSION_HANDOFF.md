@@ -162,3 +162,9 @@ python -B -P scripts/resolve_ram_names.py $(cygpath -m /tmp)/ic_draw.txt $(cygpa
 3. Descobrir **quando** o `oIntro_Controls` aparece e some (`anim`, `t`, `fade`, `Alarm_0`): o `oDlg_start1/Other_10` o cria; verifique no `Draw_73` quem faz `instance_destroy` e quando `alarm[0]` é armado.
 
 **Pendências de outros itens (não fazer sem o usuário pedir):** `oDlg_EO_boot1` (477) nasce no `oEo/Draw_73:632` (item do `oEo`); marco 4.1 (`oControl` original: `load_GENERAL`, `game_start_rm`, P62); P61.
+
+## 12. Fim de 04/12, parte 4 — leia antes da §11 (item 3 `oIntro_Controls` portado)
+
+**Estado (sem commit até o usuário nomear um):** `oIntro_Controls` (646) portado inteiro do YYC: `Create_0`, `Alarm_0` e `Draw_73` (partes A e B). F5 do usuário: parte A "apareceu tudo ok"; parte B "parece que tá tudo certo.. apareceu spacebar.. cantos de cores diferentes.. sumiu sozinho.. nenhuma exception". Suíte: 96 testes, só o erro conhecido de `test_save_v1_format`. Arquivos: `objects/oIntro_Controls/*.gml` e `.yy`, `Tools/test_ointro_controls.py`, `Tools/generate_reconstructed_objects.py` e `generate_object_shells.py` (`HAND_WRITTEN`), `NativeAnalysis/decompiled/ointro_controls_asm/` (novo), `YYC_HELPERS.md`, plano P59, `PORT_LOG.md`.
+
+**Em aberto:** (a) a faixa direita do `Draw_73` segue literal do `.asm` (`mean(cx, vx)`, cores `0, g, g, 0`), sem comparação com o build original; (b) o ramo `CONTROL_MODE` verdadeiro (`chr(703) + "   - jump"`) não foi visto; (c) `DAT_142182970` = 0 é inferido (P59); (d) P61 (seta da fala) e `oDlg_EO_boot1` (item do `oEo`) continuam como estavam. Próximo item da fila: pedir ao usuário o que vem depois (item 3 fechado).
