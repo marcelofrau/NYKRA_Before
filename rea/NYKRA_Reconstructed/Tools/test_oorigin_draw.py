@@ -89,10 +89,8 @@ class OriginDrawTests(unittest.TestCase):
                          "fade_out = 1;", "anim = 5;", "cam_shake += 4;"):
             self.assertIn(fragment, step)
         self.assertEqual(step.count("camera_set_view_pos("), 2)
-        # P52: the debug block is last, only logs and reads state
-        raw = code("objects/oOrigin/Step_1.gml")
-        self.assertIn("PROVISIONAL DEBUG (plan P52", raw)
-        self.assertGreater(raw.index("PROVISIONAL DEBUG (plan P52"), raw.index("cam_shake += 4;"))
+        # P52/P52b: the debug logging blocks were removed on 04/12
+        self.assertNotIn("PROVISIONAL DEBUG", code("objects/oOrigin/Step_1.gml"))
         # The YYC sets START_GAME = 1 and game_start = START_GAME; no extra override (P51 is gone)
         create = active(code("objects/oControl/Create_0.gml"))
         self.assertIn("START_GAME = 1;", create)
