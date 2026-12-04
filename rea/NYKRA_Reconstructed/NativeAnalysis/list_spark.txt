@@ -1,0 +1,2 @@
+gml_Object_oFx_Spark_Create_0	0x14131a150
+gml_Object_oFx_Spark_Draw_0	0x14131ad90

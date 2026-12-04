@@ -132,6 +132,30 @@ class OriginDrawTests(unittest.TestCase):
         self.assertLess(draw.index("draw_primitive_begin"), draw.index("create_spark"))
         self.assertLess(draw.index("create_spark"), draw.index("draw_primitive_end"))
 
+    def test_create_spark_and_fx_spark_match_the_yyc(self):
+        script = active(code("scripts/create_spark/create_spark.gml"))
+        for fragment in ("var _sp = instance_create_depth(_a[0], _a[1], _a[2], oFx_Spark);", "_sp.direction = _a[3];",
+                         "_sp.speed = _a[4];", "_sp.dir = _a[5];", "_sp.colour1 = _a[6];", "_sp.colour2 = _a[7];",
+                         "_sp.decrease = _a[8];", "_sp.thickness = _a[9];"):
+            self.assertIn(fragment, script)
+        stubs = code("scripts/provisional_player_stubs/provisional_player_stubs.gml")
+        self.assertNotIn("function create_spark", stubs)
+        self.assertIn('"create_spark"', code("../Tools/generate_project_scripts.py"))
+        create = active(code("objects/oFx_Spark/Create_0.gml"))
+        for fragment in ("px = xprevious;", "py = yprevious;", "pppppx = ppx;", "pppppy = ppy;", "decrease = 0.9;", "thickness = 2;"):
+            self.assertIn(fragment, create)
+        draw = active(code("objects/oFx_Spark/Draw_0.gml"))
+        for fragment in ("gpu_set_blendmode(bm_add);", "draw_set_colour(colour2);",
+                         "var _w = (sqrt(min(abs(speed), 1)) / 2) * thickness;",
+                         "draw_line_width(pppppx, pppppy, ppppx, ppppy, _w);", "draw_line_width(ppx, ppy, px, py, _w);",
+                         "draw_set_colour(colour1);", "draw_line_width(px, py, x, y, _w);", "gpu_set_blendmode(bm_normal);",
+                         "pppppx = ppppx;", "ppy = py;", "px = xprevious;", "direction += dir;", "dir *= 0.9;",
+                         "speed *= decrease;", "if (speed < 0.01) {", "instance_destroy();"):
+            self.assertIn(fragment, draw)
+        self.assertLess(draw.index("draw_set_colour(colour2);"), draw.index("draw_set_colour(colour1);"))
+        shells = (REA / "Tools/generate_object_shells.py").read_text(encoding="utf-8")
+        self.assertIn('"oFx_Spark",  # 04/12', shells)
+
     def test_bolt_colour_matches_the_yyc(self):
         create = active(code("objects/oBolt_Colour/Create_0.gml"))
         for fragment in ("anim = 1;", "anim_t = 0;", "b[1] = random_range(-1.75, 1.75);", "b[2] = random_range(-1.1, 1.1);",

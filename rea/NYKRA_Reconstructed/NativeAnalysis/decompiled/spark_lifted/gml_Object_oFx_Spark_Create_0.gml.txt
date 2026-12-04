@@ -1,0 +1,32 @@
+// lifted from gml_Object_oFx_Spark_Create_0.c
+// ?? void gml_Object_oFx_Spark_Create_0(longlong *param_1)
+{
+    // ?? puStack_40 = &UNK_14199674e;
+    // ?? puRam0000000142182d78 = &uStack_48;
+    // ?? plRam0000000142182d90 = param_1;
+    // ?? FUN_1416cea80(param_1,uRam00000001420d5c98,0x80000000,&uStack_68,0,0);
+    px = uStack_68;
+    // ?? func_0x0001416a8c00(1);
+    // ?? FUN_1416cea80(param_1,uRam00000001420d5ca8,0x80000000,&uStack_58,0,0);
+    py = uStack_58;
+    // ?? func_0x0001416a8c00(1);
+    ppx = px;
+    // ?? func_0x0001416a8c00(1);
+    ppy = py;
+    // ?? func_0x0001416a8c00(1);
+    pppx = ppx;
+    // ?? func_0x0001416a8c00(1);
+    pppy = ppy;
+    // ?? func_0x0001416a8c00(1);
+    ppppx = ppx;
+    // ?? func_0x0001416a8c00(1);
+    ppppy = ppy;
+    // ?? func_0x0001416a8c00(1);
+    pppppx = ppx;
+    // ?? func_0x0001416a8c00(1);
+    pppppy = ppy;
+    // ?? func_0x0001416a8c00(1);
+    decrease = 0x3feccccccccccccd/*0.9*/;
+    thickness = 0x4000000000000000/*2 (obj:oDlg_Iie_GatnaGone)*/;
+    // ?? puRam0000000142182d78 = (undefined8 *)uStack_48;
+}

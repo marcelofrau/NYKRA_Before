@@ -26,7 +26,6 @@ STUBS = {
     "create_flashline": ("noone", "effect (stage 2)"),
     "create_lighting_flash": ("noone", "effect (stage 2)"),
     "create_poly": ("noone", "effect (stage 2)"),
-    "create_spark": ("noone", "effect (stage 2)"),
     "draw_sprite_glitch": ("0", "effect (stage 2)"),
     "inv_delete": ("0", "inventory (stage 3)"),
     "mask_draw": ("0", "effect (stage 2)"),
