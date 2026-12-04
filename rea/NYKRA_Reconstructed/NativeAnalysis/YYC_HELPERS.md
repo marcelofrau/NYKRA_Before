@@ -37,6 +37,10 @@ Tipos: 0 real, 1 string, 2 array, 3 ponteiro, 5 indefinido, 6 objeto/instância,
 | `FUN_1416f8210(self, other, n, args)` | `instance_destroy([id], [executar evento])` |
 | `FUN_1416cdc30(x)` | `random(x)` (fração aleatória × x, sem arredondar) |
 | `FUN_1416cdc60(a, b)` | `random_range(a, b)` |
+| `FUN_1416cd770(n)` | `irandom(n)`: **argumento inteiro em ECX** (sem XMM); soma o sinal (+1 / -1) e chama `0x1416cdd80`, o mesmo ajudante de `FUN_1416cd7b0` (`irandom_range`). O `COLLIDE_PORT_NOTES.md` §3e dizia `round`, errado | `bolt_create0.asm` `1412f5ca8` (`MOV ECX,0x64`), `cd770.asm` (04/12, `oBolt_Colour`); alta |
+| `FUN_1416f1550(f)` | `draw_set_alpha(f)` (f é `float` em XMM0; `0x3f800000` = 1.0) | `oDoor_chunky/Draw_0` porte validado, `bolt_draw0.asm` `1412f6cf8` (04/12); média-alta |
+| `FUN_1416cdb80(x1, y1, x2, y2)` | `point_direction` (floats, ordem x1 y1 x2 y2) | `COLLIDE_PORT_NOTES.md` §3e + uso em `oBolt_Colour/Draw_0.c:418` (04/12); média-alta |
+| ids externos `0x1420da090` / `0x1420da150` | `gpu_set_blendmode` / `point_distance` | `lighting_draw/README.md`, `COLLIDE_PORT_NOTES.md:33`; alta |
 | `FUN_1416cd800(len, dir)` | `lengthdir_x(len, dir)`: `len * cos(dir * pi / 180)` (a função de seno/cosseno do CRT não foi decifrada; **cosseno assumido** por oposição ao vizinho) |
 | `FUN_1416cd880(len, dir)` | `lengthdir_y(len, dir)`: `-len * sin(dir * pi / 180)` (o sinal invertido aparece no corpo) |
 | `FUN_1416cd560(a, i, j, v)` | `array_set_2D(a, i, j, v)` |

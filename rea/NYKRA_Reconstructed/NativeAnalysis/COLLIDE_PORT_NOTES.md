@@ -121,7 +121,7 @@ porque o bloqueio provisório da porta hoje funciona.
 | Símbolo | Equivalente GML | Evidência |
 |---|---|---|
 | `FUN_1416cd660(&out, n, args)` | `choose(args...)` | sorteia o índice com `FUN_1417c32c0`, devolve o argumento sorteado |
-| `FUN_1416cd770(x)` | `round(x)` | soma o sinal 0,5 e aplica piso |
+| `FUN_1416cd770(x)` | ~~`round(x)`~~ **`irandom(n)`** (corrigido em 04/12, ver `YYC_HELPERS.md`) | recebe inteiro em ECX e soma o sinal (+1/-1) antes de sortear |
 | `FUN_1416cd800(a, b)` | `lengthdir_x(a, b)` | `cos(b) * a` |
 | `FUN_1416cd880(a, b)` | `lengthdir_y(a, b)` | `-sin(b) * a` |
 | `FUN_1416cdb80(a, b, c, d)` | `point_direction(a, b, c, d)` | 4 argumentos, usado como ângulo do empurrão |

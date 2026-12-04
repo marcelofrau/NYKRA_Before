@@ -115,6 +115,25 @@ class OriginDrawTests(unittest.TestCase):
             self.assertIn(fragment.replace('":"', '": "') if fragment not in yy else fragment, yy)
         self.assertTrue((PROJECT / "sprites/sExplode_small/sExplode_small.yy").exists())
 
+    def test_bolt_colour_matches_the_yyc(self):
+        create = active(code("objects/oBolt_Colour/Create_0.gml"))
+        for fragment in ("anim = 1;", "anim_t = 0;", "b[1] = random_range(-1.75, 1.75);", "b[2] = random_range(-1.1, 1.1);",
+                         "b[3] = random_range(-0.5, 0.5);", "t = irandom(100);", "md = (random_range(-3, 11) * 0.5) + 2;",
+                         "adr = (random_range(0.74, 0.96) * 0.901) + 0.01;", "amp = 1;", "colour = 16777215;",
+                         "colour2 = -1;", "colour3 = -1;"):
+            self.assertIn(fragment, create)
+        draw = active(code("objects/oBolt_Colour/Draw_0.gml"))
+        for fragment in ("if (colour2 == -1) {", "if (colour3 == -1) {", "t += 1;", "if (abs(t mod 5) <= 0.00001) {",
+                         "gpu_set_blendmode(bm_add);", "draw_set_alpha(1);", "var _dist = point_distance(x, y, xd, yd);",
+                         "var _dir = point_direction(x, y, xd, yd);", "anim_t = 1 - anim;", "gpu_set_blendmode(bm_normal);",
+                         "if (anim < 0.01) {", "instance_destroy();", "anim *= adr;"):
+            self.assertIn(fragment, draw)
+        shells = (REA / "Tools/generate_object_shells.py").read_text(encoding="utf-8")
+        self.assertIn('"oBolt_Colour",  # 04/12', shells)  # HAND_WRITTEN, or the next shell run wipes the events
+        yy = code("objects/oBolt_Colour/oBolt_Colour.yy")
+        self.assertIn('"name":"parFX"', yy.replace('": "', '":"'))
+        self.assertIn('"eventNum"', yy)
+
     def test_origin_spawn_sounds_are_in_the_project(self):
         yyp = code("NYKRA_VerticalSlice.yyp")
         for name in ("sndSpawn_1", "sndSpawn_2", "sndSpawn_3", "sndSpawn_4"):

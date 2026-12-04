@@ -39,6 +39,8 @@ OBJECTS = {
     "DRAW_GNARCIER": (None, None, False, None),
     # 03/12 (plan 0.7 item 7): spawned by oOrigin/Draw_0 (statements 0x2e+); parent parFX is an event-less shell.
     "oExplode_small": ("parFX", "sExplode_small", False, None),
+    # 04/12 (plan 0.7 item 7): the colour bolt oOrigin/Draw_0 spawns (Index 599, no sprite, visible, depth 0); Draw_0 is partial (P55).
+    "oBolt_Colour": ("parFX", None, False, None),
     # 26/11 (plan 0.7 item 5a): the world book of rmMal_1; sBook needs Tools/ExportSpritesRestored.csx + generate_object_sprites.py first.
     "oBook": (None, "sBook", False, None),
     # 26/11 (plan 0.7 item 5b): the book reader, created by open_book; no sprite (it draws everything in Draw_73, step 5c).
