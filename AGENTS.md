@@ -14,7 +14,7 @@
 
 The step-by-step procedure for porting an object is `MASTER_RECONSTRUCTION_PLAN.md` §0.5. It covers tool setup on a new machine, Ghidra batches, annotation and lifting, and how to read the YYC. The work protocol, the report template and the work queue are in §0.6 and §0.7. Write one report per ported object in `rea/NYKRA_Reconstructed/PORT_LOG.md`. Work on the first open item of §0.7 only.
 
-These rules exist because agents drifted before. On 22–23/11/2026 `LIGHTING/Draw_73` was rewritten "by eye" from screenshots while the author's original sat in the repo root. The `oFade_in` events were invented on the claim that they were "menu-only", although its YYC events exist. And depth `1000` was used to draw "above", which is backwards. The full review is `MASTER_RECONSTRUCTION_PLAN.md` §0.4.
+These rules exist because agents drifted before. On 22–23/11/2026 `LIGHTING/Draw_73` was rewritten "by eye" from screenshots while the author's original sat in the repo root. The `oFade_in` events were invented on the claim that they were "menu-only", although its YYC events exist. And depth `1000` was used to draw "above", which is backwards. The full review is `PLAN_HISTORY_2026-12.md` §A (moved out of the plan on 04/12/2026; the plan's §0.4 now holds the 04/12 review).
 
 **1. Use the sources in this order, and say which one you used in the file header.**
 
