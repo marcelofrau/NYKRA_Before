@@ -43,11 +43,11 @@ ds_map_destroy(_counts);
 // the per-type breakdown only at LOG_LEVEL 2 (the overlay in Draw_64 shows the same list on screen).
 for (var _l = 3; _l < array_length(level_report); _l++) log_verbose("oControl: " + level_report[_l]);
 
-// PROVISIONAL (plan P21, mode only): the player is no longer created here. The end of oOrigin/Draw_0
-// (statement 0x96, instance_create_one(x - 4, y - 26.5, 0, oPlayer)) creates him, like the YYC. mode = 3 is
-// what the original sets for a new game (where is unknown); oCamera releases the player's control in any
-// other mode and follows him in mode 3.
-var _origin = instance_find(oOrigin, 0);
-if (_origin != noone && instance_number(oPlayer) < 1) {
+// The player is not created here: the end of oOrigin/Draw_0 (statement 0x96) creates him, like the YYC.
+// Original oControl/Other_4.gml:25-26 (root), after the map_load of a new game: mode = 3, file_input = 0.
+// shortcut: the room is always rmMal_Origin and load_GENERAL is not ported (the original reads CURRENTROOM and
+// game_start_rm from the save), upgrade with the original oControl (4.1).
+if (game_start == 1) {
     mode = 3;
+    file_input = 0;
 }

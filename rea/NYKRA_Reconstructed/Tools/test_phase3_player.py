@@ -249,7 +249,7 @@ class PlayerObjectTests(unittest.TestCase):
     def test_boot_enters_play_mode_but_the_origin_cutscene_creates_the_player(self):
         # P21 closed: the end of oOrigin/Draw_0 (0x96) creates the player, not the boot.
         boot = code_of("objects/oControl/Other_4.gml")
-        self.assertIn("instance_find(oOrigin, 0)", boot)
+        self.assertIn("if (game_start == 1) {", boot)
         self.assertNotIn("instance_create_depth(_origin.x, _origin.y - 32, 0, oPlayer)", boot)
         self.assertNotIn("oPlayer.x", boot)
         self.assertIn("mode = 3;", boot)
