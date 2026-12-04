@@ -138,7 +138,33 @@ if (anim > 1) {
                 yd = other.y - 15;                                          // 0x3b
             }
         }
-        // block 2, middle (.c:2529-3209, statements 0x45-0x5a) pending. anim == 5 is handled there.
+        // block 2, middle (.c:2529-3209, statements 0x46-0x53): only in anim == 5 (the compare against 5.0 is at .c:2534).
+        // Names: DAT_1420da570 = draw_primitive_begin, da580 = draw_vertex_colour, da5a0 = draw_primitive_end, da710 = make_colour_hsv,
+        // da0c0 = mean, d9ff0 = sqr, da400 = instance_create_depth; FUN_140104a60 = gml_Script_create_spark (a stub, P27 + P56);
+        // FUN_140017bd0 = s - n, FUN_1416cd660 = choose. Constants read from the exe: 0x1420bc010 = 5 (pr_trianglestrip), bc020 = 8,
+        // bc030 = 2, bc040 = 3, bc050 = -1, bbf30 = 1, bbfa0 = 255, bbfb0 = 160, bbff0 = 604 (oExplode_small).
+        // The random(...) / random_range(...) arguments Ghidra lost come from oorigin_draw0.asm (04/12, 18 calls from 140a0b303 to 140a0d3ba).
+        if (anim == 5) {
+            draw_primitive_begin(pr_trianglestrip);                                                 // 0x46
+            // 0x47-0x4a (.c:2547-2790): a diamond around (x, y - 60); apex/base brightness 8, sides 160; hue random(255) (asm 140a0b47c, 0b7b6, 0bbde, 0bffc)
+            draw_vertex_colour(x, (y - 60) - (80 * anim_t5), make_colour_hsv(random(255), 255, 8), 1);                                  // 0x47
+            draw_vertex_colour(x + (160 * (1 - anim_t5) * (1 - anim_t5)), y - 60, make_colour_hsv(random(255), 255, 160), 1);        // 0x48
+            draw_vertex_colour(x - (160 * (1 - anim_t5) * (1 - anim_t5)), y - 60, make_colour_hsv(random(255), 255, 160), 1);        // 0x49
+            draw_vertex_colour(x, (y - 60) + (80 * anim_t5), make_colour_hsv(random(255), 255, 8), 1);                                  // 0x4a
+            // 0x4b-0x50 (.c:2860-3102): repeat(choose(2, 3)); asm: random(3) 140a0c671, random(1)*7 0c6f9, random(255) 0c788 and 0c80f,
+            // random_range(0.85, 0.999)*0.99 0c891 (0.85 = low dword 0x33333333 of the .c), (random(1) + 0.5) doubled 0c987 (ADDSD 0.5, then ADDSD x,x), random(360) 0cadf
+            repeat (choose(2, 3)) {
+                create_spark(x, y - 60, depth + choose(-1, 1), random(360),
+                    sqr(random(3)) * choose(-1, 1), sqr(random(1) * 7) * choose(-1, 1),
+                    make_colour_hsv(random(255), 255, 255), make_colour_hsv(random(255), 255, 255),
+                    mean(mean(random_range(0.85, 0.999) * 0.99, 1, 1), 1), sqr((random(1) + 0.5) * 2) / 2);
+            }
+            draw_primitive_end();                                                                   // 0x51 (.c:3103-3111)
+            // 0x52-0x53 (.c:3112-3198): asm random_range(-1, 1) 140a0cf90 and random_range(-8, 8) 140a0d035; depth - 1 = FUN_140017bd0(depth, 1)
+            with (instance_create_depth(x + random_range(-1, 1), (y - 60) + random_range(-8, 8), depth - 1, oExplode_small)) {
+                image_blend = make_colour_hsv(random(255), 255, 160);                               // 0x53 (random(255): asm 140a0d23e)
+            }
+        }
         // (.c:3206-3209 also compares anim with 4.0 and discards the result; nothing to port.)
 
         // block 2, end (.c:3210-3275, statements 0x5b-0x60): additive blend off, then the decay that drives all of the above.

@@ -41,7 +41,7 @@ class OriginDrawTests(unittest.TestCase):
                          "8 * (_t + 0.4) * anim_t", "anim_t2 *= 0.975;", "if (anim_t2 - 0.0001 <= 0) {",
                          "anim = 2;", "cam_p_dir = 90;", "cam_push = 6;", "alarm[1] = 180;"):
             self.assertIn(fragment, draw)
-        self.assertEqual(draw.count("make_colour_hsv(random(255), 255, 160)"), 8)  # 4 rings + statement 0x25 + colour/colour2/colour3 of oBolt_Colour
+        self.assertEqual(draw.count("make_colour_hsv(random(255), 255, 160)"), 11)  # 4 rings + statement 0x25 + colour/colour2/colour3 of oBolt_Colour + 0x48, 0x49, 0x53 of the anim == 5 block
         self.assertEqual(draw.count("draw_polygon("), 5)  # 4 rings of the anim 1/2 block + 1 of statement 0x2d
         # statement 0x1e (draw_set_alpha(1)) is outside the anim 1/2 block and before the anim 2..5 sound block
         self.assertLess(draw.index("draw_set_alpha(1);"), draw.index("if (anim > 1) {"))
@@ -114,6 +114,23 @@ class OriginDrawTests(unittest.TestCase):
         for fragment in ('"name":"parFX"', '"name":"sExplode_small"'):
             self.assertIn(fragment.replace('":"', '": "') if fragment not in yy else fragment, yy)
         self.assertTrue((PROJECT / "sprites/sExplode_small/sExplode_small.yy").exists())
+
+    def test_origin_anim5_block_matches_the_yyc(self):
+        """Statements 0x46-0x53 (.c:2529-3198); the constants come from the exe and oorigin_draw0.asm."""
+        draw = active(code("objects/oOrigin/Draw_0.gml"))
+        for fragment in ("if (anim == 5) {", "draw_primitive_begin(pr_trianglestrip);",
+                         "draw_vertex_colour(x, (y - 60) - (80 * anim_t5), make_colour_hsv(random(255), 255, 8), 1);",
+                         "draw_vertex_colour(x + (160 * (1 - anim_t5) * (1 - anim_t5)), y - 60, make_colour_hsv(random(255), 255, 160), 1);",
+                         "draw_vertex_colour(x - (160 * (1 - anim_t5) * (1 - anim_t5)), y - 60, make_colour_hsv(random(255), 255, 160), 1);",
+                         "draw_vertex_colour(x, (y - 60) + (80 * anim_t5), make_colour_hsv(random(255), 255, 8), 1);",
+                         "repeat (choose(2, 3)) {", "create_spark(x, y - 60, depth + choose(-1, 1), random(360),",
+                         "sqr(random(3)) * choose(-1, 1), sqr(random(1) * 7) * choose(-1, 1),",
+                         "mean(mean(random_range(0.85, 0.999) * 0.99, 1, 1), 1), sqr((random(1) + 0.5) * 2) / 2);",
+                         "draw_primitive_end();",
+                         "with (instance_create_depth(x + random_range(-1, 1), (y - 60) + random_range(-8, 8), depth - 1, oExplode_small)) {"):
+            self.assertIn(fragment, draw)
+        self.assertLess(draw.index("draw_primitive_begin"), draw.index("create_spark"))
+        self.assertLess(draw.index("create_spark"), draw.index("draw_primitive_end"))
 
     def test_bolt_colour_matches_the_yyc(self):
         create = active(code("objects/oBolt_Colour/Create_0.gml"))
