@@ -126,7 +126,12 @@ class OriginDrawTests(unittest.TestCase):
         for fragment in ("if (colour2 == -1) {", "if (colour3 == -1) {", "t += 1;", "if (abs(t mod 5) <= 0.00001) {",
                          "gpu_set_blendmode(bm_add);", "draw_set_alpha(1);", "var _dist = point_distance(x, y, xd, yd);",
                          "var _dir = point_direction(x, y, xd, yd);", "anim_t = 1 - anim;", "gpu_set_blendmode(bm_normal);",
-                         "if (anim < 0.01) {", "instance_destroy();", "anim *= adr;"):
+                         "if (anim < 0.01) {", "instance_destroy();", "anim *= adr;",
+                         "for (i = 0; i < 4; i++) {", "var _j = min(i + 1, 4);",
+                         "var _x1 = x + lengthdir_x((_dist / 4) * i, _dir) + lengthdir_x(10 * b[i] * amp * anim_t, _dir + 90);",
+                         "var _y2 = y + lengthdir_y((_dist / 4) * _j, _dir) + lengthdir_y(10 * b[_j] * amp * anim_t, _dir + 90);",
+                         "var _w = (anim * 10 * ((i + 1) / 5.5)) + 0.5;",
+                         "draw_line_width_colour(_x1, _y1, _x2, _y2, _w, merge_colour(colour, _c2, 0.5), merge_colour(colour, _c1, 0.5));"):
             self.assertIn(fragment, draw)
         shells = (REA / "Tools/generate_object_shells.py").read_text(encoding="utf-8")
         self.assertIn('"oBolt_Colour",  # 04/12', shells)  # HAND_WRITTEN, or the next shell run wipes the events
