@@ -182,8 +182,8 @@ if (anim > 1) {
     }
 }
 
-// anim == 6 (.c:3277-5256, statements 0x64-0xc8). Ported so far (block A, plan P58): 0x64-0x6b and 0xb2-0xb6.
-// Pending: the else of 0x6b (0x6c-0x95, anim_fall > 44), 0xa1-0xa6, 0x96-0x9e, 0xbb-0xc8 and 0xc9-0xd4.
+// anim == 6 (.c:3277-5256, statements 0x64-0xc9). Ported so far (plan P58): block A 0x64-0x6b and 0xb2-0xb6, block C 0xbb-0xc9.
+// Pending: the else of 0x6b (0x6c-0xaa, anim_fall > 44: landing, end_hit, getupan, camera hand-over) and 0xca-0xd4 (dark_fade, outside this if).
 // Constants read from NYKRA.exe: 0x1420bbf30 = 1, bbfa0 = 255, bbfb0 = 160, bbfd0 = 7, bc010 = 5, bc020 = 8, bc0e0 = 6.
 if (anim == 6) {
     gpu_set_blendmode(bm_add);                                              // 0x64 (da090 = gpu_set_blendmode, arg 0x1420bbf30 = 1)
@@ -228,4 +228,36 @@ if (anim == 6) {
         // 0x6c-0x95 (.c:4018-4540) not ported yet: anim_fall only grows once anim_end2 < 0.01, which nothing ported causes yet.
         log_once("oOrigin_anim6_else", "oOrigin Draw_0 anim == 6, anim_fall > 44 branch (0x6c-0x95) is not ported");
     }
+
+    // 0xbb-0xc9 (.c:4591-5255, block C): the floating player glows white, then coloured, while anim_end decays 1 -> 0.
+    // Constants from the exe: 0x1420bc0f0 = 16777215 (fog colour), bbfa0 = 255, bc0c0 = 64, snd time 15.025 is a literal of the .c.
+    // Lost random_range bounds from the asm (lines of oorigin_draw0.asm): -0.5/0.5 (9164, 9195), -3/3 and -4/4 (9336, 9372, 9528, 9564),
+    // -3/3 and -7/7 (9855, 9891, 10073, 10109); random(255) 9808 and 10026. FUN_1416b84f0 = draw_sprite_ext (args: spr, sub, x, y, xscale, yscale, rot, col, alpha).
+    draw_set_alpha(1);                                                      // 0xbb
+    gpu_set_blendmode(bm_add);                                              // 0xbc
+    gpu_set_fog(true, 16777215, 1, 1);                                      // 0xbd (da700 = gpu_set_fog)
+    draw_sprite_ext(sPlayer_float, round(tick * 10), x, y - 60, 1, 1, 0, c_white, sqrt(anim_end));          // 0xbe
+    var _fy = random_range(-0.5, 0.5);                                      // 0xbf: y is drawn before x in the YYC
+    var _fx = random_range(-0.5, 0.5);
+    draw_sprite_ext(sPlayer_float, round(tick * 10), x + _fx, (y - 60) + _fy, 1, 1, 0, c_white, sqrt(anim_end));
+    _fy = random_range(-3, 3) * anim_end;                                   // 0xc0
+    _fx = random_range(-4, 4) * anim_end;
+    draw_sprite_ext(sPlayer_float, round(tick * 10), x + _fx, (y - 60) + _fy, 1, 1, 0, c_white, sqrt(anim_end));
+    _fy = random_range(-3, 3) * anim_end;                                   // 0xc1
+    _fx = random_range(-4, 4) * anim_end;
+    draw_sprite_ext(sPlayer_float, round(tick * 10), x + _fx, (y - 60) + _fy, 1, 1, 0, c_white, sqrt(anim_end));
+    anim_end *= 0.976;                                                      // 0xc2
+    if (audio_sound_get_track_position(snd_spawn) >= 15.025) {              // 0xc3 (dacd0), FUN_1416d9df0 result >= 0
+        anim_end2 *= 0.9;
+    }
+    gpu_set_fog(false, 0, 0, 0);                                            // 0xc4: all four are .bss 0x142180f38 = 0
+    var _fc = make_colour_hsv(random(255), 255, 64);                        // 0xc7
+    _fy = random_range(-3, 3) * anim_end;
+    _fx = random_range(-7, 7) * anim_end;
+    draw_sprite_ext(sPlayer_float, round(tick * 10), x + _fx, (y - 60) + _fy, 1, 1, 0, _fc, sqrt(anim_end));
+    _fc = make_colour_hsv(random(255), 255, 64);                            // 0xc8
+    _fy = random_range(-3, 3) * anim_end;
+    _fx = random_range(-7, 7) * anim_end;
+    draw_sprite_ext(sPlayer_float, round(tick * 10), x + _fx, (y - 60) + _fy, 1, 1, 0, _fc, sqrt(anim_end));
+    gpu_set_blendmode(bm_normal);                                           // 0xc9, .bss 0x142180f38 = 0
 }

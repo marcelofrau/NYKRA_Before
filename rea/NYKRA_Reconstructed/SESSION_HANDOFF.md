@@ -82,3 +82,24 @@ Resto do `Draw_0` (`decompiled/oorigin/`, 5.535 linhas) e do `Draw_73` (448 linh
 - Depois de rodar um gerador, o usuário abre e salva o projeto na IDE antes do F5.
 
 **Regras que o usuário reforçou:** peça o ok para cada commit (o ok vale só para o commit nomeado), diga em poucas linhas o que entendeu antes de mexer, rode tudo que executa pelo `nykra-runner`, e anote o resultado do F5 com as palavras dele.
+
+## 8. Atualização do fim de 04/12, parte 2 (item 7, `oOrigin`) — leia antes da §7
+
+**Commits:** `9249f6b` (bloco A do `anim == 6`, `0x64-0x6b` e `0xb2-0xb6`, mais o log P52b da câmera). **Bloco C (`0xbb-0xc9`) escrito, F5 do usuário "tudo perfeito", ainda NÃO commitado** (peça o ok para o commit).
+
+**Câmera (pendência 1) está explicada, sem mudar código:** o `Draw_73` zera `start`, mas o `Step_1` volta a `start = 1` enquanto `game_start == 1`, e o bloco `anim == 6` do `Step_1` prende `oCamera.x/y` ao arco **enquanto `end_hit <= 1`**. Quem solta é o pouso (abaixo). Detalhes e evidência no `PORT_LOG.md`.
+
+**Ordem real da cena `anim == 6` (descoberta desta sessão):** o bloco C reduz `anim_end` (`*= 0.976`) e, com `audio_sound_get_track_position(snd_spawn) >= 15.025`, `anim_end2` (`*= 0.9`); com `anim_end2 < 0.01` cresce `anim_fall`; com `anim_fall > 44` entra o `else` do `0x6b` (**pouso**, ainda não portado: no F5 a cena para aí e o log tem `oOrigin_anim6_else`).
+
+**Próximo: o `else` do `0x6b` (`.c:4018-4590`, statements `0x6c-0xaa`), já decodificado (sem código escrito). Use o `.c` anotado para conferir:**
+- `0x6c` (4019-4074): `draw_sprite(sPlayer_getup, clamp(floor(getupan), 0, 85), x, y - 17)`. Sprite `298` = `sPlayer_getup` **não está importado** (`ExportSpritesRestored.csx` com `SPRITES_LIST`, depois `generate_object_sprites.py`, pelo runner). `da4b0` = `floor`, `da130` = `clamp`, `0x1420bc060` = 85.
+- `if (end_hit == 0)` (4078-4297): `0x6e` `cam_p_dir = 90`, `0x6f` `cam_push = 2`, `0x70` `cam_shake = 0.2`, `0x71` `play_sound(sndKeu_fallland, 10, 0, 1, 1, 0)` (som `477` = `sndKeu_fallland`, **não importado**; `FUN_1400d2410` = `play_sound`, `0x1420bc070` = 477, `bbf50` = 10), depois 40 vezes (`0x7e`) um `create_fx` (`FUN_140106850`, 17 args, já existe em `scripts/create_fx`): `x + random_range(-5, 5)`, `y - 16`, `depth - 1`, `merge_colour(12632256, 8421504, random_range(0.33333, 1))`, `sqr(4 * sqr(mean(random(0.5) / 1.5, 8) / random_range(12, 15))) / (random(1) + 1)` (velocidade), `choose(random(5), 180 - random(5))` (direção), `0, 0, 0, 0` (draw_end, glow, add, player), `0.99` (fric), `373` (sprite `sFx_2`, já no projeto), `0` (image_index), `1`, `1`, `random_range(0.4, 2) / 4.666666` (animate), `0`; fecha com `0x91` `end_hit += 0.1`. Limites lidos do `.asm` pelo runner: `random_range(0.33333,1)` linha 7387, `random(0.5)` 7399, `random_range(12,15)` 7418, `random(5)` 7467 e 7480, `random_range(-5,5)` 7495, `random(1)` 7565, `random_range(0.4,2)` 7647 (todas em `F:\temp\oorigin_draw0.asm`). **Atenção:** a ordem dos 17 argumentos do `create_fx` no projeto vem do comentário do script; conferir contra o `.c` ao escrever.
+- `0x93` (4300-4307): se `end_hit > 0`, `end_hit += 0.0075`.
+- `0x95` (4309-4540), só com `end_hit > 1`: se `getupan < 86` **ou** `dark_fade != 0` → bloco `0xa1-0xa6`: `oCamera.x = reach_tween(oCamera.x, x, 8)`, `oCamera.y = reach_tween(oCamera.y, y - 36, 8)`, `oCamera.xx/yy` igual, `oControl.cam_scale = reach_tween(oControl.cam_scale, (display_get_height() / 180) * 3, 64)` (`da0b0` = `display_get_height`). Senão → **fim `0x96-0x9e`**: `instance_create_one(x - 4, y - 26.5, 0, oPlayer)` (`0x1420bc0c0` = 64 = `oPlayer`, **é aqui que o original cria o jogador**; o projeto tem um jogador provisório criado pelo `oControl/Other_4`, P21), `oPlayer.control = 0`, `oPlayer.UI_OPEN = 1`, `dfa3_t = 1`, `anim = 0`, `start = 0`, `oControl.game_start = 0`, `dark_fade = 1`.
+- `0xa9-0xaa` (4541-4588), só com `end_hit >= 2`: `getupan += 10 / mean(60, real(fps))` e `LETTERBOX = 1`.
+- Depois vem o rabo `0xc9-0xd4` (`.c:5256-5535`, `dark_fade`, devolver `control`/`UI_OPEN`), que roda **fora** do `if (anim == 6)`; ainda não lido. Os diálogos `oDlg_start1`/`oDlg_EO_boot1` ainda não foram achados por id (procure no rabo e no `Draw_73`).
+- Ao portar: tirar o `log_once` do `else`, incluir os sprites/sons novos, e só então olhar P51/P52/P52b.
+
+**Constantes do `.exe` desta parte (`.data`):** `0x1420bc010` = 5, `bc020` = 8, `bc0e0` = 6, `bc050` = -1, `bc040` = 3, `bc060` = 85, `bc070` = 477, `bbf50` = 10, `bc080` = 12632256, `bc090` = 8421504, `bc0a0` = 0.99, `bc0b0` = 373, `bc0d0` = 60, `bc0f0` = 16777215. `puStack_5f8` do `.c` = `LETTERBOX`. `tick` = `uStack_580`.
+
+**Truque novo:** o `nykra-runner` tem `%LOCALAPPDATA%\nykra-tools\read_doubles.py` (lê doubles do `.exe` por VA). Peça ao runner a lista de `random`/`random_range` por marcador de statement no `F:\temp\oorigin_draw0.asm`; o hook `rtk` do Bash força reemitir o comando uma vez.

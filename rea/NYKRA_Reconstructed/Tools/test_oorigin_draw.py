@@ -156,6 +156,25 @@ class OriginDrawTests(unittest.TestCase):
             self.assertIn(fragment, draw)
         self.assertGreater(draw.index("if (anim == 6) {"), draw.index("anim_t5 *= 0.89;"))
 
+    def test_origin_anim6_block_c_matches_the_yyc(self):
+        """Statements 0xbb-0xc9 (.c:4591-5255); constants from the exe, random_range bounds from oorigin_draw0.asm."""
+        draw = active(code("objects/oOrigin/Draw_0.gml"))
+        for fragment in ("gpu_set_fog(true, 16777215, 1, 1);",
+                         "draw_sprite_ext(sPlayer_float, round(tick * 10), x, y - 60, 1, 1, 0, c_white, sqrt(anim_end));",
+                         "var _fy = random_range(-0.5, 0.5);", "var _fx = random_range(-0.5, 0.5);",
+                         "_fy = random_range(-3, 3) * anim_end;", "_fx = random_range(-4, 4) * anim_end;",
+                         "anim_end *= 0.976;",
+                         "if (audio_sound_get_track_position(snd_spawn) >= 15.025) {", "anim_end2 *= 0.9;",
+                         "gpu_set_fog(false, 0, 0, 0);",
+                         "var _fc = make_colour_hsv(random(255), 255, 64);", "_fx = random_range(-7, 7) * anim_end;",
+                         "x + _fx, (y - 60) + _fy, 1, 1, 0, _fc, sqrt(anim_end));"):
+            self.assertIn(fragment, draw)
+        self.assertEqual(draw.count("draw_sprite_ext(sPlayer_float,"), 6)  # 0xbe, 0xbf, 0xc0, 0xc1, 0xc7, 0xc8
+        # the fog is on for the four white draws and off before the two coloured ones
+        self.assertLess(draw.index("gpu_set_fog(true"), draw.index("anim_end *= 0.976;"))
+        self.assertLess(draw.index("anim_end *= 0.976;"), draw.index("gpu_set_fog(false"))
+        self.assertLess(draw.index("gpu_set_fog(false"), draw.index("var _fc ="))
+
     def test_origin_draw_73_matches_the_yyc(self):
         """gml_Object_oOrigin_Draw_73 @ 0x140a35bc0: the white covers and the anim 5 -> 6 hand-over."""
         d73 = active(code("objects/oOrigin/Draw_73.gml"))
