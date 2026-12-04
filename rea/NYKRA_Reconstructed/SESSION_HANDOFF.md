@@ -105,3 +105,9 @@ Resto do `Draw_0` (`decompiled/oorigin/`, 5.535 linhas) e do `Draw_73` (448 linh
 **Truque novo:** o `nykra-runner` tem `%LOCALAPPDATA%\nykra-tools\read_doubles.py` (lê doubles do `.exe` por VA). Peça ao runner a lista de `random`/`random_range` por marcador de statement no `F:\temp\oorigin_draw0.asm`; o hook `rtk` do Bash força reemitir o comando uma vez.
 
 **Estado ao fechar a sessão de 04/12 (parte 2):** último commit `7aef6e2` (bloco C). **Ativos do pouso já importados e NÃO commitados** (pelo runner, `data.win` com SHA-256 igual antes e depois, `24099EE6...E4FD`): `sPlayer_getup` (86 quadros, 48×27, confere com o metadado) e `sndKeu_fallland` (`.wav`, 110648 bytes); o `NYKRA_VerticalSlice.yyp` só ganhou 2 linhas (`git status` mostra 176 itens novos, quase todos PNGs do sprite). Falta: o usuário abrir e salvar o projeto na IDE (tilesets/versões), depois portar o `else` do `0x6b` conforme a lista acima, rodar a suíte e pedir F5. Commite os ativos junto com o pouso (um commit por mudança lógica, com o ok do usuário). Peça ao usuário um `/rename` antes do `/clear`.
+
+## 9. Atualização da noite de 04/12 (item 7, `oOrigin`) — leia antes da §8
+
+**Commits:** `830980a` (ativos `sPlayer_getup` e `sndKeu_fallland`). **Escrito, sem F5 e sem commit:** o pouso inteiro (`0x6c-0xaa`) em `oOrigin/Draw_0` (o usuário pediu os 3 blocos juntos), e o `oControl/Other_4` sem o jogador provisório (P21 fechado; só `mode = 3`). Detalhes, ids, limites dos `random` (relidos do `.asm`) e o que ver no F5: `PORT_LOG.md` ("pouso") e plano §7 P58b. Suíte: 91 testes, só o erro conhecido de `test_save_v1_format`.
+
+**Falta:** (1) F5 do usuário no pouso; (2) rabo `0xc9-0xd4` (`.c:5256-5535`, `dark_fade`, devolver `control`/`UI_OPEN`; sem ele o jogador fica parado depois do pouso) e achar onde nascem `oDlg_start1` (380) e `oDlg_EO_boot1` (477); (3) tirar P51, P52, P52b, P54-P58, P49, P50.

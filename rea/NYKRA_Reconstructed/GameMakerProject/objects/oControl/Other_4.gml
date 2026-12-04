@@ -43,18 +43,11 @@ ds_map_destroy(_counts);
 // the per-type breakdown only at LOG_LEVEL 2 (the overlay in Draw_64 shows the same list on screen).
 for (var _l = 3; _l < array_length(level_report); _l++) log_verbose("oControl: " + level_report[_l]);
 
-// PROVISIONAL (plan P21): nothing in the recovered code creates the player in a new game, and oOrigin
-// (the wake-up cutscene) is not reconstructed, so the player starts where the original respawn puts him
-// (oPlayer/Other_11.gml: oOrigin.x, oOrigin.y-32). mode = 3 is what the original sets for a new game;
-// oCamera releases the player's control in any other mode and follows him in mode 3.
+// PROVISIONAL (plan P21, mode only): the player is no longer created here. The end of oOrigin/Draw_0
+// (statement 0x96, instance_create_one(x - 4, y - 26.5, 0, oPlayer)) creates him, like the YYC. mode = 3 is
+// what the original sets for a new game (where is unknown); oCamera releases the player's control in any
+// other mode and follows him in mode 3.
 var _origin = instance_find(oOrigin, 0);
 if (_origin != noone && instance_number(oPlayer) < 1) {
-    instance_create_depth(_origin.x, _origin.y - 32, 0, oPlayer);
     mode = 3;
-    oCamera.x = oPlayer.x;
-    oCamera.y = oPlayer.y;
-    oCamera.xx = oPlayer.x;
-    oCamera.yy = oPlayer.y;
-    camera_set_view_pos(cam, oPlayer.x - camera_get_view_width(cam) / 2, oPlayer.y - camera_get_view_height(cam) / 2);
-    log_note("oControl: PROVISIONAL player created at the oOrigin position (P21)");
 }

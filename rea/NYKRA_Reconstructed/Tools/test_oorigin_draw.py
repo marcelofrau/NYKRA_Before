@@ -175,6 +175,33 @@ class OriginDrawTests(unittest.TestCase):
         self.assertLess(draw.index("anim_end *= 0.976;"), draw.index("gpu_set_fog(false"))
         self.assertLess(draw.index("gpu_set_fog(false"), draw.index("var _fc ="))
 
+    def test_origin_anim6_landing_matches_the_yyc(self):
+        """The else of 0x6b (0x6c-0xaa, .c:4018-4590); ids from the metadata, constants from the exe, bounds from the asm."""
+        draw = active(code("objects/oOrigin/Draw_0.gml"))
+        for fragment in ("draw_sprite(sPlayer_getup, clamp(floor(getupan), 0, 85), x, y - 17);",
+                         "if (end_hit == 0) {", "cam_p_dir = 90;", "cam_push = 2;", "cam_shake = 0.2;",
+                         "play_sound(sndKeu_fallland, 10, 0, 1, 1, 0);", "repeat (40) {",
+                         "random_range(0.33333, 1);", "random(0.5);", "random_range(12, 15);", "random_range(-5, 5);",
+                         "random_range(0.4, 2);",
+                         "create_fx(x + _lx, y - 16, depth - 1, merge_colour(12632256, 8421504, _lt),",
+                         "sqr(4 * sqr(mean(_lr / 1.5, 8) / _ld)) / (_lv + 1),",
+                         "choose(_lda, 180 - _ldb), 0, 0, 0, 0, 0.99, sFx_2, 0, 1, 1, _lan / 4.666666, 0);",
+                         "end_hit += 0.1;", "end_hit += 0.0075;", "if (end_hit > 1) {",
+                         "if (getupan < 86 || dark_fade != 0) {",
+                         "oCamera.x = reach_tween(oCamera.x, x, 8);", "oCamera.y = reach_tween(oCamera.y, y - 36, 8);",
+                         "oCamera.xx = reach_tween(oCamera.xx, x, 8);", "oCamera.yy = reach_tween(oCamera.yy, y - 36, 8);",
+                         "oControl.cam_scale = reach_tween(oControl.cam_scale, (display_get_height() / 180) * 3, 64);",
+                         "instance_create_one(x - 4, y - 26.5, 0, oPlayer);", "oPlayer.control = 0;", "oPlayer.UI_OPEN = 1;",
+                         "dfa3_t = 1;", "oControl.game_start = 0;", "dark_fade = 1;",
+                         "if (end_hit >= 2) {", "getupan += (1 / mean(60, real(fps))) * 10;"):
+            self.assertIn(fragment, draw)
+        self.assertNotIn("oOrigin_anim6_else", draw)
+        # the end block (0x96-0x9e) is the else of the camera block, and the getupan step sits inside end_hit > 1
+        self.assertLess(draw.index("if (getupan < 86"), draw.index("instance_create_one(x - 4"))
+        self.assertLess(draw.index("instance_create_one(x - 4"), draw.index("if (end_hit >= 2) {"))
+        for name in ("sprites/sPlayer_getup/sPlayer_getup.yy", "sounds/sndKeu_fallland/sndKeu_fallland.yy"):
+            self.assertTrue((PROJECT / name).exists(), name)
+
     def test_origin_draw_73_matches_the_yyc(self):
         """gml_Object_oOrigin_Draw_73 @ 0x140a35bc0: the white covers and the anim 5 -> 6 hand-over."""
         d73 = active(code("objects/oOrigin/Draw_73.gml"))

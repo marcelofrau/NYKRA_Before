@@ -182,8 +182,9 @@ if (anim > 1) {
     }
 }
 
-// anim == 6 (.c:3277-5256, statements 0x64-0xc9). Ported so far (plan P58): block A 0x64-0x6b and 0xb2-0xb6, block C 0xbb-0xc9.
-// Pending: the else of 0x6b (0x6c-0xaa, anim_fall > 44: landing, end_hit, getupan, camera hand-over) and 0xca-0xd4 (dark_fade, outside this if).
+// anim == 6 (.c:3277-5256, statements 0x64-0xc9). Ported so far (plan P58): block A 0x64-0x6b and 0xb2-0xb6, block C 0xbb-0xc9,
+// and the else of 0x6b (0x6c-0xaa, anim_fall > 44: landing, end_hit, getupan, camera hand-over, creates the oPlayer).
+// Pending: 0xca-0xd4 (dark_fade, outside this if).
 // Constants read from NYKRA.exe: 0x1420bbf30 = 1, bbfa0 = 255, bbfb0 = 160, bbfd0 = 7, bc010 = 5, bc020 = 8, bc0e0 = 6.
 if (anim == 6) {
     gpu_set_blendmode(bm_add);                                              // 0x64 (da090 = gpu_set_blendmode, arg 0x1420bbf30 = 1)
@@ -225,8 +226,62 @@ if (anim == 6) {
             }
         }
     } else {
-        // 0x6c-0x95 (.c:4018-4540) not ported yet: anim_fall only grows once anim_end2 < 0.01, which nothing ported causes yet.
-        log_once("oOrigin_anim6_else", "oOrigin Draw_0 anim == 6, anim_fall > 44 branch (0x6c-0x95) is not ported");
+        // 0x6c-0xaa (.c:4018-4590): the landing. Sprite 298 = sPlayer_getup, 373 = sFx_2, 477 = sndKeu_fallland (Index in the metadata).
+        // Constants from the exe: bc060 = 85, bc070 = 477, bbf50 = 10, bc080 = 12632256, bc090 = 8421504, bc0a0 = 0.99, bc0b0 = 373,
+        // bc020 = 8, bc0c0 = 64 (cam_scale divisor and oPlayer id), bc0d0 = 60. da4b0 = floor, da130 = clamp, da0b0 = display_get_height.
+        draw_sprite(sPlayer_getup, clamp(floor(getupan), 0, 85), x, y - 17);   // 0x6c (.c:4019-4074; 0x11 = 17 is a subtraction)
+
+        if (end_hit == 0) {                                                 // .c:4083 (FUN_1416d9df0 mode 0 == 0)
+            cam_p_dir = 90;                                                 // 0x6e
+            cam_push = 2;                                                   // 0x6f
+            cam_shake = 0.2;                                                // 0x70
+            play_sound(sndKeu_fallland, 10, 0, 1, 1, 0);                    // 0x71 (FUN_1400d2410; the two .bss arguments are 0)
+            repeat (40) {                                                   // 0x7e (.c:4123, `for (i = 0x28; 0 < i; i--)`)
+                // .c:4150-4290. The random calls run in this order in the YYC (asm lines of oorigin_draw0.asm in brackets):
+                var _lt = random_range(0.33333, 1);                         // [7387] the colour mix
+                var _lr = random(0.5);                                      // [7399]
+                var _ld = random_range(12, 15);                             // [7418]
+                var _lda = random(5);                                       // [7467] first direction
+                var _ldb = random(5);                                       // [7480] second direction
+                var _lx = random_range(-5, 5);                              // [7495]
+                var _lv = random(1);                                        // [7565]
+                var _lan = random_range(0.4, 2);                            // [7647]
+                // create_fx(x, y, depth, blend, speed, direction, draw_end, glow, add, player, fric, sprite, image_index, alpha, fade, animate, animate_loop):
+                // the 17 arguments are the array at plStack_2e0..260 of the .c, in this order (checked against the script's argument list).
+                create_fx(x + _lx, y - 16, depth - 1, merge_colour(12632256, 8421504, _lt),
+                    sqr(4 * sqr(mean(_lr / 1.5, 8) / _ld)) / (_lv + 1),
+                    choose(_lda, 180 - _ldb), 0, 0, 0, 0, 0.99, sFx_2, 0, 1, 1, _lan / 4.666666, 0);
+            }
+            end_hit += 0.1;                                                 // 0x91
+        }
+        if (end_hit > 0) {                                                  // 0x93 (.c:4300, mode 1: 0 < v)
+            end_hit += 0.0075;
+        }
+        if (end_hit > 1) {                                                  // 0x95 (.c:4310)
+            if (getupan < 86 || dark_fade != 0) {                           // .c:4317 (v < 0) and 4466 (v != 0)
+                // 0xa1-0xa6 (.c:4320-4460): FUN_1400b9c80 = reach_tween; 0x4e = oCamera, 0x4f = oControl
+                oCamera.x = reach_tween(oCamera.x, x, 8);                   // 0xa1
+                oCamera.y = reach_tween(oCamera.y, y - 36, 8);              // 0xa2 (0x24 = 36)
+                oCamera.xx = reach_tween(oCamera.xx, x, 8);                 // 0xa3
+                oCamera.yy = reach_tween(oCamera.yy, y - 36, 8);            // 0xa4
+                oControl.cam_scale = reach_tween(oControl.cam_scale, (display_get_height() / 180) * 3, 64);   // 0xa6
+            } else {
+                // 0x96-0x9e (.c:4468-4539): the end of the cutscene. FUN_140101340 = instance_create_one, 0x40 = oPlayer.
+                instance_create_one(x - 4, y - 26.5, 0, oPlayer);           // 0x96 (depth .bss = 0)
+                oPlayer.control = 0;                                        // 0x97
+                oPlayer.UI_OPEN = 1;                                        // 0x98
+                dfa3_t = 1;                                                 // 0x99
+                anim = 0;                                                   // 0x9a
+                start = 0;                                                  // 0x9b
+                oControl.game_start = 0;                                    // 0x9c
+                dark_fade = 1;                                              // 0x9e
+            }
+            if (end_hit >= 2) {                                             // .c:4544 (mode 1: -1 < v)
+                // 0xa9 (.c:4547-4581): FUN_140004620 is `a /= b`, so the YYC computes (1 / mean(..)) * 10
+                getupan += (1 / mean(60, real(fps))) * 10;
+                LETTERBOX = 1;                                              // 0xaa (puStack_5f8)
+            }
+        }
     }
 
     // 0xbb-0xc9 (.c:4591-5255, block C): the floating player glows white, then coloured, while anim_end decays 1 -> 0.

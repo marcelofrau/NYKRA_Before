@@ -246,10 +246,12 @@ class PlayerObjectTests(unittest.TestCase):
         yy = load_yy(PROJECT / "sprites" / "sBnd_player" / "sBnd_player.yy")
         self.assertEqual((yy["width"], yy["height"], yy["collisionKind"]), (8, 24, 0))
 
-    def test_boot_creates_the_player_at_the_origin_and_enters_play_mode(self):
+    def test_boot_enters_play_mode_but_the_origin_cutscene_creates_the_player(self):
+        # P21 closed: the end of oOrigin/Draw_0 (0x96) creates the player, not the boot.
         boot = code_of("objects/oControl/Other_4.gml")
         self.assertIn("instance_find(oOrigin, 0)", boot)
-        self.assertIn("instance_create_depth(_origin.x, _origin.y - 32, 0, oPlayer)", boot)
+        self.assertNotIn("instance_create_depth(_origin.x, _origin.y - 32, 0, oPlayer)", boot)
+        self.assertNotIn("oPlayer.x", boot)
         self.assertIn("mode = 3;", boot)
 
 
