@@ -1,0 +1,64 @@
+A) VA constants from FUN_140002730 calls
+VA 0x1420bbf30 double=1.0 raw16=000000000000f03f0000000000000000 int32@+8=0 first_line=529
+VA 0x1420bbf40 double=413.0 raw16=0000000000d079400000000000000000 int32@+8=0 first_line=644
+VA 0x1420bbf50 double=10.0 raw16=00000000000024400000000000000000 int32@+8=0 first_line=646
+VA 0x142180f38 double=None raw16=None int32@+8=None first_line=648
+VA 0x1420bbf60 double=0.666666666666667 raw16=585555555555e53f0000000000000000 int32@+8=0 first_line=652
+VA 0x1420bbf70 double=414.0 raw16=0000000000e079400000000000000000 int32@+8=0 first_line=685
+VA 0x1420bbf80 double=415.0 raw16=0000000000f079400000000000000000 int32@+8=0 first_line=726
+VA 0x1420bbf90 double=416.0 raw16=0000000000007a400000000000000000 int32@+8=0 first_line=767
+VA 0x1420bbfa0 double=255.0 raw16=0000000000e06f400000000000000000 int32@+8=0 first_line=814
+VA 0x1420bbfb0 double=160.0 raw16=00000000000064400000000000000000 int32@+8=0 first_line=816
+VA 0x1420bbfc0 double=417.0 raw16=0000000000107a400000000000000000 int32@+8=0 first_line=1374
+VA 0x1420bbfe0 double=128.0 raw16=00000000000060400000000000000000 int32@+8=0 first_line=1970
+VA 0x1420bbfd0 double=7.0 raw16=0000000000001c400000000000000000 int32@+8=0 first_line=1982
+VA 0x1420bbff0 double=604.0 raw16=0000000000e082400000000000000000 int32@+8=0 first_line=2176
+VA 0x1420bc000 double=599.0 raw16=0000000000b882400000000000000000 int32@+8=0 first_line=2370
+VA 0x1420bc010 double=5.0 raw16=00000000000014400000000000000000 int32@+8=0 first_line=2542
+VA 0x1420bc020 double=8.0 raw16=00000000000020400000000000000000 int32@+8=0 first_line=2575
+VA 0x1420bc030 double=2.0 raw16=00000000000000400000000000000000 int32@+8=0 first_line=2860
+VA 0x1420bc040 double=3.0 raw16=00000000000008400000000000000000 int32@+8=0 first_line=2862
+VA 0x1420bc050 double=-1.0 raw16=000000000000f0bf0000000000000000 int32@+8=0 first_line=2938
+VA 0x1420bc0e0 double=6.0 raw16=00000000000018400000000000000000 int32@+8=0 first_line=3808
+VA 0x1420bc060 double=85.0 raw16=00000000004055400000000000000000 int32@+8=0 first_line=4041
+VA 0x1420bc070 double=477.0 raw16=0000000000d07d400000000000000000 int32@+8=0 first_line=4109
+VA 0x1420bc080 double=12632256.0 raw16=00000000181868410000000000000000 int32@+8=0 first_line=4165
+VA 0x1420bc090 double=8421504.0 raw16=00000000101060410000000000000000 int32@+8=0 first_line=4167
+VA 0x1420bc0a0 double=0.99 raw16=ae47e17a14aeef3f0000000000000000 int32@+8=0 first_line=4270
+VA 0x1420bc0b0 double=373.0 raw16=00000000005077400000000000000000 int32@+8=0 first_line=4272
+VA 0x1420bc0c0 double=64.0 raw16=00000000000050400000000000000000 int32@+8=0 first_line=4452
+VA 0x1420bc0d0 double=60.0 raw16=0000000000004e400000000000000000 int32@+8=0 first_line=4562
+VA 0x1420bc0f0 double=16777215.0 raw16=000000e0ffff6f410000000000000000 int32@+8=0 first_line=4613
+VA 0x1420bc100 double=380.0 raw16=0000000000c077400000000000000000 int32@+8=0 first_line=5304
+B) DAT tokens
+dRam00000001420f6b08 -> DAT_1420f6b08 = NOT_IN_MAP | double@VA=1e-05 first_line=439
+uRam00000001420d5ad8 -> DAT_1420d5ad8 = sprite_index | double@VA=2.1219957905e-314 first_line=452
+uRam00000001420d58f8 -> DAT_1420d58f8 = y | double@VA=2.1219957905e-314 first_line=456
+uRam00000001420d5d08 -> DAT_1420d5d08 = image_xscale | double@VA=2.1219957905e-314 first_line=460
+uRam00000001420d5d18 -> DAT_1420d5d18 = image_yscale | double@VA=2.1219957905e-314 first_line=464
+uRam00000001420d5cf8 -> DAT_1420d5cf8 = image_angle | double@VA=2.1219957905e-314 first_line=468
+uRam00000001420da090 -> DAT_1420da090 = gpu_set_blendmode | double@VA=0.0 first_line=530
+uRam00000001420da3b0 -> DAT_1420da3b0 = camera_get_view_width | double@VA=0.0 first_line=562
+uRam00000001420da3c0 -> DAT_1420da3c0 = camera_get_view_height | double@VA=0.0 first_line=573
+uRam00000001420d9ff0 -> DAT_1420d9ff0 = sqr | double@VA=0.0 first_line=582
+uRam00000001420d9fe0 -> DAT_1420d9fe0 = sqrt | double@VA=0.0 first_line=601
+uRam00000001420d58e8 -> DAT_1420d58e8 = x | double@VA=2.1219957905e-314 first_line=802
+uRam00000001420da710 -> DAT_1420da710 = make_colour_hsv | double@VA=0.0 first_line=867
+uRam00000001420d5a48 -> DAT_1420d5a48 = alarm | double@VA=2.1219957905e-314 first_line=1332
+uRam00000001420da560 -> DAT_1420da560 = camera_get_view_y | double@VA=0.0 first_line=1582
+uRam00000001420d5a18 -> DAT_1420d5a18 = depth | double@VA=2.1219957905e-314 first_line=2105
+uRam00000001420da400 -> DAT_1420da400 = instance_create_depth | double@VA=0.0 first_line=2179
+uRam00000001420d5b18 -> DAT_1420d5b18 = image_blend | double@VA=2.1219957905e-314 first_line=2206
+uRam00000001420da570 -> DAT_1420da570 = draw_primitive_begin | double@VA=0.0 first_line=2544
+uRam00000001420da580 -> DAT_1420da580 = draw_vertex_colour | double@VA=0.0 first_line=2611
+uRam00000001420da0c0 -> DAT_1420da0c0 = mean | double@VA=0.0 first_line=2996
+uRam00000001420da5a0 -> DAT_1420da5a0 = draw_primitive_end | double@VA=0.0 first_line=3109
+uRam00000001420da230 -> DAT_1420da230 = round | double@VA=0.0 first_line=3784
+uRam00000001420da4b0 -> DAT_1420da4b0 = floor | double@VA=0.0 first_line=4034
+uRam00000001420da130 -> DAT_1420da130 = clamp | double@VA=0.0 first_line=4064
+uRam00000001420dac40 -> DAT_1420dac40 = merge_colour | double@VA=0.0 first_line=4244
+uRam00000001420da0b0 -> DAT_1420da0b0 = display_get_height | double@VA=0.0 first_line=4441
+uRam00000001420d5cb8 -> DAT_1420d5cb8 = fps | double@VA=2.1219957905e-314 first_line=4559
+uRam00000001420da340 -> DAT_1420da340 = real | double@VA=0.0 first_line=4564
+uRam00000001420da700 -> DAT_1420da700 = gpu_set_fog | double@VA=0.0 first_line=4620
+uRam00000001420dacd0 -> DAT_1420dacd0 = audio_sound_get_track_position | double@VA=0.0 first_line=4984

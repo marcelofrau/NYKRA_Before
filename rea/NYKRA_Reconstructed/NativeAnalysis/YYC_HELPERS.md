@@ -46,6 +46,8 @@ Tipos: 0 real, 1 string, 2 array, 3 ponteiro, 5 indefinido, 6 objeto/instância,
 | `FUN_1416cd800(len, dir)` | `lengthdir_x(len, dir)`: `len * cos(dir * pi / 180)` (a função de seno/cosseno do CRT não foi decifrada; **cosseno assumido** por oposição ao vizinho) |
 | `FUN_1416cd880(len, dir)` | `lengthdir_y(len, dir)`: `-len * sin(dir * pi / 180)` (o sinal invertido aparece no corpo) |
 | `FUN_1416cd560(a, i, j, v)` | `array_set_2D(a, i, j, v)` |
+| `p = FUN_1416924a0(arr, i)` | `p` aponta para o elemento `arr[i]` (escrita: `*p = v;` é `arr[i] = v`; o `arr` vem de um `(**(code **)(*param_1 + 0x10))(param_1, id/*var:b*/)`). O `lift_yyc.py` usa isso | `oBolt_Colour/Create_0` (`b[0..4]`, porte validado) e `oDlg_start1/Create_0` (`dlg[n][k]`); média-alta |
+| `FUN_141693b30(&v)` | **não decifrada**: sempre o 1º índice de `dlg[...][k]` / `b[...]` depois de uma variável `n`; o lifter deixa como `// ??` | `oDlg_start1_Create_0` (porte validado usa `dlg[n, k]`); baixa |
 
 ## Scripts do jogo e builtins já identificados
 

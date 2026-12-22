@@ -1,0 +1,10 @@
+; range 1416cd450 - 1416cd4b0
+1416cd450  ANDPS XMM0,xmmword ptr [0x1419a2a20]
+1416cd457  RET
+; range 1416f15a0 - 1416f15e0
+1416f15a0  MOV EAX,dword ptr [0x1420f6e14]
+1416f15a6  AND ECX,0xffffff
+1416f15ac  SHL EAX,0x18
+1416f15af  OR EAX,ECX
+1416f15b1  MOV dword ptr [0x1420f6e10],EAX
+1416f15b7  RET

@@ -81,6 +81,11 @@ def resolve_hex_double(match):
     return hx
 
 
+def resolve_ram(match):
+    name = {k.lower(): v for k, v in dat_map.items()}.get("dat_" + match.group(1))
+    return f"{match.group(0)}/*{name}*/" if name else match.group(0)
+
+
 # Usage: annotate_yyc_c.py [input dir under decompiled/ [output dir under decompiled/]]
 # Defaults keep the original phase 1 behaviour.
 decompiled = ROOT / "NativeAnalysis" / "decompiled"
@@ -92,6 +97,8 @@ for cfile in sorted(in_dir.glob("*.c")):
     txt = cfile.read_text(encoding="utf-8", errors="replace")
     txt = re.sub(r"\bDAT_14[0-9a-fA-F]+\b", resolve_dat, txt)
     txt = re.sub(r"\b0x[0-9a-fA-F]{5,16}\b", resolve_hex_double, txt)
+    # `CONCAT44(x, uRam00000001420da4a0)` is the id of a GML built-in (generic call FUN_1416ab210): name it like the DAT_ ones
+    txt = re.sub(r"\b[a-z]+Ram0000000(1[0-9a-f]{8})\b(?!/\*)", resolve_ram, txt)
     (out_dir / cfile.name).write_text(txt, encoding="utf-8")
 
 print(f"Annotated {len(list(out_dir.glob('*.c')))} files in {out_dir}")
