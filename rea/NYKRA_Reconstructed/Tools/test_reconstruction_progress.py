@@ -17,6 +17,8 @@ class ProgressTests(unittest.TestCase):
         self.assertEqual(BY_FN["gml_Object_oPlayer_Step_1"]["state"], "original")
         self.assertEqual(BY_FN["gml_Object_oPlayer_Collision_parGnarcier"]["state"], "original")
         self.assertEqual(BY_FN["gml_Object_oControls_bag_Create_0"]["state"], "shell")
+        # oIs_Inside Create_0 is empty (MOV + RET, decompiled/ois_inside_asm): disassembled, nothing to port (plan 0.7 item 13)
+        self.assertEqual(BY_FN["gml_Object_oIs_Inside_Create_0"]["state"], "decompiled")
         self.assertEqual(BY_FN["gml_Object_oIntro_Controls_PreCreate_0"]["state"], "n/a")
 
     def test_scripts(self):

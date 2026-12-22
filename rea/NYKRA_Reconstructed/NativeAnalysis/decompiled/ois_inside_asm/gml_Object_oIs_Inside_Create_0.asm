@@ -1,0 +1,3 @@
+; range 140767cb0 - 140767cc0
+140767cb0  MOV qword ptr [0x142182d90],RCX
+140767cb7  RET
