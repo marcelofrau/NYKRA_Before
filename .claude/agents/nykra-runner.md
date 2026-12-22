@@ -11,6 +11,8 @@ You run the exact commands the caller gives you, from the repo root (the folder 
 Pre-approved by the user (27/11/2026), if the caller's command is one of these:
 - Tests: `python -B -m unittest discover -s rea/NYKRA_Reconstructed/Tools -q` (add `-p "<file>.py"` / `-k <name>`).
 - Read-only tools: `python -P rea/NYKRA_Reconstructed/Tools/list_level_objects.py <room>`, reading bytes of `RuntimeBaseline/NYKRA.exe` or `data.win` (open with `rb`, never write).
+- Progress table (user, 22/12/2026): `python -B rea/NYKRA_Reconstructed/Tools/reconstruction_progress.py [--level ...|--object ...|--todo]`. The no-flag run rewrites `Tools/reconstruction_progress.tsv`.
+- `NativeAnalysis/scripts/` readers and lifter (user, 22/12/2026): `read_doubles.py`, `read_strings.py`, `read_consts.py`, `asm_call_args.py`, `resolve_ram_names.py`, `find_rip_refs.py` (read-only on the `.exe`/`.asm`), and `annotate_yyc_c.py` / `lift_yyc.py` writing only to a new `<lote>_annotated` / `<lote>_lifted*` folder the caller names.
 - Generators and validators under `rea/NYKRA_Reconstructed/Tools/` (`generate_*.py`, `validate_formats.py`). They overwrite files; the user reloads the IDE himself, so no need to wait for it. Afterwards run `git status --short` and list what changed.
 - UTMT CLI exports in read mode and Ghidra headless scripts (`NativeAnalysis/scripts/`), writing only to a new folder the caller names, never over existing `NativeAnalysis/decompiled/` output.
 
