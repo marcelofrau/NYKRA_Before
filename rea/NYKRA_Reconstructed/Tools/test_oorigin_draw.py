@@ -293,6 +293,25 @@ class OriginDrawTests(unittest.TestCase):
         self.assertIn('"name":"parFX"', yy.replace('": "', '":"'))
         self.assertIn('"eventNum"', yy)
 
+    def test_bolt_iiem_matches_the_yyc(self):
+        # the red bolts of oPlayer/Collision_parGnarcier (original): decompiled/bolt_iiem_annotated
+        create = active(code("objects/oBolt_iiem/Create_0.gml"))
+        for fragment in ("b[0] = random_range(-0.333, 0.333);", "t = irandom(50);", "md = (random_range(-3, 11) * 0.5) + 2;",
+                         "adr = mean((random_range(0.74, 0.96) * 0.901) + 0.011, 1);", "amp = 1;", "follow = -4;"):
+            self.assertIn(fragment, create)
+        draw = active(code("objects/oBolt_iiem/Draw_0.gml"))
+        for fragment in ("t += 1;", "if (follow != -4) {", "xd = follow.x;", "yd = follow.y;",
+                         "if (abs(t mod 5) <= 0.00001) {", "gpu_set_blendmode(bm_add);", "for (i = 0; i < 4; i++) {",
+                         "draw_line_width_colour(_x1, _y1, _x2, _y2, anim * 16, merge_colour(c_iiem, _c2, 0.5), merge_colour(c_iiem, _c1, 0.5));",
+                         "gpu_set_blendmode(bm_normal);", "if (anim < 0.01) {", "anim *= adr;"):
+            self.assertIn(fragment, draw)
+        self.assertLess(draw.index("t += 1;"), draw.index("if (follow != -4) {"))
+        shells = (REA / "Tools/generate_object_shells.py").read_text(encoding="utf-8")
+        self.assertIn('"oBolt_iiem",  # 21/12', shells)  # HAND_WRITTEN, or the next shell run wipes the events
+        yy = code("objects/oBolt_iiem/oBolt_iiem.yy")
+        self.assertIn('"name":"parFX"', yy.replace('": "', '":"'))
+        self.assertIn('"eventNum"', yy)
+
     def test_origin_spawn_sounds_are_in_the_project(self):
         yyp = code("NYKRA_VerticalSlice.yyp")
         for name in ("sndSpawn_1", "sndSpawn_2", "sndSpawn_3", "sndSpawn_4"):

@@ -1,0 +1,2 @@
+gml_Object_oBolt_iiem_Create_0	0x14108e910
+gml_Object_oBolt_iiem_Draw_0	0x14108f8e0

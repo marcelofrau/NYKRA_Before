@@ -53,6 +53,7 @@ HAND_WRITTEN = {
     "oExplode_small",  # 03/12, plan 0.7 item 7: Create_0, Other_7, Draw_0 (generate_reconstructed_objects.py)
     "oFx_Spark",  # 04/12, plan 0.7 item 7: Create_0, Draw_0 (generate_reconstructed_objects.py)
     "oBolt_Colour",  # 04/12, plan 0.7 item 7: Create_0 + partial Draw_0 (generate_reconstructed_objects.py, P55)
+    "oBolt_iiem",  # 21/12, user request: Create_0, Draw_0 (generate_reconstructed_objects.py, P55 .bss)
     "oBook",  # 26/11, plan 0.7 item 5a: Create_0, Alarm_0, Draw_0, Draw_73 (generate_reconstructed_objects.py)
     "oBook_UI",  # 26/11, plan 0.7 item 5b: Create_0, Destroy_0, temporary Draw_73 viewer (the real Draw_73 and Alarm_0 come in 5c)
 }
