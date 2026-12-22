@@ -1,29 +1,66 @@
-# Handoff de sessão — 04/12/2026 (revisão geral)
+# Handoff de sessão — 22/12/2026
 
-Ponto de retomada. **Este arquivo é reescrito a cada sessão, não empilhado.** O handoff anterior, com as 12 seções de 03–04/12 (truques de leitura do `.c`, constantes do pouso, etc.), está em `SESSION_HANDOFF_2026-12-04.md`. Os mais antigos: `SESSION_HANDOFF_2026-11-19.md`, `-11-23.md` e `-11-24.md`.
+Ponto de retomada. **Este arquivo é reescrito a cada sessão, não empilhado.** O handoff detalhado de 03–04/12 está em `SESSION_HANDOFF_2026-12-04.md`; os mais antigos em `SESSION_HANDOFF_2026-11-*.md`.
 
 ## 1. Onde estamos
 
-- Branch `reconstruction-attempt-pickle`, sem push. Último commit de código: `0cc333d` (`oIntro_Controls`, validado pelo usuário). Depois dele, só docs.
-- Marco 3.3 em andamento. O estado está no `MASTER_RECONSTRUCTION_PLAN.md` §0, reescrito em 04/12 (§0.1 validados com hash, §0.2 pendências, §0.4 revisão de 04/12).
-- Suíte: 96 testes, só o erro conhecido de `test_save_v1_format`. `list_level_objects.py`: nenhum objeto `absent` nos três níveis.
+- Branch `reconstruction-attempt-pickle`, com push em 22/12 (pedido do usuário).
+- Commitados em 22/12 (ok do usuário para os grupos 1, 2, 3, 5 e 7 do handoff de 21/12):
+  - `be1526a`: lifter, leitores do `.exe` e tabela de progresso (itens 12 e 17);
+  - `556e5b1`: `oBolt_iiem` (F5 ok em 21/12);
+  - `4c0cffc`: zoom do pouso e letterbox (P63; F5 ok em 21/12);
+  - `63cb948`: item 13 fechado.
+  - Depois deles vêm os docs e os agentes novos.
+- Suíte: 114 testes no checkout e 112 num worktree limpo do HEAD. Nos dois, só o erro conhecido de `test_save_v1_format`.
+- Revisão de 22/12 (usuário): divisão do trabalho por tamanho de evento, com os agentes novos `nykra-porter`, `nykra-checker` e `nykra-scribe` (plano §0.6). Ordem depois do 3.3: marco 4.1, com o item 11 em paralelo (§0.7).
 
-## 2. O que a revisão de 04/12 mudou (só docs)
+## 2. Trabalho sem commit (espera F5)
 
-- Plano: §0 atualizado; §0.6 alinhada à regra 10 do `AGENTS.md` (comandos de linha pré-aprovados pelo `nykra-runner`) e ao Claude Code; §0.7 compactada (itens fechados em uma linha, novos itens 12–16); §7 dividida em 7.1 abertos e 7.2 fechados, em ordem numérica, com a "classe `.bss`" destacada; texto antigo movido sem edição para `PLAN_HISTORY_2026-12.md`.
-- `PORT_LOG.md`: os cabeçalhos que diziam "não commitado" agora têm o hash.
-- `CLAUDE.md`: caminho da IDE em `F:\Program Files\GameMaker-LTS2026`. `AGENTS.md`: a revisão de 24/11 aponta para `PLAN_HISTORY_2026-12.md` §A.
+1. **Seta da fala, P61:** `generate_player_object.py` (`PATCHES`), `parDialogue/Draw_73.gml` regenerado, a parte P61 do `test_phase3_player`.
+2. **Item 9, P24 (laço do `COLLIDE`):**
+   - código e assets: `parEntity/Step_0` novo, `parEntity/Step_2`, `oDoor_chunky/Step_2` apagado (e o `.yy`), sons `sndHit_gore1..4` (+ `.yyp`), stub `col_move`;
+   - lotes: `decompiled/collide_asm/`, `parEntity_step0_lifted3/`, `collide_lifted3/`;
+   - testes: `EntityCollisionTests` e o `(3, 0)` do `test_phase3_player`, `test_phase3_map_load`;
+   - docs: `COLLIDE_PORT_NOTES.md`.
+3. `Tools/reconstruction_progress.tsv`: foi gerado com o item 9 no disco, então entra no commit do item 9.
 
-## 3. Próximo: o usuário escolhe na §0.7
+Os grupos 1 e 2 mexem no mesmo `test_phase3_player.py`. Se só um passar no F5, separe os blocos do arquivo antes do commit.
 
-Ordem confirmada pelo usuário em 04/12: **12** ferramentas `read_*.py` e `.asm` para o Git; **13** `oIs_Inside` (`Create_0` no YYC, nunca decompilado); **9** P24 colisão com objetos; **14** inicializador dos `.bss`; **15** `oControls_bag`; **16** rodar o build original (pré-requisito do aceite e do P61); **10** fechamento do 3.3; **11** investigação do save. Propostas que dependem do usuário: fechar o item 1 sem a explosão (sem Telarod no começo do jogo) e dar o aceite do item 7.
+## 3. Pendente de validação pelo usuário (F5 de uma build só)
 
-## 4. Cuidados que continuam valendo
+| # | O que olhar | Onde | Esperado | Se falhar |
+|---|---|---|---|---|
+| 1 | Seta da fala (P61) | qualquer fala da Keu (`oDlg_start1` no pouso, `oDlg_Mal1/2` no `rmMal_1`) | a seta `^` centrada no círculo escuro, como no original | dizer para que lado e quanto; não retocar número sem nova causa |
+| 2 | Porta pesada fechada (item 9) | `rmMal_Origin`, dos dois lados | a Keu para encostada e não atravessa, nem enquanto a porta sobe ou desce; sem `door: blocked player` no `f5.log` | anotar o lado e o `f5.log`; depois de 2 tentativas, parar e registrar (regra 7) |
+| 3 | Jogador em geral (item 9) | os três níveis | anda, pula, cai e pousa como antes; nenhum objeto novo caindo ou grudando em tile | `STUB hurt_player` no log ao encostar dentro da porta é esperado; `STUB col_move` não deveria aparecer |
+| 4 | Faixas pretas de cinema (P63) | cutscene inicial e falas | aparecem no alto e embaixo e somem depois; dizer se ficam por cima ou por baixo da caixa de fala | se ficarem por baixo, é o atalho de profundidade do P63 |
+| 5 | Grama e brilho dentro das salas (item 13) | `rmMal_1` / `rmMal_o1` por dentro | igual ao original | nada mudou; é só conferir |
 
-- Comandos de linha pelo `nykra-runner`; builds, F5 e janelas são do usuário; o ok de commit vale só para o commit nomeado; "aceito" só com as palavras dele e o hash.
-- Antes de mexer no código, dizer ao usuário em poucas linhas o que entendeu e o primeiro passo.
-- Não commitar `rea/NYKRA_steam.zip` (395 MB, fora do `.gitignore`); `git add` com caminhos explícitos.
-- O log do F5 fica em `%LOCALAPPDATA%\NYKRA_VerticalSlice\f5.log` (apagado a cada início); o dump completo do GameMaker, quando o usuário copia, em `F:\dumps\nykra\dump.log`.
-- Ferramentas de trabalho ainda fora do Git até o item 12: `%LOCALAPPDATA%\nykra-tools\read_doubles.py`, `read_strings.py`, `read_consts.py`; `.asm` em `F:\temp` e `%LOCALAPPDATA%\nykra-tools`. Ghidra em `%LOCALAPPDATA%\nykra-ghidra`.
-- Para ler um `.c` grande sem ruído: `view_c.sh` + `resolve_ram_names.py` (comando em `SESSION_HANDOFF_2026-12-04.md` §11); argumentos que o Ghidra perde no `xmm0`: `DisassembleRange.java` e o `.asm`.
+## 4. Decisões pendentes do usuário
+
+- O ok do commit de cada item da §2, depois do F5.
+- **A lista pré-aprovada do `nykra-runner`.** O usuário aprovou em 22/12 incluir `Tools/reconstruction_progress.py` e os scripts de `NativeAnalysis/scripts/` (`read_*`, `asm_call_args`, `resolve_ram_names`, `annotate_yyc_c`, `lift_yyc`). O auto mode do Claude Code bloqueou a edição de `.claude/agents/nykra-runner.md` por ela ampliar permissões. O usuário faz a edição à mão ou aprova na hora.
+
+## 5. Próximo
+
+1. O F5 da §3 e os commits da §2.
+2. Fila §0.7: **14** inicializador dos `.bss`, **15** `oControls_bag`, **16** checklist da §0.3 contra o original, **10** fechamento do 3.3.
+3. Depois, o 4.1 (`oControl` original); o item 11 (save) pode começar em paralelo, porque só lê código.
+4. Primeiro uso da divisão nova: o item 15 (`oControls_bag`, evento pequeno) é o teste do `nykra-porter` com o `nykra-checker`.
+
+## 6. Cuidados que continuam valendo
+
+- Comandos de linha vão pelo `nykra-runner`; o caminho do repositório no agente foi corrigido em 22/12 (dizia `D:\`, o certo é `F:\`). Builds, F5 e janelas são do usuário. O ok de commit vale só para o commit nomeado. "Aceito" só com as palavras do usuário e o hash.
+- Antes de concluir "nunca é usado", procure o id da variável no `.text` do `.exe` (byte search do `MOV EDX,imm32`), não só nos decompilados. Foi assim que o erro de 23/11 sobre a `collision_list` apareceu.
+- Não commite `rea/NYKRA_steam.zip`. Use `git add` com caminhos explícitos.
+- Log do F5: `%LOCALAPPDATA%\NYKRA_VerticalSlice\f5.log`. Dump do GameMaker: `F:\dumps\nykra\dump.log`.
 - Ao anexar texto ao `PORT_LOG.md` por script, comece com uma linha em branco.
+
+## 7. Prompt para retomar
+
+```text
+Leia rea/NYKRA_Reconstructed/SESSION_HANDOFF.md (inteiro) e o MASTER_RECONSTRUCTION_PLAN.md §0, §0.6 (divisão por tamanho), §0.7 e §7 (P24, P61).
+Os itens P61 e P24 (item 9) estão sem commit, esperando o F5 da §3. Eu te digo o resultado de cada linha
+e depois peço os commits. Regras: comandos de linha pelo nykra-runner; F5 é meu; o ok de commit
+vale só para o commit que eu nomear. Depois siga a fila §0.7 a partir do item 14.
+```
