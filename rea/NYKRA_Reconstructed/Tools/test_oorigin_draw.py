@@ -312,6 +312,18 @@ class OriginDrawTests(unittest.TestCase):
         self.assertIn('"name":"parFX"', yy.replace('": "', '":"'))
         self.assertIn('"eventNum"', yy)
 
+    def test_ocontrol_zoom_and_letterbox_are_the_original(self):
+        # P63: the cam_scale the landing writes (oOrigin/Draw_0 0xa6) reaches the view, and LETTERBOX decays
+        root = REA.parents[1] / "oControl"
+        step = (root / "Step_1.gml").read_text(encoding="utf-8").splitlines()
+        draw = (root / "Draw_73.gml").read_text(encoding="utf-8").splitlines()
+        self.assertIn("\n".join(step[235:251]), code("objects/oControl/Step_1.gml"))
+        self.assertTrue(step[250] == "}" and step[235].startswith("if keyboard_check(vk_control)"))
+        self.assertIn("\n".join(draw[37:48]), code("objects/oControl/Draw_73.gml"))
+        self.assertIn("LETTERBOX -= (1/(ceil(fps)/4));", draw[37:48][7])
+        yy = code("objects/oControl/oControl.yy")
+        self.assertIn('"eventNum":73,"eventType":8', yy)
+
     def test_origin_spawn_sounds_are_in_the_project(self):
         yyp = code("NYKRA_VerticalSlice.yyp")
         for name in ("sndSpawn_1", "sndSpawn_2", "sndSpawn_3", "sndSpawn_4"):

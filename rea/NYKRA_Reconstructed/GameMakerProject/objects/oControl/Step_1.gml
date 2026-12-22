@@ -1,3 +1,23 @@
+// Copied unchanged from the original oControl/Step_1.gml (lines 236-251): the view size follows cam_scale, and in
+// play (mode 3, no letterbox) cam_scale eases back to the default. Without it the zoom the oOrigin cutscene writes
+// (oOrigin/Draw_0 0xa6, oControl.cam_scale) never reaches the camera.
+if keyboard_check(vk_control) {
+	cam_scale -= (mouse_wheel_down()-mouse_wheel_up())/4;
+	if keyboard_check_pressed(ord("0")) cam_scale = cam_scale_d;
+	if keyboard_check_pressed(vk_backspace) event_user(4);
+}
+var _tcams = camera_get_view_width(cam), _tcamh = camera_get_view_height(cam);
+camera_set_view_size(cam,round(display_get_width()/cam_scale),round(display_get_height()/cam_scale));
+if _tcams!=camera_get_view_width(cam) {
+	camera_set_view_pos(cam,camera_get_view_x(cam)-((camera_get_view_width(cam)-_tcams))/2,camera_get_view_y(cam)-((camera_get_view_height(cam)-_tcamh))/2);
+}
+
+if mode==3 && LETTERBOX!=1 {
+	oControl.cam_scale = reach_tween(oControl.cam_scale,(display_get_height()/180),8);
+	//oCamera.x = (camera_get_view_x(cam)+(_tcams/2));
+	//oCamera.y = (camera_get_view_y(cam)+(_tcamh/2));
+}
+
 // Copied unchanged from the original oControl/Step_1.gml (lines 253-254). The rest of that
 // event (input, music, editor, fullscreen) is not imported yet (plan section 7, P1).
 tick = tick_n+(get_timer()/1000000);
