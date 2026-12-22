@@ -4,7 +4,7 @@
 // (FUN_140001a50 = d = s * n, .c:1115). Constants read from NYKRA.exe: [0x1420c69d0] = 1.0 (bm_add), [0x1420f6b08] = 1e-05 (epsilon),
 // fmod divisor 5 (xmm1 from 0x141986860, 14108fee9), dist / [0x141982e78] = 4.0 (XMM8, four calls at 141090d8b..141091a03),
 // min(..., [0x1420c69e0] = 4.0), merge_colour(..., [0x1420c69f0] = 0.5). The final gpu_set_blendmode reads the .bss 0x142182028:
-// shortcut: read as 0 (bm_normal) like oBolt_Colour (plan P55), upgrade when plan 0.7 item 14 finds the .bss initialiser.
+// it is a zero-filled RValue in the exe's .bss = real 0 (kind 0); nothing writes it (NativeAnalysis/scripts/find_rip_refs.py, plan 0.7 item 14), so bm_normal.
 // statement 1 (.c:297-298)
 t += 1;
 // statements 2-4 (.c:299-318): follow = oPlayer (set by the creator) keeps the far end on the player
@@ -48,7 +48,7 @@ if (abs(t mod 5) <= 0.00001) {
         var _y2 = y + lengthdir_y((_dist / 4) * _j, _dir) + lengthdir_y(10 * b[_j] * amp * anim_t, _dir + 90);
         draw_line_width_colour(_x1, _y1, _x2, _y2, anim * 16, merge_colour(c_iiem, _c2, 0.5), merge_colour(c_iiem, _c1, 0.5));
     }
-    // statement 0x1c (.c:1154-1162): gpu_set_blendmode(.bss 0x142182028, read as 0)
+    // statement 0x1c (.c:1154-1162): gpu_set_blendmode(.bss 0x142182028 = real 0)
     gpu_set_blendmode(bm_normal);
 }
 // statement 0x1e (.c:1164-1171): FUN_1416f8210(self, other, 0, 0) = instance_destroy()

@@ -2,8 +2,7 @@
 // Created by the end of oOrigin/Draw_0 (statement 0xd0, one second after the landing). Same shape as oDlg_Mal1.
 // The literals below are the YYC's; load_dialogue() then overwrites them from [oDlg_start1] in dlg_eng.lang, which has 7 rows
 // (the shipped text is longer than the 4 rows of the Create_0). Strings read from the .exe (0x1420c23d0..0x1420c2460).
-// The .bss string slot 0x142181ea0 (zero-fill in the file) is written as "", like fields 0 and 3 of the lang rows.
-// shortcut: field 0/3 "" is inferred from dlg_eng.lang (rows 0-3 have dlg[n,0]="" and a command in dlg[n,3]), plan P59.
+// Fields 0 and 3 are 0x142181ea0: zero-filled C string in the .bss = "" (it goes to FUN_1416ab000/FUN_1416ac010, which take a char*; nothing writes it: find_rip_refs.py, plan 0.7 item 14).
 event_inherited();                                                           // 0x22 (FUN_141706ee0)
 trigger = 1;                                                                 // 0x24
 if (trigger == 2) {                                                          // 0x24 (compare with 2.0): never true here, kept as in the YYC

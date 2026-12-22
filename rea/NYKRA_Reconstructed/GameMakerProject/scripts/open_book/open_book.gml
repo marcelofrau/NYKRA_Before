@@ -115,8 +115,7 @@ function open_book(_book_n = 0, _is_inv = 0) {
         // ---- STEP 3 (.c 1426-2178): every page is drawn on a surface and becomes a frame of sPages ----
         // Constants read from the exe: DAT_141983ddc = -1.0, DAT_1420b32f8 = 1.0, DAT_1420b3308 = 2.0,
         // DAT_141983de0 = {-1.0, 1.0}; 0xbf800000 / 0x3f800000 are the floats -1 / 1. 0x101 = sBook_page, 0x105 = sBook_pageimages.
-        // shortcut: DAT_14217f488 sits in the exe's .bss (not readable there); every use needs 0 (bm_normal, clear alpha,
-        // x, y, removeback, smooth), so 0 is used (plan section 7, P44).
+        // DAT_14217f488 (bm_normal, clear alpha, x, y, removeback, smooth): zero-filled RValue in the exe's .bss = real 0 (kind 0); nothing writes it (NativeAnalysis/scripts/find_rip_refs.py, plan 0.7 item 14).
         draw_set_halign(fa_left);
         draw_set_valign(fa_top);
         gpu_set_blendenable(true);

@@ -22,7 +22,15 @@ Tipos: 0 real, 1 string, 2 array, 3 ponteiro, 5 indefinido, 6 objeto/instância,
 | `FUN_140004520(d, s, x)` | `d = s / x` (x é `double`) | alta |
 | `FUN_1416940c0(v)` | `real(v)` | alta |
 | `FUN_1416927d0(v)` | conversão para booleano (`v > 0.5`) | alta |
-| `FUN_1416ac010(v, str)` | criar um valor string | média |
+| `FUN_1416ac010(v, str)` | criar um valor string (`str` é um `char*`: na 3ª passada do `load_dialogue` recebe `0x1420b305d`, endereço ímpar = C-string `"0"`) | alta (22/12) |
+| `FUN_1417099d0(key)` | `keyboard_check(key)` (devolve `char`) | `FUN_1417099d0(0x10)` no `oPlayer_Step_1.c` contra `keyboard_check(vk_shift)` do original (`oPlayer/Step_1.gml:250`); `0x4f` no `oCamera_Step_2` contra `keyboard_check(ord("O"))`; alta (22/12, item 15) |
+| `FUN_14145c770(&d, s)` | cópia de valor contado por referência (string/array), no ramo `0x46 >> tipo` de uma leitura; sem efeito no GML | uso em `parControlsTut_Draw_73` e `oIntro_Controls_Draw_73`; corpo não lido; média |
+| `FUN_1416ab000(d, str)` | `d = str`, string a partir de um `char*` (libera o valor antigo se for string/array/objeto, máscara `0x46`) | args `s_sound_voice_Keu_1420c26b0` e endereços ímpares (`0x1420b25a2`, `0x1420b216e`); alta (22/12) |
+
+**Constantes no `.bss` (item 14, 22/12):** nada escreve nos endereços `DAT_1421...` zerados. `NativeAnalysis/scripts/find_rip_refs.py` achou só `lea rdx,[rip+X]` nas próprias funções GML, nenhuma escrita RIP-relativa e nenhuma tabela de ponteiros. O valor sai de quem recebe o endereço:
+- `FUN_140002730`/`FUN_1400019a0` (cópia de RValue): RValue zerado = **real 0** (tipo 0 em `+0xc`). Casos: `0x142182970`, `0x142180f38`, `0x142180f48`, `0x142182028`, `0x1421825d0`, `0x142182630`, `0x142182640`, `0x142182be8`, `0x142182bc8`, `0x142182bd8`, `0x14217f488`, `0x142181cd0`, `0x142180d10`;
+- `FUN_1416ab000`/`FUN_1416ac010` (string de `char*`): C-string zerada = **`""`**. Casos: `0x142181ea0`, `0x142181ea8`, `0x142181eac` (`oDlg_Mal2_Create_0`), `0x14217f438`, `0x142182958` (`parControlsTut_Create_0`). O `0x142180f48` (`oOrigin_Draw_73`) também foi varrido: só `lea`.
+Para um `.bss` novo, rode `find_rip_refs.py` e veja o ajudante.
 
 ## Variáveis e chamadas
 | Padrão | Significado |

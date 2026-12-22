@@ -7,8 +7,8 @@
 // Constants are the bytes read from the exe: sounds 101-105 sndPaper_01..05, 113-115 sndBook_slide_01..03 (115 twice in the choose(), as in the
 // exe), -2 = cover closed, 10 = priority and tween divisor, 0.1 / 0.333333333333333 / 0.666666666666667 = gains.
 // Ghidra lost the first argument of every random_range (xmm0); the leftover 0xcccccccd is the low half of 0.9, as in Alarm_0.
-// DAT_142182bd8 is .bss (not in the exe file). It is the loops of every play_sound here, the gain time of the page sounds, the second
-// draw_rectangle_view colour and the gpu_set_blendmode argument, so the only value that fits all four is 0 (c_black, bm_normal): P45.
+// DAT_142182bd8 (loops of every play_sound here, gain time of the page sounds, second draw_rectangle_view colour, gpu_set_blendmode)
+// is a zero-filled RValue in the exe's .bss = real 0 (kind 0); nothing writes it (NativeAnalysis/scripts/find_rip_refs.py, plan 0.7 item 14).
 var _open0 = open;
 var _anim4_0 = anim4;
 

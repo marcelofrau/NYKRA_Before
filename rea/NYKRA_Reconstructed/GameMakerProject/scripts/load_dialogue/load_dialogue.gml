@@ -35,9 +35,7 @@ function load_dialogue() {
         dlg[_n, 10] = ini_read_string(dlg_name, _k + "10]", "");
         dlg[_n, 11] = ini_read_string(dlg_name, _k + "11]", "");
         // empty choices become -1: three passes over fields 8..11, comparing with 0, then "", then "0"
-        // shortcut: the "" of the second pass is the static string DAT_14217f438, which lives in .bss
-        //   (set at start-up, not in the file); read as "" because the pass would be a no-op otherwise;
-        //   upgrade by finding its writer in the YYC (plan P-row)
+        // the "" of the second pass is DAT_14217f438: zero-filled C string in the .bss = "" (it goes to FUN_1416ab000/FUN_1416ac010, which take a char*; nothing writes it: find_rip_refs.py, plan 0.7 item 14)
         for (var _c = 8; _c <= 11; _c++) { if (dlg[_n, _c] == 0) dlg[_n, _c] = -1; }
         for (var _c = 8; _c <= 11; _c++) { if (dlg[_n, _c] == "") dlg[_n, _c] = -1; }
         for (var _c = 8; _c <= 11; _c++) { if (dlg[_n, _c] == "0") dlg[_n, _c] = -1; }
