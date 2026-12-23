@@ -102,6 +102,21 @@ def object_yy(name, events, parent, sprite, mask, persistent):
     )
 
 
+# (object, event file) -> [(original text, replacement)] applied to the verbatim copy (AGENTS.md rule 5). Each replacement
+# keeps the line count and names its plan row; the test undoes them and checks the rest is still byte for byte the original.
+# P61 (21/12, user F5 against the original build: "no original era centralizado"): the arrow sprite is symmetric about its
+# origin (sArrow frame 0: 7x7 at 1,1 of 9x9, origin 4,4, rotated -45), so draw_sprite_ext at x puts it on x; the author's
+# circle at x - 1 is centred under it in the shipped build but 1 px to the left in LTS 2026. The -1 is dropped here.
+P61 = " // P61, not original: the original passes {old} (Tools/generate_player_object.py PATCHES)"
+PATCHES = {
+    ("parDialogue", "Draw_73.gml"): [
+        ("draw_circle(_x2-1,_y2+2,4.75,0);", "draw_circle(_x2,_y2+2,4.75,0);" + P61.format(old="_x2-1")),
+        ("draw_circle(_x2-1,_y2+2.5,4.75,0);", "draw_circle(_x2,_y2+2.5,4.75,0);" + P61.format(old="_x2-1")),
+        ("draw_circle(cmx-1,mean(_y1+8,cy+ch)+11,5.5,0);", "draw_circle(cmx,mean(_y1+8,cy+ch)+11,5.5,0);" + P61.format(old="cmx-1")),
+    ],
+}
+
+
 def generate(name, parent, sprite, mask, persistent):
     out = PROJECT / "objects" / name
     out.mkdir(parents=True, exist_ok=True)
@@ -110,6 +125,10 @@ def generate(name, parent, sprite, mask, persistent):
     for path in files:
         text = path.read_text(encoding="utf-8")
         debug = DEBUG_PREFIX.get((name, path.name), "")
+        for old, new in PATCHES.get((name, path.name), []):
+            if text.count(old) != 1:
+                raise SystemExit(f"{name}/{path.name}: patch target {old!r} found {text.count(old)} times, expected 1")
+            text = text.replace(old, new)
         (out / path.name).write_text(f"// Original {name}/{path.name}, copied verbatim by Tools/generate_player_object.py\n{debug}{text}",
                                      encoding="utf-8", newline="\n")
         events.append(event_yy(path))

@@ -3,6 +3,7 @@
 They read project files only. They do not run GameMaker, so they do not prove the movement
 feels right; the user's F5 run does.
 """
+import importlib.util
 import re
 import unittest
 from pathlib import Path
@@ -149,9 +150,17 @@ class PlayerObjectTests(unittest.TestCase):
         self.assertEqual(yy["parentObjectId"]["name"], "parSAVE")
         self.assertEqual(sorted((e["eventType"], e["eventNum"]) for e in yy["eventList"]),
                          [(0, 0), (1, 0), (2, 0), (3, 0), (7, 10), (8, 73)])
+        spec = importlib.util.spec_from_file_location("generate_player_object", REA / "Tools" / "generate_player_object.py")
+        generator = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(generator)
         for f in original.glob("*.gml"):
             ours = (PROJECT / "objects" / "parDialogue" / f.name).read_text(encoding="utf-8")
+            # P61: undo the three circle patches; everything else must still be the original byte for byte
+            for old, new in generator.PATCHES.get(("parDialogue", f.name), []):
+                self.assertEqual(ours.count(new), 1, new)
+                ours = ours.replace(new, old)
             self.assertTrue(ours.endswith(f.read_text(encoding="utf-8")), f.name)
+        self.assertEqual(len(generator.PATCHES[("parDialogue", "Draw_73.gml")]), 3)
         # P48: only Draw_73 carries the debug block, and it sits before the verbatim original
         draw = (PROJECT / "objects" / "parDialogue" / "Draw_73.gml").read_text(encoding="utf-8")
         self.assertIn("// P48 debug", draw)

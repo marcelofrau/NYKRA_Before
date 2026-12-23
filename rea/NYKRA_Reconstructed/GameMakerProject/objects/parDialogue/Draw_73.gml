@@ -484,10 +484,10 @@ if dlg_t!=-1 && dlg_t!=-2 && (anim)>0 {
 		draw_set_alpha(sqrt(anim));
 		if alarm[0]==-1 && dlg[dlg_t,1]!="" {
 		draw_set_colour(make_colour_rgb(29,29,29));
-		draw_circle(_x2-1,_y2+2,4.75,0);
+		draw_circle(_x2,_y2+2,4.75,0); // P61, not original: the original passes _x2-1 (Tools/generate_player_object.py PATCHES)
 		//draw_sprite_ext(sArrow,0,_x2,_y2+3.25+lengthdir_y(0.5,tick*700),0.5,0.5,-45,make_colour_rgb(230,230,230),1);
 		draw_set_colour(make_colour_rgb(18,18,18));
-		draw_circle(_x2-1,_y2+2.5,4.75,0);
+		draw_circle(_x2,_y2+2.5,4.75,0); // P61, not original: the original passes _x2-1 (Tools/generate_player_object.py PATCHES)
 		draw_sprite_ext(sArrow,0,_x2,_y2+3.75+lengthdir_y(0.5,tick*700),0.5,0.5,-45,make_colour_rgb(230,230,230),1);
 		//gpu_set_blendmode(bm_normal);
 		}
@@ -579,7 +579,7 @@ if dlg_t!=-1 && dlg_t!=-2 && (anim)>0 {
 				
 			draw_set_colour(make_colour_rgb(20,20,20));
 			draw_set_alpha(anim*is_choice);
-			draw_circle(cmx-1,mean(_y1+8,cy+ch)+11,5.5,0);
+			draw_circle(cmx,mean(_y1+8,cy+ch)+11,5.5,0); // P61, not original: the original passes cmx-1 (Tools/generate_player_object.py PATCHES)
 			//draw_circle(_x2-1,_y2+2,5.5,0);
 		
 			//gpu_set_blendmode(bm_add);
