@@ -200,6 +200,20 @@ P42(a), P44(a), P45, P46(a), P47(b, c), P49, P54, P55, P57, P58 e P59 leem um en
 ### P59
 **`oDlg_start1` e rabo do `oOrigin` (04/12, escrito, sem F5):** o rabo `0xcb-0xd4` do `Draw_0` e o `oDlg_start1` (`Create_0`, `Destroy_0` vazio, `Other_10`) foram portados do YYC. Inferido: os campos 0 e 3 das linhas que vêm do `.bss` `0x142181ea0` (zero-fill no arquivo) estão como `""`, pelo `dlg_eng.lang` (que `load_dialogue()` carrega por cima de qualquer jeito). `oIntro_Controls` (646, criado pelo `Other_10`): **portado inteiro em 04/12 (A: F5 rápido do usuário "apareceu tudo ok"; B sem F5 e sem commit)**: `Create_0`, `Alarm_0` e `Draw_73` com as 3 faixas, as 2 setas, o `draw_text_color` (`oControl.CONTROL_MODE`), `fade = reach_tween(fade, anim == 0, 32)`, `alarm[0] = 230` e `instance_destroy`. Inferido: `DAT_142182970` = real 0 (`.bss`, ver `YYC_HELPERS.md`); a faixa 2 do `Draw_73` usa `mean(cx, vx)` e cores `0, g, g, 0` como o `.asm` (pode parecer estranho no F5; é o que o YYC faz). `oDlg_EO_boot1` (477) nasce no `oEo/Draw_73:632`, não aqui. Subir: portar o `oIntro_Controls` (item próprio) e conferir quem devolve `control`/`UI_OPEN` ao fim da fala.
 
+## E. §7, textos antigos movidos em 23/12
+
+### P24
+`parEntity_Step_2` provisório: o original tem o script `COLLIDE` inlinado (colisão entidade-objeto: objetos sólidos, água `oWATER`, plataformas móveis, `collision_list`). Só o ramo `collide_object = 0` foi escrito. Consequência: o jogador ainda não colide com objetos; `oDoor_chunky` agora tem sprite e `grav = 0`, e o bloqueio provisório fica no `Step_2` local. **Investigado em 23/11 e reduzido:** `collision_list` só é inicializada com `noone` (`map_load`) e lida (`parEntity/Step_2`, `COLLIDE`); nenhum `collision_list[...] = ...` existe em nenhum decompilado, incluindo os três `Step` do `oControl` (decompilados agora em `decompiled/ocontrol_steps/`). Logo o laço de `COLLIDE` é inerte nesta build: portá-lo não muda comportamento. O bloqueio local da porta continua porque é o único que segura o jogador. Falta localizar o caminho real de colisão jogador-sólido (`oPlayer`/`parEntity`, `place_meeting`/`instance_place`). (Essa conclusão estava errada, ver a correção de 21/12 na linha da §7.)
+
+### P61
+**A verificar no build original (04/12):** na fala, a seta de "próxima linha" aparece levemente à direita do centro do círculo sob o balão (observação do usuário no F5). O código é o original verbatim (`parDialogue/Draw_73.gml:557-561`: `draw_circle(cmx-1, ..., 5.5, 0)` e `draw_sprite_ext(sArrow, 0, cmx, ..., 0.5, 0.5, -45, ...)`; o mesmo `-1` nas linhas 462-466) e o `sArrow` do projeto está centrado (quadro 0, opaco x 1..7 y 1..7, origem 4,4 = metadado). Suspeita sem prova: rasterização de `draw_circle`/rotação na LTS 2026. **O usuário não conseguiu abrir o build original** (`RuntimeBaseline/NYKRA.exe`) para comparar. Subir: comparar a seta no build original; se estiver centrada lá, compensar no projeto com bloco comentado e exceção no teste (`AGENTS.md` §5); se for igual, fechar como fiel. **Não mexer em número antes disso.**
+
+### §0.7 item 9
+**P24, colisão com objetos:** ler `NativeAnalysis/COLLIDE_PORT_NOTES.md` (rascunho, nada validado; `collide_annotated/gml_Script_COLLIDE.c` tem 3.598 linhas, a lógica real entre ~420 e ~2.900), achar o caminho real jogador × sólido e tirar o bloqueio local do `oDoor_chunky/Step_2`. Aceite: o jogador para na porta pesada fechada sem o bloqueio local. **Pista da tabela de progresso (04/12):** `gml_Object_parEntity_Step_0` (`0x1402c9f10`) está decompilado (lote `parEntity_step0`, 23/11) e **não existe no projeto**. Ele não roda para o jogador (o `oPlayer/Step_0.gml:478` original tem `//event_inherited();` comentado), mas roda para os outros filhos do `parEntity` que não têm `Step_0` próprio, entre eles talvez o `oDoor_chunky`. Ler esse `.c` antes do `COLLIDE`.
+
+### §0.7 item 15
+Decompilar `Create_0` e portar; o livro o cria quando o jogador tem no máximo 1 livro.
+
 ## C. Antiga §6 (próximo passo, 24/11)
 
 ## 6. Próximo passo imediato

@@ -29,7 +29,7 @@ Tipos: 0 real, 1 string, 2 array, 3 ponteiro, 5 indefinido, 6 objeto/instância,
 
 **Constantes no `.bss` (item 14, 22/12):** nada escreve nos endereços `DAT_1421...` zerados. `NativeAnalysis/scripts/find_rip_refs.py` achou só `lea rdx,[rip+X]` nas próprias funções GML, nenhuma escrita RIP-relativa e nenhuma tabela de ponteiros. O valor sai de quem recebe o endereço:
 - `FUN_140002730`/`FUN_1400019a0` (cópia de RValue): RValue zerado = **real 0** (tipo 0 em `+0xc`). Casos: `0x142182970`, `0x142180f38`, `0x142180f48`, `0x142182028`, `0x1421825d0`, `0x142182630`, `0x142182640`, `0x142182be8`, `0x142182bc8`, `0x142182bd8`, `0x14217f488`, `0x142181cd0`, `0x142180d10`;
-- `FUN_1416ab000`/`FUN_1416ac010` (string de `char*`): C-string zerada = **`""`**. Casos: `0x142181ea0`, `0x142181ea8`, `0x142181eac` (`oDlg_Mal2_Create_0`), `0x14217f438`, `0x142182958` (`parControlsTut_Create_0`). O `0x142180f48` (`oOrigin_Draw_73`) também foi varrido: só `lea`.
+- `FUN_1416ab000`/`FUN_1416ac010` (string de `char*`): C-string zerada = **`""`**. Casos: `0x142181ea0`, `0x142181ea8`, `0x142181eac` (`oDlg_Mal2_Create_0`), `0x14217f438`, `0x142182958` (`parControlsTut_Create_0`), `0x14217f0ac` (`string_n`, 2 `lea`) e `0x14217f510` (`string_wordbreak`, 1 `lea`) (23/12). O `0x142180f48` (`oOrigin_Draw_73`) também foi varrido: só `lea`.
 Para um `.bss` novo, rode `find_rip_refs.py` e veja o ajudante.
 
 ## Variáveis e chamadas
