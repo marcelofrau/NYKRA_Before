@@ -1,0 +1,51 @@
+"""Plan 3.3e (22/12): hurt_player (P22), create_flashline and oFlashline (P27), ported from the YYC. Static checks only;
+the F5 run decides."""
+import re
+import unittest
+from pathlib import Path
+
+REA = Path(__file__).resolve().parents[1]
+PROJECT = REA / "GameMakerProject"
+
+
+def active(rel):
+    return "\n".join(re.sub(r"//.*", "", l) for l in (PROJECT / rel).read_text(encoding="utf-8").split("\n"))
+
+
+class EffectsTests(unittest.TestCase):
+    def test_hurt_player_matches_the_yyc(self):
+        s = active("scripts/hurt_player/hurt_player.gml")
+        for fragment in ("function hurt_player(_damage = 0, _source_x = 0, _source_y = 0, _flag = 0) {", "with (oPlayer) {",
+                         "point_direction(x, y, _source_x, _source_y) + -180;", "if (damage <= 0) {", "max(1, _damage);",
+                         "hsp += lengthdir_x(_v130 * 2, _dir) * 0.5;", "vsp -= lengthdir_y(_v130 * 2, _dir) * 0.5;",
+                         "damage = ceil(mean(_v130 * 17, 17)) + 1;", "oPlayer.hp -= _damage;", "cam_p_dir = _dir - 180;",
+                         "sleep(65);", "play_sound_pos(_flag, 10, 0, mean(1, random_range(0.9, 1.1)), 1, 0, _source_x, _source_y);",
+                         "return 1;"):
+            self.assertIn(fragment, s)
+        self.assertLess(s.index("damage = ceil("), s.index("oPlayer.hp -= _damage;"))
+        stubs = (PROJECT / "scripts/provisional_stubs/provisional_stubs.gml").read_text(encoding="utf-8")
+        self.assertNotIn("function hurt_player(", stubs)
+
+    def test_create_flashline_and_oflashline(self):
+        s = active("scripts/create_flashline/create_flashline.gml")
+        self.assertIn("instance_create_depth(_a[0], _a[1], _a[3], oFlashline);", s)
+        for fragment in ("d = _a[2];", "c = _a[4];", "s = _a[5];", "th = _a[6];"):
+            self.assertIn(fragment, s)
+        create = [l.strip() for l in active("objects/oFlashline/Create_0.gml").split("\n") if l.strip()]
+        self.assertEqual(create, ["a = 1;", "s = 0;", "th = 1;"])
+        d73 = active("objects/oFlashline/Draw_73.gml")
+        self.assertEqual(d73.count("draw_line_width_color("), 3)
+        for fragment in ("gpu_set_blendmode(bm_add);", "lengthdir_x(CW / 2.5, d - 90)", "lengthdir_y(CW / 2.5, d + 90)",
+                         "(mean(a, sqr(a * 4)) / 1.5) * th, merge_colour(0, c, a), 0);", "gpu_set_blendmode(bm_normal);", "a *= 0.9;"):
+            self.assertIn(fragment, d73)
+        self.assertNotIn("instance_destroy", d73)  # the YYC never destroys it
+        gen = (REA / "Tools/generate_reconstructed_objects.py").read_text(encoding="utf-8")
+        self.assertIn('"oFlashline": ("parFX", None, False, None),', gen)
+        shells = (REA / "Tools/generate_object_shells.py").read_text(encoding="utf-8")
+        self.assertIn('"oFlashline",', shells[shells.index("HAND_WRITTEN = {"):shells.index("EXTRA = [")])
+        scripts = (REA / "Tools/generate_project_scripts.py").read_text(encoding="utf-8")
+        self.assertIn('"hurt_player", "create_flashline",', scripts)
+
+
+if __name__ == "__main__":
+    unittest.main()

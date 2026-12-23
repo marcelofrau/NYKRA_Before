@@ -470,9 +470,10 @@ class VisualFixTests(unittest.TestCase):
         self.assertIn("CHYP = (sqrt(sqr(CW)+sqr(CH))/2);", code("objects/oControl/Draw_0.gml"))
         # the death-only effect scripts stay loud stubs (P27): the player stage-2 file already has them
         player_stubs = code("scripts/provisional_player_stubs/provisional_player_stubs.gml")
-        # (create_spark left this list on 04/12: it is the ported script, P57)
-        for name in ("create_flashline", "create_poly"):
-            self.assertIn(f'stub_log("{name}"', player_stubs)
+        # (create_spark left this list on 04/12 and create_flashline on 22/12: both are ported scripts, P57/P27)
+        self.assertIn('stub_log("create_poly"', player_stubs)
+        self.assertNotIn('stub_log("create_flashline"', player_stubs)
+        self.assertIn("function create_flashline()", code("scripts/create_flashline/create_flashline.gml"))
 
     def test_death_respawn_survives_map_load(self):
         # The author's own respawn: oPlayer/Draw_73 (original) reloads the previous room and

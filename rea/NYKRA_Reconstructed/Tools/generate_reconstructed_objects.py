@@ -62,6 +62,8 @@ OBJECTS = {
     "parControlsTut": (None, None, False, None),
     # 22/12 (plan 0.7 item 15): the "E - Inventory" prompt oBook_UI/Draw_73 creates (Index 647); Create_0 calls event_inherited().
     "oControls_bag": ("parControlsTut", None, False, None),
+    # 22/12 (plan 3.3e, P27): the flash line create_flashline spawns (Index 664, parent parFX, no sprite): Create_0, Draw_73.
+    "oFlashline": ("parFX", None, False, None),
 }
 
 

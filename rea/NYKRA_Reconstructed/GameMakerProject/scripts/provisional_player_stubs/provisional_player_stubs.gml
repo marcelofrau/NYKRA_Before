@@ -14,12 +14,6 @@ function create_flash(_a0 = undefined, _a1 = undefined) {
     return noone;
 }
 
-/// @description create_flashline(...): STUB, effect (stage 2)
-function create_flashline(_a0 = undefined, _a1 = undefined, _a2 = undefined, _a3 = undefined, _a4 = undefined, _a5 = undefined, _a6 = undefined) {
-    stub_log("create_flashline", "effect (stage 2)");
-    return noone;
-}
-
 /// @description create_lighting_flash(...): STUB, effect (stage 2)
 function create_lighting_flash(_a0 = undefined, _a1 = undefined) {
     stub_log("create_lighting_flash", "effect (stage 2)");

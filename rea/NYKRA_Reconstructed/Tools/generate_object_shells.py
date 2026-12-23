@@ -43,6 +43,7 @@ HAND_WRITTEN = {
     "oDlg_Mal1", "oDlg_Mal2",  # 27/11, plan 0.7 item 6: Create_0 from the YYC (generate_reconstructed_objects.py)
     "oDlg_start1",  # 04/12, plan 0.7 item 7: Create_0, Destroy_0, Other_10 from the YYC (generate_reconstructed_objects.py)
     "oIntro_Controls",  # 04/12, plan 0.7 item 3: Create_0, Alarm_0, Draw_73 from the YYC (generate_reconstructed_objects.py)
+    "oFlashline",  # 22/12, plan 3.3e (P27): Create_0, Draw_73 from the YYC (generate_reconstructed_objects.py)
     "parControlsTut", "oControls_bag",  # 22/12, plan 0.7 item 15: parent Create_0/Alarm_0/Draw_73, child Create_0 (generate_reconstructed_objects.py)
     "parDialogue",  # plan 0.7 item 6: the 6 original events (Tools/generate_player_object.py)
     "parNote", "oNote",  # stage 3: parNote's 4 original events; oNote only links the sprite (generate_player_object.py)

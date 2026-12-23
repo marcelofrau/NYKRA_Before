@@ -23,7 +23,6 @@ NAME = "provisional_player_stubs"
 # name -> what the stub returns (a GML expression) and why it is not reconstructed yet
 STUBS = {
     "create_flash": ("noone", "effect (stage 2)"),
-    "create_flashline": ("noone", "effect (stage 2)"),
     "create_lighting_flash": ("noone", "effect (stage 2)"),
     "create_poly": ("noone", "effect (stage 2)"),
     "draw_sprite_glitch": ("0", "effect (stage 2)"),

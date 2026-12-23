@@ -1,0 +1,7 @@
+// lifted from gml_Object_oFlashline_Create_0.c
+// void gml_Object_oFlashline_Create_0(longlong *param_1)
+{
+    a = 1;
+    s = 0;
+    th = 1;
+}

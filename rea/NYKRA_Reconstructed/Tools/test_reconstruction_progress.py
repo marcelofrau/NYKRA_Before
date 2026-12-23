@@ -23,7 +23,7 @@ class ProgressTests(unittest.TestCase):
 
     def test_scripts(self):
         self.assertEqual(BY_FN["gml_Script_map_load"]["state"], "ported")
-        self.assertEqual(BY_FN["gml_Script_hurt_player"]["state"], "stub")
+        self.assertEqual(BY_FN["gml_Script_hurt_player"]["state"], "ported")  # 22/12, P22
         self.assertEqual(BY_FN["gml_GlobalScript_map_load"]["state"], BY_FN["gml_Script_map_load"]["state"])
 
     def test_every_object_function_is_classified(self):
