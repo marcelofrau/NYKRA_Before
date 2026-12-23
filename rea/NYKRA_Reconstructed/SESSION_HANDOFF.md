@@ -26,7 +26,6 @@ Ponto de retomada. **Este arquivo é reescrito a cada sessão, não empilhado.**
 
 | # | O que olhar | Onde | Esperado | Se falhar |
 |---|---|---|---|---|
-| 1 | Inventário, só diagnóstico | numa build só, com a Keu no controle, apertar E umas 3 vezes e fechar o jogo | o `f5.log` deve ter `input: inventory` a cada toque; o assistente lê o log | se não houver a linha, o E não chega ao jogo; se houver e não abrir, a causa está nas condições do `oPlayer/Step_2:176` (item 19) |
 
 ## 4. Decisões pendentes do usuário
 

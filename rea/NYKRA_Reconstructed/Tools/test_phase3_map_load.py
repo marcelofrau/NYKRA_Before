@@ -126,6 +126,9 @@ class ProvisionalControllerTests(unittest.TestCase):
         for fragment in ("global.kkl = 65;", "global.kkr = 68;", "global.kku = 87;", "global.kkd = 83;",
                          "global.key_aenox = 74;", "global.kkl = 37;", "global.kkr = 39;", "global.key_inv = 69;"):
             self.assertIn(fragment, text)
+        # the YYC compares CONTROLS with 1.0 (camera_annotated/gml_Script_set_controls.c:69-73); == 0 was the 23/12 bug
+        self.assertIn("if (global.CONTROLS == 1) {", text)
+        self.assertLess(text.index("global.key_inv = 73;"), text.index("global.key_inv = 69;"))
 
     def test_globals_read_by_other_objects_are_global_not_instance_variables(self):
         # The leaves read these from the global scope (DAT_14218ecf8 in the decompilation), so an
