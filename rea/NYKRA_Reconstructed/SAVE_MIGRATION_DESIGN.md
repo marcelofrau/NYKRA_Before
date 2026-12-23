@@ -1,65 +1,87 @@
-# Reconstructed Save V1 — Design (Legacy Profiles Unsupported)
+# Save V1: desenho (marco 3.4b)
 
-## Goal and non-negotiable safety rules
+> **Aprovado pelo usuário em 23/12/2026** ("tudo aprovado"), com as seis escolhas padrão: porta aberta não persiste; retomada na sala de destino e no checkpoint depois da morte; o `oOrigin` não repete a intro ao carregar; `oEo` só com flags, no 4.6; `MED_INV` por nome de item quando existir (desvio, linha na §7); F8 zera o save. Substitui o desenho binário de 2026-11 (cabeçalho `NYKRASV\0` + SHA-256), que está no histórico do git. Os requisitos são a §5 do `SAVE_INVESTIGATION.md`, aprovada em 23/12 (`8c59fd6`). O levantamento do estado veio do `analyst` em 23/12; os scripts de leitura dele ficaram em `F:/temp/sv1/`, fora do repo. Nenhum código de save existe ainda; os stubs atuais continuam só registrando no log.
 
-Give new reconstructed saves an unambiguous format. Per the user's direction, **unversioned legacy profile saves do not need to be read or migrated**. The original `rea/NYKRA.zip`, extracted chapter templates, and legacy profile saves remain untouched in their current locations. The target runtime will use a separate V1 profile root and start a fresh profile when none exists. The current GML save/load functions are not yet integrated with V1; do not treat their unversioned output as V1 or test them on valuable profiles.
+## 1. Decisões do usuário (23/12)
 
-Current evidence: `validate_formats.py` structurally scans 6 chapter templates and 27 room saves, and reports 51 ambiguous/unsupported values across 18 files. Missing array payloads cannot be recovered from their bytes alone. These counts do not classify a user save as intact or corrupt.
+- O sistema antigo não é reproduzido nem lido: as saves e os templates antigos ficam intocados.
+- 1 slot. Autosave nos pontos do original e ao fechar o jogo. Sem save manual.
+- Carga automática na partida. Uma tecla de debug zera o save até existir o menu (`rmMM`).
 
-## Format recognition
+## 2. Formato
 
-- `V1_VALID`: exact V1 magic/version, supported file kind, valid bounds, and matching payload digest; load from `PROFILES_V1`.
-- `INVALID_V1`: V1 magic is present but version, kind, bounds, or digest is invalid; reject without trying the legacy parser.
-- `UNVERSIONED_LEGACY_UNSUPPORTED`: no V1 magic; do not load or migrate it in the reconstructed build. Leave it untouched in the legacy location.
+- Um arquivo JSON, `SAVE_V1/slot0.json`, no sandbox do projeto (`%LOCALAPPDATA%\NYKRA_VerticalSlice`). Nunca `PROFILES/`.
+- Por que JSON e não o binário antigo: o GML não tem SHA-256 nativo, `json_stringify`/`json_parse` existem no LTS 2026 (`fnames`, `GmlSpec.xml:7539-7663`), e dá para ler e conferir o arquivo à mão.
+- Envelope: `{ "format":"nykra-save", "version":1, "sha1":"<sha1_string_utf8 do corpo>", "body":"<corpo em JSON>" }`. O corpo vai como string para o hash não depender da ordem das chaves.
+- Esquema explícito, campo a campo (§5.1). Nada de reflexão, ids de instância, `ds_*`, surfaces ou índices de sprite/som (§5.2, §5.3). Números em real de 64 bits (§5.6).
+- `version` desconhecida, hash errado ou JSON inválido: o arquivo é rejeitado, registrado no log e tenta-se o `.bak`. Campo desconhecido é ignorado e registrado; campo ausente fica com o valor do `Create` (§5.5).
 
-No classifier for "intact" versus "previously loaded/resaved" legacy profiles is needed because the reconstructed build will not consume those profiles. This does not authorize deleting them. Canonical chapter templates are separate read-only game data; if a later GameMaker vertical slice needs them to seed chapters, build and validate a dedicated one-time template seeder rather than routing them through the V1 profile reader.
+## 3. O que vai no save (slice: `rmMal_Origin`, `rmMal_1`, `rmMal_o1`)
 
-## Proposed V1 binary contract
+```
+body = {
+  "world":  { "room":"rmMal_1", "d_number":7118, "intro_done":true, "flags":{} },
+  "player": { "x":242.5, "y":181, "facing":1,
+              "checkpoint":{ "room":"rmMal_Origin", "x":360, "y":134 },   // SAVE_prev_*
+              "books":[4] },
+  "levels": { "rmMal_1": { "level_sha1":"...", "removed":["oBook@224,177","oDlg_Mal1@295,167"] } }
+}
+```
 
-Every reconstructed save file starts with a fixed header:
-
-| Field | Encoding |
-|---|---|
-| Magic | 8 bytes: `NYKRASV\0` |
-| Version | `u16`, little-endian; value `1` |
-| File kind | `u8`: GENERAL=1, CONTROL=2, CHARACTER=3, ROOM=4 |
-| Flags | `u8`, must be zero in V1 |
-| Payload length | `u64`, little-endian; exact payload bytes, excluding any buffer capacity padding |
-| Payload SHA-256 | 32 bytes over exactly the payload length |
-
-The payload retains the logical records (instance header, variable names, room grid/objects, lists) but all values use length-framed tags: `tag u8 + payload_length u32 + payload`. V1 tags:
-
-| Tag | Value | Payload |
+| Campo | Origem no jogo | Evidência |
 |---|---|---|
-| 1 | number | IEEE-754 `f64` |
-| 2 | string | UTF-8 bytes; length is explicit, no NUL terminator |
-| 3 | array | `u32` element count followed by recursively framed values |
-| 4 | bool | one byte, only `0` or `1` |
-| 5 | int64 | signed 64-bit two's-complement, little-endian |
+| `world.room` | `CURRENTROOM` | `map_load.gml:14` |
+| `world.d_number` | `D_NUMBER` (muda a cada morte, aparece em diálogo) | `oControl/Create_0.gml:5`, `oPlayer/Draw_75.gml:37` |
+| `world.intro_done` | fim da intro do `oOrigin` (`oControl.game_start = 0`) | `oOrigin/Draw_0.gml:276` (projeto) |
+| `world.flags` | `GAME_CHAPTER`, `CHAPTER`, `EO_SPAWN` etc. **por nome**; vazio no slice | `oControl/Create_0.gml:13,140,151-167` |
+| `player.x/y/facing` | posição de retomada (ver §4) | — |
+| `player.checkpoint` | `SAVE_prev_rm/x/y`, usado no respawn da morte | `oPlayer/Draw_73.gml:47-51,71` |
+| `player.books` | conteúdo de `oPlayer.books` (`book_text` do `.rmlvl`, não é índice de asset) | `oPlayer/Create_0.gml:61`, `oBook/Draw_0.gml:20` |
+| `levels.<n>.removed` | instâncias do `.rmlvl` que sumiram de vez (`oBook` pego, diálogos `one_off`) | `parDialogue/Create_0.gml:18`, `oBook/Draw_0.gml:22` |
+| `levels.<n>.level_sha1` | `sha1_file` do `.rmlvl` na hora do save | — |
 
-Unknown tags can be skipped using their payload length and reported. Parsers enforce maximum file size, element count, and nesting depth before allocation. V1 does not reuse the ambiguous legacy array tags, and it preserves integer precision.
+Fora do slice, entram quando o objeto for portado (cada um com uma linha neste documento): `PLANET_FOUND`, `has_telarod`/`aenox`/`can_boldemo`, `STATS`, `RESPAWN_RM`, estado do `oEo` (`INTEGRATED`, `integration`, `ui_can`, `alive`), `MED_INV` por nome de item, `locked` de portas e baús, flags de cutscene.
 
-## Fresh-profile rollout and rollback sequence
+Não vai: configurações (`VOLUME`, `CONTROLS`, `SHAKE`, `LANGUAGE_FILE`: são do `config`), flags de fluxo (`mode`, `START_GAME`, `game_start`, `main_menu`), handles, timers, animação, `CURRENT_PLANET` (vem do `.rmlvl`), instâncias criadas em jogo (`oFx`, `oBook_UI`: quem as cria roda de novo).
 
-1. **Separate root:** all new saves use `PROFILES_V1/HEPTAVERSE_<profile>/`; the old `PROFILES/` path is not a fallback or write target.
-2. **Stage a snapshot:** write the complete profile under `snapshots/<snapshot-id>/` and include a manifest with relative path, byte length, and digest.
-3. **Verify before activation:** reopen every V1 file and validate lengths, digest, kind, and schema. Only then update the active-snapshot pointer using a same-volume temp-and-replace operation.
-4. **Rollback/retry:** if any write or verification fails, keep the previous active pointer; ignore incomplete staging and retry idempotently. Keep old profiles and prior V1 snapshots until a separate cleanup action is explicitly approved.
-5. **No downgrade or legacy fallback:** V1 is never written back to legacy format, and an unversioned save is not silently loaded as V1.
+## 4. Identidade de instância e deltas por nível
 
-The Python reference encoder/decoder is implemented in `Tools/save_v1_format.py` with tests in `Tools/test_save_v1_format.py`; it validates the wire contract only and is not called by GML. Integration with GameMaker path creation, checksum calculation, template seeding, and snapshot activation remains gated on a `.yyp` and runtime tests. This is not yet an in-game save system.
+- O `.rmlvl` não tem id por instância (`s16 x, s16 y, s16 depth, nome` + payload; `map_load.gml:163-215`). A chave é `objeto@x,y` **do arquivo** (o `_ox,_oy` lido no `map_load`, não o `x,y` de execução). Ela é única nos 6.653 registros dos 183 níveis.
+- O nível sempre vem do `.rmlvl`; o save só remove o que está em `removed` (§5.4). Chave que não existe mais no nível: descartada e registrada. Se o `level_sha1` mudou, aplica do mesmo jeito e registra o aviso.
+- Só classes numa lista branca podem entrar em `removed` (no slice: `parDialogue` com `one_off`, `oBook`). Assim um objeto que se destrói sozinho na carga ou é desativado por região não vira delta por engano. A lista é explícita no script, não fixa no save (§5.9).
+- O `map_load` guarda, por nível carregado, a lista `chave → instância` das classes da lista branca. Na hora do save, chave cuja instância não existe mais entra em `removed`. **A confirmar na 3.4c:** se o jogo desativa instâncias (`instance_deactivate_*`), porque `instance_exists` devolve falso para desativadas.
 
-## Regression-test matrix for implementation
+## 5. Quando grava e quando lê
 
-1. **Legacy separation:** an unversioned profile is rejected/ignored without touching it; no implicit legacy parser or fallback is called.
-2. **V1 round-trip:** bool false/true, signed int64 min/max and values above `2^24`, f64, empty/Unicode strings, empty/mixed/nested arrays, and all four file kinds preserve exact values.
-3. **V1 rejection:** bad magic/version/kind, unreasonable lengths/counts/depth, truncation, trailing payload mismatch, and digest mismatch are rejected before state application.
-4. **Failure and retry:** simulate interruption while writing each file, manifest, and active pointer; old profile and previous active V1 snapshot remain unchanged; retry is idempotent.
-5. **Template safety:** canonical chapter templates remain byte-for-byte unchanged. If chapter starts require them, a separate seeder has its own tests and validation gate.
-6. **Regression gate:** existing level/template/room/DATA coverage remains 183/183, 6/6, 27/27, and 29/29; tests use synthetic buffers or copies, never write into recovered fixtures.
+Os ganchos já existem no código do autor e no port; o V1 implementa os nomes que hoje são stubs, sem mexer nas cópias verbatim:
 
-## Scope decisions
+| Gancho | Quem chama | V1 |
+|---|---|---|
+| `save_game()` | `goto_map(..., 1)`, `parDoor_Flat/Draw_77`, `PATH` | captura os deltas do nível que se deixa (antes do `clear_objects`) e agenda a gravação com `call_later` para depois da carga do nível novo, com o jogador já posicionado. Assim a sala gravada é a de destino, não a que se deixa (corrige o S5) |
+| fechar o jogo | evento Game End (`Other_3`, novo no `oControl`, linha na §7) | grava a sala atual, os deltas e a retomada no `checkpoint` da sala, não no meio dela (evita retomar no meio de cutscene) |
+| `load_GENERAL()` | raiz `oControl/Other_4.gml:7` | lê o arquivo; se válido, põe `CURRENTROOM` (a raiz então chama `map_load` dessa sala) e `oControl.game_start = 0` antes do `map_load`, para o `oOrigin` não repetir a intro |
+| `load_game()` | `map_load`, depois dos spawns | remove as instâncias em `levels.<sala>.removed` |
+| `load_CHARACTER()` | raiz `Other_4`, depois do `map_load` | aplica `player.*` |
+| `load_CONTROL()` | raiz `Other_4` | aplica `world.d_number` e `world.flags` |
+| `map_save()` | editor do `oControl/Draw_73` | continua stub: é do editor de níveis |
 
-- Legacy profile compatibility/migration is intentionally out of scope; the user confirmed these old saves need not work in the reconstruction.
-- Safety rule remains: old profile files and canonical templates are not deleted or overwritten by this work.
-- The V1 header and typed-value contract above are the agreed direction; runtime integration and template seeding remain separate validation stages.
+Sem save, `load_GENERAL` deixa `CURRENTROOM = ""` e a raiz começa jogo novo em `rmMal_Origin`, como hoje. Na morte, `goto_map(SAVE_prev_rm, death_final==0)` já salva pelo caminho normal.
+
+## 6. Gravação segura (§5.7)
+
+1. Monta o corpo, calcula o `sha1`, grava `slot0.tmp`.
+2. Relê `slot0.tmp`, faz o parse e confere o hash. Se falhar: registra, apaga o `.tmp` e mantém o save anterior.
+3. `slot0.json` → `slot0.bak` (apaga o `.bak` antigo antes), depois `slot0.tmp` → `slot0.json`.
+4. Leitura: `slot0.json`; se inválido, `slot0.bak`; se nenhum, jogo novo. Tudo registrado no `f5.log`.
+
+A gravação não destrói instâncias nem muda estado do jogo (§5.9). **A confirmar na 3.4c:** se o `file_rename` sobrescreve o destino e se respeita o sandbox (o manual online não abriu); por isso o passo 3 apaga antes de renomear.
+
+## 7. Debug e testes
+
+- **F8** (livre na raiz e no projeto; F7 é o load de debug do original, F9 e F10 já têm uso) zera o save: apaga `slot0.json` e `slot0.bak` e registra no log. Sai quando o menu existir.
+- Testes Python: estrutura (os scripts existem, só gravam em `SAVE_V1/`, nenhum toca `PROFILES/`, a lista branca bate com este documento) e um codec Python de referência do envelope (hash, versão, rejeições).
+- F5 (usuário): pegar o livro e passar por uma porta, fechar, abrir → volta na sala com o livro no inventário e sem o `oBook`; morrer e fechar → volta no checkpoint; F8 → jogo novo com intro; corromper o `slot0.json` à mão → carrega o `.bak` com aviso no log.
+
+## 8. Fora do V1
+
+Vários slots e menu de carregar (com o `rmMM`), save manual, migração de saves antigas, semear capítulos a partir dos templates (§5.8: se um dia for preciso, um semeador próprio e testado).
