@@ -1,0 +1,4 @@
+// lifted from gml_Object_oControls_bag_PreCreate_0.c
+// void gml_Object_oControls_bag_PreCreate_0(undefined8 param_1)
+{
+}

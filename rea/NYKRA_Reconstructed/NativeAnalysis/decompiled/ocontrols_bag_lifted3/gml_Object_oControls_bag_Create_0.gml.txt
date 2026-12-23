@@ -1,0 +1,8 @@
+// lifted from gml_Object_oControls_bag_Create_0.c
+// void gml_Object_oControls_bag_Create_0(longlong *param_1,undefined8 param_2)
+{
+    // ?? FUN_141706ee0(param_1,param_2);
+    // ?? FUN_1416ab000(lVar2,0x1420cb460);
+    // ?? FUN_1416ab000(lVar2,0x1420cb480);
+    key = key_inv;
+}

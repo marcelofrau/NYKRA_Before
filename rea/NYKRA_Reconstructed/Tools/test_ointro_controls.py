@@ -76,5 +76,42 @@ class IntroControlsTests(unittest.TestCase):
             self.assertIn('"eventNum":0,"eventType":2', text)
 
 
+class ControlsBagTests(unittest.TestCase):
+    """Plan 0.7 item 15: parControlsTut (645) Create_0/Alarm_0/Draw_73 and oControls_bag (647) Create_0, YYC only."""
+
+    def test_child_create_inherits_then_sets_the_texts(self):
+        lines = [l.strip() for l in active(code("objects/oControls_bag/Create_0.gml")).split("\n") if l.strip()]
+        self.assertEqual(lines, ["event_inherited();", 'T1 = chr(701) + "   - Inventory";', 'T2 = "E   - Inventory";',
+                                 "key = global.key_inv;"])
+
+    def test_parent_create_and_alarm(self):
+        lines = [l.strip() for l in active(code("objects/parControlsTut/Create_0.gml")).split("\n") if l.strip()]
+        self.assertEqual(lines, ["fade = 0;", "anim = 0;", "t = 0;", "fade_n = 0;", 'T1 = "";', 'T2 = "";', "key = -1;"])
+        alarm = [l.strip() for l in active(code("objects/parControlsTut/Alarm_0.gml")).split("\n") if l.strip()]
+        self.assertEqual(alarm, ["anim = 2;"])
+
+    def test_parent_draw_73(self):
+        d73 = active(code("objects/parControlsTut/Draw_73.gml"))
+        for fragment in ("if (instance_exists(oPlayer) && oPlayer.control == 1 && oPlayer.UI_OPEN == 0) {",
+                         "fade_n = reach_tween(fade_n, 1, 7);", "gpu_set_blendmode(bm_subtract);", "draw_set_alpha(fade * fade_n);",
+                         "draw_rectangle_color(_vx - 1, _cy, _vx + _vw + 1, _vy + _vh + 1, 0, 0,",
+                         "var _s = (oControl.CONTROL_MODE > 0.5) ? T1 : T2;",
+                         "merge_colour(0, merge_colour(16777215, make_colour_hsv(random(255), 255, 255), 0.5), fade * fade_n);",
+                         "draw_text_color(_cx, mean(_cy, _b, _b, _b, _b, _b, _b) + 1, _s, _c1, _c2, _c3, _c4, fade * fade_n);",
+                         "fade = reach_tween(fade, (anim == 0) ? 1 : 0, 16);", "if (keyboard_check(key)) {", "draw_set_alpha(1);"):
+            self.assertIn(fragment, d73)
+        self.assertLess(d73.index("gpu_set_blendmode(bm_normal);"), d73.index("fade = reach_tween(fade"))
+        self.assertNotIn("instance_destroy", d73)  # the parent never destroys itself (original)
+        self.assertEqual(d73.count("draw_rectangle_color("), 2)  # statements 0xf and 0x10 draw the same band twice
+
+    def test_wired_into_the_generators(self):
+        gen = (REA / "Tools/generate_reconstructed_objects.py").read_text(encoding="utf-8")
+        self.assertIn('"parControlsTut": (None, None, False, None),', gen)
+        self.assertIn('"oControls_bag": ("parControlsTut", None, False, None),', gen)
+        shells = (REA / "Tools/generate_object_shells.py").read_text(encoding="utf-8")
+        hand = shells[shells.index("HAND_WRITTEN = {"):shells.index("EXTRA = [")]
+        self.assertIn('"parControlsTut", "oControls_bag"', hand)
+
+
 if __name__ == "__main__":
     unittest.main()

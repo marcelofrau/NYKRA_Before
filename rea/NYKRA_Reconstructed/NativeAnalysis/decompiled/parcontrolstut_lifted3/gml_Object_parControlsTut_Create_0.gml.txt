@@ -1,0 +1,11 @@
+// lifted from gml_Object_parControlsTut_Create_0.c
+// void gml_Object_parControlsTut_Create_0(longlong *param_1)
+{
+    fade = 0;
+    anim = 0;
+    t = 0;
+    fade_n = 0;
+    // ?? FUN_1416ab000(lVar2,0x142182958);
+    // ?? FUN_1416ab000(lVar2,0x142182958);
+    key = -1;
+}

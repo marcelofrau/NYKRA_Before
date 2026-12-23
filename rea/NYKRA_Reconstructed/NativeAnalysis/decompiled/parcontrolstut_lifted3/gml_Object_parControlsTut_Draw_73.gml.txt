@@ -1,0 +1,114 @@
+// lifted from gml_Object_parControlsTut_Draw_73.c
+// void gml_Object_parControlsTut_Draw_73(longlong *param_1,undefined8 param_2)
+{
+    // ?? cVar1 = FUN_1416f8280(param_1,param_2,0x40);
+    if (cVar1 == '\0') goto code_r0x000141459d0b;
+    v78 = oPlayer.control;
+    if (v78 != 1) goto code_r0x000141459d0b;
+    if (oPlayer.UI_OPEN != 0) goto code_r0x000141459d0b;
+    v100 = camera_get_view_x(cam);
+    va8 = camera_get_view_y(cam);
+    v1d8 = camera_get_view_width(cam);
+    v6e8 = cam;
+    v110 = camera_get_view_height(v6e8);
+    v78 = v110 / 2;
+    v1c8 = va8 + v78;
+    v708 = 1;
+    v6f8 = 7;
+    fade_n = reach_tween(fade_n, v708, v6f8);
+    gpu_set_blendmode(3);
+    v88 = fade * vb0;
+    if (((ulonglong)local_80 & 0xffffff00000000) != 0) {
+        dVar9 = v88;
+    }
+    draw_set_alpha(dVar9);
+    draw_rectangle_color(v100 - 1, v1c8, (v100 + v1d8) + 1, (va8 + v110) + 1, ?, ?, merge_colour(?, 8421504, sqr(fade * vb0)), merge_colour(?, 8421504, sqr(fade * vb0)), ?);
+    v6f8 = 8421504;
+    v6e8 = sqr(fade * vb0);
+    v6d8 = fade * vb0;
+    v88 = (va8 + v110) + 1;
+    v638 = merge_colour(?, v6f8, v6e8);
+    v628 = merge_colour(?, 8421504, sqr(v6d8));
+    draw_rectangle_color(v100 - 1, v1c8, (v100 + v1d8) + 1, v88, ?, ?, v638, v628, ?);
+    gpu_set_blendmode(1);
+    draw_set_font(FONT_MAIN);
+    draw_set_halign(1);
+    draw_set_valign(2);
+    v78 = va8 + v110;
+    v708 = v78;
+    if ((0x46U >> (local_9c & 0x1f) & 1) == 0) {
+        v78 = va8;
+    }
+    else {
+        // ?? FUN_14145c770(&local_78,&local_a8);
+    }
+    v78 += v110;
+    v6f8 = v78;
+    v6e8 = va8 + v110;
+    v78 = va8 + v110;
+    v6d8 = v78;
+    if ((0x46U >> (local_9c & 0x1f) & 1) == 0) {
+        v78 = va8;
+    }
+    else {
+        // ?? FUN_14145c770(&local_78,&local_a8);
+    }
+    v78 += v110;
+    v88 = oControl.CONTROL_MODE;
+    v638 = merge_colour(16777215, make_colour_hsv(random(255 /* asm 141459199: xmm0 @141981c00 */), 255, 255), 0.5);
+    v628 = fade * vb0;
+    v5a8 = merge_colour(16777215, make_colour_hsv(random(255 /* asm 14145937f: xmm0 @141981c00 */), 255, 255), 0.5);
+    // ?? local_70._4_4_ = *(uint *)((longlong)fade + 0xc);
+    // ?? local_70._0_4_ = *(undefined4 *)(fade + 1);
+    v598 = fade * vb0;
+    v518 = merge_colour(16777215, make_colour_hsv(random(255 /* asm 14145956d: xmm0 @141981c00 */), 255, 255), 0.5);
+    // ?? local_70._4_4_ = *(uint *)((longlong)fade + 0xc);
+    // ?? local_70._0_4_ = *(undefined4 *)(fade + 1);
+    v508 = fade * vb0;
+    v488 = merge_colour(16777215, make_colour_hsv(random(255 /* asm 141459757: xmm0 @141981c00 */), 255, 255), 0.5);
+    // ?? local_70._4_4_ = *(uint *)((longlong)fade + 0xc);
+    // ?? local_70._0_4_ = *(undefined4 *)(fade + 1);
+    v78 = mean(v1c8, v708, v6f8, v6e8, v6d8, v78, va8 + v110) + 1;
+    v458 = v78;
+    if (!v88) {
+        // ?? local_70 = T2[1];
+        if ((0x46U >> (*(uint *)((longlong)T2 + 0xc) & 0x1f) & 1) == 0) goto code_r0x000141459a7b;
+        // ?? FUN_14145c770(&local_78,T2);
+    }
+    else {
+        // ?? local_70 = T1[1];
+        if ((0x46U >> (*(uint *)((longlong)T1 + 0xc) & 0x1f) & 1) == 0) {
+            // ?? code_r0x000141459a7b:
+            // ?? local_78 = *T1;
+        }
+        else {
+            // ?? FUN_14145c770(&local_78,T1);
+        }
+    }
+    v448 = v78;
+    v408 = merge_colour(?, v488, fade * vb0);
+    // ?? local_70 = fade[1];
+    if ((0x46U >> (*(uint *)((longlong)fade + 0xc) & 0x1f) & 1) == 0) {
+        // ?? local_78 = *fade;
+    }
+    else {
+        // ?? FUN_14145c770(&local_78,fade);
+    }
+    v78 *= vb0;
+    draw_text_color(v100 + (v1d8 / 2), v458, v448, merge_colour(?, v638, v628), merge_colour(?, v5a8, v598), merge_colour(?, v518, v508), v408, v78);
+    // ?? local_90._4_4_ = 5;
+    gpu_set_blendmode(?);
+    // ?? code_r0x000141459d0b:
+    fade = reach_tween(fade, (anim == 0) ? 1 : 0, 16);
+    if (fade == 1) {
+        v88 = 0;
+        if (t == v88) {
+            t = 1;
+        }
+    }
+    // ?? cVar1 = FUN_1417099d0((longlong)dVar9);
+    if (v88) {
+        anim = 2;
+    }
+    draw_set_alpha(1);
+}

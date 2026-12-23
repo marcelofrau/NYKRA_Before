@@ -55,8 +55,13 @@ OBJECTS = {
     # 04/12 (plan 0.7 item 7): the wake-up line of Keu, created by the end of oOrigin/Draw_0 (0xd0). Index 380; Create_0, Destroy_0, Other_10.
     "oDlg_start1": ("parDialogue", None, False, None),
     # 04/12 (plan 0.7 item 3): the controls overlay oDlg_start1/Other_10 creates (Index 646, no sprite); Create_0, Alarm_0, Draw_73.
-    # Own events only: the YYC never calls the parent parControlsTut (an event-less shell).
+    # Own events only: the YYC never calls the parent parControlsTut (which has events since 22/12, item 15; all three are overridden here).
     "oIntro_Controls": ("parControlsTut", None, False, None),
+    # 22/12 (plan 0.7 item 15): the tutorial-prompt parent (Index 645, no sprite): Create_0, Alarm_0, Draw_73 from the YYC.
+    # oIntro_Controls overrides all three, so only oControls_bag runs them.
+    "parControlsTut": (None, None, False, None),
+    # 22/12 (plan 0.7 item 15): the "E - Inventory" prompt oBook_UI/Draw_73 creates (Index 647); Create_0 calls event_inherited().
+    "oControls_bag": ("parControlsTut", None, False, None),
 }
 
 
