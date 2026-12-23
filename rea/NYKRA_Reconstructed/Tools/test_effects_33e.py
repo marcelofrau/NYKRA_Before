@@ -46,6 +46,18 @@ class EffectsTests(unittest.TestCase):
         scripts = (REA / "Tools/generate_project_scripts.py").read_text(encoding="utf-8")
         self.assertIn('"hurt_player", "create_flashline",', scripts)
 
+    def test_goto_map_matches_the_yyc(self):
+        # SAVE_INVESTIGATION.md S16: argument[1] is a save flag; map_load runs inside with (oControl); nothing else
+        s = active("scripts/goto_map/goto_map.gml")
+        for fragment in ("if (_a1 == 1) {", "save_game();", "with (oControl) {",
+                         'map_load(working_directory + "level_data/" + string(_a0) + ".rmlvl", string(_a0));'):
+            self.assertIn(fragment, s)
+        for gone in ("instance_activate_all", "oAenox_bound", "PATH", "START_GAME"):
+            self.assertNotIn(gone, s)
+        scripts = (REA / "Tools/generate_project_scripts.py").read_text(encoding="utf-8")
+        self.assertNotIn('"_SET_SCENE", "goto_map"]', scripts)
+        self.assertIn('"goto_map"]', scripts)
+
 
 if __name__ == "__main__":
     unittest.main()

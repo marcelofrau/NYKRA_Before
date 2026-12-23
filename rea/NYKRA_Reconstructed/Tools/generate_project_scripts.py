@@ -23,7 +23,8 @@ from yyp_edit import update_yyp  # noqa: E402
 REA = TOOLS.parent
 SOURCE = REA / "ReconstructedGML" / "phase1_core"
 PROJECT = REA / "GameMakerProject"
-SCRIPTS = ["map_load", "clear_objects", "reset_files", "_SET_SCENE", "goto_map"]
+# goto_map left this list on 22/12: the phase1_core text did not match the YYC (SAVE_INVESTIGATION.md S16); now in HAND_SCRIPTS.
+SCRIPTS = ["map_load", "clear_objects", "reset_files", "_SET_SCENE"]
 # Scripts whose .gml is written by hand: copied from the original repository root (reach_tween,
 # set_game_screen) or reconstructed from the decompilation (set_controls, config_get).
 HAND_SCRIPTS = ["reach_tween", "set_game_screen", "set_controls", "config_get", "draw_sprite_skew",
@@ -34,7 +35,7 @@ HAND_SCRIPTS = ["reach_tween", "set_game_screen", "set_controls", "config_get", 
                 "easing", "create_fx", "play_sound", "play_sound_pos", "snd_step_grass", "snd_step_dirt", "snd_step_stone", "snd_step_wood",
                 "sound_voice_Keu", "load_dialogue", "draw_polygon", "create_spark",
                 "hurt_player", "create_flashline",  # 22/12, plan 3.3e: P22 and P27 (create_flashline)
-                ]
+                "goto_map"]  # 22/12: ported from the YYC (SAVE_INVESTIGATION.md S16)
 
 GET_2D = re.compile(r"array_get_2D\((\w+),\s*(\w+),\s*(\w+)\)")
 LENGTH_1D = re.compile(r"array_length_1d\(([^()]+)\)")
