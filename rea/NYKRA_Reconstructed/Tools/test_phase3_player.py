@@ -75,7 +75,7 @@ class PlayerObjectTests(unittest.TestCase):
             self.assertIn(fragment, step)
         yy = load_yy(PROJECT / "objects" / "parEntity" / "parEntity.yy")
         self.assertEqual(sorted((e["eventType"], e["eventNum"]) for e in yy["eventList"]),
-                         [(0, 0), (1, 0), (3, 1), (3, 2), (8, 77)])
+                         [(0, 0), (1, 0), (3, 0), (3, 1), (3, 2), (8, 77)])
 
     def test_every_sound_the_player_names_has_a_placeholder_and_every_stub_a_parameter_list(self):
         sounds = code("provisional_sounds")
@@ -262,6 +262,36 @@ class PlayerObjectTests(unittest.TestCase):
         self.assertNotIn("instance_create_depth(_origin.x, _origin.y - 32, 0, oPlayer)", boot)
         self.assertNotIn("oPlayer.x", boot)
         self.assertIn("mode = 3;", boot)
+
+
+class EntityCollisionTests(unittest.TestCase):
+    """P24 (21/12): parEntity Step_0 and the COLLIDE loop of Step_2 from the YYC; the door's local block is gone."""
+
+    def test_step_0_calls_array_collide_then_centres(self):
+        step = code_of("objects/parEntity/Step_0.gml")
+        self.assertLess(step.index("ARRAY_COLLIDE();"), step.index("bb_setmiddle();"))
+        for fragment in ("if (physics == 1) {", "tbwh = (x2 - x1) / 2;", "tbhh = (y2 - y1) / 2;"):
+            self.assertIn(fragment, step)
+        yy = load_yy(PROJECT / "objects" / "parEntity" / "parEntity.yy")
+        self.assertIn((3, 0), [(e["eventType"], e["eventNum"]) for e in yy["eventList"]])
+
+    def test_step_2_walks_the_collision_list(self):
+        step = code_of("objects/parEntity/Step_2.gml")
+        for fragment in ("for (var _i = 0; _i < array_length(oControl.collision_list); _i += 1) {",
+                         "if (object_is_ancestor(_o.object_index, parPhysics) != 1) continue;",
+                         "if (_o.solidtoothers != 1) continue;",
+                         "if (_d <= max(tbwh, tbhh) + max(_o.tbwh, _o.tbhh) + 80) {",
+                         "hsp += lengthdir_x(1, point_direction(_o.X, _o.Y, X, Y));",
+                         "if (y2 > _oy1 + 0.5 && y1 < _oy2 - 0.5) {",
+                         "x2 = _ox1;", "x1 = _ox2;", "hit_obj = 1;", "hit_id = 8;", "if (grav > 0) _o.hit_top = id;"):
+            self.assertIn(fragment, step)
+        self.assertIn("move_t = 0;", step)
+        self.assertLess(step.rindex("}"), step.index("bb_setmiddle();"))  # after the collide_object if/else
+        self.assertFalse((PROJECT / "objects" / "oDoor_chunky" / "Step_2.gml").exists())
+        yy = load_yy(PROJECT / "objects" / "oDoor_chunky" / "oDoor_chunky.yy")
+        self.assertNotIn((3, 2), [(e["eventType"], e["eventNum"]) for e in yy["eventList"]])
+        for name in ("sndHit_gore1", "sndHit_gore2", "sndHit_gore3", "sndHit_gore4"):
+            self.assertTrue((PROJECT / "sounds" / name / f"{name}.yy").exists(), name)
 
 
 def code_of(relative):

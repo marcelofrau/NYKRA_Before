@@ -1,0 +1,7623 @@
+; range 1402d3fb0 - 1402ec6e0
+1402d3fb0  PUSH RBP
+1402d3fb1  PUSH R15
+1402d3fb3  PUSH R14
+1402d3fb5  PUSH R13
+1402d3fb7  PUSH R12
+1402d3fb9  PUSH RSI
+1402d3fba  PUSH RDI
+1402d3fbb  PUSH RBX
+1402d3fbc  SUB RSP,0x9f8
+1402d3fc3  LEA RBP,[RSP + 0x80]
+1402d3fcb  MOVAPD xmmword ptr [RBP + 0x960],XMM15
+1402d3fd4  MOVAPD xmmword ptr [RBP + 0x950],XMM14
+1402d3fdd  MOVAPS xmmword ptr [RBP + 0x940],XMM13
+1402d3fe5  MOVAPD xmmword ptr [RBP + 0x930],XMM12
+1402d3fee  MOVAPD xmmword ptr [RBP + 0x920],XMM11
+1402d3ff7  MOVAPD xmmword ptr [RBP + 0x910],XMM10
+1402d4000  MOVAPD xmmword ptr [RBP + 0x900],XMM9
+1402d4009  MOVAPD xmmword ptr [RBP + 0x8f0],XMM8
+1402d4012  MOVAPD xmmword ptr [RBP + 0x8e0],XMM7
+1402d401a  MOVAPD xmmword ptr [RBP + 0x8d0],XMM6
+1402d4022  MOV qword ptr [RBP + 0x8c8],-0x2
+1402d402d  MOV qword ptr [RBP + 0x4e8],RDX
+1402d4034  MOV qword ptr [RBP + 0x868],RCX
+1402d403b  LEA RAX,[0x141986540]
+1402d4042  MOV qword ptr [RBP + 0x778],RAX
+1402d4049  MOV dword ptr [RBP + 0x780],0x0
+1402d4053  MOV RAX,qword ptr [0x142182d78]
+1402d405a  MOV qword ptr [RBP + 0x770],RAX
+1402d4061  LEA RAX,[RBP + 0x770]
+1402d4068  MOV qword ptr [0x142182d78],RAX
+1402d406f  MOV qword ptr [0x142182d90],RCX
+1402d4076  MOV dword ptr [RBP + 0x1ac],0xffffff
+1402d4080  MOV qword ptr [RBP + 0x1a0],0x0
+1402d408b  MOV dword ptr [RBP + 0x1bc],0xffffff
+1402d4095  MOV qword ptr [RBP + 0x1b0],0x0
+1402d40a0  MOV dword ptr [RBP + 0x1cc],0xffffff
+1402d40aa  MOV qword ptr [RBP + 0x1c0],0x0
+1402d40b5  MOV dword ptr [RBP + 0x1dc],0xffffff
+1402d40bf  MOV qword ptr [RBP + 0x1d0],0x0
+1402d40ca  MOV dword ptr [RBP + 0x1ec],0xffffff
+1402d40d4  MOV qword ptr [RBP + 0x1e0],0x0
+1402d40df  MOV dword ptr [RBP + 0x1fc],0xffffff
+1402d40e9  MOV qword ptr [RBP + 0x1f0],0x0
+1402d40f4  MOV dword ptr [RBP + 0x20c],0xffffff
+1402d40fe  MOV qword ptr [RBP + 0x200],0x0
+1402d4109  MOV dword ptr [RBP + 0x21c],0xffffff
+1402d4113  MOV qword ptr [RBP + 0x210],0x0
+1402d411e  MOV dword ptr [RBP + 0x22c],0xffffff
+1402d4128  MOV qword ptr [RBP + 0x220],0x0
+1402d4133  MOV dword ptr [RBP + 0x23c],0xffffff
+1402d413d  MOV qword ptr [RBP + 0x230],0x0
+1402d4148  MOV dword ptr [RBP + 0x24c],0xffffff
+1402d4152  MOV qword ptr [RBP + 0x240],0x0
+1402d415d  MOV dword ptr [RBP + 0x25c],0xffffff
+1402d4167  MOV qword ptr [RBP + 0x250],0x0
+1402d4172  MOV dword ptr [RBP + 0x34c],0xffffff
+1402d417c  MOV qword ptr [RBP + 0x340],0x0
+1402d4187  MOV dword ptr [RBP + 0x35c],0xffffff
+1402d4191  MOV qword ptr [RBP + 0x350],0x0
+1402d419c  MOV dword ptr [RBP + 0x2ec],0xffffff
+1402d41a6  MOV qword ptr [RBP + 0x2e0],0x0
+1402d41b1  MOV dword ptr [RBP + 0x2fc],0xffffff
+1402d41bb  MOV qword ptr [RBP + 0x2f0],0x0
+1402d41c6  MOV dword ptr [RBP + 0x4e4],0xffffff
+1402d41d0  MOV qword ptr [RBP + 0x4d8],0x0
+1402d41db  MOV RCX,qword ptr [0x14218ecf8]
+1402d41e2  MOV RAX,qword ptr [RCX]
+1402d41e5  MOV EDX,0x1896f
+1402d41ea  CALL qword ptr [RAX + 0x8]
+1402d41ed  MOV qword ptr [RBP + 0x188],RAX
+1402d41f4  MOV RCX,qword ptr [0x14218ecf8]
+1402d41fb  MOV RAX,qword ptr [RCX]
+1402d41fe  MOV EDX,0x187d0
+1402d4203  CALL qword ptr [RAX + 0x8]
+1402d4206  MOV qword ptr [RBP + 0x190],RAX
+1402d420d  MOV RCX,qword ptr [0x14218ecf8]
+1402d4214  MOV RAX,qword ptr [RCX]
+1402d4217  MOV EDX,0x187cd
+1402d421c  CALL qword ptr [RAX + 0x8]
+1402d421f  MOV qword ptr [RBP + 0x198],RAX
+1402d4226  MOV RCX,qword ptr [0x14218ecf8]
+1402d422d  MOV RAX,qword ptr [RCX]
+1402d4230  MOV EDX,0x187cc
+1402d4235  CALL qword ptr [RAX + 0x8]
+1402d4238  MOV qword ptr [RBP + -0x48],RAX
+1402d423c  MOV dword ptr [RBP + 0x174],0xffffff
+1402d4246  MOV qword ptr [RBP + 0x168],0x0
+1402d4251  MOV dword ptr [RBP + 0x184],0xffffff
+1402d425b  MOV qword ptr [RBP + 0x178],0x0
+1402d4266  MOV dword ptr [RBP + 0x7fc],0xffffff
+1402d4270  MOV qword ptr [RBP + 0x7f0],0x0
+1402d427b  MOV dword ptr [RBP + 0x30c],0xffffff
+1402d4285  MOV qword ptr [RBP + 0x300],0x0
+1402d4290  MOV dword ptr [RBP + 0x34],0xffffff
+1402d4297  MOV qword ptr [RBP + 0x28],0x0
+1402d429f  MOV dword ptr [RBP + 0x44],0xffffff
+1402d42a6  MOV qword ptr [RBP + 0x38],0x0
+1402d42ae  MOV dword ptr [RBP + 0x54],0xffffff
+1402d42b5  MOV qword ptr [RBP + 0x48],0x0
+1402d42bd  MOV dword ptr [RBP + 0x64],0xffffff
+1402d42c4  MOV qword ptr [RBP + 0x58],0x0
+1402d42cc  MOV dword ptr [RBP + 0x74],0xffffff
+1402d42d3  MOV qword ptr [RBP + 0x68],0x0
+1402d42db  MOV dword ptr [RBP + 0x84],0xffffff
+1402d42e5  MOV qword ptr [RBP + 0x78],0x0
+1402d42ed  MOV dword ptr [RBP + 0x94],0xffffff
+1402d42f7  MOV qword ptr [RBP + 0x88],0x0
+1402d4302  MOV dword ptr [RBP + 0xa4],0xffffff
+1402d430c  MOV qword ptr [RBP + 0x98],0x0
+1402d4317  MOV dword ptr [RBP + 0xb4],0xffffff
+1402d4321  MOV qword ptr [RBP + 0xa8],0x0
+1402d432c  MOV dword ptr [RBP + 0xc4],0xffffff
+1402d4336  MOV qword ptr [RBP + 0xb8],0x0
+1402d4341  MOV RCX,qword ptr [RBP + 0x868]
+1402d4348  MOV RAX,qword ptr [RCX]
+1402d434b  MOV EDX,0x18825
+1402d4350  CALL qword ptr [RAX + 0x8]
+1402d4353  MOV RCX,RAX
+1402d4356  CALL 0x1416927d0
+1402d435b  TEST AL,AL
+1402d435d  JZ 0x1402dc511
+1402d4363  MOV dword ptr [RBP + 0x780],0x1
+1402d436d  MOV EAX,dword ptr [RBP + 0x7fc]
+1402d4373  MOV ECX,0x46
+1402d4378  BT ECX,EAX
+1402d437b  JNC 0x1402d4389
+1402d437d  LEA RCX,[RBP + 0x7f0]
+1402d4384  CALL 0x140001b50
+1402d4389  MOV qword ptr [RBP + 0x7f0],0x0
+1402d4394  MOV RAX,0x500000000
+1402d439e  MOV qword ptr [RBP + 0x7f8],RAX
+1402d43a5  MOV RAX,qword ptr [RBP + 0x4e8]
+1402d43ac  MOV RCX,qword ptr [RBP + 0x868]
+1402d43b3  MOV qword ptr [RBP + 0x8a8],RAX
+1402d43ba  MOV qword ptr [RBP + 0x8c0],RCX
+1402d43c1  LEA RAX,[0x14198655c]
+1402d43c8  MOV qword ptr [RBP + 0x808],RAX
+1402d43cf  MOV dword ptr [RBP + 0x810],0x0
+1402d43d9  MOV RAX,qword ptr [0x142182d78]
+1402d43e0  MOV qword ptr [RBP + 0x800],RAX
+1402d43e7  LEA RAX,[RBP + 0x800]
+1402d43ee  MOV qword ptr [0x142182d78],RAX
+1402d43f5  MOV qword ptr [0x142182d90],RCX
+1402d43fc  MOV dword ptr [RBP + 0x53c],0xffffff
+1402d4406  MOV qword ptr [RBP + 0x530],0x0
+1402d4411  MOV dword ptr [RBP + 0x54c],0xffffff
+1402d441b  MOV qword ptr [RBP + 0x540],0x0
+1402d4426  MOV dword ptr [RBP + 0x55c],0xffffff
+1402d4430  MOV qword ptr [RBP + 0x550],0x0
+1402d443b  MOV dword ptr [RBP + 0x56c],0xffffff
+1402d4445  MOV qword ptr [RBP + 0x560],0x0
+1402d4450  MOV dword ptr [RBP + 0x57c],0xffffff
+1402d445a  MOV qword ptr [RBP + 0x570],0x0
+1402d4465  MOV dword ptr [RBP + 0x58c],0xffffff
+1402d446f  MOV qword ptr [RBP + 0x580],0x0
+1402d447a  MOV dword ptr [RBP + 0x59c],0xffffff
+1402d4484  MOV qword ptr [RBP + 0x590],0x0
+1402d448f  MOV dword ptr [RBP + 0x5ac],0xffffff
+1402d4499  MOV qword ptr [RBP + 0x5a0],0x0
+1402d44a4  MOV dword ptr [RBP + 0x5bc],0xffffff
+1402d44ae  MOV qword ptr [RBP + 0x5b0],0x0
+1402d44b9  MOV dword ptr [RBP + 0x5cc],0xffffff
+1402d44c3  MOV qword ptr [RBP + 0x5c0],0x0
+1402d44ce  MOV dword ptr [RBP + 0x5dc],0xffffff
+1402d44d8  MOV qword ptr [RBP + 0x5d0],0x0
+1402d44e3  MOV dword ptr [RBP + 0x5ec],0xffffff
+1402d44ed  MOV qword ptr [RBP + 0x5e0],0x0
+1402d44f8  MOV dword ptr [RBP + 0x5fc],0xffffff
+1402d4502  MOV qword ptr [RBP + 0x5f0],0x0
+1402d450d  MOV dword ptr [RBP + 0x60c],0xffffff
+1402d4517  MOV qword ptr [RBP + 0x600],0x0
+1402d4522  MOV dword ptr [RBP + 0x61c],0xffffff
+1402d452c  MOV qword ptr [RBP + 0x610],0x0
+1402d4537  MOV dword ptr [RBP + 0x62c],0xffffff
+1402d4541  MOV qword ptr [RBP + 0x620],0x0
+1402d454c  MOV dword ptr [RBP + 0x63c],0xffffff
+1402d4556  MOV qword ptr [RBP + 0x630],0x0
+1402d4561  MOV dword ptr [RBP + 0x64c],0xffffff
+1402d456b  MOV qword ptr [RBP + 0x640],0x0
+1402d4576  MOV dword ptr [RBP + 0x65c],0xffffff
+1402d4580  MOV qword ptr [RBP + 0x650],0x0
+1402d458b  MOV dword ptr [RBP + 0x66c],0xffffff
+1402d4595  MOV qword ptr [RBP + 0x660],0x0
+1402d45a0  MOV dword ptr [RBP + 0x67c],0xffffff
+1402d45aa  MOV qword ptr [RBP + 0x670],0x0
+1402d45b5  MOV dword ptr [RBP + 0x68c],0xffffff
+1402d45bf  MOV qword ptr [RBP + 0x680],0x0
+1402d45ca  MOV dword ptr [RBP + 0x69c],0xffffff
+1402d45d4  MOV qword ptr [RBP + 0x690],0x0
+1402d45df  MOV dword ptr [RBP + 0x6ac],0xffffff
+1402d45e9  MOV qword ptr [RBP + 0x6a0],0x0
+1402d45f4  MOV dword ptr [RBP + 0x6bc],0xffffff
+1402d45fe  MOV qword ptr [RBP + 0x6b0],0x0
+1402d4609  MOV dword ptr [RBP + 0x6cc],0xffffff
+1402d4613  MOV qword ptr [RBP + 0x6c0],0x0
+1402d461e  MOV dword ptr [RBP + 0x6dc],0xffffff
+1402d4628  MOV qword ptr [RBP + 0x6d0],0x0
+1402d4633  MOV dword ptr [RBP + 0x6ec],0xffffff
+1402d463d  MOV qword ptr [RBP + 0x6e0],0x0
+1402d4648  MOV dword ptr [RBP + 0x6fc],0xffffff
+1402d4652  MOV qword ptr [RBP + 0x6f0],0x0
+1402d465d  MOV dword ptr [RBP + 0x70c],0xffffff
+1402d4667  MOV qword ptr [RBP + 0x700],0x0
+1402d4672  MOV dword ptr [RBP + 0x50c],0xffffff
+1402d467c  MOV qword ptr [RBP + 0x500],0x0
+1402d4687  MOV dword ptr [RBP + 0x75c],0xffffff
+1402d4691  MOV qword ptr [RBP + 0x750],0x0
+1402d469c  MOV dword ptr [RBP + 0x76c],0xffffff
+1402d46a6  MOV qword ptr [RBP + 0x760],0x0
+1402d46b1  MOV dword ptr [RBP + 0x71c],0xffffff
+1402d46bb  MOV qword ptr [RBP + 0x710],0x0
+1402d46c6  MOV dword ptr [RBP + 0x4a4],0xffffff
+1402d46d0  MOV qword ptr [RBP + 0x498],0x0
+1402d46db  MOV dword ptr [RBP + 0x33c],0xffffff
+1402d46e5  MOV qword ptr [RBP + 0x330],0x0
+1402d46f0  MOV dword ptr [RBP + 0x36c],0xffffff
+1402d46fa  MOV qword ptr [RBP + 0x360],0x0
+1402d4705  MOV dword ptr [RBP + 0x7bc],0xffffff
+1402d470f  MOV qword ptr [RBP + 0x7b0],0x0
+1402d471a  MOV dword ptr [RBP + 0x28c],0xffffff
+1402d4724  MOV qword ptr [RBP + 0x280],0x0
+1402d472f  MOV dword ptr [RBP + 0x7ac],0xffffff
+1402d4739  MOV qword ptr [RBP + 0x7a0],0x0
+1402d4744  MOV dword ptr [RBP + 0x29c],0xffffff
+1402d474e  MOV qword ptr [RBP + 0x290],0x0
+1402d4759  MOV dword ptr [RBP + 0x2ac],0xffffff
+1402d4763  MOV qword ptr [RBP + 0x2a0],0x0
+1402d476e  MOV dword ptr [RBP + 0x79c],0xffffff
+1402d4778  MOV qword ptr [RBP + 0x790],0x0
+1402d4783  MOV dword ptr [RBP + 0x82c],0xffffff
+1402d478d  MOV qword ptr [RBP + 0x820],0x0
+1402d4798  MOV dword ptr [RBP + 0x31c],0xffffff
+1402d47a2  MOV qword ptr [RBP + 0x310],0x0
+1402d47ad  MOV dword ptr [RBP + 0x4fc],0xffffff
+1402d47b7  MOV qword ptr [RBP + 0x4f0],0x0
+1402d47c2  MOV dword ptr [RBP + 0x4b4],0xffffff
+1402d47cc  MOV qword ptr [RBP + 0x4a8],0x0
+1402d47d7  MOV dword ptr [RBP + 0x4c4],0xffffff
+1402d47e1  MOV qword ptr [RBP + 0x4b8],0x0
+1402d47ec  MOV dword ptr [RBP + 0x51c],0xffffff
+1402d47f6  MOV qword ptr [RBP + 0x510],0x0
+1402d4801  MOV dword ptr [RBP + 0x32c],0xffffff
+1402d480b  MOV qword ptr [RBP + 0x320],0x0
+1402d4816  MOV dword ptr [RBP + 0x72c],0xffffff
+1402d4820  MOV qword ptr [RBP + 0x720],0x0
+1402d482b  MOV dword ptr [RBP + 0xd4],0xffffff
+1402d4835  MOV qword ptr [RBP + 0xc8],0x0
+1402d4840  MOV dword ptr [RBP + 0x52c],0xffffff
+1402d484a  MOV qword ptr [RBP + 0x520],0x0
+1402d4855  MOV dword ptr [RBP + 0xe4],0xffffff
+1402d485f  MOV qword ptr [RBP + 0xd8],0x0
+1402d486a  MOV dword ptr [RBP + 0x2bc],0xffffff
+1402d4874  MOV qword ptr [RBP + 0x2b0],0x0
+1402d487f  MOV dword ptr [RBP + 0x26c],0xffffff
+1402d4889  MOV qword ptr [RBP + 0x260],0x0
+1402d4894  MOV dword ptr [RBP + 0x2cc],0xffffff
+1402d489e  MOV qword ptr [RBP + 0x2c0],0x0
+1402d48a9  MOV dword ptr [RBP + 0x27c],0xffffff
+1402d48b3  MOV qword ptr [RBP + 0x270],0x0
+1402d48be  MOV dword ptr [RBP + 0xf4],0xffffff
+1402d48c8  MOV qword ptr [RBP + 0xe8],0x0
+1402d48d3  MOV dword ptr [RBP + 0x104],0xffffff
+1402d48dd  MOV qword ptr [RBP + 0xf8],0x0
+1402d48e8  MOV dword ptr [RBP + 0x114],0xffffff
+1402d48f2  MOV qword ptr [RBP + 0x108],0x0
+1402d48fd  MOV dword ptr [RBP + 0x124],0xffffff
+1402d4907  MOV qword ptr [RBP + 0x118],0x0
+1402d4912  MOV dword ptr [RBP + 0x134],0xffffff
+1402d491c  MOV qword ptr [RBP + 0x128],0x0
+1402d4927  MOV dword ptr [RBP + 0x144],0xffffff
+1402d4931  MOV qword ptr [RBP + 0x138],0x0
+1402d493c  MOV dword ptr [RBP + 0x37c],0xffffff
+1402d4946  MOV qword ptr [RBP + 0x370],0x0
+1402d4951  MOV dword ptr [RBP + 0x38c],0xffffff
+1402d495b  MOV qword ptr [RBP + 0x380],0x0
+1402d4966  MOV dword ptr [RBP + 0x154],0xffffff
+1402d4970  MOV qword ptr [RBP + 0x148],0x0
+1402d497b  MOV dword ptr [RBP + 0x164],0xffffff
+1402d4985  MOV qword ptr [RBP + 0x158],0x0
+1402d4990  MOV dword ptr [RBP + 0x854],0x0
+1402d499a  MOV qword ptr [RBP + 0x848],0x0
+1402d49a5  MOV dword ptr [RBP + 0x844],0x0
+1402d49af  MOV qword ptr [RBP + 0x838],0x0
+1402d49ba  MOV dword ptr [RBP + 0x7cc],0x0
+1402d49c4  MOV qword ptr [RBP + 0x7c0],0x0
+1402d49cf  MOV dword ptr [RBP + 0x7dc],0x0
+1402d49d9  MOV qword ptr [RBP + 0x7d0],0x0
+1402d49e4  MOV dword ptr [RBP + 0x73c],0x0
+1402d49ee  MOV qword ptr [RBP + 0x730],0x0
+1402d49f9  MOV dword ptr [RBP + 0x74c],0x0
+1402d4a03  MOV qword ptr [RBP + 0x740],0x0
+1402d4a0e  MOV dword ptr [RBP + 0x39c],0x0
+1402d4a18  MOV qword ptr [RBP + 0x390],0x0
+1402d4a23  MOV dword ptr [RBP + 0x2dc],0x0
+1402d4a2d  MOV qword ptr [RBP + 0x2d0],0x0
+1402d4a38  MOV dword ptr [RBP + 0x7fc],0x5
+1402d4a42  MOV qword ptr [RBP + 0x7f0],0x0
+1402d4a4d  MOV ECX,dword ptr [0x1420dc960]
+1402d4a53  CALL 0x1416ab750
+1402d4a58  MOV dword ptr [RBP + 0x810],0x3
+1402d4a62  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d4a69  MOV RAX,qword ptr [RCX]
+1402d4a6c  MOV EDX,0x189c3
+1402d4a71  CALL qword ptr [RAX + 0x10]
+1402d4a74  MOV RSI,RAX
+1402d4a77  MOV EAX,dword ptr [RAX + 0xc]
+1402d4a7a  MOV ECX,0x46
+1402d4a7f  BT ECX,EAX
+1402d4a82  JNC 0x1402d4a8c
+1402d4a84  MOV RCX,RSI
+1402d4a87  CALL 0x140001b50
+1402d4a8c  MOV dword ptr [RSI + 0xc],0x0
+1402d4a93  MOV qword ptr [RSI],0x0
+1402d4a9a  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d4aa1  MOV RAX,qword ptr [RCX]
+1402d4aa4  MOV EDX,0x18afe
+1402d4aa9  CALL qword ptr [RAX + 0x8]
+1402d4aac  MOV dword ptr [RBP + 0x87c],0x0
+1402d4ab6  MOV qword ptr [RBP + 0x870],0x0
+1402d4ac1  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402d4ac9  LEA RDX,[RBP + 0x870]
+1402d4ad0  MOV RCX,RAX
+1402d4ad3  XOR R9D,R9D
+1402d4ad6  CALL 0x1416d9df0
+1402d4adb  TEST EAX,EAX
+1402d4add  JNZ 0x1402dc662
+1402d4ae3  MOV dword ptr [RBP + 0x810],0x5
+1402d4aed  MOV EAX,dword ptr [RBP + 0x50c]
+1402d4af3  MOV ESI,0x46
+1402d4af8  BT ESI,EAX
+1402d4afb  JNC 0x1402d4b09
+1402d4afd  LEA RCX,[RBP + 0x500]
+1402d4b04  CALL 0x140001b50
+1402d4b09  MOV dword ptr [RBP + 0x50c],0x0
+1402d4b13  MOV RAX,-0x3ff0000000000000
+1402d4b1d  MOV qword ptr [RBP + 0x500],RAX
+1402d4b24  MOV EAX,dword ptr [RBP + 0x75c]
+1402d4b2a  BT ESI,EAX
+1402d4b2d  JNC 0x1402d4b3b
+1402d4b2f  LEA RCX,[RBP + 0x750]
+1402d4b36  CALL 0x140001b50
+1402d4b3b  MOV dword ptr [RBP + 0x75c],0x0
+1402d4b45  MOV qword ptr [RBP + 0x750],0x0
+1402d4b50  MOV EAX,dword ptr [RBP + 0x76c]
+1402d4b56  MOV ESI,0x46
+1402d4b5b  BT ESI,EAX
+1402d4b5e  JNC 0x1402d4b6c
+1402d4b60  LEA RCX,[RBP + 0x760]
+1402d4b67  CALL 0x140001b50
+1402d4b6c  MOV dword ptr [RBP + 0x76c],0x0
+1402d4b76  MOV qword ptr [RBP + 0x760],0x0
+1402d4b81  MOV EAX,dword ptr [RBP + 0x71c]
+1402d4b87  BT ESI,EAX
+1402d4b8a  JNC 0x1402d4b98
+1402d4b8c  LEA RCX,[RBP + 0x710]
+1402d4b93  CALL 0x140001b50
+1402d4b98  MOV dword ptr [RBP + 0x71c],0x0
+1402d4ba2  MOV qword ptr [RBP + 0x710],0x0
+1402d4bad  MOV EAX,dword ptr [RBP + 0x4a4]
+1402d4bb3  MOV ESI,0x46
+1402d4bb8  BT ESI,EAX
+1402d4bbb  JNC 0x1402d4bc9
+1402d4bbd  LEA RCX,[RBP + 0x498]
+1402d4bc4  CALL 0x140001b50
+1402d4bc9  MOV dword ptr [RBP + 0x4a4],0x0
+1402d4bd3  MOV qword ptr [RBP + 0x498],0x0
+1402d4bde  MOV EAX,dword ptr [RBP + 0x33c]
+1402d4be4  BT ESI,EAX
+1402d4be7  JNC 0x1402d4bf5
+1402d4be9  LEA RCX,[RBP + 0x330]
+1402d4bf0  CALL 0x140001b50
+1402d4bf5  MOV dword ptr [RBP + 0x33c],0x0
+1402d4bff  MOV qword ptr [RBP + 0x330],0x0
+1402d4c0a  MOV EAX,dword ptr [RBP + 0x36c]
+1402d4c10  MOV ECX,0x46
+1402d4c15  BT ECX,EAX
+1402d4c18  JNC 0x1402d4c26
+1402d4c1a  LEA RCX,[RBP + 0x360]
+1402d4c21  CALL 0x140001b50
+1402d4c26  MOV dword ptr [RBP + 0x36c],0x0
+1402d4c30  MOV qword ptr [RBP + 0x360],0x0
+1402d4c3b  MOV RDX,qword ptr [RBP + 0x8a8]
+1402d4c42  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d4c49  MOV R8D,0x2b
+1402d4c4f  CALL 0x1416f82f0
+1402d4c54  TEST EAX,EAX
+1402d4c56  JLE 0x1402d9858
+1402d4c5c  MOV dword ptr [RBP + 0x810],0x6
+1402d4c66  MOV dword ptr [RBP + 0x8bc],0x0
+1402d4c70  MOV RAX,0x4045800000000000
+1402d4c7a  MOV qword ptr [RBP + 0x8b0],RAX
+1402d4c81  LEA RCX,[RBP + 0x870]
+1402d4c88  LEA RDX,[RBP + 0x8c0]
+1402d4c8f  LEA R8,[RBP + 0x8a8]
+1402d4c96  LEA R9,[RBP + 0x8b0]
+1402d4c9d  CALL 0x1416ab810
+1402d4ca2  MOV ESI,EAX
+1402d4ca4  MOV EAX,dword ptr [RBP + 0x8bc]
+1402d4caa  MOV ECX,0x46
+1402d4caf  BT ECX,EAX
+1402d4cb2  JNC 0x1402d4cc0
+1402d4cb4  LEA RCX,[RBP + 0x8b0]
+1402d4cbb  CALL 0x140001b50
+1402d4cc0  TEST ESI,ESI
+1402d4cc2  JLE 0x1402d9822
+1402d4cc8  MOVSD XMM6,qword ptr [0x141982c40]
+1402d4cd0  MOVSD XMM10,qword ptr [0x141982e78]
+1402d4cd9  MOVSD XMM12,qword ptr [0x141981e30]
+1402d4ce2  MOVSD XMM11,qword ptr [0x141985628]
+1402d4ceb  MOVSD XMM13,qword ptr [0x141983d90]
+1402d4cf4  MOVSD XMM8,qword ptr [0x141983800]
+1402d4cfd  MOVSD XMM9,qword ptr [0x141981d18]
+1402d4d06  MOVSD XMM14,qword ptr [0x1419841c0]
+1402d4d0f  MOVSD XMM15,qword ptr [0x141986528]
+1402d4d18  MOV R12D,0x46
+1402d4d1e  LEA R13,[RBP + 0x8b0]
+1402d4d25  LEA R14,[0x14217ee40]
+1402d4d2c  NOP dword ptr [RAX]
+1402d4d30  MOV dword ptr [RBP + 0x810],0x7
+1402d4d3a  MOV RCX,qword ptr [RBP + 0x8a8]
+1402d4d41  MOV RAX,qword ptr [RCX]
+1402d4d44  MOV EDX,0x18e3b
+1402d4d49  CALL qword ptr [RAX + 0x8]
+1402d4d4c  MOV RSI,RAX
+1402d4d4f  MOV EDX,dword ptr [0x1420d58e8]
+1402d4d55  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d4d5c  MOV byte ptr [RSP + 0x28],0x0
+1402d4d61  MOV byte ptr [RSP + 0x20],0x0
+1402d4d66  MOV R8D,0x80000000
+1402d4d6c  LEA R9,[RBP + 0x7b0]
+1402d4d73  CALL 0x1416cea80
+1402d4d78  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402d4d80  MOV RCX,RSI
+1402d4d83  LEA RDX,[RBP + 0x7b0]
+1402d4d8a  MOV R9B,0x1
+1402d4d8d  CALL 0x1416d9df0
+1402d4d92  TEST EAX,EAX
+1402d4d94  JS 0x1402d9800
+1402d4d9a  MOV RCX,qword ptr [RBP + 0x8a8]
+1402d4da1  MOV RAX,qword ptr [RCX]
+1402d4da4  MOV EDX,0x18e3d
+1402d4da9  CALL qword ptr [RAX + 0x8]
+1402d4dac  MOV RDI,RAX
+1402d4daf  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d4db6  MOV RAX,qword ptr [RCX]
+1402d4db9  MOV EDX,0x18e33
+1402d4dbe  CALL qword ptr [RAX + 0x8]
+1402d4dc1  MOV RBX,RAX
+1402d4dc4  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d4dcb  MOV RAX,qword ptr [RCX]
+1402d4dce  MOV EDX,0x18c5f
+1402d4dd3  CALL qword ptr [RAX + 0x8]
+1402d4dd6  MOV RSI,RAX
+1402d4dd9  MOV EDX,dword ptr [0x1420d58e8]
+1402d4ddf  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d4de6  MOV byte ptr [RSP + 0x28],0x0
+1402d4deb  MOV byte ptr [RSP + 0x20],0x0
+1402d4df0  MOV R8D,0x80000000
+1402d4df6  LEA R9,[RBP + 0x7b0]
+1402d4dfd  CALL 0x1416cea80
+1402d4e02  MOV EAX,dword ptr [RBX + 0xc]
+1402d4e05  MOV dword ptr [RBP + 0x89c],EAX
+1402d4e0b  MOV ECX,dword ptr [RBX + 0x8]
+1402d4e0e  MOV dword ptr [RBP + 0x898],ECX
+1402d4e14  BT R12D,EAX
+1402d4e18  JNC 0x1402d4e30
+1402d4e1a  LEA RCX,[RBP + 0x890]
+1402d4e21  MOV RDX,RBX
+1402d4e24  CALL 0x1402ec660
+1402d4e29  JMP 0x1402d4e3a
+1402d4e30  MOV RAX,qword ptr [RBX]
+1402d4e33  MOV qword ptr [RBP + 0x890],RAX
+1402d4e3a  LEA RCX,[RBP + 0x890]
+1402d4e41  MOV RDX,RSI
+1402d4e44  CALL 0x140001fe0
+1402d4e49  MOV EAX,dword ptr [RBP + 0x7b8]
+1402d4e4f  MOV ECX,dword ptr [RBP + 0x7bc]
+1402d4e55  MOV dword ptr [RBP + 0x8bc],ECX
+1402d4e5b  MOV dword ptr [RBP + 0x8b8],EAX
+1402d4e61  BT R12D,ECX
+1402d4e65  JNC 0x1402d4e80
+1402d4e67  MOV RCX,R13
+1402d4e6a  LEA RDX,[RBP + 0x7b0]
+1402d4e71  CALL 0x1402ec660
+1402d4e76  LEA RDX,[RBP + 0x890]
+1402d4e7d  JMP 0x1402d4e95
+1402d4e80  MOV RAX,qword ptr [RBP + 0x7b0]
+1402d4e87  MOV qword ptr [RBP + 0x8b0],RAX
+1402d4e8e  LEA RDX,[RBP + 0x890]
+1402d4e95  MOV RCX,R13
+1402d4e98  CALL 0x140003ca0
+1402d4e9d  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402d4ea5  MOV RCX,RDI
+1402d4ea8  MOV RDX,R13
+1402d4eab  MOV R9B,0x1
+1402d4eae  CALL 0x1416d9df0
+1402d4eb3  CMP EAX,-0x2
+1402d4eb6  SETNZ BL
+1402d4eb9  TEST EAX,EAX
+1402d4ebb  SETLE SIL
+1402d4ebf  MOV EAX,dword ptr [RBP + 0x8bc]
+1402d4ec5  BT R12D,EAX
+1402d4ec9  JNC 0x1402d4ed3
+1402d4ecb  MOV RCX,R13
+1402d4ece  CALL 0x140001b50
+1402d4ed3  MOV EAX,dword ptr [RBP + 0x89c]
+1402d4ed9  BT R12D,EAX
+1402d4edd  JNC 0x1402d4eeb
+1402d4edf  LEA RCX,[RBP + 0x890]
+1402d4ee6  CALL 0x140001b50
+1402d4eeb  AND BL,SIL
+1402d4eee  JZ 0x1402d9800
+1402d4ef4  MOV RCX,qword ptr [RBP + 0x8a8]
+1402d4efb  MOV RAX,qword ptr [RCX]
+1402d4efe  MOV EDX,0x18782
+1402d4f03  CALL qword ptr [RAX + 0x8]
+1402d4f06  MOV RBX,RAX
+1402d4f09  MOV RCX,qword ptr [RBP + 0x8a8]
+1402d4f10  MOV RAX,qword ptr [RCX]
+1402d4f13  MOV EDX,0x18e26
+1402d4f18  CALL qword ptr [RAX + 0x8]
+1402d4f1b  MOV RDI,RAX
+1402d4f1e  MOV EDX,dword ptr [0x1420d58f8]
+1402d4f24  MOV RCX,qword ptr [RBP + 0x8a8]
+1402d4f2b  MOV byte ptr [RSP + 0x28],0x0
+1402d4f30  MOV byte ptr [RSP + 0x20],0x0
+1402d4f35  MOV R8D,0x80000000
+1402d4f3b  LEA R9,[RBP + 0x280]
+1402d4f42  CALL 0x1416cea80
+1402d4f47  MOV EDX,dword ptr [0x1420d58f8]
+1402d4f4d  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d4f54  MOV byte ptr [RSP + 0x28],0x0
+1402d4f59  MOV byte ptr [RSP + 0x20],0x0
+1402d4f5e  MOV R8D,0x80000000
+1402d4f64  LEA R9,[RBP + 0x7a0]
+1402d4f6b  CALL 0x1416cea80
+1402d4f70  MOV EAX,dword ptr [RBP + 0x288]
+1402d4f76  MOV ECX,dword ptr [RBP + 0x28c]
+1402d4f7c  MOV dword ptr [RBP + 0x864],ECX
+1402d4f82  MOV dword ptr [RBP + 0x860],EAX
+1402d4f88  BT R12D,ECX
+1402d4f8c  JNC 0x1402d4fa3
+1402d4f8e  LEA RCX,[RBP + 0x858]
+1402d4f95  LEA RDX,[RBP + 0x280]
+1402d4f9c  CALL 0x1402ec660
+1402d4fa1  JMP 0x1402d4fb1
+1402d4fa3  MOV RAX,qword ptr [RBP + 0x280]
+1402d4faa  MOV qword ptr [RBP + 0x858],RAX
+1402d4fb1  LEA RCX,[RBP + 0x858]
+1402d4fb8  MOV RDX,RBX
+1402d4fbb  CALL 0x140003ca0
+1402d4fc0  MOV EAX,dword ptr [RBP + 0x860]
+1402d4fc6  MOV ECX,dword ptr [RBP + 0x864]
+1402d4fcc  MOV dword ptr [RBP + 0x89c],ECX
+1402d4fd2  MOV dword ptr [RBP + 0x898],EAX
+1402d4fd8  BT R12D,ECX
+1402d4fdc  LEA RSI,[RBP + 0x890]
+1402d4fe3  JNC 0x1402d4ff6
+1402d4fe5  MOV RCX,RSI
+1402d4fe8  LEA RDX,[RBP + 0x858]
+1402d4fef  CALL 0x1402ec660
+1402d4ff4  JMP 0x1402d5004
+1402d4ff6  MOV RAX,qword ptr [RBP + 0x858]
+1402d4ffd  MOV qword ptr [RBP + 0x890],RAX
+1402d5004  MOV RCX,RSI
+1402d5007  MOV RDX,RDI
+1402d500a  CALL 0x140003ca0
+1402d500f  MOV EAX,dword ptr [RBP + 0x898]
+1402d5015  MOV ECX,dword ptr [RBP + 0x89c]
+1402d501b  MOV dword ptr [RBP + 0x8bc],ECX
+1402d5021  MOV dword ptr [RBP + 0x8b8],EAX
+1402d5027  BT R12D,ECX
+1402d502b  JNC 0x1402d503a
+1402d502d  MOV RCX,R13
+1402d5030  MOV RDX,RSI
+1402d5033  CALL 0x1402ec660
+1402d5038  JMP 0x1402d5048
+1402d503a  MOV RAX,qword ptr [RBP + 0x890]
+1402d5041  MOV qword ptr [RBP + 0x8b0],RAX
+1402d5048  MOV RCX,R13
+1402d504b  MOV EDX,0x10
+1402d5050  CALL 0x140001c50
+1402d5055  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402d505d  MOV RCX,R13
+1402d5060  LEA RDX,[RBP + 0x7a0]
+1402d5067  MOV R9B,0x1
+1402d506a  CALL 0x1416d9df0
+1402d506f  MOV ESI,EAX
+1402d5071  MOV EAX,dword ptr [RBP + 0x8bc]
+1402d5077  BT R12D,EAX
+1402d507b  JNC 0x1402d5085
+1402d507d  MOV RCX,R13
+1402d5080  CALL 0x140001b50
+1402d5085  MOV EAX,dword ptr [RBP + 0x89c]
+1402d508b  BT R12D,EAX
+1402d508f  JNC 0x1402d509d
+1402d5091  LEA RCX,[RBP + 0x890]
+1402d5098  CALL 0x140001b50
+1402d509d  MOV EAX,dword ptr [RBP + 0x864]
+1402d50a3  BT R12D,EAX
+1402d50a7  JNC 0x1402d50b5
+1402d50a9  LEA RCX,[RBP + 0x858]
+1402d50b0  CALL 0x140001b50
+1402d50b5  TEST ESI,ESI
+1402d50b7  JS 0x1402d9800
+1402d50bd  MOV RCX,qword ptr [RBP + 0x8a8]
+1402d50c4  MOV RAX,qword ptr [RCX]
+1402d50c7  MOV EDX,0x18e4d
+1402d50cc  CALL qword ptr [RAX + 0x8]
+1402d50cf  MOV RDI,RAX
+1402d50d2  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d50d9  MOV RAX,qword ptr [RCX]
+1402d50dc  MOV EDX,0x189a2
+1402d50e1  CALL qword ptr [RAX + 0x8]
+1402d50e4  MOV RSI,RAX
+1402d50e7  MOV EDX,dword ptr [0x1420d58f8]
+1402d50ed  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d50f4  MOV byte ptr [RSP + 0x28],0x0
+1402d50f9  MOV byte ptr [RSP + 0x20],0x0
+1402d50fe  MOV R8D,0x80000000
+1402d5104  LEA R9,[RBP + 0x7a0]
+1402d510b  CALL 0x1416cea80
+1402d5110  MOV EAX,dword ptr [RBP + 0x7a8]
+1402d5116  MOV ECX,dword ptr [RBP + 0x7ac]
+1402d511c  MOV dword ptr [RBP + 0x89c],ECX
+1402d5122  MOV dword ptr [RBP + 0x898],EAX
+1402d5128  BT R12D,ECX
+1402d512c  JNC 0x1402d5143
+1402d512e  LEA RCX,[RBP + 0x890]
+1402d5135  LEA RDX,[RBP + 0x7a0]
+1402d513c  CALL 0x1402ec660
+1402d5141  JMP 0x1402d5151
+1402d5143  MOV RAX,qword ptr [RBP + 0x7a0]
+1402d514a  MOV qword ptr [RBP + 0x890],RAX
+1402d5151  LEA RCX,[RBP + 0x890]
+1402d5158  MOV RDX,RSI
+1402d515b  CALL 0x140003ca0
+1402d5160  MOV EAX,dword ptr [RBP + 0x898]
+1402d5166  MOV ECX,dword ptr [RBP + 0x89c]
+1402d516c  MOV dword ptr [RBP + 0x8bc],ECX
+1402d5172  MOV dword ptr [RBP + 0x8b8],EAX
+1402d5178  BT R12D,ECX
+1402d517c  JNC 0x1402d518f
+1402d517e  MOV RCX,R13
+1402d5181  LEA RDX,[RBP + 0x890]
+1402d5188  CALL 0x1402ec660
+1402d518d  JMP 0x1402d519d
+1402d518f  MOV RAX,qword ptr [RBP + 0x890]
+1402d5196  MOV qword ptr [RBP + 0x8b0],RAX
+1402d519d  MOV RCX,R13
+1402d51a0  MOV EDX,0x2
+1402d51a5  CALL 0x140001c50
+1402d51aa  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402d51b2  MOV RCX,RDI
+1402d51b5  MOV RDX,R13
+1402d51b8  MOV R9B,0x1
+1402d51bb  CALL 0x1416d9df0
+1402d51c0  CMP EAX,-0x2
+1402d51c3  SETNZ BL
+1402d51c6  TEST EAX,EAX
+1402d51c8  SETLE SIL
+1402d51cc  MOV EAX,dword ptr [RBP + 0x8bc]
+1402d51d2  BT R12D,EAX
+1402d51d6  JNC 0x1402d51e0
+1402d51d8  MOV RCX,R13
+1402d51db  CALL 0x140001b50
+1402d51e0  MOV EAX,dword ptr [RBP + 0x89c]
+1402d51e6  BT R12D,EAX
+1402d51ea  JNC 0x1402d51f8
+1402d51ec  LEA RCX,[RBP + 0x890]
+1402d51f3  CALL 0x140001b50
+1402d51f8  AND BL,SIL
+1402d51fb  JZ 0x1402d9800
+1402d5201  MOV dword ptr [RBP + 0x810],0x9
+1402d520b  MOV RCX,qword ptr [RBP + 0x8a8]
+1402d5212  MOV RAX,qword ptr [RCX]
+1402d5215  MOV EDX,0x189cf
+1402d521a  CALL qword ptr [RAX + 0x8]
+1402d521d  MOV RBX,RAX
+1402d5220  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d5227  MOV RAX,qword ptr [RCX]
+1402d522a  MOV EDX,0x189a2
+1402d522f  CALL qword ptr [RAX + 0x8]
+1402d5232  MOV R15,RAX
+1402d5235  MOV dword ptr [RBP + 0x4d4],0x0
+1402d523f  MOV RAX,0x4050000000000000
+1402d5249  MOV qword ptr [RBP + 0x4c8],RAX
+1402d5250  LEA RSI,[RBP + 0x4c8]
+1402d5257  MOV RCX,RSI
+1402d525a  MOV RDX,R15
+1402d525d  CALL 0x140003e00
+1402d5262  LEA RDI,[RBP + 0x7e0]
+1402d5269  MOV RCX,RDI
+1402d526c  MOV RDX,RSI
+1402d526f  MOVSD XMM2,qword ptr [0x141983260]
+1402d5277  CALL 0x140004520
+1402d527c  LEA RSI,[RBP + 0x890]
+1402d5283  MOV dword ptr [RBP + 0x864],0x0
+1402d528d  MOV RAX,0x3ff0000000000000
+1402d5297  MOV qword ptr [RBP + 0x858],RAX
+1402d529e  LEA RCX,[RBP + 0x858]
+1402d52a5  MOV RDX,RDI
+1402d52a8  CALL 0x140003ca0
+1402d52ad  MOV EAX,dword ptr [RBX + 0xc]
+1402d52b0  MOV dword ptr [RBP + 0x89c],EAX
+1402d52b6  MOV ECX,dword ptr [RBX + 0x8]
+1402d52b9  MOV dword ptr [RBP + 0x898],ECX
+1402d52bf  BT R12D,EAX
+1402d52c3  JNC 0x1402d52d2
+1402d52c5  MOV RCX,RSI
+1402d52c8  MOV RDX,RBX
+1402d52cb  CALL 0x1402ec660
+1402d52d0  JMP 0x1402d52dc
+1402d52d2  MOV RAX,qword ptr [RBX]
+1402d52d5  MOV qword ptr [RBP + 0x890],RAX
+1402d52dc  MOV RCX,RSI
+1402d52df  LEA RDX,[RBP + 0x858]
+1402d52e6  CALL 0x140004620
+1402d52eb  MOV RCX,R13
+1402d52ee  MOV RDX,RSI
+1402d52f1  MOVSD XMM2,qword ptr [0x141985238]
+1402d52f9  CALL 0x140009980
+1402d52fe  LEA RCX,[RBP + 0x290]
+1402d5305  MOV RDX,R13
+1402d5308  CALL 0x1400019a0
+1402d530d  MOV EAX,dword ptr [RBP + 0x8bc]
+1402d5313  BT R12D,EAX
+1402d5317  JNC 0x1402d5321
+1402d5319  MOV RCX,R13
+1402d531c  CALL 0x140001b50
+1402d5321  MOV EAX,dword ptr [RBP + 0x89c]
+1402d5327  BT R12D,EAX
+1402d532b  JNC 0x1402d5335
+1402d532d  MOV RCX,RSI
+1402d5330  CALL 0x140001b50
+1402d5335  MOV EAX,dword ptr [RBP + 0x864]
+1402d533b  BT R12D,EAX
+1402d533f  JNC 0x1402d534d
+1402d5341  LEA RCX,[RBP + 0x858]
+1402d5348  CALL 0x140001b50
+1402d534d  MOV EAX,dword ptr [RBP + 0x7ec]
+1402d5353  BT R12D,EAX
+1402d5357  JNC 0x1402d5365
+1402d5359  LEA RCX,[RBP + 0x7e0]
+1402d5360  CALL 0x140001b50
+1402d5365  MOV EAX,dword ptr [RBP + 0x4d4]
+1402d536b  BT R12D,EAX
+1402d536f  JNC 0x1402d537d
+1402d5371  LEA RCX,[RBP + 0x4c8]
+1402d5378  CALL 0x140001b50
+1402d537d  MOV RCX,qword ptr [RBP + 0x8a8]
+1402d5384  MOV RAX,qword ptr [RCX]
+1402d5387  MOV EDX,0x18e26
+1402d538c  CALL qword ptr [RAX + 0x8]
+1402d538f  MOV qword ptr [RBP + 0x830],RAX
+1402d5396  MOV dword ptr [RBP + 0x4d4],0x0
+1402d53a0  MOV RAX,0x4050000000000000
+1402d53aa  MOV qword ptr [RBP + 0x4c8],RAX
+1402d53b1  LEA RBX,[RBP + 0x4c8]
+1402d53b8  MOV RCX,RBX
+1402d53bb  MOV RDX,R15
+1402d53be  CALL 0x140003e00
+1402d53c3  LEA RDI,[RBP + 0x7e0]
+1402d53ca  MOV RCX,RDI
+1402d53cd  MOV RDX,RBX
+1402d53d0  MOVAPD XMM2,XMM6
+1402d53d4  CALL 0x140004520
+1402d53d9  LEA RSI,[RBP + 0x890]
+1402d53e0  MOV R15,RBX
+1402d53e3  MOV RBX,qword ptr [RBP + 0x830]
+1402d53ea  MOV dword ptr [RBP + 0x864],0x0
+1402d53f4  MOV RAX,0x3ff0000000000000
+1402d53fe  MOV qword ptr [RBP + 0x858],RAX
+1402d5405  LEA RCX,[RBP + 0x858]
+1402d540c  MOV RDX,RDI
+1402d540f  CALL 0x140003ca0
+1402d5414  MOV EAX,dword ptr [RBX + 0xc]
+1402d5417  MOV dword ptr [RBP + 0x89c],EAX
+1402d541d  MOV ECX,dword ptr [RBX + 0x8]
+1402d5420  MOV dword ptr [RBP + 0x898],ECX
+1402d5426  BT R12D,EAX
+1402d542a  JNC 0x1402d5439
+1402d542c  MOV RCX,RSI
+1402d542f  MOV RDX,RBX
+1402d5432  CALL 0x1402ec660
+1402d5437  JMP 0x1402d5443
+1402d5439  MOV RAX,qword ptr [RBX]
+1402d543c  MOV qword ptr [RBP + 0x890],RAX
+1402d5443  MOV RCX,RSI
+1402d5446  LEA RDX,[RBP + 0x858]
+1402d544d  CALL 0x140004620
+1402d5452  MOV RCX,R13
+1402d5455  MOV RDX,RSI
+1402d5458  MOVSD XMM2,qword ptr [0x141985238]
+1402d5460  CALL 0x140009980
+1402d5465  LEA RCX,[RBP + 0x2a0]
+1402d546c  MOV RDX,R13
+1402d546f  CALL 0x1400019a0
+1402d5474  MOV EAX,dword ptr [RBP + 0x8bc]
+1402d547a  BT R12D,EAX
+1402d547e  JNC 0x1402d5488
+1402d5480  MOV RCX,R13
+1402d5483  CALL 0x140001b50
+1402d5488  MOV EAX,dword ptr [RBP + 0x89c]
+1402d548e  BT R12D,EAX
+1402d5492  JNC 0x1402d549c
+1402d5494  MOV RCX,RSI
+1402d5497  CALL 0x140001b50
+1402d549c  MOV EAX,dword ptr [RBP + 0x864]
+1402d54a2  BT R12D,EAX
+1402d54a6  JNC 0x1402d54b4
+1402d54a8  LEA RCX,[RBP + 0x858]
+1402d54af  CALL 0x140001b50
+1402d54b4  MOV EAX,dword ptr [RBP + 0x7ec]
+1402d54ba  BT R12D,EAX
+1402d54be  JNC 0x1402d54cc
+1402d54c0  LEA RCX,[RBP + 0x7e0]
+1402d54c7  CALL 0x140001b50
+1402d54cc  MOV EAX,dword ptr [RBP + 0x4d4]
+1402d54d2  BT R12D,EAX
+1402d54d6  JNC 0x1402d54e0
+1402d54d8  MOV RCX,R15
+1402d54db  CALL 0x140001b50
+1402d54e0  MOV dword ptr [RBP + 0x810],0xa
+1402d54ea  MOV RCX,qword ptr [RBP + 0x8a8]
+1402d54f1  MOV RAX,qword ptr [RCX]
+1402d54f4  MOV EDX,0x18e4d
+1402d54f9  CALL qword ptr [RAX + 0x8]
+1402d54fc  MOV RSI,RAX
+1402d54ff  MOV EDX,dword ptr [0x1420d58f8]
+1402d5505  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d550c  MOV byte ptr [RSP + 0x28],0x0
+1402d5511  MOV byte ptr [RSP + 0x20],0x0
+1402d5516  MOV R8D,0x80000000
+1402d551c  LEA R9,[RBP + 0x7a0]
+1402d5523  CALL 0x1416cea80
+1402d5528  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402d5530  MOV RCX,RSI
+1402d5533  LEA RDX,[RBP + 0x7a0]
+1402d553a  MOV R9B,0x1
+1402d553d  CALL 0x1416d9df0
+1402d5542  CMP EAX,-0x2
+1402d5545  JZ 0x1402d57af
+1402d554b  TEST EAX,EAX
+1402d554d  JNS 0x1402d57af
+1402d5553  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d555a  MOV RAX,qword ptr [RCX]
+1402d555d  MOV EDX,0x189a2
+1402d5562  CALL qword ptr [RAX + 0x8]
+1402d5565  MOV RCX,qword ptr [RBP + 0x8a8]
+1402d556c  MOV RAX,qword ptr [RCX]
+1402d556f  MOV EDX,0x18e26
+1402d5574  CALL qword ptr [RAX + 0x8]
+1402d5577  MOV qword ptr [RBP + 0x830],RAX
+1402d557e  MOV RCX,qword ptr [RBP + 0x8a8]
+1402d5585  MOV RAX,qword ptr [RCX]
+1402d5588  MOV EDX,0x18e4d
+1402d558d  CALL qword ptr [RAX + 0x8]
+1402d5590  MOV RBX,RAX
+1402d5593  MOV EDX,dword ptr [0x1420d58f8]
+1402d5599  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d55a0  MOV byte ptr [RSP + 0x28],0x0
+1402d55a5  MOV byte ptr [RSP + 0x20],0x0
+1402d55aa  MOV R8D,0x80000000
+1402d55b0  LEA R9,[RBP + 0x7a0]
+1402d55b7  CALL 0x1416cea80
+1402d55bc  MOV EAX,dword ptr [RBX + 0xc]
+1402d55bf  MOV dword ptr [RBP + 0x8bc],EAX
+1402d55c5  MOV ECX,dword ptr [RBX + 0x8]
+1402d55c8  MOV dword ptr [RBP + 0x8b8],ECX
+1402d55ce  BT R12D,EAX
+1402d55d2  JNC 0x1402d55e1
+1402d55d4  MOV RCX,R13
+1402d55d7  MOV RDX,RBX
+1402d55da  CALL 0x1402ec660
+1402d55df  JMP 0x1402d55eb
+1402d55e1  MOV RAX,qword ptr [RBX]
+1402d55e4  MOV qword ptr [RBP + 0x8b0],RAX
+1402d55eb  MOV RCX,R13
+1402d55ee  MOV RDX,qword ptr [RBP + 0x830]
+1402d55f5  CALL 0x140003ca0
+1402d55fa  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402d5602  MOV RCX,R13
+1402d5605  LEA RDX,[RBP + 0x7a0]
+1402d560c  MOV R9B,0x1
+1402d560f  CALL 0x1416d9df0
+1402d5614  MOV ESI,EAX
+1402d5616  MOV EAX,dword ptr [RBP + 0x8bc]
+1402d561c  BT R12D,EAX
+1402d5620  JNC 0x1402d562a
+1402d5622  MOV RCX,R13
+1402d5625  CALL 0x140001b50
+1402d562a  TEST ESI,ESI
+1402d562c  JS 0x1402d57af
+1402d5632  MOV dword ptr [RBP + 0x810],0xc
+1402d563c  MOV EAX,dword ptr [RBP + 0x854]
+1402d5642  BT R12D,EAX
+1402d5646  JNC 0x1402d5654
+1402d5648  LEA RCX,[RBP + 0x848]
+1402d564f  CALL 0x140001b50
+1402d5654  MOV qword ptr [RBP + 0x848],0x0
+1402d565f  MOV RAX,0x500000000
+1402d5669  MOV qword ptr [RBP + 0x850],RAX
+1402d5670  MOV EAX,dword ptr [RBP + 0x844]
+1402d5676  BT R12D,EAX
+1402d567a  JNC 0x1402d5688
+1402d567c  LEA RCX,[RBP + 0x838]
+1402d5683  CALL 0x140001b50
+1402d5688  MOV qword ptr [RBP + 0x838],0x0
+1402d5693  MOV RAX,0x500000000
+1402d569d  MOV qword ptr [RBP + 0x840],RAX
+1402d56a4  MOV RCX,qword ptr [RBP + 0x8a8]
+1402d56ab  MOV RAX,qword ptr [RCX]
+1402d56ae  MOV EDX,0x18e3b
+1402d56b3  CALL qword ptr [RAX + 0x8]
+1402d56b6  MOV RSI,RAX
+1402d56b9  MOV EDX,dword ptr [0x1420d58e8]
+1402d56bf  MOV RCX,qword ptr [RBP + 0x8a8]
+1402d56c6  MOV byte ptr [RSP + 0x28],0x0
+1402d56cb  MOV byte ptr [RSP + 0x20],0x0
+1402d56d0  MOV R8D,0x80000000
+1402d56d6  LEA R9,[RBP + 0x790]
+1402d56dd  CALL 0x1416cea80
+1402d56e2  LEA RCX,[RBP + 0x530]
+1402d56e9  MOV RDX,RSI
+1402d56ec  CALL 0x1400019a0
+1402d56f1  LEA RAX,[RBP + 0x530]
+1402d56f8  MOV qword ptr [RBP + 0x3a0],RAX
+1402d56ff  LEA RCX,[RBP + 0x540]
+1402d5706  LEA RDX,[RBP + 0x790]
+1402d570d  CALL 0x1400019a0
+1402d5712  LEA RAX,[RBP + 0x540]
+1402d5719  MOV qword ptr [RBP + 0x3a8],RAX
+1402d5720  MOV EDX,dword ptr [0x1420d58e8]
+1402d5726  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d572d  MOV byte ptr [RSP + 0x28],0x0
+1402d5732  MOV byte ptr [RSP + 0x20],0x0
+1402d5737  MOV R8D,0x80000000
+1402d573d  LEA R9,[RBP + 0x7b0]
+1402d5744  CALL 0x1416cea80
+1402d5749  MOV EAX,dword ptr [0x1420da0c0]
+1402d574f  MOV RDX,qword ptr [RBP + 0x8a8]
+1402d5756  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d575d  LEA RDI,[RBP + 0x3a0]
+1402d5764  MOV qword ptr [RSP + 0x28],RDI
+1402d5769  MOV dword ptr [RSP + 0x20],EAX
+1402d576d  LEA R8,[RBP + 0x838]
+1402d5774  MOV R9D,0x2
+1402d577a  CALL 0x1416ab210
+1402d577f  MOV ECX,dword ptr [RAX + 0xc]
+1402d5782  MOV dword ptr [RBP + 0x89c],ECX
+1402d5788  MOV EDX,dword ptr [RAX + 0x8]
+1402d578b  MOV dword ptr [RBP + 0x898],EDX
+1402d5791  BT R12D,ECX
+1402d5795  JNC 0x1402d5a65
+1402d579b  LEA RCX,[RBP + 0x890]
+1402d57a2  MOV RDX,RAX
+1402d57a5  CALL 0x1402ec660
+1402d57aa  JMP 0x1402d5a6f
+1402d57af  MOV RCX,qword ptr [RBP + 0x8a8]
+1402d57b6  MOV RAX,qword ptr [RCX]
+1402d57b9  MOV EDX,0x18e4d
+1402d57be  CALL qword ptr [RAX + 0x8]
+1402d57c1  MOV RBX,RAX
+1402d57c4  MOV EDX,dword ptr [0x1420d58f8]
+1402d57ca  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d57d1  MOV byte ptr [RSP + 0x28],0x0
+1402d57d6  MOV byte ptr [RSP + 0x20],0x0
+1402d57db  MOV R8D,0x80000000
+1402d57e1  LEA R9,[RBP + 0x7a0]
+1402d57e8  CALL 0x1416cea80
+1402d57ed  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402d57f5  MOV RCX,RBX
+1402d57f8  LEA RDX,[RBP + 0x7a0]
+1402d57ff  MOV R9B,0x1
+1402d5802  CALL 0x1416d9df0
+1402d5807  TEST EAX,EAX
+1402d5809  JLE 0x1402d8b79
+1402d580f  MOV RCX,qword ptr [RBP + 0x8a8]
+1402d5816  MOV RAX,qword ptr [RCX]
+1402d5819  MOV EDX,0x18e26
+1402d581e  CALL qword ptr [RAX + 0x10]
+1402d5821  MOV qword ptr [RBP + 0x830],RAX
+1402d5828  MOV RCX,qword ptr [RBP + 0x8a8]
+1402d582f  MOV RAX,qword ptr [RCX]
+1402d5832  MOV EDX,0x18e4d
+1402d5837  CALL qword ptr [RAX + 0x8]
+1402d583a  MOV RBX,RAX
+1402d583d  MOV EDX,dword ptr [0x1420d58f8]
+1402d5843  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d584a  MOV byte ptr [RSP + 0x28],0x0
+1402d584f  MOV byte ptr [RSP + 0x20],0x0
+1402d5854  MOV R8D,0x80000000
+1402d585a  LEA R9,[RBP + 0x7a0]
+1402d5861  CALL 0x1416cea80
+1402d5866  MOV EAX,dword ptr [RBX + 0xc]
+1402d5869  MOV dword ptr [RBP + 0x8bc],EAX
+1402d586f  MOV ECX,dword ptr [RBX + 0x8]
+1402d5872  MOV dword ptr [RBP + 0x8b8],ECX
+1402d5878  BT R12D,EAX
+1402d587c  JNC 0x1402d588b
+1402d587e  MOV RCX,R13
+1402d5881  MOV RDX,RBX
+1402d5884  CALL 0x1402ec660
+1402d5889  JMP 0x1402d5895
+1402d588b  MOV RAX,qword ptr [RBX]
+1402d588e  MOV qword ptr [RBP + 0x8b0],RAX
+1402d5895  MOV RCX,R13
+1402d5898  MOV RDX,qword ptr [RBP + 0x830]
+1402d589f  CALL 0x140003ca0
+1402d58a4  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402d58ac  MOV RCX,R13
+1402d58af  LEA RDX,[RBP + 0x7a0]
+1402d58b6  MOV R9B,0x1
+1402d58b9  CALL 0x1416d9df0
+1402d58be  CMP EAX,-0x2
+1402d58c1  SETNZ SIL
+1402d58c5  TEST EAX,EAX
+1402d58c7  SETLE DIL
+1402d58cb  MOV EAX,dword ptr [RBP + 0x8bc]
+1402d58d1  BT R12D,EAX
+1402d58d5  JNC 0x1402d58df
+1402d58d7  MOV RCX,R13
+1402d58da  CALL 0x140001b50
+1402d58df  AND SIL,DIL
+1402d58e2  JZ 0x1402d8b79
+1402d58e8  MOV dword ptr [RBP + 0x810],0x1c
+1402d58f2  MOV EAX,dword ptr [RBP + 0x854]
+1402d58f8  BT R12D,EAX
+1402d58fc  JNC 0x1402d590a
+1402d58fe  LEA RCX,[RBP + 0x848]
+1402d5905  CALL 0x140001b50
+1402d590a  MOV qword ptr [RBP + 0x848],0x0
+1402d5915  MOV RAX,0x500000000
+1402d591f  MOV qword ptr [RBP + 0x850],RAX
+1402d5926  MOV EAX,dword ptr [RBP + 0x844]
+1402d592c  BT R12D,EAX
+1402d5930  JNC 0x1402d593e
+1402d5932  LEA RCX,[RBP + 0x838]
+1402d5939  CALL 0x140001b50
+1402d593e  MOV qword ptr [RBP + 0x838],0x0
+1402d5949  MOV RAX,0x500000000
+1402d5953  MOV qword ptr [RBP + 0x840],RAX
+1402d595a  MOV RCX,qword ptr [RBP + 0x8a8]
+1402d5961  MOV RAX,qword ptr [RCX]
+1402d5964  MOV EDX,0x18e3b
+1402d5969  CALL qword ptr [RAX + 0x8]
+1402d596c  MOV RSI,RAX
+1402d596f  MOV EDX,dword ptr [0x1420d58e8]
+1402d5975  MOV RCX,qword ptr [RBP + 0x8a8]
+1402d597c  MOV byte ptr [RSP + 0x28],0x0
+1402d5981  MOV byte ptr [RSP + 0x20],0x0
+1402d5986  MOV R8D,0x80000000
+1402d598c  LEA R9,[RBP + 0x790]
+1402d5993  CALL 0x1416cea80
+1402d5998  LEA RCX,[RBP + 0x530]
+1402d599f  MOV RDX,RSI
+1402d59a2  CALL 0x1400019a0
+1402d59a7  LEA RAX,[RBP + 0x530]
+1402d59ae  MOV qword ptr [RBP + 0x3a0],RAX
+1402d59b5  LEA RCX,[RBP + 0x540]
+1402d59bc  LEA RDX,[RBP + 0x790]
+1402d59c3  CALL 0x1400019a0
+1402d59c8  LEA RAX,[RBP + 0x540]
+1402d59cf  MOV qword ptr [RBP + 0x3a8],RAX
+1402d59d6  MOV EDX,dword ptr [0x1420d58e8]
+1402d59dc  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d59e3  MOV byte ptr [RSP + 0x28],0x0
+1402d59e8  MOV byte ptr [RSP + 0x20],0x0
+1402d59ed  MOV R8D,0x80000000
+1402d59f3  LEA R9,[RBP + 0x7b0]
+1402d59fa  CALL 0x1416cea80
+1402d59ff  MOV EAX,dword ptr [0x1420da0c0]
+1402d5a05  MOV RDX,qword ptr [RBP + 0x8a8]
+1402d5a0c  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d5a13  LEA RDI,[RBP + 0x3a0]
+1402d5a1a  MOV qword ptr [RSP + 0x28],RDI
+1402d5a1f  MOV dword ptr [RSP + 0x20],EAX
+1402d5a23  LEA R8,[RBP + 0x838]
+1402d5a2a  MOV R9D,0x2
+1402d5a30  CALL 0x1416ab210
+1402d5a35  MOV ECX,dword ptr [RAX + 0xc]
+1402d5a38  MOV dword ptr [RBP + 0x89c],ECX
+1402d5a3e  MOV EDX,dword ptr [RAX + 0x8]
+1402d5a41  MOV dword ptr [RBP + 0x898],EDX
+1402d5a47  BT R12D,ECX
+1402d5a4b  JNC 0x1402d6e37
+1402d5a51  LEA RCX,[RBP + 0x890]
+1402d5a58  MOV RDX,RAX
+1402d5a5b  CALL 0x1402ec660
+1402d5a60  JMP 0x1402d6e41
+1402d5a65  MOV RAX,qword ptr [RAX]
+1402d5a68  MOV qword ptr [RBP + 0x890],RAX
+1402d5a6f  LEA RSI,[RBP + 0x890]
+1402d5a76  MOV RCX,RSI
+1402d5a79  LEA RDX,[RBP + 0x7b0]
+1402d5a80  CALL 0x140003e00
+1402d5a85  MOV RCX,R13
+1402d5a88  MOV RDX,RSI
+1402d5a8b  MOVAPD XMM2,XMM10
+1402d5a90  CALL 0x140004520
+1402d5a95  LEA RCX,[RBP + 0x550]
+1402d5a9c  MOV RDX,R13
+1402d5a9f  CALL 0x1400019a0
+1402d5aa4  MOV EAX,dword ptr [RBP + 0x8bc]
+1402d5aaa  BT R12D,EAX
+1402d5aae  JNC 0x1402d5ab8
+1402d5ab0  MOV RCX,R13
+1402d5ab3  CALL 0x140001b50
+1402d5ab8  MOV EAX,dword ptr [RBP + 0x89c]
+1402d5abe  BT R12D,EAX
+1402d5ac2  JNC 0x1402d5acc
+1402d5ac4  MOV RCX,RSI
+1402d5ac7  CALL 0x140001b50
+1402d5acc  LEA RAX,[RBP + 0x550]
+1402d5ad3  MOV qword ptr [RBP + 0x3b0],RAX
+1402d5ada  MOV EAX,dword ptr [0x1420da4b0]
+1402d5ae0  MOV RDX,qword ptr [RBP + 0x8a8]
+1402d5ae7  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d5aee  LEA RDI,[RBP + 0x3b0]
+1402d5af5  MOV qword ptr [RSP + 0x28],RDI
+1402d5afa  MOV dword ptr [RSP + 0x20],EAX
+1402d5afe  LEA R8,[RBP + 0x848]
+1402d5b05  MOV R9D,0x1
+1402d5b0b  CALL 0x1416ab210
+1402d5b10  LEA RCX,[RBP + 0x820]
+1402d5b17  MOV RDX,RAX
+1402d5b1a  CALL 0x1400019a0
+1402d5b1f  JMP 0x1402d5bd0
+1402d5b60  MOV EAX,dword ptr [RBP + 0x82c]
+1402d5b66  AND EAX,0xffffff
+1402d5b6b  CMP EAX,0xd
+1402d5b6e  JA 0x1402d5bb1
+1402d5b70  LEA RCX,[0x1402ec61c]
+1402d5b77  MOVSXD RAX,dword ptr [RCX + RAX*0x4]
+1402d5b7b  ADD RAX,RCX
+1402d5b7e  JMP RAX
+1402d5bb1  LEA RCX,[0x141981e6a]
+1402d5bb8  LEA RDX,[RBP + 0x820]
+1402d5bbf  MOV R8,RDX
+1402d5bc2  CALL 0x140001d70
+1402d5bc7  NOP word ptr [RAX + RAX*0x1]
+1402d5bd0  MOV EAX,dword ptr [RBP + 0x854]
+1402d5bd6  BT R12D,EAX
+1402d5bda  JNC 0x1402d5be8
+1402d5bdc  LEA RCX,[RBP + 0x848]
+1402d5be3  CALL 0x140001b50
+1402d5be8  MOV qword ptr [RBP + 0x848],0x0
+1402d5bf3  MOV RAX,0x500000000
+1402d5bfd  MOV qword ptr [RBP + 0x850],RAX
+1402d5c04  MOV EAX,dword ptr [RBP + 0x844]
+1402d5c0a  BT R12D,EAX
+1402d5c0e  JNC 0x1402d5c1c
+1402d5c10  LEA RCX,[RBP + 0x838]
+1402d5c17  CALL 0x140001b50
+1402d5c1c  MOV qword ptr [RBP + 0x838],0x0
+1402d5c27  MOV RAX,0x500000000
+1402d5c31  MOV qword ptr [RBP + 0x840],RAX
+1402d5c38  MOV RCX,qword ptr [RBP + 0x8a8]
+1402d5c3f  MOV RAX,qword ptr [RCX]
+1402d5c42  MOV EDX,0x18e3d
+1402d5c47  CALL qword ptr [RAX + 0x8]
+1402d5c4a  MOV RSI,RAX
+1402d5c4d  MOV EDX,dword ptr [0x1420d58e8]
+1402d5c53  MOV RCX,qword ptr [RBP + 0x8a8]
+1402d5c5a  MOV byte ptr [RSP + 0x28],0x0
+1402d5c5f  MOV byte ptr [RSP + 0x20],0x0
+1402d5c64  MOV R8D,0x80000000
+1402d5c6a  LEA R9,[RBP + 0x790]
+1402d5c71  CALL 0x1416cea80
+1402d5c76  LEA RCX,[RBP + 0x530]
+1402d5c7d  MOV RDX,RSI
+1402d5c80  CALL 0x1400019a0
+1402d5c85  LEA RAX,[RBP + 0x530]
+1402d5c8c  MOV qword ptr [RBP + 0x3a0],RAX
+1402d5c93  LEA RCX,[RBP + 0x540]
+1402d5c9a  LEA RDX,[RBP + 0x790]
+1402d5ca1  CALL 0x1400019a0
+1402d5ca6  LEA RAX,[RBP + 0x540]
+1402d5cad  MOV qword ptr [RBP + 0x3a8],RAX
+1402d5cb4  MOV EDX,dword ptr [0x1420d58e8]
+1402d5cba  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d5cc1  MOV byte ptr [RSP + 0x28],0x0
+1402d5cc6  MOV byte ptr [RSP + 0x20],0x0
+1402d5ccb  MOV R8D,0x80000000
+1402d5cd1  LEA R9,[RBP + 0x7b0]
+1402d5cd8  CALL 0x1416cea80
+1402d5cdd  MOV EAX,dword ptr [0x1420da0c0]
+1402d5ce3  MOV RDX,qword ptr [RBP + 0x8a8]
+1402d5cea  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d5cf1  LEA RDI,[RBP + 0x3a0]
+1402d5cf8  MOV qword ptr [RSP + 0x28],RDI
+1402d5cfd  MOV dword ptr [RSP + 0x20],EAX
+1402d5d01  LEA R8,[RBP + 0x838]
+1402d5d08  MOV R9D,0x2
+1402d5d0e  CALL 0x1416ab210
+1402d5d13  MOV ECX,dword ptr [RAX + 0xc]
+1402d5d16  MOV dword ptr [RBP + 0x89c],ECX
+1402d5d1c  MOV EDX,dword ptr [RAX + 0x8]
+1402d5d1f  MOV dword ptr [RBP + 0x898],EDX
+1402d5d25  BT R12D,ECX
+1402d5d29  JNC 0x1402d5d40
+1402d5d2b  LEA RCX,[RBP + 0x890]
+1402d5d32  MOV RDX,RAX
+1402d5d35  CALL 0x1402ec660
+1402d5d3a  JMP 0x1402d5d4a
+1402d5d40  MOV RAX,qword ptr [RAX]
+1402d5d43  MOV qword ptr [RBP + 0x890],RAX
+1402d5d4a  LEA RSI,[RBP + 0x890]
+1402d5d51  MOV RCX,RSI
+1402d5d54  LEA RDX,[RBP + 0x7b0]
+1402d5d5b  CALL 0x140003e00
+1402d5d60  MOV RCX,R13
+1402d5d63  MOV RDX,RSI
+1402d5d66  MOVAPD XMM2,XMM10
+1402d5d6b  CALL 0x140004520
+1402d5d70  LEA RCX,[RBP + 0x550]
+1402d5d77  MOV RDX,R13
+1402d5d7a  CALL 0x1400019a0
+1402d5d7f  MOV EAX,dword ptr [RBP + 0x8bc]
+1402d5d85  BT R12D,EAX
+1402d5d89  JNC 0x1402d5d93
+1402d5d8b  MOV RCX,R13
+1402d5d8e  CALL 0x140001b50
+1402d5d93  MOV EAX,dword ptr [RBP + 0x89c]
+1402d5d99  BT R12D,EAX
+1402d5d9d  JNC 0x1402d5da7
+1402d5d9f  MOV RCX,RSI
+1402d5da2  CALL 0x140001b50
+1402d5da7  LEA RAX,[RBP + 0x550]
+1402d5dae  MOV qword ptr [RBP + 0x3b0],RAX
+1402d5db5  MOV EAX,dword ptr [0x1420da4b0]
+1402d5dbb  MOV RDX,qword ptr [RBP + 0x8a8]
+1402d5dc2  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d5dc9  LEA RDI,[RBP + 0x3b0]
+1402d5dd0  MOV qword ptr [RSP + 0x28],RDI
+1402d5dd5  MOV dword ptr [RSP + 0x20],EAX
+1402d5dd9  LEA R8,[RBP + 0x848]
+1402d5de0  MOV R9D,0x1
+1402d5de6  CALL 0x1416ab210
+1402d5deb  MOVSD XMM7,qword ptr [0x1420f6b08]
+1402d5df3  LEA RCX,[RBP + 0x820]
+1402d5dfa  MOV RDX,RAX
+1402d5dfd  MOVAPD XMM2,XMM7
+1402d5e01  MOV R9B,0x1
+1402d5e04  CALL 0x1416d9df0
+1402d5e09  CMP EAX,-0x2
+1402d5e0c  JZ 0x1402d6219
+1402d5e12  TEST EAX,EAX
+1402d5e14  JG 0x1402d6219
+1402d5e1a  MOV dword ptr [RBP + 0x810],0xc
+1402d5e24  MOV dword ptr [RBP + 0x8bc],0x0
+1402d5e2e  MOV qword ptr [RBP + 0x8b0],0x0
+1402d5e39  LEA RCX,[RBP + 0x820]
+1402d5e40  MOV RDX,R13
+1402d5e43  MOVAPD XMM2,XMM7
+1402d5e47  MOV R9B,0x1
+1402d5e4a  CALL 0x1416d9df0
+1402d5e4f  TEST EAX,EAX
+1402d5e51  JS 0x1402d5b60
+1402d5e57  MOV EAX,dword ptr [RBP + 0x7cc]
+1402d5e5d  BT R12D,EAX
+1402d5e61  JNC 0x1402d5e6f
+1402d5e63  LEA RCX,[RBP + 0x7c0]
+1402d5e6a  CALL 0x140001b50
+1402d5e6f  MOV qword ptr [RBP + 0x7c0],0x0
+1402d5e7a  MOV RAX,0x500000000
+1402d5e84  MOV qword ptr [RBP + 0x7c8],RAX
+1402d5e8b  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d5e92  MOV RAX,qword ptr [RCX]
+1402d5e95  MOV EDX,0x18bcb
+1402d5e9a  CALL qword ptr [RAX + 0x8]
+1402d5e9d  LEA RCX,[RBP + 0x560]
+1402d5ea4  MOV RDX,RAX
+1402d5ea7  CALL 0x1400019a0
+1402d5eac  LEA RAX,[RBP + 0x560]
+1402d5eb3  MOV qword ptr [RBP + 0x3b8],RAX
+1402d5eba  MOV EAX,dword ptr [0x1420da4c0]
+1402d5ec0  MOV RDX,qword ptr [RBP + 0x8a8]
+1402d5ec7  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d5ece  LEA RDI,[RBP + 0x3b8]
+1402d5ed5  MOV qword ptr [RSP + 0x28],RDI
+1402d5eda  MOV dword ptr [RSP + 0x20],EAX
+1402d5ede  LEA R8,[RBP + 0x7c0]
+1402d5ee5  MOV R9D,0x1
+1402d5eeb  CALL 0x1416ab210
+1402d5ef0  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402d5ef8  LEA RCX,[RBP + 0x820]
+1402d5eff  MOV RDX,RAX
+1402d5f02  MOV R9B,0x1
+1402d5f05  CALL 0x1416d9df0
+1402d5f0a  CMP EAX,-0x2
+1402d5f0d  JZ 0x1402d5b60
+1402d5f13  TEST EAX,EAX
+1402d5f15  JNS 0x1402d5b60
+1402d5f1b  MOV dword ptr [RBP + 0x810],0xe
+1402d5f25  MOV EAX,dword ptr [RBP + 0x7dc]
+1402d5f2b  BT R12D,EAX
+1402d5f2f  JNC 0x1402d5f3d
+1402d5f31  LEA RCX,[RBP + 0x7d0]
+1402d5f38  CALL 0x140001b50
+1402d5f3d  MOV qword ptr [RBP + 0x7d0],0x0
+1402d5f48  MOV RAX,0x500000000
+1402d5f52  MOV qword ptr [RBP + 0x7d8],RAX
+1402d5f59  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d5f60  MOV RAX,qword ptr [RCX]
+1402d5f63  MOV EDX,0x18bcb
+1402d5f68  CALL qword ptr [RAX + 0x8]
+1402d5f6b  MOV R15,RAX
+1402d5f6e  LEA RCX,[RBP + 0x570]
+1402d5f75  MOV RDX,RAX
+1402d5f78  CALL 0x1400019a0
+1402d5f7d  LEA RAX,[RBP + 0x570]
+1402d5f84  MOV qword ptr [RBP + 0x3c0],RAX
+1402d5f8b  LEA RAX,[RBP + 0x820]
+1402d5f92  MOV qword ptr [RBP + 0x3c8],RAX
+1402d5f99  LEA RCX,[RBP + 0x590]
+1402d5fa0  MOV RDX,R14
+1402d5fa3  CALL 0x140002730
+1402d5fa8  LEA RAX,[RBP + 0x590]
+1402d5faf  MOV qword ptr [RBP + 0x3d0],RAX
+1402d5fb6  MOV qword ptr [0x142182d90],0x480000
+1402d5fc1  MOV EAX,dword ptr [0x1420da240]
+1402d5fc7  MOV RDX,qword ptr [RBP + 0x8a8]
+1402d5fce  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d5fd5  LEA RDI,[RBP + 0x3c0]
+1402d5fdc  MOV qword ptr [RSP + 0x28],RDI
+1402d5fe1  MOV dword ptr [RSP + 0x20],EAX
+1402d5fe5  LEA R8,[RBP + 0x7d0]
+1402d5fec  MOV R9D,0x3
+1402d5ff2  CALL 0x1416ab210
+1402d5ff7  MOV ECX,dword ptr [RAX + 0xc]
+1402d5ffa  MOV dword ptr [RBP + 0x8bc],ECX
+1402d6000  MOV EDX,dword ptr [RAX + 0x8]
+1402d6003  MOV dword ptr [RBP + 0x8b8],EDX
+1402d6009  BT R12D,ECX
+1402d600d  JNC 0x1402d6064
+1402d600f  MOV RCX,R13
+1402d6012  MOV RDX,RAX
+1402d6015  CALL 0x1402ec660
+1402d601a  JMP 0x1402d606e
+1402d6064  MOV RAX,qword ptr [RAX]
+1402d6067  MOV qword ptr [RBP + 0x8b0],RAX
+1402d606e  MOV RCX,R13
+1402d6071  LEA RDX,[RBP + 0x2a0]
+1402d6078  CALL 0x140003ca0
+1402d607d  TEST dword ptr [RBP + 0x82c],0xffffff
+1402d6087  JZ 0x1402d6097
+1402d6089  LEA RCX,[RBP + 0x820]
+1402d6090  CALL 0x1416940c0
+1402d6095  JMP 0x1402d609f
+1402d6097  MOVSD XMM0,qword ptr [RBP + 0x820]
+1402d609f  CVTTSD2SI RDX,XMM0
+1402d60a4  MOV RCX,R15
+1402d60a7  XOR R8D,R8D
+1402d60aa  MOV R9,R13
+1402d60ad  CALL 0x1416cd560
+1402d60b2  MOV EAX,dword ptr [RBP + 0x8bc]
+1402d60b8  BT R12D,EAX
+1402d60bc  JNC 0x1402d60c6
+1402d60be  MOV RCX,R13
+1402d60c1  CALL 0x140001b50
+1402d60c6  MOV dword ptr [RBP + 0x810],0xf
+1402d60d0  MOV EAX,dword ptr [RBP + 0x854]
+1402d60d6  BT R12D,EAX
+1402d60da  JNC 0x1402d60e8
+1402d60dc  LEA RCX,[RBP + 0x848]
+1402d60e3  CALL 0x140001b50
+1402d60e8  MOV qword ptr [RBP + 0x848],0x0
+1402d60f3  MOV RAX,0x500000000
+1402d60fd  MOV qword ptr [RBP + 0x850],RAX
+1402d6104  LEA RCX,[RBP + 0x530]
+1402d610b  MOV RDX,R15
+1402d610e  CALL 0x1400019a0
+1402d6113  LEA RAX,[RBP + 0x530]
+1402d611a  MOV qword ptr [RBP + 0x3a0],RAX
+1402d6121  LEA RAX,[RBP + 0x820]
+1402d6128  MOV qword ptr [RBP + 0x3a8],RAX
+1402d612f  LEA RCX,[RBP + 0x550]
+1402d6136  LEA RDX,[0x1420b2728]
+1402d613d  CALL 0x140002730
+1402d6142  LEA RAX,[RBP + 0x550]
+1402d6149  MOV qword ptr [RBP + 0x3b0],RAX
+1402d6150  MOV EAX,dword ptr [0x1420da240]
+1402d6156  MOV RDX,qword ptr [RBP + 0x8a8]
+1402d615d  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d6164  LEA RDI,[RBP + 0x3a0]
+1402d616b  MOV qword ptr [RSP + 0x28],RDI
+1402d6170  MOV dword ptr [RSP + 0x20],EAX
+1402d6174  LEA R8,[RBP + 0x848]
+1402d617b  MOV R9D,0x3
+1402d6181  CALL 0x1416ab210
+1402d6186  MOV ECX,dword ptr [RAX + 0xc]
+1402d6189  MOV dword ptr [RBP + 0x8bc],ECX
+1402d618f  MOV EDX,dword ptr [RAX + 0x8]
+1402d6192  MOV dword ptr [RBP + 0x8b8],EDX
+1402d6198  BT R12D,ECX
+1402d619c  JNC 0x1402d61ab
+1402d619e  MOV RCX,R13
+1402d61a1  MOV RDX,RAX
+1402d61a4  CALL 0x1402ec660
+1402d61a9  JMP 0x1402d61b5
+1402d61ab  MOV RAX,qword ptr [RAX]
+1402d61ae  MOV qword ptr [RBP + 0x8b0],RAX
+1402d61b5  MOV RCX,R13
+1402d61b8  LEA RDX,[RBP + 0x2a0]
+1402d61bf  CALL 0x140003ca0
+1402d61c4  TEST dword ptr [RBP + 0x82c],0xffffff
+1402d61ce  JZ 0x1402d61de
+1402d61d0  LEA RCX,[RBP + 0x820]
+1402d61d7  CALL 0x1416940c0
+1402d61dc  JMP 0x1402d61e6
+1402d61de  MOVSD XMM0,qword ptr [RBP + 0x820]
+1402d61e6  CVTTSD2SI RDX,XMM0
+1402d61eb  MOV RCX,R15
+1402d61ee  MOV R8D,0x1
+1402d61f4  MOV R9,R13
+1402d61f7  CALL 0x1416cd560
+1402d61fc  MOV EAX,dword ptr [RBP + 0x8bc]
+1402d6202  BT R12D,EAX
+1402d6206  JNC 0x1402d5b60
+1402d620c  MOV RCX,R13
+1402d620f  CALL 0x140001b50
+1402d6214  JMP 0x1402d5b60
+1402d6219  MOV EDI,0x20
+1402d621e  NOP
+1402d6220  TEST EDI,EDI
+1402d6222  JLE 0x1402d6b1c
+1402d6228  MOV dword ptr [RBP + 0x810],0x13
+1402d6232  MOV EAX,dword ptr [RBP + 0x854]
+1402d6238  BT R12D,EAX
+1402d623c  JNC 0x1402d624a
+1402d623e  LEA RCX,[RBP + 0x848]
+1402d6245  CALL 0x140001b50
+1402d624a  MOV qword ptr [RBP + 0x848],0x0
+1402d6255  MOV RAX,0x500000000
+1402d625f  MOV qword ptr [RBP + 0x850],RAX
+1402d6266  MOV EAX,dword ptr [RBP + 0x844]
+1402d626c  BT R12D,EAX
+1402d6270  JNC 0x1402d627e
+1402d6272  LEA RCX,[RBP + 0x838]
+1402d6279  CALL 0x140001b50
+1402d627e  MOV qword ptr [RBP + 0x838],0x0
+1402d6289  MOV RAX,0x500000000
+1402d6293  MOV qword ptr [RBP + 0x840],RAX
+1402d629a  MOV EAX,dword ptr [RBP + 0x7cc]
+1402d62a0  BT R12D,EAX
+1402d62a4  JNC 0x1402d62b2
+1402d62a6  LEA RCX,[RBP + 0x7c0]
+1402d62ad  CALL 0x140001b50
+1402d62b2  MOV qword ptr [RBP + 0x7c0],0x0
+1402d62bd  MOV RAX,0x500000000
+1402d62c7  MOV qword ptr [RBP + 0x7c8],RAX
+1402d62ce  MOV EAX,dword ptr [RBP + 0x7dc]
+1402d62d4  BT R12D,EAX
+1402d62d8  JNC 0x1402d62e6
+1402d62da  LEA RCX,[RBP + 0x7d0]
+1402d62e1  CALL 0x140001b50
+1402d62e6  MOV qword ptr [RBP + 0x7d0],0x0
+1402d62f1  MOV RAX,0x500000000
+1402d62fb  MOV qword ptr [RBP + 0x7d8],RAX
+1402d6302  MOV EAX,dword ptr [RBP + 0x73c]
+1402d6308  BT R12D,EAX
+1402d630c  JNC 0x1402d631a
+1402d630e  LEA RCX,[RBP + 0x730]
+1402d6315  CALL 0x140001b50
+1402d631a  MOV qword ptr [RBP + 0x730],0x0
+1402d6325  MOV RAX,0x500000000
+1402d632f  MOV qword ptr [RBP + 0x738],RAX
+1402d6336  MOV EAX,dword ptr [RBP + 0x74c]
+1402d633c  BT R12D,EAX
+1402d6340  JNC 0x1402d634e
+1402d6342  LEA RCX,[RBP + 0x740]
+1402d6349  CALL 0x140001b50
+1402d634e  MOV qword ptr [RBP + 0x740],0x0
+1402d6359  MOV RAX,0x500000000
+1402d6363  MOV qword ptr [RBP + 0x748],RAX
+1402d636a  MOV RCX,qword ptr [RBP + 0x8a8]
+1402d6371  MOV RAX,qword ptr [RCX]
+1402d6374  MOV EDX,0x18e4d
+1402d6379  CALL qword ptr [RAX + 0x8]
+1402d637c  MOV RBX,RAX
+1402d637f  MOV EDX,dword ptr [0x1420d58e8]
+1402d6385  MOV RCX,qword ptr [RBP + 0x8a8]
+1402d638c  MOV byte ptr [RSP + 0x28],0x0
+1402d6391  MOV byte ptr [RSP + 0x20],0x0
+1402d6396  MOV R8D,0x80000000
+1402d639c  LEA R9,[RBP + 0x790]
+1402d63a3  CALL 0x1416cea80
+1402d63a8  MOVAPD XMM0,XMM11
+1402d63ad  MOVSD XMM1,qword ptr [0x141982ef8]
+1402d63b5  CALL 0x1416cdc60
+1402d63ba  MOVAPD XMM7,XMM0
+1402d63be  MOV EAX,dword ptr [RBP + 0x53c]
+1402d63c4  BT R12D,EAX
+1402d63c8  JNC 0x1402d63d6
+1402d63ca  LEA RCX,[RBP + 0x530]
+1402d63d1  CALL 0x140001b50
+1402d63d6  MOV dword ptr [RBP + 0x53c],0x0
+1402d63e0  MOVSD qword ptr [RBP + 0x530],XMM7
+1402d63e8  LEA RAX,[RBP + 0x530]
+1402d63ef  MOV qword ptr [RBP + 0x3a0],RAX
+1402d63f6  LEA RCX,[RBP + 0x540]
+1402d63fd  MOV RDX,R14
+1402d6400  CALL 0x140002730
+1402d6405  LEA RAX,[RBP + 0x540]
+1402d640c  MOV qword ptr [RBP + 0x3a8],RAX
+1402d6413  MOVAPS XMM0,XMM13
+1402d6417  MOVAPD XMM1,XMM6
+1402d641b  CALL 0x1416cdc60
+1402d6420  MOVAPS XMM7,XMM0
+1402d6423  MOV EAX,dword ptr [RBP + 0x55c]
+1402d6429  BT R12D,EAX
+1402d642d  JNC 0x1402d643b
+1402d642f  LEA RCX,[RBP + 0x550]
+1402d6436  CALL 0x140001b50
+1402d643b  MOV dword ptr [RBP + 0x55c],0x0
+1402d6445  MOVSD qword ptr [RBP + 0x550],XMM7
+1402d644d  LEA RAX,[RBP + 0x550]
+1402d6454  MOV qword ptr [RBP + 0x3b0],RAX
+1402d645b  LEA RCX,[RBP + 0x560]
+1402d6462  MOV RDX,R14
+1402d6465  CALL 0x140002730
+1402d646a  LEA RAX,[RBP + 0x560]
+1402d6471  MOV qword ptr [RBP + 0x3b8],RAX
+1402d6478  MOV EDX,dword ptr [0x1420d5a18]
+1402d647e  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d6485  MOV byte ptr [RSP + 0x28],0x0
+1402d648a  MOV byte ptr [RSP + 0x20],0x0
+1402d648f  MOV R8D,0x80000000
+1402d6495  LEA R9,[RBP + 0x310]
+1402d649c  CALL 0x1416cea80
+1402d64a1  MOV EDX,dword ptr [0x1420d5a18]
+1402d64a7  MOV RCX,qword ptr [RBP + 0x8a8]
+1402d64ae  MOV byte ptr [RSP + 0x28],0x0
+1402d64b3  MOV byte ptr [RSP + 0x20],0x0
+1402d64b8  MOV R8D,0x80000000
+1402d64be  LEA R9,[RBP + 0x4f0]
+1402d64c5  CALL 0x1416cea80
+1402d64ca  MOV RCX,R13
+1402d64cd  LEA RDX,[RBP + 0x310]
+1402d64d4  MOV R8D,0x1
+1402d64da  CALL 0x140017bd0
+1402d64df  LEA RCX,[RBP + 0x570]
+1402d64e6  MOV RDX,R13
+1402d64e9  CALL 0x1400019a0
+1402d64ee  MOV EAX,dword ptr [RBP + 0x8bc]
+1402d64f4  BT R12D,EAX
+1402d64f8  JNC 0x1402d6502
+1402d64fa  MOV RCX,R13
+1402d64fd  CALL 0x140001b50
+1402d6502  LEA RAX,[RBP + 0x570]
+1402d6509  MOV qword ptr [RBP + 0x3c0],RAX
+1402d6510  MOV EAX,dword ptr [RBP + 0x4f8]
+1402d6516  MOV ECX,dword ptr [RBP + 0x4fc]
+1402d651c  MOV dword ptr [RBP + 0x8bc],ECX
+1402d6522  MOV dword ptr [RBP + 0x8b8],EAX
+1402d6528  BT R12D,ECX
+1402d652c  JNC 0x1402d6540
+1402d652e  MOV RCX,R13
+1402d6531  LEA RDX,[RBP + 0x4f0]
+1402d6538  CALL 0x1402ec660
+1402d653d  JMP 0x1402d654e
+1402d6540  MOV RAX,qword ptr [RBP + 0x4f0]
+1402d6547  MOV qword ptr [RBP + 0x8b0],RAX
+1402d654e  MOV RCX,R13
+1402d6551  MOV EDX,0x1
+1402d6556  CALL 0x140001c50
+1402d655b  LEA RCX,[RBP + 0x580]
+1402d6562  MOV RDX,R13
+1402d6565  CALL 0x1400019a0
+1402d656a  MOV EAX,dword ptr [RBP + 0x8bc]
+1402d6570  BT R12D,EAX
+1402d6574  JNC 0x1402d657e
+1402d6576  MOV RCX,R13
+1402d6579  CALL 0x140001b50
+1402d657e  LEA RAX,[RBP + 0x580]
+1402d6585  MOV qword ptr [RBP + 0x3c8],RAX
+1402d658c  MOVAPD XMM0,XMM6
+1402d6590  CALL 0x1416cdc30
+1402d6595  MOVAPD XMM7,XMM0
+1402d6599  MOV EAX,dword ptr [RBP + 0x59c]
+1402d659f  BT R12D,EAX
+1402d65a3  JNC 0x1402d65b1
+1402d65a5  LEA RCX,[RBP + 0x590]
+1402d65ac  CALL 0x140001b50
+1402d65b1  ADDSD XMM7,XMM6
+1402d65b5  MOV dword ptr [RBP + 0x59c],0x0
+1402d65bf  MOVSD qword ptr [RBP + 0x590],XMM7
+1402d65c7  LEA RAX,[RBP + 0x590]
+1402d65ce  MOV qword ptr [RBP + 0x3d0],RAX
+1402d65d5  XORPD XMM0,XMM0
+1402d65d9  MOVSD XMM1,qword ptr [0x1419842b0]
+1402d65e1  CALL 0x1416cdc60
+1402d65e6  MOVAPD XMM7,XMM0
+1402d65ea  MOV EAX,dword ptr [RBP + 0x5ac]
+1402d65f0  BT R12D,EAX
+1402d65f4  JNC 0x1402d6602
+1402d65f6  LEA RCX,[RBP + 0x5a0]
+1402d65fd  CALL 0x140001b50
+1402d6602  MOV dword ptr [RBP + 0x5ac],0x0
+1402d660c  MOVSD qword ptr [RBP + 0x5a0],XMM7
+1402d6614  LEA RAX,[RBP + 0x5a0]
+1402d661b  MOV qword ptr [RBP + 0x3d8],RAX
+1402d6622  LEA RCX,[RBP + 0x5b0]
+1402d6629  LEA RDX,[0x1420b2748]
+1402d6630  CALL 0x140002730
+1402d6635  LEA RAX,[RBP + 0x5b0]
+1402d663c  MOV qword ptr [RBP + 0x3e0],RAX
+1402d6643  MOV EAX,dword ptr [0x1420da0c0]
+1402d6649  MOV RDX,qword ptr [RBP + 0x8a8]
+1402d6650  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d6657  LEA RSI,[RBP + 0x3a0]
+1402d665e  MOV qword ptr [RSP + 0x28],RSI
+1402d6663  MOV dword ptr [RSP + 0x20],EAX
+1402d6667  LEA R8,[RBP + 0x838]
+1402d666e  MOV R9D,0x2
+1402d6674  CALL 0x1416ab210
+1402d6679  MOV RSI,RAX
+1402d667c  MOV EAX,dword ptr [RBP + 0x798]
+1402d6682  MOV ECX,dword ptr [RBP + 0x79c]
+1402d6688  MOV dword ptr [RBP + 0x8bc],ECX
+1402d668e  MOV dword ptr [RBP + 0x8b8],EAX
+1402d6694  BT R12D,ECX
+1402d6698  JNC 0x1402d66b0
+1402d669a  MOV RCX,R13
+1402d669d  LEA RDX,[RBP + 0x790]
+1402d66a4  CALL 0x1402ec660
+1402d66a9  JMP 0x1402d66be
+1402d66b0  MOV RAX,qword ptr [RBP + 0x790]
+1402d66b7  MOV qword ptr [RBP + 0x8b0],RAX
+1402d66be  MOV RCX,R13
+1402d66c1  MOV RDX,RSI
+1402d66c4  CALL 0x140003ca0
+1402d66c9  LEA RCX,[RBP + 0x5c0]
+1402d66d0  MOV RDX,R13
+1402d66d3  CALL 0x1400019a0
+1402d66d8  MOV EAX,dword ptr [RBP + 0x8bc]
+1402d66de  BT R12D,EAX
+1402d66e2  JNC 0x1402d66ec
+1402d66e4  MOV RCX,R13
+1402d66e7  CALL 0x140001b50
+1402d66ec  LEA RAX,[RBP + 0x5c0]
+1402d66f3  MOV qword ptr [RBP + 0x3e8],RAX
+1402d66fa  MOV EAX,dword ptr [0x1420da0c0]
+1402d6700  MOV RDX,qword ptr [RBP + 0x8a8]
+1402d6707  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d670e  LEA RSI,[RBP + 0x3b0]
+1402d6715  MOV qword ptr [RSP + 0x28],RSI
+1402d671a  MOV dword ptr [RSP + 0x20],EAX
+1402d671e  LEA R8,[RBP + 0x7c0]
+1402d6725  MOV R9D,0x2
+1402d672b  CALL 0x1416ab210
+1402d6730  MOV RSI,RAX
+1402d6733  MOV EAX,dword ptr [RBX + 0xc]
+1402d6736  MOV dword ptr [RBP + 0x8bc],EAX
+1402d673c  MOV ECX,dword ptr [RBX + 0x8]
+1402d673f  MOV dword ptr [RBP + 0x8b8],ECX
+1402d6745  BT R12D,EAX
+1402d6749  JNC 0x1402d6760
+1402d674b  MOV RCX,R13
+1402d674e  MOV RDX,RBX
+1402d6751  CALL 0x1402ec660
+1402d6756  JMP 0x1402d676a
+1402d6760  MOV RAX,qword ptr [RBX]
+1402d6763  MOV qword ptr [RBP + 0x8b0],RAX
+1402d676a  MOV RCX,R13
+1402d676d  MOV RDX,RSI
+1402d6770  CALL 0x140003ca0
+1402d6775  LEA RCX,[RBP + 0x5d0]
+1402d677c  MOV RDX,R13
+1402d677f  CALL 0x1400019a0
+1402d6784  MOV EAX,dword ptr [RBP + 0x8bc]
+1402d678a  BT R12D,EAX
+1402d678e  JNC 0x1402d6798
+1402d6790  MOV RCX,R13
+1402d6793  CALL 0x140001b50
+1402d6798  LEA RAX,[RBP + 0x5d0]
+1402d679f  MOV qword ptr [RBP + 0x3f0],RAX
+1402d67a6  LEA RCX,[RBP + 0x7d0]
+1402d67ad  MOV EDX,0x2
+1402d67b2  LEA R8,[RBP + 0x3c0]
+1402d67b9  CALL 0x1416cd660
+1402d67be  LEA RCX,[RBP + 0x5e0]
+1402d67c5  MOV RDX,RAX
+1402d67c8  CALL 0x1400019a0
+1402d67cd  LEA RAX,[RBP + 0x5e0]
+1402d67d4  MOV qword ptr [RBP + 0x3f8],RAX
+1402d67db  LEA RCX,[RBP + 0x5f0]
+1402d67e2  LEA RDX,[0x1420b2738]
+1402d67e9  CALL 0x140002730
+1402d67ee  LEA RAX,[RBP + 0x5f0]
+1402d67f5  MOV qword ptr [RBP + 0x400],RAX
+1402d67fc  MOV EAX,dword ptr [0x1420d9ff0]
+1402d6802  MOV RDX,qword ptr [RBP + 0x8a8]
+1402d6809  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d6810  LEA RSI,[RBP + 0x3d0]
+1402d6817  MOV qword ptr [RSP + 0x28],RSI
+1402d681c  MOV dword ptr [RSP + 0x20],EAX
+1402d6820  LEA R8,[RBP + 0x730]
+1402d6827  MOV R9D,0x1
+1402d682d  CALL 0x1416ab210
+1402d6832  MOV RCX,R13
+1402d6835  MOV RDX,RAX
+1402d6838  MOVSD XMM2,qword ptr [0x141986538]
+1402d6840  CALL 0x140004520
+1402d6845  LEA RCX,[RBP + 0x600]
+1402d684c  MOV RDX,R13
+1402d684f  CALL 0x1400019a0
+1402d6854  MOV EAX,dword ptr [RBP + 0x8bc]
+1402d685a  BT R12D,EAX
+1402d685e  JNC 0x1402d6868
+1402d6860  MOV RCX,R13
+1402d6863  CALL 0x140001b50
+1402d6868  LEA RAX,[RBP + 0x600]
+1402d686f  MOV qword ptr [RBP + 0x408],RAX
+1402d6876  MOV EAX,dword ptr [0x1420da0c0]
+1402d687c  MOV RDX,qword ptr [RBP + 0x8a8]
+1402d6883  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d688a  LEA RSI,[RBP + 0x3d8]
+1402d6891  MOV qword ptr [RSP + 0x28],RSI
+1402d6896  MOV dword ptr [RSP + 0x20],EAX
+1402d689a  LEA R8,[RBP + 0x740]
+1402d68a1  MOV R9D,0x2
+1402d68a7  CALL 0x1416ab210
+1402d68ac  LEA RCX,[RBP + 0x610]
+1402d68b3  MOV RDX,RAX
+1402d68b6  CALL 0x1400019a0
+1402d68bb  LEA RAX,[RBP + 0x610]
+1402d68c2  MOV qword ptr [RBP + 0x410],RAX
+1402d68c9  LEA RCX,[RBP + 0x620]
+1402d68d0  MOV RDX,R14
+1402d68d3  CALL 0x140002730
+1402d68d8  LEA RAX,[RBP + 0x620]
+1402d68df  MOV qword ptr [RBP + 0x418],RAX
+1402d68e6  LEA RCX,[RBP + 0x630]
+1402d68ed  MOV RDX,R14
+1402d68f0  CALL 0x140002730
+1402d68f5  LEA RAX,[RBP + 0x630]
+1402d68fc  MOV qword ptr [RBP + 0x420],RAX
+1402d6903  LEA RCX,[RBP + 0x640]
+1402d690a  LEA RDX,[0x1420b2728]
+1402d6911  CALL 0x140002730
+1402d6916  LEA RAX,[RBP + 0x640]
+1402d691d  MOV qword ptr [RBP + 0x428],RAX
+1402d6924  LEA RCX,[RBP + 0x650]
+1402d692b  MOV RDX,R14
+1402d692e  CALL 0x140002730
+1402d6933  LEA RAX,[RBP + 0x650]
+1402d693a  MOV qword ptr [RBP + 0x430],RAX
+1402d6941  LEA RCX,[RBP + 0x660]
+1402d6948  LEA RDX,[0x1420b2728]
+1402d694f  CALL 0x140002730
+1402d6954  LEA RAX,[RBP + 0x660]
+1402d695b  MOV qword ptr [RBP + 0x438],RAX
+1402d6962  LEA RCX,[RBP + 0x670]
+1402d6969  LEA RDX,[0x1420b2758]
+1402d6970  CALL 0x140002730
+1402d6975  LEA RAX,[RBP + 0x670]
+1402d697c  MOV qword ptr [RBP + 0x440],RAX
+1402d6983  MOV ECX,0x1
+1402d6988  CALL 0x1416cd770
+1402d698d  MOVAPD XMM7,XMM0
+1402d6991  MOV EAX,dword ptr [RBP + 0x68c]
+1402d6997  BT R12D,EAX
+1402d699b  JNC 0x1402d69a9
+1402d699d  LEA RCX,[RBP + 0x680]
+1402d69a4  CALL 0x140001b50
+1402d69a9  MOV dword ptr [RBP + 0x68c],0x0
+1402d69b3  MOVSD qword ptr [RBP + 0x680],XMM7
+1402d69bb  LEA RAX,[RBP + 0x680]
+1402d69c2  MOV qword ptr [RBP + 0x448],RAX
+1402d69c9  MOVAPD XMM0,XMM8
+1402d69ce  MOVAPD XMM1,XMM12
+1402d69d3  CALL 0x1416cdc60
+1402d69d8  MOVAPD XMM7,XMM0
+1402d69dc  MOV EAX,dword ptr [RBP + 0x69c]
+1402d69e2  BT R12D,EAX
+1402d69e6  JNC 0x1402d69f4
+1402d69e8  LEA RCX,[RBP + 0x690]
+1402d69ef  CALL 0x140001b50
+1402d69f4  MOV dword ptr [RBP + 0x69c],0x0
+1402d69fe  MOVSD qword ptr [RBP + 0x690],XMM7
+1402d6a06  LEA RAX,[RBP + 0x690]
+1402d6a0d  MOV qword ptr [RBP + 0x450],RAX
+1402d6a14  MOVAPD XMM0,XMM9
+1402d6a19  MOVAPD XMM1,XMM14
+1402d6a1e  CALL 0x1416cdc60
+1402d6a23  MOVAPD XMM7,XMM0
+1402d6a27  MOV EAX,dword ptr [RBP + 0x6ac]
+1402d6a2d  BT R12D,EAX
+1402d6a31  JNC 0x1402d6a3f
+1402d6a33  LEA RCX,[RBP + 0x6a0]
+1402d6a3a  CALL 0x140001b50
+1402d6a3f  MOV dword ptr [RBP + 0x6ac],0x0
+1402d6a49  MOVSD qword ptr [RBP + 0x6a0],XMM7
+1402d6a51  LEA RAX,[RBP + 0x6a0]
+1402d6a58  MOV qword ptr [RBP + 0x458],RAX
+1402d6a5f  MOVAPD XMM0,XMM15
+1402d6a64  MOVAPD XMM1,XMM12
+1402d6a69  CALL 0x1416cdc60
+1402d6a6e  MOVAPD XMM7,XMM0
+1402d6a72  MOV EAX,dword ptr [RBP + 0x6bc]
+1402d6a78  BT R12D,EAX
+1402d6a7c  JNC 0x1402d6a8a
+1402d6a7e  LEA RCX,[RBP + 0x6b0]
+1402d6a85  CALL 0x140001b50
+1402d6a8a  MOV dword ptr [RBP + 0x6bc],0x0
+1402d6a94  MOVSD qword ptr [RBP + 0x6b0],XMM7
+1402d6a9c  LEA RAX,[RBP + 0x6b0]
+1402d6aa3  MOV qword ptr [RBP + 0x460],RAX
+1402d6aaa  LEA RCX,[RBP + 0x6c0]
+1402d6ab1  MOV RDX,R14
+1402d6ab4  CALL 0x140002730
+1402d6ab9  LEA RAX,[RBP + 0x6c0]
+1402d6ac0  MOV qword ptr [RBP + 0x468],RAX
+1402d6ac7  LEA RCX,[RBP + 0x6d0]
+1402d6ace  LEA RDX,[0x1420b2768]
+1402d6ad5  CALL 0x140002730
+1402d6ada  ADD EDI,-0x1
+1402d6add  LEA RAX,[RBP + 0x6d0]
+1402d6ae4  MOV qword ptr [RBP + 0x470],RAX
+1402d6aeb  MOV RDX,qword ptr [RBP + 0x8a8]
+1402d6af2  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d6af9  LEA RAX,[RBP + 0x3e8]
+1402d6b00  MOV qword ptr [RSP + 0x20],RAX
+1402d6b05  LEA R8,[RBP + 0x848]
+1402d6b0c  MOV R9D,0x12
+1402d6b12  CALL 0x140106850
+1402d6b17  JMP 0x1402d6220
+1402d6b1c  MOV dword ptr [RBP + 0x810],0x17
+1402d6b26  MOV RCX,qword ptr [RBP + 0x8a8]
+1402d6b2d  MOV RAX,qword ptr [RCX]
+1402d6b30  MOV EDX,0x18e26
+1402d6b35  CALL qword ptr [RAX + 0x10]
+1402d6b38  MOV qword ptr [RBP + 0x830],RAX
+1402d6b3f  MOV dword ptr [RBP + 0x8bc],0x0
+1402d6b49  MOV RAX,0x3feccccccccccccd
+1402d6b53  MOV qword ptr [RBP + 0x8b0],RAX
+1402d6b5a  MOV RCX,qword ptr [RBP + 0x830]
+1402d6b61  MOV RDX,R13
+1402d6b64  CALL 0x140001fe0
+1402d6b69  MOV EAX,dword ptr [RBP + 0x8bc]
+1402d6b6f  BT R12D,EAX
+1402d6b73  JNC 0x1402d6b7d
+1402d6b75  MOV RCX,R13
+1402d6b78  CALL 0x140001b50
+1402d6b7d  MOV dword ptr [RBP + 0x810],0x18
+1402d6b87  MOV EAX,dword ptr [RBP + 0x854]
+1402d6b8d  BT R12D,EAX
+1402d6b91  JNC 0x1402d6b9f
+1402d6b93  LEA RCX,[RBP + 0x848]
+1402d6b9a  CALL 0x140001b50
+1402d6b9f  MOV qword ptr [RBP + 0x848],0x0
+1402d6baa  MOV RAX,0x500000000
+1402d6bb4  MOV qword ptr [RBP + 0x850],RAX
+1402d6bbb  MOV EAX,dword ptr [RBP + 0x844]
+1402d6bc1  BT R12D,EAX
+1402d6bc5  JNC 0x1402d6bd3
+1402d6bc7  LEA RCX,[RBP + 0x838]
+1402d6bce  CALL 0x140001b50
+1402d6bd3  MOV qword ptr [RBP + 0x838],0x0
+1402d6bde  MOV RAX,0x500000000
+1402d6be8  MOV qword ptr [RBP + 0x840],RAX
+1402d6bef  LEA RCX,[RBP + 0x530]
+1402d6bf6  LEA RDX,[0x1420b2778]
+1402d6bfd  CALL 0x140002730
+1402d6c02  LEA RAX,[RBP + 0x530]
+1402d6c09  MOV qword ptr [RBP + 0x3a0],RAX
+1402d6c10  LEA RCX,[RBP + 0x540]
+1402d6c17  LEA RDX,[0x1420b2788]
+1402d6c1e  CALL 0x140002730
+1402d6c23  LEA RAX,[RBP + 0x540]
+1402d6c2a  MOV qword ptr [RBP + 0x3a8],RAX
+1402d6c31  LEA RCX,[RBP + 0x550]
+1402d6c38  LEA RDX,[0x1420b2798]
+1402d6c3f  CALL 0x140002730
+1402d6c44  LEA RAX,[RBP + 0x550]
+1402d6c4b  MOV qword ptr [RBP + 0x3b0],RAX
+1402d6c52  LEA RCX,[RBP + 0x560]
+1402d6c59  LEA RDX,[0x1420b27a8]
+1402d6c60  CALL 0x140002730
+1402d6c65  LEA RAX,[RBP + 0x560]
+1402d6c6c  MOV qword ptr [RBP + 0x3b8],RAX
+1402d6c73  LEA RCX,[RBP + 0x570]
+1402d6c7a  LEA RDX,[0x1420b27b8]
+1402d6c81  CALL 0x140002730
+1402d6c86  LEA RAX,[RBP + 0x570]
+1402d6c8d  MOV qword ptr [RBP + 0x3c0],RAX
+1402d6c94  LEA RCX,[RBP + 0x838]
+1402d6c9b  MOV EDX,0x5
+1402d6ca0  LEA R8,[RBP + 0x3a0]
+1402d6ca7  CALL 0x1416cd660
+1402d6cac  LEA RCX,[RBP + 0x580]
+1402d6cb3  MOV RDX,RAX
+1402d6cb6  CALL 0x1400019a0
+1402d6cbb  LEA RAX,[RBP + 0x580]
+1402d6cc2  MOV qword ptr [RBP + 0x3c8],RAX
+1402d6cc9  LEA RCX,[RBP + 0x590]
+1402d6cd0  LEA RDX,[0x1420b27c8]
+1402d6cd7  CALL 0x140002730
+1402d6cdc  LEA RAX,[RBP + 0x590]
+1402d6ce3  MOV qword ptr [RBP + 0x3d0],RAX
+1402d6cea  LEA RCX,[RBP + 0x5a0]
+1402d6cf1  MOV RDX,R14
+1402d6cf4  CALL 0x140002730
+1402d6cf9  LEA RAX,[RBP + 0x5a0]
+1402d6d00  MOV qword ptr [RBP + 0x3d8],RAX
+1402d6d07  MOVSD XMM0,qword ptr [0x1419864f0]
+1402d6d0f  MOVSD XMM1,qword ptr [0x1419864f8]
+1402d6d17  CALL 0x1416cdc60
+1402d6d1c  MOVAPD XMM7,XMM0
+1402d6d20  MOV EAX,dword ptr [RBP + 0x5bc]
+1402d6d26  BT R12D,EAX
+1402d6d2a  JNC 0x1402d6d38
+1402d6d2c  LEA RCX,[RBP + 0x5b0]
+1402d6d33  CALL 0x140001b50
+1402d6d38  MULSD XMM7,qword ptr [0x141983970]
+1402d6d40  MOV dword ptr [RBP + 0x5bc],0x0
+1402d6d4a  MOVSD qword ptr [RBP + 0x5b0],XMM7
+1402d6d52  LEA RAX,[RBP + 0x5b0]
+1402d6d59  MOV qword ptr [RBP + 0x3e0],RAX
+1402d6d60  MOVSD XMM0,qword ptr [0x141986500]
+1402d6d68  MOVSD XMM1,qword ptr [0x141986508]
+1402d6d70  CALL 0x1416cdc60
+1402d6d75  MOVAPD XMM7,XMM0
+1402d6d79  MOV EAX,dword ptr [RBP + 0x5cc]
+1402d6d7f  BT R12D,EAX
+1402d6d83  JNC 0x1402d6d91
+1402d6d85  LEA RCX,[RBP + 0x5c0]
+1402d6d8c  CALL 0x140001b50
+1402d6d91  DIVSD XMM7,qword ptr [0x1419843c8]
+1402d6d99  MOV dword ptr [RBP + 0x5cc],0x0
+1402d6da3  MOVSD qword ptr [RBP + 0x5c0],XMM7
+1402d6dab  LEA RAX,[RBP + 0x5c0]
+1402d6db2  MOV qword ptr [RBP + 0x3e8],RAX
+1402d6db9  MOVAPD XMM0,XMM6
+1402d6dbd  CALL 0x1416cdc30
+1402d6dc2  MOVAPD XMM7,XMM0
+1402d6dc6  MOV EAX,dword ptr [RBP + 0x5dc]
+1402d6dcc  BT R12D,EAX
+1402d6dd0  JNC 0x1402d6dde
+1402d6dd2  LEA RCX,[RBP + 0x5d0]
+1402d6dd9  CALL 0x140001b50
+1402d6dde  ADDSD XMM7,qword ptr [0x141986510]
+1402d6de6  MOV dword ptr [RBP + 0x5dc],0x0
+1402d6df0  MOVSD qword ptr [RBP + 0x5d0],XMM7
+1402d6df8  LEA RAX,[RBP + 0x5d0]
+1402d6dff  MOV qword ptr [RBP + 0x3f0],RAX
+1402d6e06  MOV RDX,qword ptr [RBP + 0x8a8]
+1402d6e0d  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d6e14  LEA RAX,[RBP + 0x3c8]
+1402d6e1b  MOV qword ptr [RSP + 0x20],RAX
+1402d6e20  LEA R8,[RBP + 0x848]
+1402d6e27  MOV R9D,0x6
+1402d6e2d  CALL 0x1400d2410
+1402d6e32  JMP 0x1402d8b79
+1402d6e37  MOV RAX,qword ptr [RAX]
+1402d6e3a  MOV qword ptr [RBP + 0x890],RAX
+1402d6e41  LEA RSI,[RBP + 0x890]
+1402d6e48  MOV RCX,RSI
+1402d6e4b  LEA RDX,[RBP + 0x7b0]
+1402d6e52  CALL 0x140003e00
+1402d6e57  MOV RCX,R13
+1402d6e5a  MOV RDX,RSI
+1402d6e5d  MOVAPD XMM2,XMM10
+1402d6e62  CALL 0x140004520
+1402d6e67  LEA RCX,[RBP + 0x550]
+1402d6e6e  MOV RDX,R13
+1402d6e71  CALL 0x1400019a0
+1402d6e76  MOV EAX,dword ptr [RBP + 0x8bc]
+1402d6e7c  BT R12D,EAX
+1402d6e80  JNC 0x1402d6e8a
+1402d6e82  MOV RCX,R13
+1402d6e85  CALL 0x140001b50
+1402d6e8a  MOV EAX,dword ptr [RBP + 0x89c]
+1402d6e90  BT R12D,EAX
+1402d6e94  JNC 0x1402d6e9e
+1402d6e96  MOV RCX,RSI
+1402d6e99  CALL 0x140001b50
+1402d6e9e  LEA RAX,[RBP + 0x550]
+1402d6ea5  MOV qword ptr [RBP + 0x3b0],RAX
+1402d6eac  MOV EAX,dword ptr [0x1420da4b0]
+1402d6eb2  MOV RDX,qword ptr [RBP + 0x8a8]
+1402d6eb9  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d6ec0  LEA RDI,[RBP + 0x3b0]
+1402d6ec7  MOV qword ptr [RSP + 0x28],RDI
+1402d6ecc  MOV dword ptr [RSP + 0x20],EAX
+1402d6ed0  LEA R8,[RBP + 0x848]
+1402d6ed7  MOV R9D,0x1
+1402d6edd  CALL 0x1416ab210
+1402d6ee2  LEA RCX,[RBP + 0x820]
+1402d6ee9  MOV RDX,RAX
+1402d6eec  CALL 0x1400019a0
+1402d6ef1  JMP 0x1402d6fa0
+1402d6f30  MOV EAX,dword ptr [RBP + 0x82c]
+1402d6f36  AND EAX,0xffffff
+1402d6f3b  CMP EAX,0xd
+1402d6f3e  JA 0x1402d6f81
+1402d6f40  LEA RCX,[0x1402ec5ac]
+1402d6f47  MOVSXD RAX,dword ptr [RCX + RAX*0x4]
+1402d6f4b  ADD RAX,RCX
+1402d6f4e  JMP RAX
+1402d6f81  LEA RCX,[0x141981e6a]
+1402d6f88  LEA RDX,[RBP + 0x820]
+1402d6f8f  MOV R8,RDX
+1402d6f92  CALL 0x140001d70
+1402d6f97  NOP word ptr [RAX + RAX*0x1]
+1402d6fa0  MOV EAX,dword ptr [RBP + 0x854]
+1402d6fa6  BT R12D,EAX
+1402d6faa  JNC 0x1402d6fb8
+1402d6fac  LEA RCX,[RBP + 0x848]
+1402d6fb3  CALL 0x140001b50
+1402d6fb8  MOV qword ptr [RBP + 0x848],0x0
+1402d6fc3  MOV RAX,0x500000000
+1402d6fcd  MOV qword ptr [RBP + 0x850],RAX
+1402d6fd4  MOV EAX,dword ptr [RBP + 0x844]
+1402d6fda  BT R12D,EAX
+1402d6fde  JNC 0x1402d6fec
+1402d6fe0  LEA RCX,[RBP + 0x838]
+1402d6fe7  CALL 0x140001b50
+1402d6fec  MOV qword ptr [RBP + 0x838],0x0
+1402d6ff7  MOV RAX,0x500000000
+1402d7001  MOV qword ptr [RBP + 0x840],RAX
+1402d7008  MOV RCX,qword ptr [RBP + 0x8a8]
+1402d700f  MOV RAX,qword ptr [RCX]
+1402d7012  MOV EDX,0x18e3d
+1402d7017  CALL qword ptr [RAX + 0x8]
+1402d701a  MOV RSI,RAX
+1402d701d  MOV EDX,dword ptr [0x1420d58e8]
+1402d7023  MOV RCX,qword ptr [RBP + 0x8a8]
+1402d702a  MOV byte ptr [RSP + 0x28],0x0
+1402d702f  MOV byte ptr [RSP + 0x20],0x0
+1402d7034  MOV R8D,0x80000000
+1402d703a  LEA R9,[RBP + 0x790]
+1402d7041  CALL 0x1416cea80
+1402d7046  LEA RCX,[RBP + 0x530]
+1402d704d  MOV RDX,RSI
+1402d7050  CALL 0x1400019a0
+1402d7055  LEA RAX,[RBP + 0x530]
+1402d705c  MOV qword ptr [RBP + 0x3a0],RAX
+1402d7063  LEA RCX,[RBP + 0x540]
+1402d706a  LEA RDX,[RBP + 0x790]
+1402d7071  CALL 0x1400019a0
+1402d7076  LEA RAX,[RBP + 0x540]
+1402d707d  MOV qword ptr [RBP + 0x3a8],RAX
+1402d7084  MOV EDX,dword ptr [0x1420d58e8]
+1402d708a  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d7091  MOV byte ptr [RSP + 0x28],0x0
+1402d7096  MOV byte ptr [RSP + 0x20],0x0
+1402d709b  MOV R8D,0x80000000
+1402d70a1  LEA R9,[RBP + 0x7b0]
+1402d70a8  CALL 0x1416cea80
+1402d70ad  MOV EAX,dword ptr [0x1420da0c0]
+1402d70b3  MOV RDX,qword ptr [RBP + 0x8a8]
+1402d70ba  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d70c1  LEA RDI,[RBP + 0x3a0]
+1402d70c8  MOV qword ptr [RSP + 0x28],RDI
+1402d70cd  MOV dword ptr [RSP + 0x20],EAX
+1402d70d1  LEA R8,[RBP + 0x838]
+1402d70d8  MOV R9D,0x2
+1402d70de  CALL 0x1416ab210
+1402d70e3  MOV ECX,dword ptr [RAX + 0xc]
+1402d70e6  MOV dword ptr [RBP + 0x89c],ECX
+1402d70ec  MOV EDX,dword ptr [RAX + 0x8]
+1402d70ef  MOV dword ptr [RBP + 0x898],EDX
+1402d70f5  BT R12D,ECX
+1402d70f9  JNC 0x1402d7110
+1402d70fb  LEA RCX,[RBP + 0x890]
+1402d7102  MOV RDX,RAX
+1402d7105  CALL 0x1402ec660
+1402d710a  JMP 0x1402d711a
+1402d7110  MOV RAX,qword ptr [RAX]
+1402d7113  MOV qword ptr [RBP + 0x890],RAX
+1402d711a  LEA RSI,[RBP + 0x890]
+1402d7121  MOV RCX,RSI
+1402d7124  LEA RDX,[RBP + 0x7b0]
+1402d712b  CALL 0x140003e00
+1402d7130  MOV RCX,R13
+1402d7133  MOV RDX,RSI
+1402d7136  MOVAPD XMM2,XMM10
+1402d713b  CALL 0x140004520
+1402d7140  LEA RCX,[RBP + 0x550]
+1402d7147  MOV RDX,R13
+1402d714a  CALL 0x1400019a0
+1402d714f  MOV EAX,dword ptr [RBP + 0x8bc]
+1402d7155  BT R12D,EAX
+1402d7159  JNC 0x1402d7163
+1402d715b  MOV RCX,R13
+1402d715e  CALL 0x140001b50
+1402d7163  MOV EAX,dword ptr [RBP + 0x89c]
+1402d7169  BT R12D,EAX
+1402d716d  JNC 0x1402d7177
+1402d716f  MOV RCX,RSI
+1402d7172  CALL 0x140001b50
+1402d7177  LEA RAX,[RBP + 0x550]
+1402d717e  MOV qword ptr [RBP + 0x3b0],RAX
+1402d7185  MOV EAX,dword ptr [0x1420da4b0]
+1402d718b  MOV RDX,qword ptr [RBP + 0x8a8]
+1402d7192  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d7199  LEA RDI,[RBP + 0x3b0]
+1402d71a0  MOV qword ptr [RSP + 0x28],RDI
+1402d71a5  MOV dword ptr [RSP + 0x20],EAX
+1402d71a9  LEA R8,[RBP + 0x848]
+1402d71b0  MOV R9D,0x1
+1402d71b6  CALL 0x1416ab210
+1402d71bb  MOVSD XMM7,qword ptr [0x1420f6b08]
+1402d71c3  LEA RCX,[RBP + 0x820]
+1402d71ca  MOV RDX,RAX
+1402d71cd  MOVAPD XMM2,XMM7
+1402d71d1  MOV R9B,0x1
+1402d71d4  CALL 0x1416d9df0
+1402d71d9  CMP EAX,-0x2
+1402d71dc  JZ 0x1402d75e9
+1402d71e2  TEST EAX,EAX
+1402d71e4  JG 0x1402d75e9
+1402d71ea  MOV dword ptr [RBP + 0x810],0x1c
+1402d71f4  MOV dword ptr [RBP + 0x8bc],0x0
+1402d71fe  MOV qword ptr [RBP + 0x8b0],0x0
+1402d7209  LEA RCX,[RBP + 0x820]
+1402d7210  MOV RDX,R13
+1402d7213  MOVAPD XMM2,XMM7
+1402d7217  MOV R9B,0x1
+1402d721a  CALL 0x1416d9df0
+1402d721f  TEST EAX,EAX
+1402d7221  JS 0x1402d6f30
+1402d7227  MOV EAX,dword ptr [RBP + 0x7cc]
+1402d722d  BT R12D,EAX
+1402d7231  JNC 0x1402d723f
+1402d7233  LEA RCX,[RBP + 0x7c0]
+1402d723a  CALL 0x140001b50
+1402d723f  MOV qword ptr [RBP + 0x7c0],0x0
+1402d724a  MOV RAX,0x500000000
+1402d7254  MOV qword ptr [RBP + 0x7c8],RAX
+1402d725b  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d7262  MOV RAX,qword ptr [RCX]
+1402d7265  MOV EDX,0x18bcb
+1402d726a  CALL qword ptr [RAX + 0x8]
+1402d726d  LEA RCX,[RBP + 0x560]
+1402d7274  MOV RDX,RAX
+1402d7277  CALL 0x1400019a0
+1402d727c  LEA RAX,[RBP + 0x560]
+1402d7283  MOV qword ptr [RBP + 0x3b8],RAX
+1402d728a  MOV EAX,dword ptr [0x1420da4c0]
+1402d7290  MOV RDX,qword ptr [RBP + 0x8a8]
+1402d7297  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d729e  LEA RDI,[RBP + 0x3b8]
+1402d72a5  MOV qword ptr [RSP + 0x28],RDI
+1402d72aa  MOV dword ptr [RSP + 0x20],EAX
+1402d72ae  LEA R8,[RBP + 0x7c0]
+1402d72b5  MOV R9D,0x1
+1402d72bb  CALL 0x1416ab210
+1402d72c0  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402d72c8  LEA RCX,[RBP + 0x820]
+1402d72cf  MOV RDX,RAX
+1402d72d2  MOV R9B,0x1
+1402d72d5  CALL 0x1416d9df0
+1402d72da  CMP EAX,-0x2
+1402d72dd  JZ 0x1402d6f30
+1402d72e3  TEST EAX,EAX
+1402d72e5  JNS 0x1402d6f30
+1402d72eb  MOV dword ptr [RBP + 0x810],0x1e
+1402d72f5  MOV EAX,dword ptr [RBP + 0x7dc]
+1402d72fb  BT R12D,EAX
+1402d72ff  JNC 0x1402d730d
+1402d7301  LEA RCX,[RBP + 0x7d0]
+1402d7308  CALL 0x140001b50
+1402d730d  MOV qword ptr [RBP + 0x7d0],0x0
+1402d7318  MOV RAX,0x500000000
+1402d7322  MOV qword ptr [RBP + 0x7d8],RAX
+1402d7329  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d7330  MOV RAX,qword ptr [RCX]
+1402d7333  MOV EDX,0x18bcb
+1402d7338  CALL qword ptr [RAX + 0x8]
+1402d733b  MOV RDI,RAX
+1402d733e  LEA RCX,[RBP + 0x570]
+1402d7345  MOV RDX,RAX
+1402d7348  CALL 0x1400019a0
+1402d734d  LEA RAX,[RBP + 0x570]
+1402d7354  MOV qword ptr [RBP + 0x3c0],RAX
+1402d735b  LEA RAX,[RBP + 0x820]
+1402d7362  MOV qword ptr [RBP + 0x3c8],RAX
+1402d7369  LEA RCX,[RBP + 0x590]
+1402d7370  MOV RDX,R14
+1402d7373  CALL 0x140002730
+1402d7378  LEA RAX,[RBP + 0x590]
+1402d737f  MOV qword ptr [RBP + 0x3d0],RAX
+1402d7386  MOV qword ptr [0x142182d90],0x480000
+1402d7391  MOV EAX,dword ptr [0x1420da240]
+1402d7397  MOV RDX,qword ptr [RBP + 0x8a8]
+1402d739e  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d73a5  LEA RSI,[RBP + 0x3c0]
+1402d73ac  MOV qword ptr [RSP + 0x28],RSI
+1402d73b1  MOV dword ptr [RSP + 0x20],EAX
+1402d73b5  LEA R8,[RBP + 0x7d0]
+1402d73bc  MOV R9D,0x3
+1402d73c2  CALL 0x1416ab210
+1402d73c7  MOV ECX,dword ptr [RAX + 0xc]
+1402d73ca  MOV dword ptr [RBP + 0x8bc],ECX
+1402d73d0  MOV EDX,dword ptr [RAX + 0x8]
+1402d73d3  MOV dword ptr [RBP + 0x8b8],EDX
+1402d73d9  BT R12D,ECX
+1402d73dd  JNC 0x1402d7434
+1402d73df  MOV RCX,R13
+1402d73e2  MOV RDX,RAX
+1402d73e5  CALL 0x1402ec660
+1402d73ea  JMP 0x1402d743e
+1402d7434  MOV RAX,qword ptr [RAX]
+1402d7437  MOV qword ptr [RBP + 0x8b0],RAX
+1402d743e  MOV RCX,R13
+1402d7441  LEA RDX,[RBP + 0x2a0]
+1402d7448  CALL 0x140003ca0
+1402d744d  TEST dword ptr [RBP + 0x82c],0xffffff
+1402d7457  JZ 0x1402d7467
+1402d7459  LEA RCX,[RBP + 0x820]
+1402d7460  CALL 0x1416940c0
+1402d7465  JMP 0x1402d746f
+1402d7467  MOVSD XMM0,qword ptr [RBP + 0x820]
+1402d746f  CVTTSD2SI RDX,XMM0
+1402d7474  MOV RCX,RDI
+1402d7477  XOR R8D,R8D
+1402d747a  MOV R9,R13
+1402d747d  CALL 0x1416cd560
+1402d7482  MOV EAX,dword ptr [RBP + 0x8bc]
+1402d7488  BT R12D,EAX
+1402d748c  JNC 0x1402d7496
+1402d748e  MOV RCX,R13
+1402d7491  CALL 0x140001b50
+1402d7496  MOV dword ptr [RBP + 0x810],0x1f
+1402d74a0  MOV EAX,dword ptr [RBP + 0x854]
+1402d74a6  BT R12D,EAX
+1402d74aa  JNC 0x1402d74b8
+1402d74ac  LEA RCX,[RBP + 0x848]
+1402d74b3  CALL 0x140001b50
+1402d74b8  MOV qword ptr [RBP + 0x848],0x0
+1402d74c3  MOV RAX,0x500000000
+1402d74cd  MOV qword ptr [RBP + 0x850],RAX
+1402d74d4  LEA RCX,[RBP + 0x530]
+1402d74db  MOV RDX,RDI
+1402d74de  CALL 0x1400019a0
+1402d74e3  LEA RAX,[RBP + 0x530]
+1402d74ea  MOV qword ptr [RBP + 0x3a0],RAX
+1402d74f1  LEA RAX,[RBP + 0x820]
+1402d74f8  MOV qword ptr [RBP + 0x3a8],RAX
+1402d74ff  LEA RCX,[RBP + 0x550]
+1402d7506  LEA RDX,[0x1420b2728]
+1402d750d  CALL 0x140002730
+1402d7512  LEA RAX,[RBP + 0x550]
+1402d7519  MOV qword ptr [RBP + 0x3b0],RAX
+1402d7520  MOV EAX,dword ptr [0x1420da240]
+1402d7526  MOV RDX,qword ptr [RBP + 0x8a8]
+1402d752d  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d7534  LEA RSI,[RBP + 0x3a0]
+1402d753b  MOV qword ptr [RSP + 0x28],RSI
+1402d7540  MOV dword ptr [RSP + 0x20],EAX
+1402d7544  LEA R8,[RBP + 0x848]
+1402d754b  MOV R9D,0x3
+1402d7551  CALL 0x1416ab210
+1402d7556  MOV ECX,dword ptr [RAX + 0xc]
+1402d7559  MOV dword ptr [RBP + 0x8bc],ECX
+1402d755f  MOV EDX,dword ptr [RAX + 0x8]
+1402d7562  MOV dword ptr [RBP + 0x8b8],EDX
+1402d7568  BT R12D,ECX
+1402d756c  JNC 0x1402d757b
+1402d756e  MOV RCX,R13
+1402d7571  MOV RDX,RAX
+1402d7574  CALL 0x1402ec660
+1402d7579  JMP 0x1402d7585
+1402d757b  MOV RAX,qword ptr [RAX]
+1402d757e  MOV qword ptr [RBP + 0x8b0],RAX
+1402d7585  MOV RCX,R13
+1402d7588  LEA RDX,[RBP + 0x2a0]
+1402d758f  CALL 0x140003ca0
+1402d7594  TEST dword ptr [RBP + 0x82c],0xffffff
+1402d759e  JZ 0x1402d75ae
+1402d75a0  LEA RCX,[RBP + 0x820]
+1402d75a7  CALL 0x1416940c0
+1402d75ac  JMP 0x1402d75b6
+1402d75ae  MOVSD XMM0,qword ptr [RBP + 0x820]
+1402d75b6  CVTTSD2SI RDX,XMM0
+1402d75bb  MOV RCX,RDI
+1402d75be  MOV R8D,0x1
+1402d75c4  MOV R9,R13
+1402d75c7  CALL 0x1416cd560
+1402d75cc  MOV EAX,dword ptr [RBP + 0x8bc]
+1402d75d2  BT R12D,EAX
+1402d75d6  JNC 0x1402d6f30
+1402d75dc  MOV RCX,R13
+1402d75df  CALL 0x140001b50
+1402d75e4  JMP 0x1402d6f30
+1402d75e9  MOV EDI,0x20
+1402d75ee  NOP
+1402d75f0  TEST EDI,EDI
+1402d75f2  JLE 0x1402d7eeb
+1402d75f8  MOV dword ptr [RBP + 0x810],0x23
+1402d7602  MOV EAX,dword ptr [RBP + 0x854]
+1402d7608  BT R12D,EAX
+1402d760c  JNC 0x1402d761a
+1402d760e  LEA RCX,[RBP + 0x848]
+1402d7615  CALL 0x140001b50
+1402d761a  MOV qword ptr [RBP + 0x848],0x0
+1402d7625  MOV RAX,0x500000000
+1402d762f  MOV qword ptr [RBP + 0x850],RAX
+1402d7636  MOV EAX,dword ptr [RBP + 0x844]
+1402d763c  BT R12D,EAX
+1402d7640  JNC 0x1402d764e
+1402d7642  LEA RCX,[RBP + 0x838]
+1402d7649  CALL 0x140001b50
+1402d764e  MOV qword ptr [RBP + 0x838],0x0
+1402d7659  MOV RAX,0x500000000
+1402d7663  MOV qword ptr [RBP + 0x840],RAX
+1402d766a  MOV EAX,dword ptr [RBP + 0x7cc]
+1402d7670  BT R12D,EAX
+1402d7674  JNC 0x1402d7682
+1402d7676  LEA RCX,[RBP + 0x7c0]
+1402d767d  CALL 0x140001b50
+1402d7682  MOV qword ptr [RBP + 0x7c0],0x0
+1402d768d  MOV RAX,0x500000000
+1402d7697  MOV qword ptr [RBP + 0x7c8],RAX
+1402d769e  MOV EAX,dword ptr [RBP + 0x7dc]
+1402d76a4  BT R12D,EAX
+1402d76a8  JNC 0x1402d76b6
+1402d76aa  LEA RCX,[RBP + 0x7d0]
+1402d76b1  CALL 0x140001b50
+1402d76b6  MOV qword ptr [RBP + 0x7d0],0x0
+1402d76c1  MOV RAX,0x500000000
+1402d76cb  MOV qword ptr [RBP + 0x7d8],RAX
+1402d76d2  MOV EAX,dword ptr [RBP + 0x73c]
+1402d76d8  BT R12D,EAX
+1402d76dc  JNC 0x1402d76ea
+1402d76de  LEA RCX,[RBP + 0x730]
+1402d76e5  CALL 0x140001b50
+1402d76ea  MOV qword ptr [RBP + 0x730],0x0
+1402d76f5  MOV RAX,0x500000000
+1402d76ff  MOV qword ptr [RBP + 0x738],RAX
+1402d7706  MOV EAX,dword ptr [RBP + 0x74c]
+1402d770c  BT R12D,EAX
+1402d7710  JNC 0x1402d771e
+1402d7712  LEA RCX,[RBP + 0x740]
+1402d7719  CALL 0x140001b50
+1402d771e  MOV qword ptr [RBP + 0x740],0x0
+1402d7729  MOV RAX,0x500000000
+1402d7733  MOV qword ptr [RBP + 0x748],RAX
+1402d773a  MOV RCX,qword ptr [RBP + 0x8a8]
+1402d7741  MOV RAX,qword ptr [RCX]
+1402d7744  MOV EDX,0x18e4d
+1402d7749  CALL qword ptr [RAX + 0x8]
+1402d774c  MOV RBX,RAX
+1402d774f  MOV EDX,dword ptr [0x1420d58e8]
+1402d7755  MOV RCX,qword ptr [RBP + 0x8a8]
+1402d775c  MOV byte ptr [RSP + 0x28],0x0
+1402d7761  MOV byte ptr [RSP + 0x20],0x0
+1402d7766  MOV R8D,0x80000000
+1402d776c  LEA R9,[RBP + 0x790]
+1402d7773  CALL 0x1416cea80
+1402d7778  MOVAPD XMM0,XMM11
+1402d777d  MOVSD XMM1,qword ptr [0x141982ef8]
+1402d7785  CALL 0x1416cdc60
+1402d778a  MOVAPD XMM7,XMM0
+1402d778e  MOV EAX,dword ptr [RBP + 0x53c]
+1402d7794  BT R12D,EAX
+1402d7798  JNC 0x1402d77a6
+1402d779a  LEA RCX,[RBP + 0x530]
+1402d77a1  CALL 0x140001b50
+1402d77a6  MOV dword ptr [RBP + 0x53c],0x0
+1402d77b0  MOVSD qword ptr [RBP + 0x530],XMM7
+1402d77b8  LEA RAX,[RBP + 0x530]
+1402d77bf  MOV qword ptr [RBP + 0x3a0],RAX
+1402d77c6  LEA RCX,[RBP + 0x540]
+1402d77cd  MOV RDX,R14
+1402d77d0  CALL 0x140002730
+1402d77d5  LEA RAX,[RBP + 0x540]
+1402d77dc  MOV qword ptr [RBP + 0x3a8],RAX
+1402d77e3  MOVAPS XMM0,XMM13
+1402d77e7  MOVAPD XMM1,XMM6
+1402d77eb  CALL 0x1416cdc60
+1402d77f0  MOVAPS XMM7,XMM0
+1402d77f3  MOV EAX,dword ptr [RBP + 0x55c]
+1402d77f9  BT R12D,EAX
+1402d77fd  JNC 0x1402d780b
+1402d77ff  LEA RCX,[RBP + 0x550]
+1402d7806  CALL 0x140001b50
+1402d780b  MOV dword ptr [RBP + 0x55c],0x0
+1402d7815  MOVSD qword ptr [RBP + 0x550],XMM7
+1402d781d  LEA RAX,[RBP + 0x550]
+1402d7824  MOV qword ptr [RBP + 0x3b0],RAX
+1402d782b  LEA RCX,[RBP + 0x560]
+1402d7832  MOV RDX,R14
+1402d7835  CALL 0x140002730
+1402d783a  LEA RAX,[RBP + 0x560]
+1402d7841  MOV qword ptr [RBP + 0x3b8],RAX
+1402d7848  MOV EDX,dword ptr [0x1420d5a18]
+1402d784e  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d7855  MOV byte ptr [RSP + 0x28],0x0
+1402d785a  MOV byte ptr [RSP + 0x20],0x0
+1402d785f  MOV R8D,0x80000000
+1402d7865  LEA R9,[RBP + 0x310]
+1402d786c  CALL 0x1416cea80
+1402d7871  MOV EDX,dword ptr [0x1420d5a18]
+1402d7877  MOV RCX,qword ptr [RBP + 0x8a8]
+1402d787e  MOV byte ptr [RSP + 0x28],0x0
+1402d7883  MOV byte ptr [RSP + 0x20],0x0
+1402d7888  MOV R8D,0x80000000
+1402d788e  LEA R9,[RBP + 0x4f0]
+1402d7895  CALL 0x1416cea80
+1402d789a  MOV RCX,R13
+1402d789d  LEA RDX,[RBP + 0x310]
+1402d78a4  MOV R8D,0x1
+1402d78aa  CALL 0x140017bd0
+1402d78af  LEA RCX,[RBP + 0x570]
+1402d78b6  MOV RDX,R13
+1402d78b9  CALL 0x1400019a0
+1402d78be  MOV EAX,dword ptr [RBP + 0x8bc]
+1402d78c4  BT R12D,EAX
+1402d78c8  JNC 0x1402d78d2
+1402d78ca  MOV RCX,R13
+1402d78cd  CALL 0x140001b50
+1402d78d2  LEA RAX,[RBP + 0x570]
+1402d78d9  MOV qword ptr [RBP + 0x3c0],RAX
+1402d78e0  MOV EAX,dword ptr [RBP + 0x4f8]
+1402d78e6  MOV ECX,dword ptr [RBP + 0x4fc]
+1402d78ec  MOV dword ptr [RBP + 0x8bc],ECX
+1402d78f2  MOV dword ptr [RBP + 0x8b8],EAX
+1402d78f8  BT R12D,ECX
+1402d78fc  JNC 0x1402d7910
+1402d78fe  MOV RCX,R13
+1402d7901  LEA RDX,[RBP + 0x4f0]
+1402d7908  CALL 0x1402ec660
+1402d790d  JMP 0x1402d791e
+1402d7910  MOV RAX,qword ptr [RBP + 0x4f0]
+1402d7917  MOV qword ptr [RBP + 0x8b0],RAX
+1402d791e  MOV RCX,R13
+1402d7921  MOV EDX,0x1
+1402d7926  CALL 0x140001c50
+1402d792b  LEA RCX,[RBP + 0x580]
+1402d7932  MOV RDX,R13
+1402d7935  CALL 0x1400019a0
+1402d793a  MOV EAX,dword ptr [RBP + 0x8bc]
+1402d7940  BT R12D,EAX
+1402d7944  JNC 0x1402d794e
+1402d7946  MOV RCX,R13
+1402d7949  CALL 0x140001b50
+1402d794e  LEA RAX,[RBP + 0x580]
+1402d7955  MOV qword ptr [RBP + 0x3c8],RAX
+1402d795c  MOVAPD XMM0,XMM6
+1402d7960  CALL 0x1416cdc30
+1402d7965  MOVAPD XMM7,XMM0
+1402d7969  MOV EAX,dword ptr [RBP + 0x59c]
+1402d796f  BT R12D,EAX
+1402d7973  JNC 0x1402d7981
+1402d7975  LEA RCX,[RBP + 0x590]
+1402d797c  CALL 0x140001b50
+1402d7981  ADDSD XMM7,XMM6
+1402d7985  MOV dword ptr [RBP + 0x59c],0x0
+1402d798f  MOVSD qword ptr [RBP + 0x590],XMM7
+1402d7997  LEA RAX,[RBP + 0x590]
+1402d799e  MOV qword ptr [RBP + 0x3d0],RAX
+1402d79a5  MOVSD XMM0,qword ptr [0x141986518]
+1402d79ad  MOVSD XMM1,qword ptr [0x141986520]
+1402d79b5  CALL 0x1416cdc60
+1402d79ba  MOVAPS XMM7,XMM0
+1402d79bd  MOV EAX,dword ptr [RBP + 0x5ac]
+1402d79c3  BT R12D,EAX
+1402d79c7  JNC 0x1402d79d5
+1402d79c9  LEA RCX,[RBP + 0x5a0]
+1402d79d0  CALL 0x140001b50
+1402d79d5  MOV dword ptr [RBP + 0x5ac],0x0
+1402d79df  MOVSD qword ptr [RBP + 0x5a0],XMM7
+1402d79e7  LEA RAX,[RBP + 0x5a0]
+1402d79ee  MOV qword ptr [RBP + 0x3d8],RAX
+1402d79f5  LEA RCX,[RBP + 0x5b0]
+1402d79fc  LEA RDX,[0x1420b2748]
+1402d7a03  CALL 0x140002730
+1402d7a08  LEA RAX,[RBP + 0x5b0]
+1402d7a0f  MOV qword ptr [RBP + 0x3e0],RAX
+1402d7a16  MOV EAX,dword ptr [0x1420da0c0]
+1402d7a1c  MOV RDX,qword ptr [RBP + 0x8a8]
+1402d7a23  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d7a2a  LEA RSI,[RBP + 0x3a0]
+1402d7a31  MOV qword ptr [RSP + 0x28],RSI
+1402d7a36  MOV dword ptr [RSP + 0x20],EAX
+1402d7a3a  LEA R8,[RBP + 0x838]
+1402d7a41  MOV R9D,0x2
+1402d7a47  CALL 0x1416ab210
+1402d7a4c  MOV RSI,RAX
+1402d7a4f  MOV EAX,dword ptr [RBP + 0x798]
+1402d7a55  MOV ECX,dword ptr [RBP + 0x79c]
+1402d7a5b  MOV dword ptr [RBP + 0x8bc],ECX
+1402d7a61  MOV dword ptr [RBP + 0x8b8],EAX
+1402d7a67  BT R12D,ECX
+1402d7a6b  JNC 0x1402d7a80
+1402d7a6d  MOV RCX,R13
+1402d7a70  LEA RDX,[RBP + 0x790]
+1402d7a77  CALL 0x1402ec660
+1402d7a7c  JMP 0x1402d7a8e
+1402d7a80  MOV RAX,qword ptr [RBP + 0x790]
+1402d7a87  MOV qword ptr [RBP + 0x8b0],RAX
+1402d7a8e  MOV RCX,R13
+1402d7a91  MOV RDX,RSI
+1402d7a94  CALL 0x140003ca0
+1402d7a99  LEA RCX,[RBP + 0x5c0]
+1402d7aa0  MOV RDX,R13
+1402d7aa3  CALL 0x1400019a0
+1402d7aa8  MOV EAX,dword ptr [RBP + 0x8bc]
+1402d7aae  BT R12D,EAX
+1402d7ab2  JNC 0x1402d7abc
+1402d7ab4  MOV RCX,R13
+1402d7ab7  CALL 0x140001b50
+1402d7abc  LEA RAX,[RBP + 0x5c0]
+1402d7ac3  MOV qword ptr [RBP + 0x3e8],RAX
+1402d7aca  MOV EAX,dword ptr [0x1420da0c0]
+1402d7ad0  MOV RDX,qword ptr [RBP + 0x8a8]
+1402d7ad7  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d7ade  LEA RSI,[RBP + 0x3b0]
+1402d7ae5  MOV qword ptr [RSP + 0x28],RSI
+1402d7aea  MOV dword ptr [RSP + 0x20],EAX
+1402d7aee  LEA R8,[RBP + 0x7c0]
+1402d7af5  MOV R9D,0x2
+1402d7afb  CALL 0x1416ab210
+1402d7b00  MOV RSI,RAX
+1402d7b03  MOV EAX,dword ptr [RBX + 0xc]
+1402d7b06  MOV dword ptr [RBP + 0x8bc],EAX
+1402d7b0c  MOV ECX,dword ptr [RBX + 0x8]
+1402d7b0f  MOV dword ptr [RBP + 0x8b8],ECX
+1402d7b15  BT R12D,EAX
+1402d7b19  JNC 0x1402d7b30
+1402d7b1b  MOV RCX,R13
+1402d7b1e  MOV RDX,RBX
+1402d7b21  CALL 0x1402ec660
+1402d7b26  JMP 0x1402d7b3a
+1402d7b30  MOV RAX,qword ptr [RBX]
+1402d7b33  MOV qword ptr [RBP + 0x8b0],RAX
+1402d7b3a  MOV RCX,R13
+1402d7b3d  MOV RDX,RSI
+1402d7b40  CALL 0x140003ca0
+1402d7b45  LEA RCX,[RBP + 0x5d0]
+1402d7b4c  MOV RDX,R13
+1402d7b4f  CALL 0x1400019a0
+1402d7b54  MOV EAX,dword ptr [RBP + 0x8bc]
+1402d7b5a  BT R12D,EAX
+1402d7b5e  JNC 0x1402d7b68
+1402d7b60  MOV RCX,R13
+1402d7b63  CALL 0x140001b50
+1402d7b68  LEA RAX,[RBP + 0x5d0]
+1402d7b6f  MOV qword ptr [RBP + 0x3f0],RAX
+1402d7b76  LEA RCX,[RBP + 0x7d0]
+1402d7b7d  MOV EDX,0x2
+1402d7b82  LEA R8,[RBP + 0x3c0]
+1402d7b89  CALL 0x1416cd660
+1402d7b8e  LEA RCX,[RBP + 0x5e0]
+1402d7b95  MOV RDX,RAX
+1402d7b98  CALL 0x1400019a0
+1402d7b9d  LEA RAX,[RBP + 0x5e0]
+1402d7ba4  MOV qword ptr [RBP + 0x3f8],RAX
+1402d7bab  LEA RCX,[RBP + 0x5f0]
+1402d7bb2  LEA RDX,[0x1420b2738]
+1402d7bb9  CALL 0x140002730
+1402d7bbe  LEA RAX,[RBP + 0x5f0]
+1402d7bc5  MOV qword ptr [RBP + 0x400],RAX
+1402d7bcc  MOV EAX,dword ptr [0x1420d9ff0]
+1402d7bd2  MOV RDX,qword ptr [RBP + 0x8a8]
+1402d7bd9  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d7be0  LEA RSI,[RBP + 0x3d0]
+1402d7be7  MOV qword ptr [RSP + 0x28],RSI
+1402d7bec  MOV dword ptr [RSP + 0x20],EAX
+1402d7bf0  LEA R8,[RBP + 0x730]
+1402d7bf7  MOV R9D,0x1
+1402d7bfd  CALL 0x1416ab210
+1402d7c02  MOV RCX,R13
+1402d7c05  MOV RDX,RAX
+1402d7c08  MOVSD XMM2,qword ptr [0x141986530]
+1402d7c10  CALL 0x140004520
+1402d7c15  LEA RCX,[RBP + 0x600]
+1402d7c1c  MOV RDX,R13
+1402d7c1f  CALL 0x1400019a0
+1402d7c24  MOV EAX,dword ptr [RBP + 0x8bc]
+1402d7c2a  BT R12D,EAX
+1402d7c2e  JNC 0x1402d7c38
+1402d7c30  MOV RCX,R13
+1402d7c33  CALL 0x140001b50
+1402d7c38  LEA RAX,[RBP + 0x600]
+1402d7c3f  MOV qword ptr [RBP + 0x408],RAX
+1402d7c46  MOV EAX,dword ptr [0x1420da0c0]
+1402d7c4c  MOV RDX,qword ptr [RBP + 0x8a8]
+1402d7c53  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d7c5a  LEA RSI,[RBP + 0x3d8]
+1402d7c61  MOV qword ptr [RSP + 0x28],RSI
+1402d7c66  MOV dword ptr [RSP + 0x20],EAX
+1402d7c6a  LEA R8,[RBP + 0x740]
+1402d7c71  MOV R9D,0x2
+1402d7c77  CALL 0x1416ab210
+1402d7c7c  LEA RCX,[RBP + 0x610]
+1402d7c83  MOV RDX,RAX
+1402d7c86  CALL 0x1400019a0
+1402d7c8b  LEA RAX,[RBP + 0x610]
+1402d7c92  MOV qword ptr [RBP + 0x410],RAX
+1402d7c99  LEA RCX,[RBP + 0x620]
+1402d7ca0  MOV RDX,R14
+1402d7ca3  CALL 0x140002730
+1402d7ca8  LEA RAX,[RBP + 0x620]
+1402d7caf  MOV qword ptr [RBP + 0x418],RAX
+1402d7cb6  LEA RCX,[RBP + 0x630]
+1402d7cbd  MOV RDX,R14
+1402d7cc0  CALL 0x140002730
+1402d7cc5  LEA RAX,[RBP + 0x630]
+1402d7ccc  MOV qword ptr [RBP + 0x420],RAX
+1402d7cd3  LEA RCX,[RBP + 0x640]
+1402d7cda  LEA RDX,[0x1420b2728]
+1402d7ce1  CALL 0x140002730
+1402d7ce6  LEA RAX,[RBP + 0x640]
+1402d7ced  MOV qword ptr [RBP + 0x428],RAX
+1402d7cf4  LEA RCX,[RBP + 0x650]
+1402d7cfb  MOV RDX,R14
+1402d7cfe  CALL 0x140002730
+1402d7d03  LEA RAX,[RBP + 0x650]
+1402d7d0a  MOV qword ptr [RBP + 0x430],RAX
+1402d7d11  LEA RCX,[RBP + 0x660]
+1402d7d18  LEA RDX,[0x1420b2728]
+1402d7d1f  CALL 0x140002730
+1402d7d24  LEA RAX,[RBP + 0x660]
+1402d7d2b  MOV qword ptr [RBP + 0x438],RAX
+1402d7d32  LEA RCX,[RBP + 0x670]
+1402d7d39  LEA RDX,[0x1420b2758]
+1402d7d40  CALL 0x140002730
+1402d7d45  LEA RAX,[RBP + 0x670]
+1402d7d4c  MOV qword ptr [RBP + 0x440],RAX
+1402d7d53  MOV ECX,0x1
+1402d7d58  CALL 0x1416cd770
+1402d7d5d  MOVAPS XMM7,XMM0
+1402d7d60  MOV EAX,dword ptr [RBP + 0x68c]
+1402d7d66  BT R12D,EAX
+1402d7d6a  JNC 0x1402d7d78
+1402d7d6c  LEA RCX,[RBP + 0x680]
+1402d7d73  CALL 0x140001b50
+1402d7d78  MOV dword ptr [RBP + 0x68c],0x0
+1402d7d82  MOVSD qword ptr [RBP + 0x680],XMM7
+1402d7d8a  LEA RAX,[RBP + 0x680]
+1402d7d91  MOV qword ptr [RBP + 0x448],RAX
+1402d7d98  MOVAPD XMM0,XMM8
+1402d7d9d  MOVAPD XMM1,XMM12
+1402d7da2  CALL 0x1416cdc60
+1402d7da7  MOVAPD XMM7,XMM0
+1402d7dab  MOV EAX,dword ptr [RBP + 0x69c]
+1402d7db1  BT R12D,EAX
+1402d7db5  JNC 0x1402d7dc3
+1402d7db7  LEA RCX,[RBP + 0x690]
+1402d7dbe  CALL 0x140001b50
+1402d7dc3  MOV dword ptr [RBP + 0x69c],0x0
+1402d7dcd  MOVSD qword ptr [RBP + 0x690],XMM7
+1402d7dd5  LEA RAX,[RBP + 0x690]
+1402d7ddc  MOV qword ptr [RBP + 0x450],RAX
+1402d7de3  MOVAPD XMM0,XMM9
+1402d7de8  MOVAPD XMM1,XMM14
+1402d7ded  CALL 0x1416cdc60
+1402d7df2  MOVAPD XMM7,XMM0
+1402d7df6  MOV EAX,dword ptr [RBP + 0x6ac]
+1402d7dfc  BT R12D,EAX
+1402d7e00  JNC 0x1402d7e0e
+1402d7e02  LEA RCX,[RBP + 0x6a0]
+1402d7e09  CALL 0x140001b50
+1402d7e0e  MOV dword ptr [RBP + 0x6ac],0x0
+1402d7e18  MOVSD qword ptr [RBP + 0x6a0],XMM7
+1402d7e20  LEA RAX,[RBP + 0x6a0]
+1402d7e27  MOV qword ptr [RBP + 0x458],RAX
+1402d7e2e  MOVAPD XMM0,XMM15
+1402d7e33  MOVAPD XMM1,XMM12
+1402d7e38  CALL 0x1416cdc60
+1402d7e3d  MOVAPD XMM7,XMM0
+1402d7e41  MOV EAX,dword ptr [RBP + 0x6bc]
+1402d7e47  BT R12D,EAX
+1402d7e4b  JNC 0x1402d7e59
+1402d7e4d  LEA RCX,[RBP + 0x6b0]
+1402d7e54  CALL 0x140001b50
+1402d7e59  MOV dword ptr [RBP + 0x6bc],0x0
+1402d7e63  MOVSD qword ptr [RBP + 0x6b0],XMM7
+1402d7e6b  LEA RAX,[RBP + 0x6b0]
+1402d7e72  MOV qword ptr [RBP + 0x460],RAX
+1402d7e79  LEA RCX,[RBP + 0x6c0]
+1402d7e80  MOV RDX,R14
+1402d7e83  CALL 0x140002730
+1402d7e88  LEA RAX,[RBP + 0x6c0]
+1402d7e8f  MOV qword ptr [RBP + 0x468],RAX
+1402d7e96  LEA RCX,[RBP + 0x6d0]
+1402d7e9d  LEA RDX,[0x1420b2768]
+1402d7ea4  CALL 0x140002730
+1402d7ea9  ADD EDI,-0x1
+1402d7eac  LEA RAX,[RBP + 0x6d0]
+1402d7eb3  MOV qword ptr [RBP + 0x470],RAX
+1402d7eba  MOV RDX,qword ptr [RBP + 0x8a8]
+1402d7ec1  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d7ec8  LEA RAX,[RBP + 0x3e8]
+1402d7ecf  MOV qword ptr [RSP + 0x20],RAX
+1402d7ed4  LEA R8,[RBP + 0x848]
+1402d7edb  MOV R9D,0x12
+1402d7ee1  CALL 0x140106850
+1402d7ee6  JMP 0x1402d75f0
+1402d7eeb  MOV EDI,0x10
+1402d7ef0  TEST EDI,EDI
+1402d7ef2  JLE 0x1402d88c4
+1402d7ef8  MOV dword ptr [RBP + 0x810],0x28
+1402d7f02  MOV EAX,dword ptr [RBP + 0x854]
+1402d7f08  BT R12D,EAX
+1402d7f0c  JNC 0x1402d7f1a
+1402d7f0e  LEA RCX,[RBP + 0x848]
+1402d7f15  CALL 0x140001b50
+1402d7f1a  MOV qword ptr [RBP + 0x848],0x0
+1402d7f25  MOV RAX,0x500000000
+1402d7f2f  MOV qword ptr [RBP + 0x850],RAX
+1402d7f36  MOV EAX,dword ptr [RBP + 0x844]
+1402d7f3c  BT R12D,EAX
+1402d7f40  JNC 0x1402d7f4e
+1402d7f42  LEA RCX,[RBP + 0x838]
+1402d7f49  CALL 0x140001b50
+1402d7f4e  MOV qword ptr [RBP + 0x838],0x0
+1402d7f59  MOV RAX,0x500000000
+1402d7f63  MOV qword ptr [RBP + 0x840],RAX
+1402d7f6a  MOV EAX,dword ptr [RBP + 0x7cc]
+1402d7f70  BT R12D,EAX
+1402d7f74  JNC 0x1402d7f82
+1402d7f76  LEA RCX,[RBP + 0x7c0]
+1402d7f7d  CALL 0x140001b50
+1402d7f82  MOV qword ptr [RBP + 0x7c0],0x0
+1402d7f8d  MOV RAX,0x500000000
+1402d7f97  MOV qword ptr [RBP + 0x7c8],RAX
+1402d7f9e  MOV EAX,dword ptr [RBP + 0x7dc]
+1402d7fa4  BT R12D,EAX
+1402d7fa8  JNC 0x1402d7fb6
+1402d7faa  LEA RCX,[RBP + 0x7d0]
+1402d7fb1  CALL 0x140001b50
+1402d7fb6  MOV qword ptr [RBP + 0x7d0],0x0
+1402d7fc1  MOV RAX,0x500000000
+1402d7fcb  MOV qword ptr [RBP + 0x7d8],RAX
+1402d7fd2  MOV EAX,dword ptr [RBP + 0x73c]
+1402d7fd8  BT R12D,EAX
+1402d7fdc  JNC 0x1402d7fea
+1402d7fde  LEA RCX,[RBP + 0x730]
+1402d7fe5  CALL 0x140001b50
+1402d7fea  MOV qword ptr [RBP + 0x730],0x0
+1402d7ff5  MOV RAX,0x500000000
+1402d7fff  MOV qword ptr [RBP + 0x738],RAX
+1402d8006  MOV EAX,dword ptr [RBP + 0x74c]
+1402d800c  BT R12D,EAX
+1402d8010  JNC 0x1402d801e
+1402d8012  LEA RCX,[RBP + 0x740]
+1402d8019  CALL 0x140001b50
+1402d801e  MOV qword ptr [RBP + 0x740],0x0
+1402d8029  MOV RAX,0x500000000
+1402d8033  MOV qword ptr [RBP + 0x748],RAX
+1402d803a  MOV EAX,dword ptr [RBP + 0x39c]
+1402d8040  BT R12D,EAX
+1402d8044  JNC 0x1402d8052
+1402d8046  LEA RCX,[RBP + 0x390]
+1402d804d  CALL 0x140001b50
+1402d8052  MOV qword ptr [RBP + 0x390],0x0
+1402d805d  MOV RAX,0x500000000
+1402d8067  MOV qword ptr [RBP + 0x398],RAX
+1402d806e  MOV RCX,qword ptr [RBP + 0x8a8]
+1402d8075  MOV RAX,qword ptr [RCX]
+1402d8078  MOV EDX,0x18e4d
+1402d807d  CALL qword ptr [RAX + 0x8]
+1402d8080  MOV RBX,RAX
+1402d8083  MOV EDX,dword ptr [0x1420d58e8]
+1402d8089  MOV RCX,qword ptr [RBP + 0x8a8]
+1402d8090  MOV byte ptr [RSP + 0x28],0x0
+1402d8095  MOV byte ptr [RSP + 0x20],0x0
+1402d809a  MOV R8D,0x80000000
+1402d80a0  LEA R9,[RBP + 0x790]
+1402d80a7  CALL 0x1416cea80
+1402d80ac  MOVSD XMM0,qword ptr [0x141983d70]
+1402d80b4  MOVAPD XMM1,XMM10
+1402d80b9  CALL 0x1416cdc60
+1402d80be  MOVAPS XMM7,XMM0
+1402d80c1  MOV EAX,dword ptr [RBP + 0x53c]
+1402d80c7  BT R12D,EAX
+1402d80cb  JNC 0x1402d80d9
+1402d80cd  LEA RCX,[RBP + 0x530]
+1402d80d4  CALL 0x140001b50
+1402d80d9  MOV dword ptr [RBP + 0x53c],0x0
+1402d80e3  MOVSD qword ptr [RBP + 0x530],XMM7
+1402d80eb  LEA RAX,[RBP + 0x530]
+1402d80f2  MOV qword ptr [RBP + 0x3a0],RAX
+1402d80f9  LEA RCX,[RBP + 0x540]
+1402d8100  MOV RDX,R14
+1402d8103  CALL 0x140002730
+1402d8108  LEA RAX,[RBP + 0x540]
+1402d810f  MOV qword ptr [RBP + 0x3a8],RAX
+1402d8116  MOVAPS XMM0,XMM13
+1402d811a  MOVAPD XMM1,XMM6
+1402d811e  CALL 0x1416cdc60
+1402d8123  MOVAPS XMM7,XMM0
+1402d8126  MOV EAX,dword ptr [RBP + 0x55c]
+1402d812c  BT R12D,EAX
+1402d8130  JNC 0x1402d813e
+1402d8132  LEA RCX,[RBP + 0x550]
+1402d8139  CALL 0x140001b50
+1402d813e  MOV dword ptr [RBP + 0x55c],0x0
+1402d8148  MOVSD qword ptr [RBP + 0x550],XMM7
+1402d8150  LEA RAX,[RBP + 0x550]
+1402d8157  MOV qword ptr [RBP + 0x3b0],RAX
+1402d815e  LEA RCX,[RBP + 0x560]
+1402d8165  MOV RDX,R14
+1402d8168  CALL 0x140002730
+1402d816d  LEA RAX,[RBP + 0x560]
+1402d8174  MOV qword ptr [RBP + 0x3b8],RAX
+1402d817b  MOV EDX,dword ptr [0x1420d5a18]
+1402d8181  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d8188  MOV byte ptr [RSP + 0x28],0x0
+1402d818d  MOV byte ptr [RSP + 0x20],0x0
+1402d8192  MOV R8D,0x80000000
+1402d8198  LEA R9,[RBP + 0x310]
+1402d819f  CALL 0x1416cea80
+1402d81a4  MOV EDX,dword ptr [0x1420d5a18]
+1402d81aa  MOV RCX,qword ptr [RBP + 0x8a8]
+1402d81b1  MOV byte ptr [RSP + 0x28],0x0
+1402d81b6  MOV byte ptr [RSP + 0x20],0x0
+1402d81bb  MOV R8D,0x80000000
+1402d81c1  LEA R9,[RBP + 0x4f0]
+1402d81c8  CALL 0x1416cea80
+1402d81cd  MOV RCX,R13
+1402d81d0  LEA RDX,[RBP + 0x310]
+1402d81d7  MOV R8D,0x1
+1402d81dd  CALL 0x140017bd0
+1402d81e2  LEA RCX,[RBP + 0x570]
+1402d81e9  MOV RDX,R13
+1402d81ec  CALL 0x1400019a0
+1402d81f1  MOV EAX,dword ptr [RBP + 0x8bc]
+1402d81f7  BT R12D,EAX
+1402d81fb  JNC 0x1402d8205
+1402d81fd  MOV RCX,R13
+1402d8200  CALL 0x140001b50
+1402d8205  LEA RAX,[RBP + 0x570]
+1402d820c  MOV qword ptr [RBP + 0x3c0],RAX
+1402d8213  MOV EAX,dword ptr [RBP + 0x4f8]
+1402d8219  MOV ECX,dword ptr [RBP + 0x4fc]
+1402d821f  MOV dword ptr [RBP + 0x8bc],ECX
+1402d8225  MOV dword ptr [RBP + 0x8b8],EAX
+1402d822b  BT R12D,ECX
+1402d822f  JNC 0x1402d8250
+1402d8231  MOV RCX,R13
+1402d8234  LEA RDX,[RBP + 0x4f0]
+1402d823b  CALL 0x1402ec660
+1402d8240  JMP 0x1402d825e
+1402d8250  MOV RAX,qword ptr [RBP + 0x4f0]
+1402d8257  MOV qword ptr [RBP + 0x8b0],RAX
+1402d825e  MOV RCX,R13
+1402d8261  MOV EDX,0x1
+1402d8266  CALL 0x140001c50
+1402d826b  LEA RCX,[RBP + 0x580]
+1402d8272  MOV RDX,R13
+1402d8275  CALL 0x1400019a0
+1402d827a  MOV EAX,dword ptr [RBP + 0x8bc]
+1402d8280  BT R12D,EAX
+1402d8284  JNC 0x1402d828e
+1402d8286  MOV RCX,R13
+1402d8289  CALL 0x140001b50
+1402d828e  LEA RAX,[RBP + 0x580]
+1402d8295  MOV qword ptr [RBP + 0x3c8],RAX
+1402d829c  MOVAPD XMM0,XMM6
+1402d82a0  CALL 0x1416cdc30
+1402d82a5  MOVAPD XMM7,XMM0
+1402d82a9  MOV EAX,dword ptr [RBP + 0x59c]
+1402d82af  BT R12D,EAX
+1402d82b3  JNC 0x1402d82c1
+1402d82b5  LEA RCX,[RBP + 0x590]
+1402d82bc  CALL 0x140001b50
+1402d82c1  ADDSD XMM7,XMM6
+1402d82c5  MOV dword ptr [RBP + 0x59c],0x0
+1402d82cf  MOVSD qword ptr [RBP + 0x590],XMM7
+1402d82d7  LEA RAX,[RBP + 0x590]
+1402d82de  MOV qword ptr [RBP + 0x3d0],RAX
+1402d82e5  MOVSD XMM0,qword ptr [0x141986518]
+1402d82ed  MOVSD XMM1,qword ptr [0x141986520]
+1402d82f5  CALL 0x1416cdc60
+1402d82fa  MOVAPS XMM7,XMM0
+1402d82fd  MOV EAX,dword ptr [RBP + 0x5ac]
+1402d8303  BT R12D,EAX
+1402d8307  JNC 0x1402d8315
+1402d8309  LEA RCX,[RBP + 0x5a0]
+1402d8310  CALL 0x140001b50
+1402d8315  MOV dword ptr [RBP + 0x5ac],0x0
+1402d831f  MOVSD qword ptr [RBP + 0x5a0],XMM7
+1402d8327  LEA RAX,[RBP + 0x5a0]
+1402d832e  MOV qword ptr [RBP + 0x3d8],RAX
+1402d8335  LEA RCX,[RBP + 0x5b0]
+1402d833c  LEA RDX,[0x1420b2748]
+1402d8343  CALL 0x140002730
+1402d8348  LEA RAX,[RBP + 0x5b0]
+1402d834f  MOV qword ptr [RBP + 0x3e0],RAX
+1402d8356  LEA RCX,[RBP + 0x5c0]
+1402d835d  LEA RDX,[0x1420b2748]
+1402d8364  CALL 0x140002730
+1402d8369  LEA RAX,[RBP + 0x5c0]
+1402d8370  MOV qword ptr [RBP + 0x3e8],RAX
+1402d8377  MOVAPD XMM0,XMM15
+1402d837c  MOVAPD XMM1,XMM12
+1402d8381  CALL 0x1416cdc60
+1402d8386  MOVAPD XMM7,XMM0
+1402d838a  MOV EAX,dword ptr [RBP + 0x5dc]
+1402d8390  BT R12D,EAX
+1402d8394  JNC 0x1402d83a2
+1402d8396  LEA RCX,[RBP + 0x5d0]
+1402d839d  CALL 0x140001b50
+1402d83a2  MOV dword ptr [RBP + 0x5dc],0x0
+1402d83ac  MOVSD qword ptr [RBP + 0x5d0],XMM7
+1402d83b4  LEA RAX,[RBP + 0x5d0]
+1402d83bb  MOV qword ptr [RBP + 0x3f0],RAX
+1402d83c2  LEA RCX,[RBP + 0x5e0]
+1402d83c9  LEA RDX,[0x1420b2728]
+1402d83d0  CALL 0x140002730
+1402d83d5  LEA RAX,[RBP + 0x5e0]
+1402d83dc  MOV qword ptr [RBP + 0x3f8],RAX
+1402d83e3  MOV EAX,dword ptr [0x1420da0c0]
+1402d83e9  MOV RDX,qword ptr [RBP + 0x8a8]
+1402d83f0  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d83f7  LEA RSI,[RBP + 0x3a0]
+1402d83fe  MOV qword ptr [RSP + 0x28],RSI
+1402d8403  MOV dword ptr [RSP + 0x20],EAX
+1402d8407  LEA R8,[RBP + 0x838]
+1402d840e  MOV R9D,0x2
+1402d8414  CALL 0x1416ab210
+1402d8419  MOV RSI,RAX
+1402d841c  MOV EAX,dword ptr [RBP + 0x798]
+1402d8422  MOV ECX,dword ptr [RBP + 0x79c]
+1402d8428  MOV dword ptr [RBP + 0x8bc],ECX
+1402d842e  MOV dword ptr [RBP + 0x8b8],EAX
+1402d8434  BT R12D,ECX
+1402d8438  JNC 0x1402d8450
+1402d843a  MOV RCX,R13
+1402d843d  LEA RDX,[RBP + 0x790]
+1402d8444  CALL 0x1402ec660
+1402d8449  JMP 0x1402d845e
+1402d8450  MOV RAX,qword ptr [RBP + 0x790]
+1402d8457  MOV qword ptr [RBP + 0x8b0],RAX
+1402d845e  MOV RCX,R13
+1402d8461  MOV RDX,RSI
+1402d8464  CALL 0x140003ca0
+1402d8469  LEA RCX,[RBP + 0x5f0]
+1402d8470  MOV RDX,R13
+1402d8473  CALL 0x1400019a0
+1402d8478  MOV EAX,dword ptr [RBP + 0x8bc]
+1402d847e  BT R12D,EAX
+1402d8482  JNC 0x1402d848c
+1402d8484  MOV RCX,R13
+1402d8487  CALL 0x140001b50
+1402d848c  LEA RAX,[RBP + 0x5f0]
+1402d8493  MOV qword ptr [RBP + 0x400],RAX
+1402d849a  MOV EAX,dword ptr [0x1420da0c0]
+1402d84a0  MOV RDX,qword ptr [RBP + 0x8a8]
+1402d84a7  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d84ae  LEA RSI,[RBP + 0x3b0]
+1402d84b5  MOV qword ptr [RSP + 0x28],RSI
+1402d84ba  MOV dword ptr [RSP + 0x20],EAX
+1402d84be  LEA R8,[RBP + 0x7c0]
+1402d84c5  MOV R9D,0x2
+1402d84cb  CALL 0x1416ab210
+1402d84d0  MOV RSI,RAX
+1402d84d3  MOV EAX,dword ptr [RBX + 0xc]
+1402d84d6  MOV dword ptr [RBP + 0x8bc],EAX
+1402d84dc  MOV ECX,dword ptr [RBX + 0x8]
+1402d84df  MOV dword ptr [RBP + 0x8b8],ECX
+1402d84e5  BT R12D,EAX
+1402d84e9  JNC 0x1402d8500
+1402d84eb  MOV RCX,R13
+1402d84ee  MOV RDX,RBX
+1402d84f1  CALL 0x1402ec660
+1402d84f6  JMP 0x1402d850a
+1402d8500  MOV RAX,qword ptr [RBX]
+1402d8503  MOV qword ptr [RBP + 0x8b0],RAX
+1402d850a  MOV RCX,R13
+1402d850d  MOV RDX,RSI
+1402d8510  CALL 0x140003ca0
+1402d8515  LEA RCX,[RBP + 0x600]
+1402d851c  MOV RDX,R13
+1402d851f  CALL 0x1400019a0
+1402d8524  MOV EAX,dword ptr [RBP + 0x8bc]
+1402d852a  BT R12D,EAX
+1402d852e  JNC 0x1402d8538
+1402d8530  MOV RCX,R13
+1402d8533  CALL 0x140001b50
+1402d8538  LEA RAX,[RBP + 0x600]
+1402d853f  MOV qword ptr [RBP + 0x408],RAX
+1402d8546  LEA RCX,[RBP + 0x7d0]
+1402d854d  MOV EDX,0x2
+1402d8552  LEA R8,[RBP + 0x3c0]
+1402d8559  CALL 0x1416cd660
+1402d855e  LEA RCX,[RBP + 0x610]
+1402d8565  MOV RDX,RAX
+1402d8568  CALL 0x1400019a0
+1402d856d  LEA RAX,[RBP + 0x610]
+1402d8574  MOV qword ptr [RBP + 0x410],RAX
+1402d857b  LEA RCX,[RBP + 0x620]
+1402d8582  LEA RDX,[0x1420b2738]
+1402d8589  CALL 0x140002730
+1402d858e  LEA RAX,[RBP + 0x620]
+1402d8595  MOV qword ptr [RBP + 0x418],RAX
+1402d859c  MOV EAX,dword ptr [0x1420d9ff0]
+1402d85a2  MOV RDX,qword ptr [RBP + 0x8a8]
+1402d85a9  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d85b0  LEA RSI,[RBP + 0x3d0]
+1402d85b7  MOV qword ptr [RSP + 0x28],RSI
+1402d85bc  MOV dword ptr [RSP + 0x20],EAX
+1402d85c0  LEA R8,[RBP + 0x730]
+1402d85c7  MOV R9D,0x1
+1402d85cd  CALL 0x1416ab210
+1402d85d2  MOV RCX,R13
+1402d85d5  MOV RDX,RAX
+1402d85d8  MOVSD XMM2,qword ptr [0x141985538]
+1402d85e0  CALL 0x140004520
+1402d85e5  LEA RCX,[RBP + 0x630]
+1402d85ec  MOV RDX,R13
+1402d85ef  CALL 0x1400019a0
+1402d85f4  MOV EAX,dword ptr [RBP + 0x8bc]
+1402d85fa  BT R12D,EAX
+1402d85fe  JNC 0x1402d8608
+1402d8600  MOV RCX,R13
+1402d8603  CALL 0x140001b50
+1402d8608  LEA RAX,[RBP + 0x630]
+1402d860f  MOV qword ptr [RBP + 0x420],RAX
+1402d8616  MOV EAX,dword ptr [0x1420da0c0]
+1402d861c  MOV RDX,qword ptr [RBP + 0x8a8]
+1402d8623  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d862a  LEA RSI,[RBP + 0x3d8]
+1402d8631  MOV qword ptr [RSP + 0x28],RSI
+1402d8636  MOV dword ptr [RSP + 0x20],EAX
+1402d863a  LEA R8,[RBP + 0x740]
+1402d8641  MOV R9D,0x3
+1402d8647  CALL 0x1416ab210
+1402d864c  LEA RCX,[RBP + 0x640]
+1402d8653  MOV RDX,RAX
+1402d8656  CALL 0x1400019a0
+1402d865b  LEA RAX,[RBP + 0x640]
+1402d8662  MOV qword ptr [RBP + 0x428],RAX
+1402d8669  LEA RCX,[RBP + 0x650]
+1402d8670  MOV RDX,R14
+1402d8673  CALL 0x140002730
+1402d8678  LEA RAX,[RBP + 0x650]
+1402d867f  MOV qword ptr [RBP + 0x430],RAX
+1402d8686  LEA RCX,[RBP + 0x660]
+1402d868d  MOV RDX,R14
+1402d8690  CALL 0x140002730
+1402d8695  LEA RAX,[RBP + 0x660]
+1402d869c  MOV qword ptr [RBP + 0x438],RAX
+1402d86a3  LEA RCX,[RBP + 0x670]
+1402d86aa  LEA RDX,[0x1420b2728]
+1402d86b1  CALL 0x140002730
+1402d86b6  LEA RAX,[RBP + 0x670]
+1402d86bd  MOV qword ptr [RBP + 0x440],RAX
+1402d86c4  LEA RCX,[RBP + 0x680]
+1402d86cb  MOV RDX,R14
+1402d86ce  CALL 0x140002730
+1402d86d3  LEA RAX,[RBP + 0x680]
+1402d86da  MOV qword ptr [RBP + 0x448],RAX
+1402d86e1  LEA RCX,[RBP + 0x690]
+1402d86e8  LEA RDX,[0x1420b2728]
+1402d86ef  CALL 0x140002730
+1402d86f4  LEA RAX,[RBP + 0x690]
+1402d86fb  MOV qword ptr [RBP + 0x450],RAX
+1402d8702  LEA RCX,[RBP + 0x6a0]
+1402d8709  LEA RDX,[0x1420b2758]
+1402d8710  CALL 0x140002730
+1402d8715  LEA RAX,[RBP + 0x6a0]
+1402d871c  MOV qword ptr [RBP + 0x458],RAX
+1402d8723  MOV ECX,0x1
+1402d8728  CALL 0x1416cd770
+1402d872d  MOVAPD XMM7,XMM0
+1402d8731  MOV EAX,dword ptr [RBP + 0x6bc]
+1402d8737  BT R12D,EAX
+1402d873b  JNC 0x1402d8749
+1402d873d  LEA RCX,[RBP + 0x6b0]
+1402d8744  CALL 0x140001b50
+1402d8749  MOV dword ptr [RBP + 0x6bc],0x0
+1402d8753  MOVSD qword ptr [RBP + 0x6b0],XMM7
+1402d875b  LEA RAX,[RBP + 0x6b0]
+1402d8762  MOV qword ptr [RBP + 0x460],RAX
+1402d8769  MOVAPD XMM0,XMM8
+1402d876e  MOVAPD XMM1,XMM12
+1402d8773  CALL 0x1416cdc60
+1402d8778  MOVAPD XMM7,XMM0
+1402d877c  MOV EAX,dword ptr [RBP + 0x6cc]
+1402d8782  BT R12D,EAX
+1402d8786  JNC 0x1402d8794
+1402d8788  LEA RCX,[RBP + 0x6c0]
+1402d878f  CALL 0x140001b50
+1402d8794  MOV dword ptr [RBP + 0x6cc],0x0
+1402d879e  MOVSD qword ptr [RBP + 0x6c0],XMM7
+1402d87a6  LEA RAX,[RBP + 0x6c0]
+1402d87ad  MOV qword ptr [RBP + 0x468],RAX
+1402d87b4  MOVAPD XMM0,XMM9
+1402d87b9  MOVAPD XMM1,XMM14
+1402d87be  CALL 0x1416cdc60
+1402d87c3  MOVAPD XMM7,XMM0
+1402d87c7  MOV EAX,dword ptr [RBP + 0x6dc]
+1402d87cd  BT R12D,EAX
+1402d87d1  JNC 0x1402d87df
+1402d87d3  LEA RCX,[RBP + 0x6d0]
+1402d87da  CALL 0x140001b50
+1402d87df  MOV dword ptr [RBP + 0x6dc],0x0
+1402d87e9  MOVSD qword ptr [RBP + 0x6d0],XMM7
+1402d87f1  LEA RAX,[RBP + 0x6d0]
+1402d87f8  MOV qword ptr [RBP + 0x470],RAX
+1402d87ff  MOV EAX,dword ptr [0x1420da0c0]
+1402d8805  MOV RDX,qword ptr [RBP + 0x8a8]
+1402d880c  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d8813  LEA RSI,[RBP + 0x3f0]
+1402d881a  MOV qword ptr [RSP + 0x28],RSI
+1402d881f  MOV dword ptr [RSP + 0x20],EAX
+1402d8823  LEA R8,[RBP + 0x390]
+1402d882a  MOV R9D,0x2
+1402d8830  CALL 0x1416ab210
+1402d8835  LEA RCX,[RBP + 0x6e0]
+1402d883c  MOV RDX,RAX
+1402d883f  CALL 0x1400019a0
+1402d8844  LEA RAX,[RBP + 0x6e0]
+1402d884b  MOV qword ptr [RBP + 0x478],RAX
+1402d8852  LEA RCX,[RBP + 0x6f0]
+1402d8859  MOV RDX,R14
+1402d885c  CALL 0x140002730
+1402d8861  LEA RAX,[RBP + 0x6f0]
+1402d8868  MOV qword ptr [RBP + 0x480],RAX
+1402d886f  LEA RCX,[RBP + 0x700]
+1402d8876  LEA RDX,[0x1420b2768]
+1402d887d  CALL 0x140002730
+1402d8882  ADD EDI,-0x1
+1402d8885  LEA RAX,[RBP + 0x700]
+1402d888c  MOV qword ptr [RBP + 0x488],RAX
+1402d8893  MOV RDX,qword ptr [RBP + 0x8a8]
+1402d889a  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d88a1  LEA RAX,[RBP + 0x400]
+1402d88a8  MOV qword ptr [RSP + 0x20],RAX
+1402d88ad  LEA R8,[RBP + 0x848]
+1402d88b4  MOV R9D,0x12
+1402d88ba  CALL 0x140106850
+1402d88bf  JMP 0x1402d7ef0
+1402d88c4  MOV dword ptr [RBP + 0x810],0x2c
+1402d88ce  MOV EAX,dword ptr [RBP + 0x854]
+1402d88d4  BT R12D,EAX
+1402d88d8  JNC 0x1402d88e6
+1402d88da  LEA RCX,[RBP + 0x848]
+1402d88e1  CALL 0x140001b50
+1402d88e6  MOV qword ptr [RBP + 0x848],0x0
+1402d88f1  MOV RAX,0x500000000
+1402d88fb  MOV qword ptr [RBP + 0x850],RAX
+1402d8902  MOV EAX,dword ptr [RBP + 0x844]
+1402d8908  BT R12D,EAX
+1402d890c  JNC 0x1402d891a
+1402d890e  LEA RCX,[RBP + 0x838]
+1402d8915  CALL 0x140001b50
+1402d891a  MOV qword ptr [RBP + 0x838],0x0
+1402d8925  MOV RAX,0x500000000
+1402d892f  MOV qword ptr [RBP + 0x840],RAX
+1402d8936  LEA RCX,[RBP + 0x530]
+1402d893d  LEA RDX,[0x1420b2778]
+1402d8944  CALL 0x140002730
+1402d8949  LEA RAX,[RBP + 0x530]
+1402d8950  MOV qword ptr [RBP + 0x3a0],RAX
+1402d8957  LEA RCX,[RBP + 0x540]
+1402d895e  LEA RDX,[0x1420b2788]
+1402d8965  CALL 0x140002730
+1402d896a  LEA RAX,[RBP + 0x540]
+1402d8971  MOV qword ptr [RBP + 0x3a8],RAX
+1402d8978  LEA RCX,[RBP + 0x550]
+1402d897f  LEA RDX,[0x1420b2798]
+1402d8986  CALL 0x140002730
+1402d898b  LEA RAX,[RBP + 0x550]
+1402d8992  MOV qword ptr [RBP + 0x3b0],RAX
+1402d8999  LEA RCX,[RBP + 0x560]
+1402d89a0  LEA RDX,[0x1420b27a8]
+1402d89a7  CALL 0x140002730
+1402d89ac  LEA RAX,[RBP + 0x560]
+1402d89b3  MOV qword ptr [RBP + 0x3b8],RAX
+1402d89ba  LEA RCX,[RBP + 0x570]
+1402d89c1  LEA RDX,[0x1420b27b8]
+1402d89c8  CALL 0x140002730
+1402d89cd  LEA RAX,[RBP + 0x570]
+1402d89d4  MOV qword ptr [RBP + 0x3c0],RAX
+1402d89db  LEA RCX,[RBP + 0x838]
+1402d89e2  MOV EDX,0x5
+1402d89e7  LEA R8,[RBP + 0x3a0]
+1402d89ee  CALL 0x1416cd660
+1402d89f3  LEA RCX,[RBP + 0x580]
+1402d89fa  MOV RDX,RAX
+1402d89fd  CALL 0x1400019a0
+1402d8a02  LEA RAX,[RBP + 0x580]
+1402d8a09  MOV qword ptr [RBP + 0x3c8],RAX
+1402d8a10  LEA RCX,[RBP + 0x590]
+1402d8a17  LEA RDX,[0x1420b27c8]
+1402d8a1e  CALL 0x140002730
+1402d8a23  LEA RAX,[RBP + 0x590]
+1402d8a2a  MOV qword ptr [RBP + 0x3d0],RAX
+1402d8a31  LEA RCX,[RBP + 0x5a0]
+1402d8a38  MOV RDX,R14
+1402d8a3b  CALL 0x140002730
+1402d8a40  LEA RAX,[RBP + 0x5a0]
+1402d8a47  MOV qword ptr [RBP + 0x3d8],RAX
+1402d8a4e  MOVSD XMM0,qword ptr [0x1419864f0]
+1402d8a56  MOVSD XMM1,qword ptr [0x1419864f8]
+1402d8a5e  CALL 0x1416cdc60
+1402d8a63  MOVAPD XMM7,XMM0
+1402d8a67  MOV EAX,dword ptr [RBP + 0x5bc]
+1402d8a6d  BT R12D,EAX
+1402d8a71  JNC 0x1402d8a7f
+1402d8a73  LEA RCX,[RBP + 0x5b0]
+1402d8a7a  CALL 0x140001b50
+1402d8a7f  DIVSD XMM7,qword ptr [0x141983970]
+1402d8a87  MOV dword ptr [RBP + 0x5bc],0x0
+1402d8a91  MOVSD qword ptr [RBP + 0x5b0],XMM7
+1402d8a99  LEA RAX,[RBP + 0x5b0]
+1402d8aa0  MOV qword ptr [RBP + 0x3e0],RAX
+1402d8aa7  MOVSD XMM0,qword ptr [0x141986500]
+1402d8aaf  MOVSD XMM1,qword ptr [0x141986508]
+1402d8ab7  CALL 0x1416cdc60
+1402d8abc  MOVAPD XMM7,XMM0
+1402d8ac0  MOV EAX,dword ptr [RBP + 0x5cc]
+1402d8ac6  BT R12D,EAX
+1402d8aca  JNC 0x1402d8ad8
+1402d8acc  LEA RCX,[RBP + 0x5c0]
+1402d8ad3  CALL 0x140001b50
+1402d8ad8  DIVSD XMM7,qword ptr [0x1419843c8]
+1402d8ae0  MOV dword ptr [RBP + 0x5cc],0x0
+1402d8aea  MOVSD qword ptr [RBP + 0x5c0],XMM7
+1402d8af2  LEA RAX,[RBP + 0x5c0]
+1402d8af9  MOV qword ptr [RBP + 0x3e8],RAX
+1402d8b00  MOVAPD XMM0,XMM6
+1402d8b04  CALL 0x1416cdc30
+1402d8b09  MOVAPD XMM7,XMM0
+1402d8b0d  MOV EAX,dword ptr [RBP + 0x5dc]
+1402d8b13  BT R12D,EAX
+1402d8b17  JNC 0x1402d8b25
+1402d8b19  LEA RCX,[RBP + 0x5d0]
+1402d8b20  CALL 0x140001b50
+1402d8b25  ADDSD XMM7,qword ptr [0x141986510]
+1402d8b2d  MOV dword ptr [RBP + 0x5dc],0x0
+1402d8b37  MOVSD qword ptr [RBP + 0x5d0],XMM7
+1402d8b3f  LEA RAX,[RBP + 0x5d0]
+1402d8b46  MOV qword ptr [RBP + 0x3f0],RAX
+1402d8b4d  MOV RDX,qword ptr [RBP + 0x8a8]
+1402d8b54  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d8b5b  LEA RAX,[RBP + 0x3c8]
+1402d8b62  MOV qword ptr [RSP + 0x20],RAX
+1402d8b67  LEA R8,[RBP + 0x848]
+1402d8b6e  MOV R9D,0x6
+1402d8b74  CALL 0x1400d2410
+1402d8b79  MOV EDX,dword ptr [0x1420d58f8]
+1402d8b7f  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d8b86  MOV byte ptr [RSP + 0x28],0x0
+1402d8b8b  MOV byte ptr [RSP + 0x20],0x0
+1402d8b90  MOV R8D,0x80000000
+1402d8b96  LEA R9,[RBP + 0x7a0]
+1402d8b9d  CALL 0x1416cea80
+1402d8ba2  MOV EAX,dword ptr [RBX + 0xc]
+1402d8ba5  MOV dword ptr [RBP + 0x8bc],EAX
+1402d8bab  MOV ECX,dword ptr [RBX + 0x8]
+1402d8bae  MOV dword ptr [RBP + 0x8b8],ECX
+1402d8bb4  BT R12D,EAX
+1402d8bb8  JNC 0x1402d8bc7
+1402d8bba  MOV RCX,R13
+1402d8bbd  MOV RDX,RBX
+1402d8bc0  CALL 0x1402ec660
+1402d8bc5  JMP 0x1402d8bd1
+1402d8bc7  MOV RAX,qword ptr [RBX]
+1402d8bca  MOV qword ptr [RBP + 0x8b0],RAX
+1402d8bd1  MOV RCX,R13
+1402d8bd4  MOV RDX,qword ptr [RBP + 0x830]
+1402d8bdb  CALL 0x140003ca0
+1402d8be0  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402d8be8  MOV RCX,R13
+1402d8beb  LEA RDX,[RBP + 0x7a0]
+1402d8bf2  MOV R9B,0x1
+1402d8bf5  CALL 0x1416d9df0
+1402d8bfa  MOV ESI,EAX
+1402d8bfc  MOV EAX,dword ptr [RBP + 0x8bc]
+1402d8c02  BT R12D,EAX
+1402d8c06  JNC 0x1402d8c10
+1402d8c08  MOV RCX,R13
+1402d8c0b  CALL 0x140001b50
+1402d8c10  TEST ESI,ESI
+1402d8c12  JS 0x1402d9800
+1402d8c18  MOV dword ptr [RBP + 0x810],0x30
+1402d8c22  MOV RCX,qword ptr [RBP + 0x8a8]
+1402d8c29  MOV RAX,qword ptr [RCX]
+1402d8c2c  MOV EDX,0x189cf
+1402d8c31  CALL qword ptr [RAX + 0x10]
+1402d8c34  MOV RSI,RAX
+1402d8c37  MOV RCX,qword ptr [RBP + 0x8a8]
+1402d8c3e  MOV RAX,qword ptr [RCX]
+1402d8c41  MOV EDX,0x18e26
+1402d8c46  CALL qword ptr [RAX + 0x10]
+1402d8c49  MOV RCX,qword ptr [RBP + 0x8a8]
+1402d8c50  MOV RAX,qword ptr [RCX]
+1402d8c53  MOV EDX,0x18e4d
+1402d8c58  CALL qword ptr [RAX + 0x8]
+1402d8c5b  MOV dword ptr [RBP + 0x8bc],0x0
+1402d8c65  MOV RAX,0x3fec000000000000
+1402d8c6f  MOV qword ptr [RBP + 0x8b0],RAX
+1402d8c76  MOV RCX,RSI
+1402d8c79  MOV RDX,R13
+1402d8c7c  CALL 0x140001fe0
+1402d8c81  MOV EAX,dword ptr [RBP + 0x8bc]
+1402d8c87  BT R12D,EAX
+1402d8c8b  JNC 0x1402d8c95
+1402d8c8d  MOV RCX,R13
+1402d8c90  CALL 0x140001b50
+1402d8c95  MOV dword ptr [RBP + 0x810],0x31
+1402d8c9f  MOV RCX,qword ptr [RBP + 0x8a8]
+1402d8ca6  MOV RAX,qword ptr [RCX]
+1402d8ca9  MOV EDX,0x18e26
+1402d8cae  CALL qword ptr [RAX + 0x10]
+1402d8cb1  MOV dword ptr [RBP + 0x8bc],0x0
+1402d8cbb  MOV RCX,0x3feb333333333333
+1402d8cc5  MOV qword ptr [RBP + 0x8b0],RCX
+1402d8ccc  MOV RCX,RAX
+1402d8ccf  MOV RDX,R13
+1402d8cd2  CALL 0x140001fe0
+1402d8cd7  MOV EAX,dword ptr [RBP + 0x8bc]
+1402d8cdd  BT R12D,EAX
+1402d8ce1  JNC 0x1402d8ceb
+1402d8ce3  MOV RCX,R13
+1402d8ce6  CALL 0x140001b50
+1402d8ceb  MOV dword ptr [RBP + 0x810],0x32
+1402d8cf5  MOV EAX,dword ptr [RBP + 0x854]
+1402d8cfb  BT R12D,EAX
+1402d8cff  JNC 0x1402d8d0d
+1402d8d01  LEA RCX,[RBP + 0x848]
+1402d8d08  CALL 0x140001b50
+1402d8d0d  MOV qword ptr [RBP + 0x848],0x0
+1402d8d18  MOV RAX,0x500000000
+1402d8d22  MOV qword ptr [RBP + 0x850],RAX
+1402d8d29  MOV RCX,qword ptr [RBP + 0x8a8]
+1402d8d30  MOV RAX,qword ptr [RCX]
+1402d8d33  MOV EDX,0x189cf
+1402d8d38  CALL qword ptr [RAX + 0x10]
+1402d8d3b  MOV RDI,RAX
+1402d8d3e  MOV RCX,qword ptr [RBP + 0x8a8]
+1402d8d45  MOV RAX,qword ptr [RCX]
+1402d8d48  MOV EDX,0x18e3b
+1402d8d4d  CALL qword ptr [RAX + 0x8]
+1402d8d50  MOV RSI,RAX
+1402d8d53  MOV EDX,dword ptr [0x1420d58e8]
+1402d8d59  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d8d60  MOV byte ptr [RSP + 0x28],0x0
+1402d8d65  MOV byte ptr [RSP + 0x20],0x0
+1402d8d6a  MOV R8D,0x80000000
+1402d8d70  LEA R9,[RBP + 0x7b0]
+1402d8d77  CALL 0x1416cea80
+1402d8d7c  MOV EAX,dword ptr [RSI + 0xc]
+1402d8d7f  MOV dword ptr [RBP + 0x864],EAX
+1402d8d85  MOV ECX,dword ptr [RSI + 0x8]
+1402d8d88  MOV dword ptr [RBP + 0x860],ECX
+1402d8d8e  BT R12D,EAX
+1402d8d92  JNC 0x1402d8da5
+1402d8d94  LEA RCX,[RBP + 0x858]
+1402d8d9b  MOV RDX,RSI
+1402d8d9e  CALL 0x1402ec660
+1402d8da3  JMP 0x1402d8daf
+1402d8da5  MOV RAX,qword ptr [RSI]
+1402d8da8  MOV qword ptr [RBP + 0x858],RAX
+1402d8daf  LEA RCX,[RBP + 0x858]
+1402d8db6  MOV RDX,RDI
+1402d8db9  CALL 0x140003ca0
+1402d8dbe  MOV EAX,dword ptr [RBP + 0x860]
+1402d8dc4  MOV ECX,dword ptr [RBP + 0x864]
+1402d8dca  MOV dword ptr [RBP + 0x89c],ECX
+1402d8dd0  MOV dword ptr [RBP + 0x898],EAX
+1402d8dd6  BT R12D,ECX
+1402d8dda  LEA RSI,[RBP + 0x890]
+1402d8de1  JNC 0x1402d8df4
+1402d8de3  MOV RCX,RSI
+1402d8de6  LEA RDX,[RBP + 0x858]
+1402d8ded  CALL 0x1402ec660
+1402d8df2  JMP 0x1402d8e02
+1402d8df4  MOV RAX,qword ptr [RBP + 0x858]
+1402d8dfb  MOV qword ptr [RBP + 0x890],RAX
+1402d8e02  MOV RCX,RSI
+1402d8e05  LEA RDX,[RBP + 0x7b0]
+1402d8e0c  CALL 0x140003e00
+1402d8e11  MOV RCX,R13
+1402d8e14  MOV RDX,RSI
+1402d8e17  MOVAPD XMM2,XMM10
+1402d8e1c  CALL 0x140004520
+1402d8e21  LEA RCX,[RBP + 0x530]
+1402d8e28  MOV RDX,R13
+1402d8e2b  CALL 0x1400019a0
+1402d8e30  MOV EAX,dword ptr [RBP + 0x8bc]
+1402d8e36  BT R12D,EAX
+1402d8e3a  JNC 0x1402d8e44
+1402d8e3c  MOV RCX,R13
+1402d8e3f  CALL 0x140001b50
+1402d8e44  MOV EAX,dword ptr [RBP + 0x89c]
+1402d8e4a  BT R12D,EAX
+1402d8e4e  JNC 0x1402d8e58
+1402d8e50  MOV RCX,RSI
+1402d8e53  CALL 0x140001b50
+1402d8e58  MOV EAX,dword ptr [RBP + 0x864]
+1402d8e5e  BT R12D,EAX
+1402d8e62  JNC 0x1402d8e70
+1402d8e64  LEA RCX,[RBP + 0x858]
+1402d8e6b  CALL 0x140001b50
+1402d8e70  LEA RAX,[RBP + 0x530]
+1402d8e77  MOV qword ptr [RBP + 0x3a0],RAX
+1402d8e7e  MOV EAX,dword ptr [0x1420da4b0]
+1402d8e84  MOV RDX,qword ptr [RBP + 0x8a8]
+1402d8e8b  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d8e92  LEA RBX,[RBP + 0x3a0]
+1402d8e99  MOV qword ptr [RSP + 0x28],RBX
+1402d8e9e  MOV dword ptr [RSP + 0x20],EAX
+1402d8ea2  LEA R8,[RBP + 0x848]
+1402d8ea9  MOV R9D,0x1
+1402d8eaf  CALL 0x1416ab210
+1402d8eb4  LEA RCX,[RBP + 0x4a8]
+1402d8ebb  MOV RDX,RAX
+1402d8ebe  CALL 0x1400019a0
+1402d8ec3  MOV EAX,dword ptr [RBP + 0x844]
+1402d8ec9  BT R12D,EAX
+1402d8ecd  JNC 0x1402d8edb
+1402d8ecf  LEA RCX,[RBP + 0x838]
+1402d8ed6  CALL 0x140001b50
+1402d8edb  MOV qword ptr [RBP + 0x838],0x0
+1402d8ee6  MOV RAX,0x500000000
+1402d8ef0  MOV qword ptr [RBP + 0x840],RAX
+1402d8ef7  MOV RCX,qword ptr [RBP + 0x8a8]
+1402d8efe  MOV RAX,qword ptr [RCX]
+1402d8f01  MOV EDX,0x189cf
+1402d8f06  CALL qword ptr [RAX + 0x10]
+1402d8f09  MOV RDI,RAX
+1402d8f0c  MOV RCX,qword ptr [RBP + 0x8a8]
+1402d8f13  MOV RAX,qword ptr [RCX]
+1402d8f16  MOV EDX,0x18e3d
+1402d8f1b  CALL qword ptr [RAX + 0x8]
+1402d8f1e  MOV RSI,RAX
+1402d8f21  MOV EDX,dword ptr [0x1420d58e8]
+1402d8f27  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d8f2e  MOV byte ptr [RSP + 0x28],0x0
+1402d8f33  MOV byte ptr [RSP + 0x20],0x0
+1402d8f38  MOV R8D,0x80000000
+1402d8f3e  LEA R9,[RBP + 0x7b0]
+1402d8f45  CALL 0x1416cea80
+1402d8f4a  MOV EAX,dword ptr [RSI + 0xc]
+1402d8f4d  MOV dword ptr [RBP + 0x864],EAX
+1402d8f53  MOV ECX,dword ptr [RSI + 0x8]
+1402d8f56  MOV dword ptr [RBP + 0x860],ECX
+1402d8f5c  BT R12D,EAX
+1402d8f60  JNC 0x1402d8f73
+1402d8f62  LEA RCX,[RBP + 0x858]
+1402d8f69  MOV RDX,RSI
+1402d8f6c  CALL 0x1402ec660
+1402d8f71  JMP 0x1402d8f7d
+1402d8f73  MOV RAX,qword ptr [RSI]
+1402d8f76  MOV qword ptr [RBP + 0x858],RAX
+1402d8f7d  LEA RCX,[RBP + 0x858]
+1402d8f84  MOV RDX,RDI
+1402d8f87  CALL 0x140003ca0
+1402d8f8c  MOV EAX,dword ptr [RBP + 0x860]
+1402d8f92  MOV ECX,dword ptr [RBP + 0x864]
+1402d8f98  MOV dword ptr [RBP + 0x89c],ECX
+1402d8f9e  MOV dword ptr [RBP + 0x898],EAX
+1402d8fa4  BT R12D,ECX
+1402d8fa8  LEA RSI,[RBP + 0x890]
+1402d8faf  JNC 0x1402d8fc2
+1402d8fb1  MOV RCX,RSI
+1402d8fb4  LEA RDX,[RBP + 0x858]
+1402d8fbb  CALL 0x1402ec660
+1402d8fc0  JMP 0x1402d8fd0
+1402d8fc2  MOV RAX,qword ptr [RBP + 0x858]
+1402d8fc9  MOV qword ptr [RBP + 0x890],RAX
+1402d8fd0  MOV RCX,RSI
+1402d8fd3  LEA RDX,[RBP + 0x7b0]
+1402d8fda  CALL 0x140003e00
+1402d8fdf  MOV RCX,R13
+1402d8fe2  MOV RDX,RSI
+1402d8fe5  MOVAPD XMM2,XMM10
+1402d8fea  CALL 0x140004520
+1402d8fef  LEA RCX,[RBP + 0x540]
+1402d8ff6  MOV RDX,R13
+1402d8ff9  CALL 0x1400019a0
+1402d8ffe  MOV EAX,dword ptr [RBP + 0x8bc]
+1402d9004  BT R12D,EAX
+1402d9008  JNC 0x1402d9012
+1402d900a  MOV RCX,R13
+1402d900d  CALL 0x140001b50
+1402d9012  MOV EAX,dword ptr [RBP + 0x89c]
+1402d9018  BT R12D,EAX
+1402d901c  JNC 0x1402d9026
+1402d901e  MOV RCX,RSI
+1402d9021  CALL 0x140001b50
+1402d9026  MOV EAX,dword ptr [RBP + 0x864]
+1402d902c  BT R12D,EAX
+1402d9030  JNC 0x1402d903e
+1402d9032  LEA RCX,[RBP + 0x858]
+1402d9039  CALL 0x140001b50
+1402d903e  LEA RAX,[RBP + 0x540]
+1402d9045  MOV qword ptr [RBP + 0x3a8],RAX
+1402d904c  MOV EAX,dword ptr [0x1420da4b0]
+1402d9052  MOV RDX,qword ptr [RBP + 0x8a8]
+1402d9059  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d9060  LEA RBX,[RBP + 0x3a8]
+1402d9067  MOV qword ptr [RSP + 0x28],RBX
+1402d906c  MOV dword ptr [RSP + 0x20],EAX
+1402d9070  LEA R8,[RBP + 0x838]
+1402d9077  MOV R9D,0x1
+1402d907d  CALL 0x1416ab210
+1402d9082  LEA RCX,[RBP + 0x4b8]
+1402d9089  MOV RDX,RAX
+1402d908c  CALL 0x1400019a0
+1402d9091  MOVAPD XMM7,XMM11
+1402d9096  MOV dword ptr [RBP + 0x8bc],0x0
+1402d90a0  MOV qword ptr [RBP + 0x8b0],0x0
+1402d90ab  MOVSD XMM11,qword ptr [0x1420f6b08]
+1402d90b4  LEA RCX,[RBP + 0x4a8]
+1402d90bb  MOV RDX,R13
+1402d90be  MOVAPD XMM2,XMM11
+1402d90c3  MOV R9B,0x1
+1402d90c6  CALL 0x1416d9df0
+1402d90cb  TEST EAX,EAX
+1402d90cd  JS 0x1402d9453
+1402d90d3  MOV EAX,dword ptr [RBP + 0x854]
+1402d90d9  BT R12D,EAX
+1402d90dd  JNC 0x1402d90eb
+1402d90df  LEA RCX,[RBP + 0x848]
+1402d90e6  CALL 0x140001b50
+1402d90eb  MOV qword ptr [RBP + 0x848],0x0
+1402d90f6  MOV RAX,0x500000000
+1402d9100  MOV qword ptr [RBP + 0x850],RAX
+1402d9107  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d910e  MOV RAX,qword ptr [RCX]
+1402d9111  MOV EDX,0x18bcb
+1402d9116  CALL qword ptr [RAX + 0x8]
+1402d9119  LEA RCX,[RBP + 0x530]
+1402d9120  MOV RDX,RAX
+1402d9123  CALL 0x1400019a0
+1402d9128  LEA RAX,[RBP + 0x530]
+1402d912f  MOV qword ptr [RBP + 0x3a0],RAX
+1402d9136  MOV EAX,dword ptr [0x1420da4c0]
+1402d913c  MOV RDX,qword ptr [RBP + 0x8a8]
+1402d9143  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d914a  LEA RBX,[RBP + 0x3a0]
+1402d9151  MOV qword ptr [RSP + 0x28],RBX
+1402d9156  MOV dword ptr [RSP + 0x20],EAX
+1402d915a  LEA R8,[RBP + 0x848]
+1402d9161  MOV R9D,0x1
+1402d9167  CALL 0x1416ab210
+1402d916c  MOVSD XMM11,qword ptr [0x1420f6b08]
+1402d9175  LEA RCX,[RBP + 0x4a8]
+1402d917c  MOV RDX,RAX
+1402d917f  MOVAPD XMM2,XMM11
+1402d9184  MOV R9B,0x1
+1402d9187  CALL 0x1416d9df0
+1402d918c  CMP EAX,-0x2
+1402d918f  JZ 0x1402d9453
+1402d9195  TEST EAX,EAX
+1402d9197  JNS 0x1402d9453
+1402d919d  MOV dword ptr [RBP + 0x810],0x34
+1402d91a7  MOV EAX,dword ptr [RBP + 0x844]
+1402d91ad  BT R12D,EAX
+1402d91b1  JNC 0x1402d91bf
+1402d91b3  LEA RCX,[RBP + 0x838]
+1402d91ba  CALL 0x140001b50
+1402d91bf  MOV qword ptr [RBP + 0x838],0x0
+1402d91ca  MOV RAX,0x500000000
+1402d91d4  MOV qword ptr [RBP + 0x840],RAX
+1402d91db  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d91e2  MOV RAX,qword ptr [RCX]
+1402d91e5  MOV EDX,0x18bcb
+1402d91ea  CALL qword ptr [RAX + 0x8]
+1402d91ed  MOV RDI,RAX
+1402d91f0  LEA RCX,[RBP + 0x540]
+1402d91f7  MOV RDX,RAX
+1402d91fa  CALL 0x1400019a0
+1402d91ff  LEA RAX,[RBP + 0x540]
+1402d9206  MOV qword ptr [RBP + 0x3a8],RAX
+1402d920d  LEA RAX,[RBP + 0x4a8]
+1402d9214  MOV qword ptr [RBP + 0x3b0],RAX
+1402d921b  LEA RCX,[RBP + 0x560]
+1402d9222  MOV RDX,R14
+1402d9225  CALL 0x140002730
+1402d922a  LEA RAX,[RBP + 0x560]
+1402d9231  MOV qword ptr [RBP + 0x3b8],RAX
+1402d9238  MOV qword ptr [0x142182d90],0x480000
+1402d9243  MOV EAX,dword ptr [0x1420da240]
+1402d9249  MOV RDX,qword ptr [RBP + 0x8a8]
+1402d9250  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d9257  LEA RBX,[RBP + 0x3a8]
+1402d925e  MOV qword ptr [RSP + 0x28],RBX
+1402d9263  MOV dword ptr [RSP + 0x20],EAX
+1402d9267  LEA R8,[RBP + 0x838]
+1402d926e  MOV R9D,0x3
+1402d9274  CALL 0x1416ab210
+1402d9279  MOV ECX,dword ptr [RAX + 0xc]
+1402d927c  MOV dword ptr [RBP + 0x8bc],ECX
+1402d9282  MOV EDX,dword ptr [RAX + 0x8]
+1402d9285  MOV dword ptr [RBP + 0x8b8],EDX
+1402d928b  BT R12D,ECX
+1402d928f  JNC 0x1402d929e
+1402d9291  MOV RCX,R13
+1402d9294  MOV RDX,RAX
+1402d9297  CALL 0x1402ec660
+1402d929c  JMP 0x1402d92a8
+1402d929e  MOV RAX,qword ptr [RAX]
+1402d92a1  MOV qword ptr [RBP + 0x8b0],RAX
+1402d92a8  MOV RCX,R13
+1402d92ab  LEA RDX,[RBP + 0x290]
+1402d92b2  CALL 0x140003ca0
+1402d92b7  TEST dword ptr [RBP + 0x4b4],0xffffff
+1402d92c1  JZ 0x1402d92d1
+1402d92c3  LEA RCX,[RBP + 0x4a8]
+1402d92ca  CALL 0x1416940c0
+1402d92cf  JMP 0x1402d92d9
+1402d92d1  MOVSD XMM0,qword ptr [RBP + 0x4a8]
+1402d92d9  CVTTSD2SI RDX,XMM0
+1402d92de  MOV RCX,RDI
+1402d92e1  XOR R8D,R8D
+1402d92e4  MOV R9,R13
+1402d92e7  CALL 0x1416cd560
+1402d92ec  MOV EAX,dword ptr [RBP + 0x8bc]
+1402d92f2  BT R12D,EAX
+1402d92f6  JNC 0x1402d9300
+1402d92f8  MOV RCX,R13
+1402d92fb  CALL 0x140001b50
+1402d9300  MOV dword ptr [RBP + 0x810],0x35
+1402d930a  MOV EAX,dword ptr [RBP + 0x854]
+1402d9310  BT R12D,EAX
+1402d9314  JNC 0x1402d9322
+1402d9316  LEA RCX,[RBP + 0x848]
+1402d931d  CALL 0x140001b50
+1402d9322  MOV qword ptr [RBP + 0x848],0x0
+1402d932d  MOV RAX,0x500000000
+1402d9337  MOV qword ptr [RBP + 0x850],RAX
+1402d933e  LEA RCX,[RBP + 0x530]
+1402d9345  MOV RDX,RDI
+1402d9348  CALL 0x1400019a0
+1402d934d  LEA RAX,[RBP + 0x530]
+1402d9354  MOV qword ptr [RBP + 0x3a0],RAX
+1402d935b  LEA RAX,[RBP + 0x4a8]
+1402d9362  MOV qword ptr [RBP + 0x3a8],RAX
+1402d9369  LEA RCX,[RBP + 0x550]
+1402d9370  LEA RDX,[0x1420b2728]
+1402d9377  CALL 0x140002730
+1402d937c  LEA RAX,[RBP + 0x550]
+1402d9383  MOV qword ptr [RBP + 0x3b0],RAX
+1402d938a  MOV EAX,dword ptr [0x1420da240]
+1402d9390  MOV RDX,qword ptr [RBP + 0x8a8]
+1402d9397  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d939e  LEA RBX,[RBP + 0x3a0]
+1402d93a5  MOV qword ptr [RSP + 0x28],RBX
+1402d93aa  MOV dword ptr [RSP + 0x20],EAX
+1402d93ae  LEA R8,[RBP + 0x848]
+1402d93b5  MOV R9D,0x3
+1402d93bb  CALL 0x1416ab210
+1402d93c0  MOV ECX,dword ptr [RAX + 0xc]
+1402d93c3  MOV dword ptr [RBP + 0x8bc],ECX
+1402d93c9  MOV EDX,dword ptr [RAX + 0x8]
+1402d93cc  MOV dword ptr [RBP + 0x8b8],EDX
+1402d93d2  BT R12D,ECX
+1402d93d6  JNC 0x1402d93e5
+1402d93d8  MOV RCX,R13
+1402d93db  MOV RDX,RAX
+1402d93de  CALL 0x1402ec660
+1402d93e3  JMP 0x1402d93ef
+1402d93e5  MOV RAX,qword ptr [RAX]
+1402d93e8  MOV qword ptr [RBP + 0x8b0],RAX
+1402d93ef  MOV RCX,R13
+1402d93f2  LEA RDX,[RBP + 0x290]
+1402d93f9  CALL 0x140003ca0
+1402d93fe  TEST dword ptr [RBP + 0x4b4],0xffffff
+1402d9408  JZ 0x1402d9418
+1402d940a  LEA RCX,[RBP + 0x4a8]
+1402d9411  CALL 0x1416940c0
+1402d9416  JMP 0x1402d9420
+1402d9418  MOVSD XMM0,qword ptr [RBP + 0x4a8]
+1402d9420  CVTTSD2SI RDX,XMM0
+1402d9425  MOV RCX,RDI
+1402d9428  MOV R8D,0x1
+1402d942e  MOV R9,R13
+1402d9431  CALL 0x1416cd560
+1402d9436  MOV EAX,dword ptr [RBP + 0x8bc]
+1402d943c  BT R12D,EAX
+1402d9440  JNC 0x1402d944a
+1402d9442  MOV RCX,R13
+1402d9445  CALL 0x140001b50
+1402d944a  MOVSD XMM11,qword ptr [0x1420f6b08]
+1402d9453  MOV dword ptr [RBP + 0x8bc],0x0
+1402d945d  MOV qword ptr [RBP + 0x8b0],0x0
+1402d9468  LEA RCX,[RBP + 0x4b8]
+1402d946f  MOV RDX,R13
+1402d9472  MOVAPD XMM2,XMM11
+1402d9477  MOV R9B,0x1
+1402d947a  CALL 0x1416d9df0
+1402d947f  TEST EAX,EAX
+1402d9481  MOVAPD XMM11,XMM7
+1402d9486  JS 0x1402d9800
+1402d948c  MOV EAX,dword ptr [RBP + 0x854]
+1402d9492  BT R12D,EAX
+1402d9496  JNC 0x1402d94a4
+1402d9498  LEA RCX,[RBP + 0x848]
+1402d949f  CALL 0x140001b50
+1402d94a4  MOV qword ptr [RBP + 0x848],0x0
+1402d94af  MOV RAX,0x500000000
+1402d94b9  MOV qword ptr [RBP + 0x850],RAX
+1402d94c0  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d94c7  MOV RAX,qword ptr [RCX]
+1402d94ca  MOV EDX,0x18bcb
+1402d94cf  CALL qword ptr [RAX + 0x8]
+1402d94d2  LEA RCX,[RBP + 0x530]
+1402d94d9  MOV RDX,RAX
+1402d94dc  CALL 0x1400019a0
+1402d94e1  LEA RAX,[RBP + 0x530]
+1402d94e8  MOV qword ptr [RBP + 0x3a0],RAX
+1402d94ef  MOV EAX,dword ptr [0x1420da4c0]
+1402d94f5  MOV RDX,qword ptr [RBP + 0x8a8]
+1402d94fc  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d9503  LEA RBX,[RBP + 0x3a0]
+1402d950a  MOV qword ptr [RSP + 0x28],RBX
+1402d950f  MOV dword ptr [RSP + 0x20],EAX
+1402d9513  LEA R8,[RBP + 0x848]
+1402d951a  MOV R9D,0x1
+1402d9520  CALL 0x1416ab210
+1402d9525  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402d952d  LEA RCX,[RBP + 0x4b8]
+1402d9534  MOV RDX,RAX
+1402d9537  MOV R9B,0x1
+1402d953a  CALL 0x1416d9df0
+1402d953f  CMP EAX,-0x2
+1402d9542  JZ 0x1402d9800
+1402d9548  TEST EAX,EAX
+1402d954a  JNS 0x1402d9800
+1402d9550  MOV dword ptr [RBP + 0x810],0x38
+1402d955a  MOV EAX,dword ptr [RBP + 0x844]
+1402d9560  BT R12D,EAX
+1402d9564  JNC 0x1402d9572
+1402d9566  LEA RCX,[RBP + 0x838]
+1402d956d  CALL 0x140001b50
+1402d9572  MOV qword ptr [RBP + 0x838],0x0
+1402d957d  MOV RAX,0x500000000
+1402d9587  MOV qword ptr [RBP + 0x840],RAX
+1402d958e  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d9595  MOV RAX,qword ptr [RCX]
+1402d9598  MOV EDX,0x18bcb
+1402d959d  CALL qword ptr [RAX + 0x8]
+1402d95a0  MOV RDI,RAX
+1402d95a3  LEA RCX,[RBP + 0x540]
+1402d95aa  MOV RDX,RAX
+1402d95ad  CALL 0x1400019a0
+1402d95b2  LEA RAX,[RBP + 0x540]
+1402d95b9  MOV qword ptr [RBP + 0x3a8],RAX
+1402d95c0  LEA RAX,[RBP + 0x4b8]
+1402d95c7  MOV qword ptr [RBP + 0x3b0],RAX
+1402d95ce  LEA RCX,[RBP + 0x560]
+1402d95d5  MOV RDX,R14
+1402d95d8  CALL 0x140002730
+1402d95dd  LEA RAX,[RBP + 0x560]
+1402d95e4  MOV qword ptr [RBP + 0x3b8],RAX
+1402d95eb  MOV EAX,dword ptr [0x1420da240]
+1402d95f1  MOV RDX,qword ptr [RBP + 0x8a8]
+1402d95f8  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d95ff  LEA RBX,[RBP + 0x3a8]
+1402d9606  MOV qword ptr [RSP + 0x28],RBX
+1402d960b  MOV dword ptr [RSP + 0x20],EAX
+1402d960f  LEA R8,[RBP + 0x838]
+1402d9616  MOV R9D,0x3
+1402d961c  CALL 0x1416ab210
+1402d9621  MOV ECX,dword ptr [RAX + 0xc]
+1402d9624  MOV dword ptr [RBP + 0x8bc],ECX
+1402d962a  MOV EDX,dword ptr [RAX + 0x8]
+1402d962d  MOV dword ptr [RBP + 0x8b8],EDX
+1402d9633  BT R12D,ECX
+1402d9637  JNC 0x1402d9646
+1402d9639  MOV RCX,R13
+1402d963c  MOV RDX,RAX
+1402d963f  CALL 0x1402ec660
+1402d9644  JMP 0x1402d9650
+1402d9646  MOV RAX,qword ptr [RAX]
+1402d9649  MOV qword ptr [RBP + 0x8b0],RAX
+1402d9650  MOV RCX,R13
+1402d9653  LEA RDX,[RBP + 0x290]
+1402d965a  CALL 0x140003e00
+1402d965f  TEST dword ptr [RBP + 0x4c4],0xffffff
+1402d9669  JZ 0x1402d9679
+1402d966b  LEA RCX,[RBP + 0x4b8]
+1402d9672  CALL 0x1416940c0
+1402d9677  JMP 0x1402d9681
+1402d9679  MOVSD XMM0,qword ptr [RBP + 0x4b8]
+1402d9681  CVTTSD2SI RDX,XMM0
+1402d9686  MOV RCX,RDI
+1402d9689  XOR R8D,R8D
+1402d968c  MOV R9,R13
+1402d968f  CALL 0x1416cd560
+1402d9694  MOV EAX,dword ptr [RBP + 0x8bc]
+1402d969a  BT R12D,EAX
+1402d969e  JNC 0x1402d96a8
+1402d96a0  MOV RCX,R13
+1402d96a3  CALL 0x140001b50
+1402d96a8  MOV dword ptr [RBP + 0x810],0x39
+1402d96b2  MOV EAX,dword ptr [RBP + 0x854]
+1402d96b8  BT R12D,EAX
+1402d96bc  JNC 0x1402d96ca
+1402d96be  LEA RCX,[RBP + 0x848]
+1402d96c5  CALL 0x140001b50
+1402d96ca  MOV qword ptr [RBP + 0x848],0x0
+1402d96d5  MOV RAX,0x500000000
+1402d96df  MOV qword ptr [RBP + 0x850],RAX
+1402d96e6  LEA RCX,[RBP + 0x530]
+1402d96ed  MOV RDX,RDI
+1402d96f0  CALL 0x1400019a0
+1402d96f5  LEA RAX,[RBP + 0x530]
+1402d96fc  MOV qword ptr [RBP + 0x3a0],RAX
+1402d9703  LEA RAX,[RBP + 0x4b8]
+1402d970a  MOV qword ptr [RBP + 0x3a8],RAX
+1402d9711  LEA RCX,[RBP + 0x550]
+1402d9718  LEA RDX,[0x1420b2728]
+1402d971f  CALL 0x140002730
+1402d9724  LEA RAX,[RBP + 0x550]
+1402d972b  MOV qword ptr [RBP + 0x3b0],RAX
+1402d9732  MOV EAX,dword ptr [0x1420da240]
+1402d9738  MOV RDX,qword ptr [RBP + 0x8a8]
+1402d973f  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d9746  LEA RBX,[RBP + 0x3a0]
+1402d974d  MOV qword ptr [RSP + 0x28],RBX
+1402d9752  MOV dword ptr [RSP + 0x20],EAX
+1402d9756  LEA R8,[RBP + 0x848]
+1402d975d  MOV R9D,0x3
+1402d9763  CALL 0x1416ab210
+1402d9768  MOV ECX,dword ptr [RAX + 0xc]
+1402d976b  MOV dword ptr [RBP + 0x8bc],ECX
+1402d9771  MOV EDX,dword ptr [RAX + 0x8]
+1402d9774  MOV dword ptr [RBP + 0x8b8],EDX
+1402d977a  BT R12D,ECX
+1402d977e  JNC 0x1402d978d
+1402d9780  MOV RCX,R13
+1402d9783  MOV RDX,RAX
+1402d9786  CALL 0x1402ec660
+1402d978b  JMP 0x1402d9797
+1402d978d  MOV RAX,qword ptr [RAX]
+1402d9790  MOV qword ptr [RBP + 0x8b0],RAX
+1402d9797  MOV RCX,R13
+1402d979a  LEA RDX,[RBP + 0x290]
+1402d97a1  CALL 0x140003e00
+1402d97a6  TEST dword ptr [RBP + 0x4c4],0xffffff
+1402d97b0  JZ 0x1402d97c0
+1402d97b2  LEA RCX,[RBP + 0x4b8]
+1402d97b9  CALL 0x1416940c0
+1402d97be  JMP 0x1402d97c8
+1402d97c0  MOVSD XMM0,qword ptr [RBP + 0x4b8]
+1402d97c8  CVTTSD2SI RDX,XMM0
+1402d97cd  MOV RCX,RDI
+1402d97d0  MOV R8D,0x1
+1402d97d6  MOV R9,R13
+1402d97d9  CALL 0x1416cd560
+1402d97de  MOV EAX,dword ptr [RBP + 0x8bc]
+1402d97e4  BT R12D,EAX
+1402d97e8  JNC 0x1402d9800
+1402d97ea  MOV RCX,R13
+1402d97ed  CALL 0x140001b50
+1402d97f2  NOP word ptr CS:[RAX + RAX*0x1]
+1402d97fc  NOP dword ptr [RAX]
+1402d9800  LEA RCX,[RBP + 0x870]
+1402d9807  LEA RDX,[RBP + 0x8c0]
+1402d980e  LEA R8,[RBP + 0x8a8]
+1402d9815  CALL 0x1416abe60
+1402d981a  TEST AL,AL
+1402d981c  JNZ 0x1402d4d30
+1402d9822  LEA RCX,[RBP + 0x870]
+1402d9829  LEA RDX,[RBP + 0x8c0]
+1402d9830  LEA R8,[RBP + 0x8a8]
+1402d9837  CALL 0x1416ab620
+1402d983c  MOV RCX,qword ptr [RBP + 0x880]
+1402d9843  TEST RCX,RCX
+1402d9846  JZ 0x1402d9858
+1402d9848  CALL 0x141695b90
+1402d984d  MOV qword ptr [RBP + 0x880],0x0
+1402d9858  MOV dword ptr [RBP + 0x810],0x3f
+1402d9862  MOV EAX,dword ptr [RBP + 0x51c]
+1402d9868  MOV R14D,0x46
+1402d986e  BT R14D,EAX
+1402d9872  JNC 0x1402d9880
+1402d9874  LEA RCX,[RBP + 0x510]
+1402d987b  CALL 0x140001b50
+1402d9880  MOV dword ptr [RBP + 0x51c],0x0
+1402d988a  MOV qword ptr [RBP + 0x510],0x0
+1402d9895  XORPD XMM6,XMM6
+1402d9899  LEA RSI,[RBP + 0x8b0]
+1402d98a0  LEA R13,[RBP + 0x530]
+1402d98a7  LEA RBX,[RBP + 0x3a0]
+1402d98ae  LEA RDI,[RBP + 0x848]
+1402d98b5  MOVSD XMM9,qword ptr [0x141981ea8]
+1402d98be  MOVSS XMM8,dword ptr [0x141981f80]
+1402d98c7  MOVSD XMM7,qword ptr [0x141981e30]
+1402d98cf  LEA R15,[RBP + 0x500]
+1402d98d6  JMP 0x1402d98f4
+1402d98f4  MOV EAX,dword ptr [RBP + 0x854]
+1402d98fa  BT R14D,EAX
+1402d98fe  JNC 0x1402d9908
+1402d9900  MOV RCX,RDI
+1402d9903  CALL 0x140001b50
+1402d9908  MOV qword ptr [RBP + 0x848],0x0
+1402d9913  MOV RAX,0x500000000
+1402d991d  MOV qword ptr [RBP + 0x850],RAX
+1402d9924  MOVAPD xmmword ptr [RBP + 0x8b0],XMM6
+1402d992c  MOV byte ptr [RSP + 0x28],0x0
+1402d9931  MOV byte ptr [RSP + 0x20],0x0
+1402d9936  MOV ECX,0x4f
+1402d993b  MOV EDX,0x18826
+1402d9940  MOV R8D,0x80000000
+1402d9946  MOV R9,RSI
+1402d9949  CALL 0x1416d0010
+1402d994e  MOV RCX,R13
+1402d9951  MOV RDX,RSI
+1402d9954  CALL 0x1400019a0
+1402d9959  MOV qword ptr [RBP + 0x3a0],R13
+1402d9960  MOV EAX,dword ptr [0x1420da4d0]
+1402d9966  MOV RDX,qword ptr [RBP + 0x8a8]
+1402d996d  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d9974  MOV qword ptr [RSP + 0x28],RBX
+1402d9979  MOV dword ptr [RSP + 0x20],EAX
+1402d997d  MOV R8,RDI
+1402d9980  MOV R9D,0x1
+1402d9986  CALL 0x1416ab210
+1402d998b  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402d9993  LEA RCX,[RBP + 0x510]
+1402d999a  MOV RDX,RAX
+1402d999d  MOV R9B,0x1
+1402d99a0  CALL 0x1416d9df0
+1402d99a5  CMP EAX,-0x2
+1402d99a8  JZ 0x1402dc662
+1402d99ae  TEST EAX,EAX
+1402d99b0  JNS 0x1402dc662
+1402d99b6  MOV dword ptr [RBP + 0x810],0x40
+1402d99c0  MOVAPD xmmword ptr [RBP + 0x890],XMM6
+1402d99c8  LEA RCX,[RBP + 0x510]
+1402d99cf  CALL 0x141693b30
+1402d99d4  MOV byte ptr [RSP + 0x28],0x0
+1402d99d9  MOV byte ptr [RSP + 0x20],0x0
+1402d99de  MOV ECX,0x4f
+1402d99e3  MOV EDX,0x18826
+1402d99e8  MOV R8D,EAX
+1402d99eb  LEA R9,[RBP + 0x890]
+1402d99f2  CALL 0x1416d0010
+1402d99f7  MOV RCX,R15
+1402d99fa  LEA RDX,[RBP + 0x890]
+1402d9a01  CALL 0x1400019a0
+1402d9a06  TEST dword ptr [RBP + 0x50c],0xffffff
+1402d9a10  JZ 0x1402d9a20
+1402d9a12  MOV RCX,R15
+1402d9a15  CALL 0x1416940c0
+1402d9a1a  JMP 0x1402d9a28
+1402d9a20  MOVSD XMM0,qword ptr [RBP + 0x500]
+1402d9a28  CVTTSD2SI R8,XMM0
+1402d9a2d  MOV RDX,qword ptr [RBP + 0x8a8]
+1402d9a34  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d9a3b  CALL 0x1416f8280
+1402d9a40  TEST AL,AL
+1402d9a42  JZ 0x1402d9c60
+1402d9a48  MOV dword ptr [RBP + 0x810],0x41
+1402d9a52  MOV EDX,dword ptr [0x1420d59e8]
+1402d9a58  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d9a5f  MOV byte ptr [RSP + 0x28],0x0
+1402d9a64  MOV byte ptr [RSP + 0x20],0x0
+1402d9a69  MOV R8D,0x80000000
+1402d9a6f  LEA R9,[RBP + 0x320]
+1402d9a76  CALL 0x1416cea80
+1402d9a7b  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402d9a83  MOV RCX,R15
+1402d9a86  LEA RDX,[RBP + 0x320]
+1402d9a8d  XOR R9D,R9D
+1402d9a90  CALL 0x1416d9df0
+1402d9a95  TEST EAX,EAX
+1402d9a97  JZ 0x1402d9c60
+1402d9a9d  MOV EDX,dword ptr [0x1420d5a28]
+1402d9aa3  MOV RCX,R15
+1402d9aa6  MOV R8D,0x80000000
+1402d9aac  LEA R9,[RBP + 0x720]
+1402d9ab3  CALL 0x1416cfc30
+1402d9ab8  MOV dword ptr [RBP + 0x87c],0x0
+1402d9ac2  MOV RAX,0x4050400000000000
+1402d9acc  MOV qword ptr [RBP + 0x870],RAX
+1402d9ad3  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402d9adb  LEA RCX,[RBP + 0x720]
+1402d9ae2  LEA RDX,[RBP + 0x870]
+1402d9ae9  XOR R9D,R9D
+1402d9aec  CALL 0x1416d9df0
+1402d9af1  TEST EAX,EAX
+1402d9af3  JZ 0x1402d9c60
+1402d9af9  MOV dword ptr [RBP + 0x810],0x42
+1402d9b03  MOV EAX,dword ptr [RBP + 0x854]
+1402d9b09  BT R14D,EAX
+1402d9b0d  JNC 0x1402d9b17
+1402d9b0f  MOV RCX,RDI
+1402d9b12  CALL 0x140001b50
+1402d9b17  MOV qword ptr [RBP + 0x848],0x0
+1402d9b22  MOV RAX,0x500000000
+1402d9b2c  MOV qword ptr [RBP + 0x850],RAX
+1402d9b33  MOV EDX,dword ptr [0x1420d5a28]
+1402d9b39  MOV RCX,R15
+1402d9b3c  MOV R8D,0x80000000
+1402d9b42  LEA R9,[RBP + 0x720]
+1402d9b49  CALL 0x1416cfc30
+1402d9b4e  MOV RCX,R13
+1402d9b51  LEA RDX,[RBP + 0x720]
+1402d9b58  CALL 0x1400019a0
+1402d9b5d  MOV qword ptr [RBP + 0x3a0],R13
+1402d9b64  LEA RCX,[RBP + 0x540]
+1402d9b6b  LEA RDX,[0x1420b27d8]
+1402d9b72  CALL 0x140002730
+1402d9b77  LEA RAX,[RBP + 0x540]
+1402d9b7e  MOV qword ptr [RBP + 0x3a8],RAX
+1402d9b85  MOV EAX,dword ptr [0x1420da330]
+1402d9b8b  MOV RDX,qword ptr [RBP + 0x8a8]
+1402d9b92  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d9b99  MOV qword ptr [RSP + 0x28],RBX
+1402d9b9e  MOV dword ptr [RSP + 0x20],EAX
+1402d9ba2  MOV R8,RDI
+1402d9ba5  MOV R9D,0x2
+1402d9bab  CALL 0x1416ab210
+1402d9bb0  MOV dword ptr [RBP + 0x87c],0x0
+1402d9bba  MOV RCX,0x3ff0000000000000
+1402d9bc4  MOV qword ptr [RBP + 0x870],RCX
+1402d9bcb  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402d9bd3  MOV RCX,RAX
+1402d9bd6  LEA RDX,[RBP + 0x870]
+1402d9bdd  XOR R9D,R9D
+1402d9be0  CALL 0x1416d9df0
+1402d9be5  TEST EAX,EAX
+1402d9be7  JNZ 0x1402d9c60
+1402d9be9  MOV dword ptr [RBP + 0x810],0x44
+1402d9bf3  MOV byte ptr [RSP + 0x28],0x0
+1402d9bf8  MOV byte ptr [RSP + 0x20],0x0
+1402d9bfd  MOV RCX,R15
+1402d9c00  MOV EDX,0x18ccd
+1402d9c05  MOV R8D,0x80000000
+1402d9c0b  LEA R9,[RBP + 0xc8]
+1402d9c12  CALL 0x1416cfeb0
+1402d9c17  MOV dword ptr [RBP + 0x87c],0x0
+1402d9c21  MOV RAX,0x3ff0000000000000
+1402d9c2b  MOV qword ptr [RBP + 0x870],RAX
+1402d9c32  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402d9c3a  LEA RCX,[RBP + 0xc8]
+1402d9c41  LEA RDX,[RBP + 0x870]
+1402d9c48  XOR R9D,R9D
+1402d9c4b  CALL 0x1416d9df0
+1402d9c50  TEST EAX,EAX
+1402d9c52  JZ 0x1402d9cea
+1402d9c58  NOP dword ptr [RAX + RAX*0x1]
+1402d9c60  MOV EAX,dword ptr [RBP + 0x51c]
+1402d9c66  AND EAX,0xffffff
+1402d9c6b  CMP EAX,0xd
+1402d9c6e  JA 0x1402d9ca7
+1402d9c70  LEA RCX,[0x1402ec5e4]
+1402d9c77  MOVSXD RAX,dword ptr [RCX + RAX*0x4]
+1402d9c7b  ADD RAX,RCX
+1402d9c7e  JMP RAX
+1402d9ca7  LEA RCX,[0x141981e6a]
+1402d9cae  LEA RDX,[RBP + 0x510]
+1402d9cb5  MOV R8,RDX
+1402d9cb8  CALL 0x140001d70
+1402d9cbd  JMP 0x1402d98f4
+1402d9cea  MOV EDX,dword ptr [0x1420d5a28]
+1402d9cf0  MOV RCX,R15
+1402d9cf3  MOV R8D,0x80000000
+1402d9cf9  LEA R9,[RBP + 0x720]
+1402d9d00  CALL 0x1416cfc30
+1402d9d05  MOV dword ptr [RBP + 0x87c],0x0
+1402d9d0f  MOV RAX,0x4050000000000000
+1402d9d19  MOV qword ptr [RBP + 0x870],RAX
+1402d9d20  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402d9d28  LEA RCX,[RBP + 0x720]
+1402d9d2f  LEA RDX,[RBP + 0x870]
+1402d9d36  XOR R9D,R9D
+1402d9d39  CALL 0x1416d9df0
+1402d9d3e  TEST EAX,EAX
+1402d9d40  JZ 0x1402d9e87
+1402d9d46  MOV EDX,dword ptr [0x1420d5a28]
+1402d9d4c  MOV RCX,R15
+1402d9d4f  MOV R8D,0x80000000
+1402d9d55  LEA R9,[RBP + 0x720]
+1402d9d5c  CALL 0x1416cfc30
+1402d9d61  MOV dword ptr [RBP + 0x87c],0x0
+1402d9d6b  MOV RAX,0x4050400000000000
+1402d9d75  MOV qword ptr [RBP + 0x870],RAX
+1402d9d7c  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402d9d84  LEA RCX,[RBP + 0x720]
+1402d9d8b  LEA RDX,[RBP + 0x870]
+1402d9d92  XOR R9D,R9D
+1402d9d95  CALL 0x1416d9df0
+1402d9d9a  TEST EAX,EAX
+1402d9d9c  JZ 0x1402d9e87
+1402d9da2  MOV EAX,dword ptr [RBP + 0x844]
+1402d9da8  BT R14D,EAX
+1402d9dac  JNC 0x1402d9dba
+1402d9dae  LEA RCX,[RBP + 0x838]
+1402d9db5  CALL 0x140001b50
+1402d9dba  MOV qword ptr [RBP + 0x838],0x0
+1402d9dc5  MOV RAX,0x500000000
+1402d9dcf  MOV qword ptr [RBP + 0x840],RAX
+1402d9dd6  MOV EDX,dword ptr [0x1420d5a28]
+1402d9ddc  MOV RCX,R15
+1402d9ddf  MOV R8D,0x80000000
+1402d9de5  LEA R9,[RBP + 0x720]
+1402d9dec  CALL 0x1416cfc30
+1402d9df1  LEA RCX,[RBP + 0x550]
+1402d9df8  LEA RDX,[RBP + 0x720]
+1402d9dff  CALL 0x1400019a0
+1402d9e04  LEA RAX,[RBP + 0x550]
+1402d9e0b  MOV qword ptr [RBP + 0x3b0],RAX
+1402d9e12  LEA RCX,[RBP + 0x560]
+1402d9e19  LEA RDX,[0x1420b27e8]
+1402d9e20  CALL 0x140002730
+1402d9e25  LEA RAX,[RBP + 0x560]
+1402d9e2c  MOV qword ptr [RBP + 0x3b8],RAX
+1402d9e33  MOV R8,RDI
+1402d9e36  MOV RDI,RBX
+1402d9e39  MOV EBX,dword ptr [0x1420da330]
+1402d9e3f  MOV RDX,qword ptr [RBP + 0x8a8]
+1402d9e46  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d9e4d  MOV RAX,RSI
+1402d9e50  LEA RSI,[RBP + 0x3b0]
+1402d9e57  MOV qword ptr [RSP + 0x28],RSI
+1402d9e5c  MOV RSI,RAX
+1402d9e5f  MOV dword ptr [RSP + 0x20],EBX
+1402d9e63  MOV RBX,RDI
+1402d9e66  MOV RDI,R8
+1402d9e69  LEA R8,[RBP + 0x838]
+1402d9e70  MOV R9D,0x2
+1402d9e76  CALL 0x1416ab210
+1402d9e7b  MOV RCX,RAX
+1402d9e7e  CALL 0x1416927d0
+1402d9e83  TEST AL,AL
+1402d9e85  JZ 0x1402d9ed6
+1402d9e87  MOV RCX,qword ptr [RBP + 0x8c0]
+1402d9e8e  MOV RAX,qword ptr [RCX]
+1402d9e91  MOV EDX,0x18bae
+1402d9e96  CALL qword ptr [RAX + 0x8]
+1402d9e99  MOV dword ptr [RBP + 0x87c],0x0
+1402d9ea3  MOV RCX,0x3ff0000000000000
+1402d9ead  MOV qword ptr [RBP + 0x870],RCX
+1402d9eb4  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402d9ebc  MOV RCX,RAX
+1402d9ebf  LEA RDX,[RBP + 0x870]
+1402d9ec6  XOR R9D,R9D
+1402d9ec9  CALL 0x1416d9df0
+1402d9ece  TEST EAX,EAX
+1402d9ed0  JZ 0x1402da073
+1402d9ed6  MOV EDX,dword ptr [0x1420d5a28]
+1402d9edc  MOV RCX,R15
+1402d9edf  MOV R8D,0x80000000
+1402d9ee5  LEA R9,[RBP + 0x720]
+1402d9eec  CALL 0x1416cfc30
+1402d9ef1  MOV dword ptr [RBP + 0x87c],0x0
+1402d9efb  MOV RAX,0x4050000000000000
+1402d9f05  MOV qword ptr [RBP + 0x870],RAX
+1402d9f0c  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402d9f14  LEA RCX,[RBP + 0x720]
+1402d9f1b  LEA RDX,[RBP + 0x870]
+1402d9f22  XOR R9D,R9D
+1402d9f25  CALL 0x1416d9df0
+1402d9f2a  TEST EAX,EAX
+1402d9f2c  JZ 0x1402d9c60
+1402d9f32  MOV EDX,dword ptr [0x1420d5a28]
+1402d9f38  MOV RCX,R15
+1402d9f3b  MOV R8D,0x80000000
+1402d9f41  LEA R9,[RBP + 0x720]
+1402d9f48  CALL 0x1416cfc30
+1402d9f4d  MOV dword ptr [RBP + 0x87c],0x0
+1402d9f57  MOV RAX,0x4050400000000000
+1402d9f61  MOV qword ptr [RBP + 0x870],RAX
+1402d9f68  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402d9f70  LEA RCX,[RBP + 0x720]
+1402d9f77  LEA RDX,[RBP + 0x870]
+1402d9f7e  XOR R9D,R9D
+1402d9f81  CALL 0x1416d9df0
+1402d9f86  TEST EAX,EAX
+1402d9f88  JZ 0x1402d9c60
+1402d9f8e  MOV EAX,dword ptr [RBP + 0x7cc]
+1402d9f94  BT R14D,EAX
+1402d9f98  JNC 0x1402d9fa6
+1402d9f9a  LEA RCX,[RBP + 0x7c0]
+1402d9fa1  CALL 0x140001b50
+1402d9fa6  MOV qword ptr [RBP + 0x7c0],0x0
+1402d9fb1  MOV RAX,0x500000000
+1402d9fbb  MOV qword ptr [RBP + 0x7c8],RAX
+1402d9fc2  MOV EDX,dword ptr [0x1420d5a28]
+1402d9fc8  MOV RCX,R15
+1402d9fcb  MOV R8D,0x80000000
+1402d9fd1  LEA R9,[RBP + 0x720]
+1402d9fd8  CALL 0x1416cfc30
+1402d9fdd  LEA RCX,[RBP + 0x570]
+1402d9fe4  LEA RDX,[RBP + 0x720]
+1402d9feb  CALL 0x1400019a0
+1402d9ff0  LEA RAX,[RBP + 0x570]
+1402d9ff7  MOV qword ptr [RBP + 0x3c0],RAX
+1402d9ffe  LEA RCX,[RBP + 0x580]
+1402da005  LEA RDX,[0x1420b27e8]
+1402da00c  CALL 0x140002730
+1402da011  LEA RAX,[RBP + 0x580]
+1402da018  MOV qword ptr [RBP + 0x3c8],RAX
+1402da01f  MOV R8D,dword ptr [0x1420da330]
+1402da026  MOV RDX,qword ptr [RBP + 0x8a8]
+1402da02d  MOV RCX,qword ptr [RBP + 0x8c0]
+1402da034  MOV RAX,RDI
+1402da037  MOV RDI,RBX
+1402da03a  LEA RBX,[RBP + 0x3c0]
+1402da041  MOV qword ptr [RSP + 0x28],RBX
+1402da046  MOV RBX,RDI
+1402da049  MOV RDI,RAX
+1402da04c  MOV dword ptr [RSP + 0x20],R8D
+1402da051  LEA R8,[RBP + 0x7c0]
+1402da058  MOV R9D,0x2
+1402da05e  CALL 0x1416ab210
+1402da063  MOV RCX,RAX
+1402da066  CALL 0x1416927d0
+1402da06b  TEST AL,AL
+1402da06d  JNZ 0x1402d9c60
+1402da073  MOV EDX,dword ptr [0x1420d5a28]
+1402da079  MOV RCX,qword ptr [RBP + 0x8c0]
+1402da080  MOV byte ptr [RSP + 0x28],0x0
+1402da085  MOV byte ptr [RSP + 0x20],0x0
+1402da08a  MOV R8D,0x80000000
+1402da090  LEA R9,[RBP + 0x520]
+1402da097  CALL 0x1416cea80
+1402da09c  MOV dword ptr [RBP + 0x87c],0x0
+1402da0a6  MOV RAX,0x4050000000000000
+1402da0b0  MOV qword ptr [RBP + 0x870],RAX
+1402da0b7  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402da0bf  LEA RCX,[RBP + 0x520]
+1402da0c6  LEA RDX,[RBP + 0x870]
+1402da0cd  XOR R9D,R9D
+1402da0d0  CALL 0x1416d9df0
+1402da0d5  TEST EAX,EAX
+1402da0d7  JZ 0x1402da230
+1402da0dd  MOV EDX,dword ptr [0x1420d5a28]
+1402da0e3  MOV RCX,qword ptr [RBP + 0x8c0]
+1402da0ea  MOV byte ptr [RSP + 0x28],0x0
+1402da0ef  MOV byte ptr [RSP + 0x20],0x0
+1402da0f4  MOV R8D,0x80000000
+1402da0fa  LEA R9,[RBP + 0x520]
+1402da101  CALL 0x1416cea80
+1402da106  MOV dword ptr [RBP + 0x87c],0x0
+1402da110  MOV RAX,0x4050400000000000
+1402da11a  MOV qword ptr [RBP + 0x870],RAX
+1402da121  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402da129  LEA RCX,[RBP + 0x520]
+1402da130  LEA RDX,[RBP + 0x870]
+1402da137  XOR R9D,R9D
+1402da13a  CALL 0x1416d9df0
+1402da13f  TEST EAX,EAX
+1402da141  JZ 0x1402da230
+1402da147  MOV EAX,dword ptr [RBP + 0x7dc]
+1402da14d  BT R14D,EAX
+1402da151  JNC 0x1402da15f
+1402da153  LEA RCX,[RBP + 0x7d0]
+1402da15a  CALL 0x140001b50
+1402da15f  MOV qword ptr [RBP + 0x7d0],0x0
+1402da16a  MOV RAX,0x500000000
+1402da174  MOV qword ptr [RBP + 0x7d8],RAX
+1402da17b  MOV EDX,dword ptr [0x1420d5a28]
+1402da181  MOV RCX,qword ptr [RBP + 0x8c0]
+1402da188  MOV byte ptr [RSP + 0x28],0x0
+1402da18d  MOV byte ptr [RSP + 0x20],0x0
+1402da192  MOV R8D,0x80000000
+1402da198  LEA R9,[RBP + 0x520]
+1402da19f  CALL 0x1416cea80
+1402da1a4  LEA RCX,[RBP + 0x590]
+1402da1ab  LEA RDX,[RBP + 0x520]
+1402da1b2  CALL 0x1400019a0
+1402da1b7  LEA RAX,[RBP + 0x590]
+1402da1be  MOV qword ptr [RBP + 0x3d0],RAX
+1402da1c5  LEA RCX,[RBP + 0x5a0]
+1402da1cc  LEA RDX,[0x1420b27e8]
+1402da1d3  CALL 0x140002730
+1402da1d8  LEA RAX,[RBP + 0x5a0]
+1402da1df  MOV qword ptr [RBP + 0x3d8],RAX
+1402da1e6  MOV R8D,dword ptr [0x1420da330]
+1402da1ed  MOV RDX,qword ptr [RBP + 0x8a8]
+1402da1f4  MOV RCX,qword ptr [RBP + 0x8c0]
+1402da1fb  MOV RAX,RDI
+1402da1fe  LEA RDI,[RBP + 0x3d0]
+1402da205  MOV qword ptr [RSP + 0x28],RDI
+1402da20a  MOV RDI,RAX
+1402da20d  MOV dword ptr [RSP + 0x20],R8D
+1402da212  LEA R8,[RBP + 0x7d0]
+1402da219  MOV R9D,0x2
+1402da21f  CALL 0x1416ab210
+1402da224  MOV RCX,RAX
+1402da227  CALL 0x1416927d0
+1402da22c  TEST AL,AL
+1402da22e  JZ 0x1402da295
+1402da230  MOV byte ptr [RSP + 0x28],0x0
+1402da235  MOV byte ptr [RSP + 0x20],0x0
+1402da23a  MOV RCX,R15
+1402da23d  MOV EDX,0x18bae
+1402da242  MOV R8D,0x80000000
+1402da248  LEA R9,[RBP + 0xd8]
+1402da24f  CALL 0x1416cfeb0
+1402da254  MOV dword ptr [RBP + 0x87c],0x0
+1402da25e  MOV RAX,0x3ff0000000000000
+1402da268  MOV qword ptr [RBP + 0x870],RAX
+1402da26f  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402da277  LEA RCX,[RBP + 0xd8]
+1402da27e  LEA RDX,[RBP + 0x870]
+1402da285  XOR R9D,R9D
+1402da288  CALL 0x1416d9df0
+1402da28d  TEST EAX,EAX
+1402da28f  JZ 0x1402da462
+1402da295  MOV EDX,dword ptr [0x1420d5a28]
+1402da29b  MOV RCX,qword ptr [RBP + 0x8c0]
+1402da2a2  MOV byte ptr [RSP + 0x28],0x0
+1402da2a7  MOV byte ptr [RSP + 0x20],0x0
+1402da2ac  MOV R8D,0x80000000
+1402da2b2  LEA R9,[RBP + 0x520]
+1402da2b9  CALL 0x1416cea80
+1402da2be  MOV dword ptr [RBP + 0x87c],0x0
+1402da2c8  MOV RAX,0x4050000000000000
+1402da2d2  MOV qword ptr [RBP + 0x870],RAX
+1402da2d9  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402da2e1  LEA RCX,[RBP + 0x520]
+1402da2e8  LEA RDX,[RBP + 0x870]
+1402da2ef  XOR R9D,R9D
+1402da2f2  CALL 0x1416d9df0
+1402da2f7  TEST EAX,EAX
+1402da2f9  JZ 0x1402d9c60
+1402da2ff  MOV EDX,dword ptr [0x1420d5a28]
+1402da305  MOV RCX,qword ptr [RBP + 0x8c0]
+1402da30c  MOV byte ptr [RSP + 0x28],0x0
+1402da311  MOV byte ptr [RSP + 0x20],0x0
+1402da316  MOV R8D,0x80000000
+1402da31c  LEA R9,[RBP + 0x520]
+1402da323  CALL 0x1416cea80
+1402da328  MOV dword ptr [RBP + 0x87c],0x0
+1402da332  MOV RAX,0x4050400000000000
+1402da33c  MOV qword ptr [RBP + 0x870],RAX
+1402da343  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402da34b  LEA RCX,[RBP + 0x520]
+1402da352  LEA RDX,[RBP + 0x870]
+1402da359  XOR R9D,R9D
+1402da35c  CALL 0x1416d9df0
+1402da361  TEST EAX,EAX
+1402da363  JZ 0x1402d9c60
+1402da369  MOV EAX,dword ptr [RBP + 0x73c]
+1402da36f  BT R14D,EAX
+1402da373  JNC 0x1402da381
+1402da375  LEA RCX,[RBP + 0x730]
+1402da37c  CALL 0x140001b50
+1402da381  MOV qword ptr [RBP + 0x730],0x0
+1402da38c  MOV RAX,0x500000000
+1402da396  MOV qword ptr [RBP + 0x738],RAX
+1402da39d  MOV EDX,dword ptr [0x1420d5a28]
+1402da3a3  MOV RCX,qword ptr [RBP + 0x8c0]
+1402da3aa  MOV byte ptr [RSP + 0x28],0x0
+1402da3af  MOV byte ptr [RSP + 0x20],0x0
+1402da3b4  MOV R8D,0x80000000
+1402da3ba  LEA R9,[RBP + 0x520]
+1402da3c1  CALL 0x1416cea80
+1402da3c6  LEA RCX,[RBP + 0x5b0]
+1402da3cd  LEA RDX,[RBP + 0x520]
+1402da3d4  CALL 0x1400019a0
+1402da3d9  LEA RAX,[RBP + 0x5b0]
+1402da3e0  MOV qword ptr [RBP + 0x3e0],RAX
+1402da3e7  LEA RCX,[RBP + 0x5c0]
+1402da3ee  LEA RDX,[0x1420b27e8]
+1402da3f5  CALL 0x140002730
+1402da3fa  LEA RAX,[RBP + 0x5c0]
+1402da401  MOV qword ptr [RBP + 0x3e8],RAX
+1402da408  MOV R8D,dword ptr [0x1420da330]
+1402da40f  MOV RDX,qword ptr [RBP + 0x8a8]
+1402da416  MOV RCX,qword ptr [RBP + 0x8c0]
+1402da41d  MOV RAX,RDI
+1402da420  MOV RDI,RSI
+1402da423  MOV RSI,RBX
+1402da426  LEA RBX,[RBP + 0x3e0]
+1402da42d  MOV qword ptr [RSP + 0x28],RBX
+1402da432  MOV RBX,RSI
+1402da435  MOV RSI,RDI
+1402da438  MOV RDI,RAX
+1402da43b  MOV dword ptr [RSP + 0x20],R8D
+1402da440  LEA R8,[RBP + 0x730]
+1402da447  MOV R9D,0x2
+1402da44d  CALL 0x1416ab210
+1402da452  MOV RCX,RAX
+1402da455  CALL 0x1416927d0
+1402da45a  TEST AL,AL
+1402da45c  JNZ 0x1402d9c60
+1402da462  MOV EAX,dword ptr [RBP + 0x74c]
+1402da468  BT R14D,EAX
+1402da46c  JNC 0x1402da47a
+1402da46e  LEA RCX,[RBP + 0x740]
+1402da475  CALL 0x140001b50
+1402da47a  MOV qword ptr [RBP + 0x740],0x0
+1402da485  MOV RAX,0x500000000
+1402da48f  MOV qword ptr [RBP + 0x748],RAX
+1402da496  MOV EAX,dword ptr [RBP + 0x39c]
+1402da49c  BT R14D,EAX
+1402da4a0  JNC 0x1402da4ae
+1402da4a2  LEA RCX,[RBP + 0x390]
+1402da4a9  CALL 0x140001b50
+1402da4ae  MOV qword ptr [RBP + 0x390],0x0
+1402da4b9  MOV RAX,0x500000000
+1402da4c3  MOV qword ptr [RBP + 0x398],RAX
+1402da4ca  MOV EAX,dword ptr [RBP + 0x2dc]
+1402da4d0  BT R14D,EAX
+1402da4d4  JNC 0x1402da4e2
+1402da4d6  LEA RCX,[RBP + 0x2d0]
+1402da4dd  CALL 0x140001b50
+1402da4e2  MOV qword ptr [RBP + 0x2d0],0x0
+1402da4ed  MOV RAX,0x500000000
+1402da4f7  MOV qword ptr [RBP + 0x2d8],RAX
+1402da4fe  MOV RCX,qword ptr [RBP + 0x8c0]
+1402da505  MOV RAX,qword ptr [RCX]
+1402da508  MOV EDX,0x189cf
+1402da50d  CALL qword ptr [RAX + 0x8]
+1402da510  MOV qword ptr [RBP + 0x830],RAX
+1402da517  MOV RCX,qword ptr [RBP + 0x8c0]
+1402da51e  MOV RAX,qword ptr [RCX]
+1402da521  MOV EDX,0x18e26
+1402da526  CALL qword ptr [RAX + 0x8]
+1402da529  MOV qword ptr [RBP + 0x788],RAX
+1402da530  MOV RCX,qword ptr [RBP + 0x8c0]
+1402da537  MOV RAX,qword ptr [RCX]
+1402da53a  MOV EDX,0x18d7b
+1402da53f  CALL qword ptr [RAX + 0x8]
+1402da542  MOV R12,RAX
+1402da545  MOV RCX,qword ptr [RBP + 0x8c0]
+1402da54c  MOV RAX,qword ptr [RCX]
+1402da54f  MOV EDX,0x18d7a
+1402da554  CALL qword ptr [RAX + 0x8]
+1402da557  MOV RBX,RAX
+1402da55a  MOV EDX,dword ptr [0x1420d58e8]
+1402da560  MOV RCX,qword ptr [RBP + 0x8c0]
+1402da567  MOV byte ptr [RSP + 0x28],0x0
+1402da56c  MOV byte ptr [RSP + 0x20],0x0
+1402da571  MOV R8D,0x80000000
+1402da577  LEA R9,[RBP + 0x7b0]
+1402da57e  CALL 0x1416cea80
+1402da583  MOV EDX,dword ptr [0x1420d58f8]
+1402da589  MOV RCX,qword ptr [RBP + 0x8c0]
+1402da590  MOV byte ptr [RSP + 0x28],0x0
+1402da595  MOV byte ptr [RSP + 0x20],0x0
+1402da59a  MOV R8D,0x80000000
+1402da5a0  LEA R9,[RBP + 0x7a0]
+1402da5a7  CALL 0x1416cea80
+1402da5ac  MOV EDX,dword ptr [0x1420d58e8]
+1402da5b2  MOV RCX,R15
+1402da5b5  MOV R8D,0x80000000
+1402da5bb  LEA R9,[RBP + 0x2b0]
+1402da5c2  CALL 0x1416cfc30
+1402da5c7  MOV byte ptr [RSP + 0x28],0x0
+1402da5cc  MOV byte ptr [RSP + 0x20],0x0
+1402da5d1  MOV RCX,R15
+1402da5d4  MOV EDX,0x189cf
+1402da5d9  MOV R8D,0x80000000
+1402da5df  LEA R9,[RBP + 0x260]
+1402da5e6  CALL 0x1416cfeb0
+1402da5eb  MOV EDX,dword ptr [0x1420d58f8]
+1402da5f1  MOV RCX,R15
+1402da5f4  MOV R8D,0x80000000
+1402da5fa  LEA R9,[RBP + 0x2c0]
+1402da601  CALL 0x1416cfc30
+1402da606  MOV byte ptr [RSP + 0x28],0x0
+1402da60b  MOV byte ptr [RSP + 0x20],0x0
+1402da610  MOV RCX,R15
+1402da613  MOV EDX,0x18e26
+1402da618  MOV R8D,0x80000000
+1402da61e  LEA R9,[RBP + 0x270]
+1402da625  CALL 0x1416cfeb0
+1402da62a  MOV EAX,dword ptr [RBP + 0x7b8]
+1402da630  MOV ECX,dword ptr [RBP + 0x7bc]
+1402da636  MOV dword ptr [RBP + 0x87c],ECX
+1402da63c  MOV dword ptr [RBP + 0x878],EAX
+1402da642  BT R14D,ECX
+1402da646  JNC 0x1402da65d
+1402da648  LEA RCX,[RBP + 0x870]
+1402da64f  LEA RDX,[RBP + 0x7b0]
+1402da656  CALL 0x1402ec660
+1402da65b  JMP 0x1402da66b
+1402da65d  MOV RAX,qword ptr [RBP + 0x7b0]
+1402da664  MOV qword ptr [RBP + 0x870],RAX
+1402da66b  LEA RSI,[RBP + 0x870]
+1402da672  MOV RCX,RSI
+1402da675  MOV RDX,qword ptr [RBP + 0x830]
+1402da67c  CALL 0x140003ca0
+1402da681  LEA RCX,[RBP + 0x5d0]
+1402da688  MOV RDX,RSI
+1402da68b  CALL 0x1400019a0
+1402da690  MOV EAX,dword ptr [RBP + 0x87c]
+1402da696  BT R14D,EAX
+1402da69a  JNC 0x1402da6a4
+1402da69c  MOV RCX,RSI
+1402da69f  CALL 0x140001b50
+1402da6a4  LEA RAX,[RBP + 0x5d0]
+1402da6ab  MOV qword ptr [RBP + 0x3f0],RAX
+1402da6b2  MOV EAX,dword ptr [RBP + 0x7a8]
+1402da6b8  MOV ECX,dword ptr [RBP + 0x7ac]
+1402da6be  MOV dword ptr [RBP + 0x87c],ECX
+1402da6c4  MOV dword ptr [RBP + 0x878],EAX
+1402da6ca  BT R14D,ECX
+1402da6ce  JNC 0x1402da6e1
+1402da6d0  MOV RCX,RSI
+1402da6d3  LEA RDX,[RBP + 0x7a0]
+1402da6da  CALL 0x1402ec660
+1402da6df  JMP 0x1402da6ef
+1402da6e1  MOV RAX,qword ptr [RBP + 0x7a0]
+1402da6e8  MOV qword ptr [RBP + 0x870],RAX
+1402da6ef  LEA RSI,[RBP + 0x870]
+1402da6f6  MOV RCX,RSI
+1402da6f9  MOV RDX,qword ptr [RBP + 0x788]
+1402da700  CALL 0x140003ca0
+1402da705  LEA RCX,[RBP + 0x5e0]
+1402da70c  MOV RDX,RSI
+1402da70f  CALL 0x1400019a0
+1402da714  MOV EAX,dword ptr [RBP + 0x87c]
+1402da71a  BT R14D,EAX
+1402da71e  JNC 0x1402da728
+1402da720  MOV RCX,RSI
+1402da723  CALL 0x140001b50
+1402da728  LEA RAX,[RBP + 0x5e0]
+1402da72f  MOV qword ptr [RBP + 0x3f8],RAX
+1402da736  MOV EAX,dword ptr [RBP + 0x2b8]
+1402da73c  MOV ECX,dword ptr [RBP + 0x2bc]
+1402da742  MOV dword ptr [RBP + 0x87c],ECX
+1402da748  MOV dword ptr [RBP + 0x878],EAX
+1402da74e  BT R14D,ECX
+1402da752  JNC 0x1402da765
+1402da754  MOV RCX,RSI
+1402da757  LEA RDX,[RBP + 0x2b0]
+1402da75e  CALL 0x1402ec660
+1402da763  JMP 0x1402da773
+1402da765  MOV RAX,qword ptr [RBP + 0x2b0]
+1402da76c  MOV qword ptr [RBP + 0x870],RAX
+1402da773  LEA RSI,[RBP + 0x870]
+1402da77a  MOV RCX,RSI
+1402da77d  LEA RDX,[RBP + 0x260]
+1402da784  CALL 0x140003ca0
+1402da789  LEA RCX,[RBP + 0x5f0]
+1402da790  MOV RDX,RSI
+1402da793  CALL 0x1400019a0
+1402da798  MOV EAX,dword ptr [RBP + 0x87c]
+1402da79e  BT R14D,EAX
+1402da7a2  JNC 0x1402da7ac
+1402da7a4  MOV RCX,RSI
+1402da7a7  CALL 0x140001b50
+1402da7ac  LEA RAX,[RBP + 0x5f0]
+1402da7b3  MOV qword ptr [RBP + 0x400],RAX
+1402da7ba  MOV EAX,dword ptr [RBP + 0x2c8]
+1402da7c0  MOV ECX,dword ptr [RBP + 0x2cc]
+1402da7c6  MOV dword ptr [RBP + 0x87c],ECX
+1402da7cc  MOV dword ptr [RBP + 0x878],EAX
+1402da7d2  BT R14D,ECX
+1402da7d6  JNC 0x1402da7e9
+1402da7d8  MOV RCX,RSI
+1402da7db  LEA RDX,[RBP + 0x2c0]
+1402da7e2  CALL 0x1402ec660
+1402da7e7  JMP 0x1402da7f7
+1402da7e9  MOV RAX,qword ptr [RBP + 0x2c0]
+1402da7f0  MOV qword ptr [RBP + 0x870],RAX
+1402da7f7  LEA RSI,[RBP + 0x870]
+1402da7fe  MOV RCX,RSI
+1402da801  LEA RDX,[RBP + 0x270]
+1402da808  CALL 0x140003ca0
+1402da80d  LEA RCX,[RBP + 0x600]
+1402da814  MOV RDX,RSI
+1402da817  CALL 0x1400019a0
+1402da81c  MOV EAX,dword ptr [RBP + 0x87c]
+1402da822  BT R14D,EAX
+1402da826  JNC 0x1402da830
+1402da828  MOV RCX,RSI
+1402da82b  CALL 0x140001b50
+1402da830  LEA RAX,[RBP + 0x600]
+1402da837  MOV qword ptr [RBP + 0x408],RAX
+1402da83e  LEA RCX,[RBP + 0x610]
+1402da845  MOV RDX,R12
+1402da848  CALL 0x1400019a0
+1402da84d  LEA RAX,[RBP + 0x610]
+1402da854  MOV qword ptr [RBP + 0x410],RAX
+1402da85b  LEA RCX,[RBP + 0x620]
+1402da862  MOV RDX,RBX
+1402da865  CALL 0x1400019a0
+1402da86a  LEA RAX,[RBP + 0x620]
+1402da871  MOV qword ptr [RBP + 0x418],RAX
+1402da878  MOV byte ptr [RSP + 0x28],0x0
+1402da87d  MOV byte ptr [RSP + 0x20],0x0
+1402da882  MOV RCX,R15
+1402da885  MOV EDX,0x18d7b
+1402da88a  MOV R8D,0x80000000
+1402da890  LEA R9,[RBP + 0xe8]
+1402da897  CALL 0x1416cfeb0
+1402da89c  MOV byte ptr [RSP + 0x28],0x0
+1402da8a1  MOV byte ptr [RSP + 0x20],0x0
+1402da8a6  MOV RCX,R15
+1402da8a9  MOV EDX,0x18d7a
+1402da8ae  MOV R8D,0x80000000
+1402da8b4  LEA R9,[RBP + 0xf8]
+1402da8bb  CALL 0x1416cfeb0
+1402da8c0  LEA RCX,[RBP + 0x630]
+1402da8c7  LEA RDX,[RBP + 0xe8]
+1402da8ce  CALL 0x1400019a0
+1402da8d3  LEA RAX,[RBP + 0x630]
+1402da8da  MOV qword ptr [RBP + 0x420],RAX
+1402da8e1  LEA RCX,[RBP + 0x640]
+1402da8e8  LEA RDX,[RBP + 0xf8]
+1402da8ef  CALL 0x1400019a0
+1402da8f4  LEA RAX,[RBP + 0x640]
+1402da8fb  MOV qword ptr [RBP + 0x428],RAX
+1402da902  LEA RCX,[RBP + 0x2d0]
+1402da909  MOV EDX,0x2
+1402da90e  LEA R8,[RBP + 0x420]
+1402da915  CALL 0x1416cd900
+1402da91a  MOV R12,RAX
+1402da91d  LEA RCX,[RBP + 0x390]
+1402da924  MOV EDX,0x2
+1402da929  LEA R8,[RBP + 0x410]
+1402da930  CALL 0x1416cd900
+1402da935  MOV ECX,dword ptr [RAX + 0xc]
+1402da938  MOV dword ptr [RBP + 0x864],ECX
+1402da93e  MOV EDX,dword ptr [RAX + 0x8]
+1402da941  MOV dword ptr [RBP + 0x860],EDX
+1402da947  BT R14D,ECX
+1402da94b  JNC 0x1402da95e
+1402da94d  LEA RCX,[RBP + 0x858]
+1402da954  MOV RDX,RAX
+1402da957  CALL 0x1402ec660
+1402da95c  JMP 0x1402da968
+1402da95e  MOV RAX,qword ptr [RAX]
+1402da961  MOV qword ptr [RBP + 0x858],RAX
+1402da968  LEA RBX,[RBP + 0x858]
+1402da96f  MOV RCX,RBX
+1402da972  MOV RDX,R12
+1402da975  CALL 0x140003ca0
+1402da97a  MOV EAX,dword ptr [RBP + 0x860]
+1402da980  MOV ECX,dword ptr [RBP + 0x864]
+1402da986  MOV dword ptr [RBP + 0x87c],ECX
+1402da98c  MOV dword ptr [RBP + 0x878],EAX
+1402da992  BT R14D,ECX
+1402da996  LEA RSI,[RBP + 0x870]
+1402da99d  JNC 0x1402da9ac
+1402da99f  MOV RCX,RSI
+1402da9a2  MOV RDX,RBX
+1402da9a5  CALL 0x1402ec660
+1402da9aa  JMP 0x1402da9ba
+1402da9ac  MOV RAX,qword ptr [RBP + 0x858]
+1402da9b3  MOV qword ptr [RBP + 0x870],RAX
+1402da9ba  MOV RCX,RSI
+1402da9bd  MOV EDX,0x50
+1402da9c2  CALL 0x140001c50
+1402da9c7  MOV EAX,dword ptr [0x1420da150]
+1402da9cd  MOV RDX,qword ptr [RBP + 0x8a8]
+1402da9d4  MOV RCX,qword ptr [RBP + 0x8c0]
+1402da9db  LEA RBX,[RBP + 0x3f0]
+1402da9e2  MOV qword ptr [RSP + 0x28],RBX
+1402da9e7  MOV dword ptr [RSP + 0x20],EAX
+1402da9eb  LEA R8,[RBP + 0x740]
+1402da9f2  MOV R9D,0x4
+1402da9f8  CALL 0x1416ab210
+1402da9fd  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402daa05  MOV RCX,RAX
+1402daa08  MOV RDX,RSI
+1402daa0b  MOV R9B,0x1
+1402daa0e  CALL 0x1416d9df0
+1402daa13  CMP EAX,-0x2
+1402daa16  SETNZ BL
+1402daa19  TEST EAX,EAX
+1402daa1b  SETLE R12B
+1402daa1f  MOV EAX,dword ptr [RBP + 0x87c]
+1402daa25  MOV ECX,0x46
+1402daa2a  BT ECX,EAX
+1402daa2d  JNC 0x1402daa37
+1402daa2f  MOV RCX,RSI
+1402daa32  CALL 0x140001b50
+1402daa37  MOV EAX,dword ptr [RBP + 0x864]
+1402daa3d  MOV ECX,0x46
+1402daa42  BT ECX,EAX
+1402daa45  JNC 0x1402daa53
+1402daa47  LEA RCX,[RBP + 0x858]
+1402daa4e  CALL 0x140001b50
+1402daa53  AND BL,R12B
+1402daa56  MOV R14D,0x46
+1402daa5c  LEA RSI,[RBP + 0x8b0]
+1402daa63  LEA RBX,[RBP + 0x3a0]
+1402daa6a  JZ 0x1402d9c60
+1402daa70  MOV dword ptr [RBP + 0x810],0x4a
+1402daa7a  MOV byte ptr [RSP + 0x28],0x0
+1402daa7f  MOV byte ptr [RSP + 0x20],0x0
+1402daa84  MOV RCX,R15
+1402daa87  MOV EDX,0x18e3b
+1402daa8c  MOV R8D,0x80000000
+1402daa92  LEA R9,[RBP + 0x108]
+1402daa99  CALL 0x1416cfeb0
+1402daa9e  LEA RCX,[RBP + 0x750]
+1402daaa5  LEA RDX,[RBP + 0x108]
+1402daaac  CALL 0x1400019a0
+1402daab1  MOV dword ptr [RBP + 0x810],0x4b
+1402daabb  MOV byte ptr [RSP + 0x28],0x0
+1402daac0  MOV byte ptr [RSP + 0x20],0x0
+1402daac5  MOV RCX,R15
+1402daac8  MOV EDX,0x18e4b
+1402daacd  MOV R8D,0x80000000
+1402daad3  LEA R9,[RBP + 0x118]
+1402daada  CALL 0x1416cfeb0
+1402daadf  LEA RCX,[RBP + 0x760]
+1402daae6  LEA RDX,[RBP + 0x118]
+1402daaed  CALL 0x1400019a0
+1402daaf2  MOV dword ptr [RBP + 0x810],0x4c
+1402daafc  MOV byte ptr [RSP + 0x28],0x0
+1402dab01  MOV byte ptr [RSP + 0x20],0x0
+1402dab06  MOV RCX,R15
+1402dab09  MOV EDX,0x18e3d
+1402dab0e  MOV R8D,0x80000000
+1402dab14  LEA R9,[RBP + 0x128]
+1402dab1b  CALL 0x1416cfeb0
+1402dab20  LEA RCX,[RBP + 0x710]
+1402dab27  LEA RDX,[RBP + 0x128]
+1402dab2e  CALL 0x1400019a0
+1402dab33  MOV dword ptr [RBP + 0x810],0x4d
+1402dab3d  MOV byte ptr [RSP + 0x28],0x0
+1402dab42  MOV byte ptr [RSP + 0x20],0x0
+1402dab47  MOV RCX,R15
+1402dab4a  MOV EDX,0x18e4d
+1402dab4f  MOV R8D,0x80000000
+1402dab55  LEA R9,[RBP + 0x138]
+1402dab5c  CALL 0x1416cfeb0
+1402dab61  LEA RCX,[RBP + 0x498]
+1402dab68  LEA RDX,[RBP + 0x138]
+1402dab6f  CALL 0x1400019a0
+1402dab74  MOV dword ptr [RBP + 0x810],0x4e
+1402dab7e  MOV byte ptr [RSP + 0x28],0x0
+1402dab83  MOV byte ptr [RSP + 0x20],0x0
+1402dab88  MOV RCX,R15
+1402dab8b  MOV EDX,0x18e26
+1402dab90  MOV R8D,0x80000000
+1402dab96  LEA R9,[RBP + 0x270]
+1402dab9d  CALL 0x1416cfeb0
+1402daba2  LEA RCX,[RBP + 0x330]
+1402daba9  LEA RDX,[RBP + 0x270]
+1402dabb0  CALL 0x1400019a0
+1402dabb5  MOV dword ptr [RBP + 0x810],0x4f
+1402dabbf  MOV byte ptr [RSP + 0x28],0x0
+1402dabc4  MOV byte ptr [RSP + 0x20],0x0
+1402dabc9  MOV RCX,R15
+1402dabcc  MOV EDX,0x189cf
+1402dabd1  MOV R8D,0x80000000
+1402dabd7  LEA R9,[RBP + 0x260]
+1402dabde  CALL 0x1416cfeb0
+1402dabe3  LEA RCX,[RBP + 0x360]
+1402dabea  LEA RDX,[RBP + 0x260]
+1402dabf1  CALL 0x1400019a0
+1402dabf6  MOV EAX,dword ptr [RBP + 0x854]
+1402dabfc  BT R14D,EAX
+1402dac00  JNC 0x1402dac0a
+1402dac02  MOV RCX,RDI
+1402dac05  CALL 0x140001b50
+1402dac0a  MOV qword ptr [RBP + 0x848],0x0
+1402dac15  MOV RAX,0x500000000
+1402dac1f  MOV qword ptr [RBP + 0x850],RAX
+1402dac26  MOV EDX,dword ptr [0x1420d5a28]
+1402dac2c  MOV RCX,R15
+1402dac2f  MOV R8D,0x80000000
+1402dac35  LEA R9,[RBP + 0x720]
+1402dac3c  CALL 0x1416cfc30
+1402dac41  MOV RCX,R13
+1402dac44  LEA RDX,[RBP + 0x720]
+1402dac4b  CALL 0x1400019a0
+1402dac50  MOV qword ptr [RBP + 0x3a0],R13
+1402dac57  MOV EAX,dword ptr [0x1420da4e0]
+1402dac5d  MOV RDX,qword ptr [RBP + 0x8a8]
+1402dac64  MOV RCX,qword ptr [RBP + 0x8c0]
+1402dac6b  MOV qword ptr [RSP + 0x28],RBX
+1402dac70  MOV dword ptr [RSP + 0x20],EAX
+1402dac74  MOV R8,RDI
+1402dac77  MOV R9D,0x1
+1402dac7d  CALL 0x1416ab210
+1402dac82  MOV dword ptr [RBP + 0x87c],0x0
+1402dac8c  MOV RCX,0x4049800000000000
+1402dac96  MOV qword ptr [RBP + 0x870],RCX
+1402dac9d  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402daca5  MOV RCX,RAX
+1402daca8  LEA RDX,[RBP + 0x870]
+1402dacaf  XOR R9D,R9D
+1402dacb2  CALL 0x1416d9df0
+1402dacb7  TEST EAX,EAX
+1402dacb9  JZ 0x1402db370
+1402dacbf  MOV EDX,dword ptr [0x1420d58e8]
+1402dacc5  MOV RCX,qword ptr [RBP + 0x8c0]
+1402daccc  MOV byte ptr [RSP + 0x28],0x0
+1402dacd1  MOV byte ptr [RSP + 0x20],0x0
+1402dacd6  MOV R8D,0x80000000
+1402dacdc  LEA R9,[RBP + 0x7b0]
+1402dace3  CALL 0x1416cea80
+1402dace8  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402dacf0  LEA RCX,[RBP + 0x7b0]
+1402dacf7  LEA RDX,[RBP + 0x750]
+1402dacfe  MOV R9B,0x1
+1402dad01  CALL 0x1416d9df0
+1402dad06  TEST EAX,EAX
+1402dad08  JLE 0x1402db370
+1402dad0e  MOV EDX,dword ptr [0x1420d58e8]
+1402dad14  MOV RCX,qword ptr [RBP + 0x8c0]
+1402dad1b  MOV byte ptr [RSP + 0x28],0x0
+1402dad20  MOV byte ptr [RSP + 0x20],0x0
+1402dad25  MOV R8D,0x80000000
+1402dad2b  LEA R9,[RBP + 0x7b0]
+1402dad32  CALL 0x1416cea80
+1402dad37  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402dad3f  LEA RCX,[RBP + 0x7b0]
+1402dad46  LEA RDX,[RBP + 0x710]
+1402dad4d  MOV R9B,0x1
+1402dad50  CALL 0x1416d9df0
+1402dad55  CMP EAX,-0x2
+1402dad58  JZ 0x1402db370
+1402dad5e  TEST EAX,EAX
+1402dad60  JNS 0x1402db370
+1402dad66  MOV EDX,dword ptr [0x1420d58f8]
+1402dad6c  MOV RCX,qword ptr [RBP + 0x8c0]
+1402dad73  MOV byte ptr [RSP + 0x28],0x0
+1402dad78  MOV byte ptr [RSP + 0x20],0x0
+1402dad7d  MOV R8D,0x80000000
+1402dad83  LEA R9,[RBP + 0x7a0]
+1402dad8a  CALL 0x1416cea80
+1402dad8f  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402dad97  LEA RCX,[RBP + 0x7a0]
+1402dad9e  LEA RDX,[RBP + 0x760]
+1402dada5  MOV R9B,0x1
+1402dada8  CALL 0x1416d9df0
+1402dadad  TEST EAX,EAX
+1402dadaf  JLE 0x1402db370
+1402dadb5  MOV EDX,dword ptr [0x1420d58f8]
+1402dadbb  MOV RCX,qword ptr [RBP + 0x8c0]
+1402dadc2  MOV byte ptr [RSP + 0x28],0x0
+1402dadc7  MOV byte ptr [RSP + 0x20],0x0
+1402dadcc  MOV R8D,0x80000000
+1402dadd2  LEA R9,[RBP + 0x7a0]
+1402dadd9  CALL 0x1416cea80
+1402dadde  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402dade6  LEA RCX,[RBP + 0x7a0]
+1402daded  LEA RDX,[RBP + 0x498]
+1402dadf4  MOV R9B,0x1
+1402dadf7  CALL 0x1416d9df0
+1402dadfc  CMP EAX,-0x2
+1402dadff  JZ 0x1402db370
+1402dae05  TEST EAX,EAX
+1402dae07  JNS 0x1402db370
+1402dae0d  MOV dword ptr [RBP + 0x810],0x52
+1402dae17  MOV RCX,qword ptr [RBP + 0x8c0]
+1402dae1e  MOV RAX,qword ptr [RCX]
+1402dae21  MOV EDX,0x189cf
+1402dae26  CALL qword ptr [RAX + 0x10]
+1402dae29  MOV qword ptr [RBP + 0x788],RAX
+1402dae30  MOV RCX,qword ptr [RBP + 0x8c0]
+1402dae37  MOV RAX,qword ptr [RCX]
+1402dae3a  MOV EDX,0x18e3a
+1402dae3f  CALL qword ptr [RAX + 0x8]
+1402dae42  MOV qword ptr [RBP + 0x830],RAX
+1402dae49  MOV RCX,qword ptr [RBP + 0x8c0]
+1402dae50  MOV RAX,qword ptr [RCX]
+1402dae53  MOV EDX,0x18e49
+1402dae58  CALL qword ptr [RAX + 0x8]
+1402dae5b  MOV R12,RAX
+1402dae5e  MOV byte ptr [RSP + 0x28],0x0
+1402dae63  MOV byte ptr [RSP + 0x20],0x0
+1402dae68  MOV RCX,R15
+1402dae6b  MOV EDX,0x18e3a
+1402dae70  MOV R8D,0x80000000
+1402dae76  LEA R9,[RBP + 0x370]
+1402dae7d  CALL 0x1416cfeb0
+1402dae82  MOV byte ptr [RSP + 0x28],0x0
+1402dae87  MOV byte ptr [RSP + 0x20],0x0
+1402dae8c  MOV RCX,R15
+1402dae8f  MOV EDX,0x18e49
+1402dae94  MOV R8D,0x80000000
+1402dae9a  LEA R9,[RBP + 0x380]
+1402daea1  CALL 0x1416cfeb0
+1402daea6  TEST dword ptr [R12 + 0xc],0xffffff
+1402daeaf  JZ 0x1402daed0
+1402daeb1  MOV RCX,R12
+1402daeb4  CALL 0x1416940c0
+1402daeb9  MOVAPD XMM10,XMM0
+1402daebe  MOV RCX,qword ptr [RBP + 0x830]
+1402daec5  TEST dword ptr [RCX + 0xc],0xffffff
+1402daecc  JNZ 0x1402daee6
+1402daece  JMP 0x1402daefe
+1402daed0  MOVSD XMM10,qword ptr [R12]
+1402daed6  MOV RCX,qword ptr [RBP + 0x830]
+1402daedd  TEST dword ptr [RCX + 0xc],0xffffff
+1402daee4  JZ 0x1402daefe
+1402daee6  CALL 0x1416940c0
+1402daeeb  MOVAPD XMM11,XMM0
+1402daef0  TEST dword ptr [RBP + 0x38c],0xffffff
+1402daefa  JNZ 0x1402daf0f
+1402daefc  JMP 0x1402daf2e
+1402daefe  MOVSD XMM11,qword ptr [RCX]
+1402daf03  TEST dword ptr [RBP + 0x38c],0xffffff
+1402daf0d  JZ 0x1402daf2e
+1402daf0f  LEA RCX,[RBP + 0x380]
+1402daf16  CALL 0x1416940c0
+1402daf1b  MOVAPD XMM12,XMM0
+1402daf20  TEST dword ptr [RBP + 0x37c],0xffffff
+1402daf2a  JNZ 0x1402daf43
+1402daf2c  JMP 0x1402daf51
+1402daf2e  MOVSD XMM12,qword ptr [RBP + 0x380]
+1402daf37  TEST dword ptr [RBP + 0x37c],0xffffff
+1402daf41  JZ 0x1402daf51
+1402daf43  LEA RCX,[RBP + 0x370]
+1402daf4a  CALL 0x1416940c0
+1402daf4f  JMP 0x1402daf59
+1402daf51  MOVSD XMM0,qword ptr [RBP + 0x370]
+1402daf59  CVTSD2SS XMM3,XMM10
+1402daf5e  XORPS XMM2,XMM2
+1402daf61  CVTSD2SS XMM2,XMM11
+1402daf66  CVTSD2SS XMM1,XMM12
+1402daf6b  CVTSD2SS XMM0,XMM0
+1402daf6f  CALL 0x1416cdb80
+1402daf74  MOVAPS XMM1,XMM0
+1402daf77  MOVAPD XMM0,XMM8
+1402daf7c  CALL 0x1416cd800
+1402daf81  XORPS XMM1,XMM1
+1402daf84  CVTSS2SD XMM1,XMM0
+1402daf88  MOV RCX,qword ptr [RBP + 0x788]
+1402daf8f  CALL 0x140003f30
+1402daf94  MOV dword ptr [RBP + 0x810],0x53
+1402daf9e  MOV RCX,qword ptr [RBP + 0x8c0]
+1402dafa5  MOV RAX,qword ptr [RCX]
+1402dafa8  MOV EDX,0x18e26
+1402dafad  CALL qword ptr [RAX + 0x10]
+1402dafb0  MOV qword ptr [RBP + 0x788],RAX
+1402dafb7  MOV RCX,qword ptr [RBP + 0x8c0]
+1402dafbe  MOV RAX,qword ptr [RCX]
+1402dafc1  MOV EDX,0x18e3a
+1402dafc6  CALL qword ptr [RAX + 0x8]
+1402dafc9  MOV qword ptr [RBP + 0x830],RAX
+1402dafd0  MOV RCX,qword ptr [RBP + 0x8c0]
+1402dafd7  MOV RAX,qword ptr [RCX]
+1402dafda  MOV EDX,0x18e49
+1402dafdf  CALL qword ptr [RAX + 0x8]
+1402dafe2  MOV R12,RAX
+1402dafe5  MOV byte ptr [RSP + 0x28],0x0
+1402dafea  MOV byte ptr [RSP + 0x20],0x0
+1402dafef  MOV RCX,R15
+1402daff2  MOV EDX,0x18e3a
+1402daff7  MOV R8D,0x80000000
+1402daffd  LEA R9,[RBP + 0x370]
+1402db004  CALL 0x1416cfeb0
+1402db009  MOV byte ptr [RSP + 0x28],0x0
+1402db00e  MOV byte ptr [RSP + 0x20],0x0
+1402db013  MOV RCX,R15
+1402db016  MOV EDX,0x18e49
+1402db01b  MOV R8D,0x80000000
+1402db021  LEA R9,[RBP + 0x380]
+1402db028  CALL 0x1416cfeb0
+1402db02d  TEST dword ptr [R12 + 0xc],0xffffff
+1402db036  JZ 0x1402db057
+1402db038  MOV RCX,R12
+1402db03b  CALL 0x1416940c0
+1402db040  MOVAPD XMM10,XMM0
+1402db045  MOV RCX,qword ptr [RBP + 0x830]
+1402db04c  TEST dword ptr [RCX + 0xc],0xffffff
+1402db053  JNZ 0x1402db06d
+1402db055  JMP 0x1402db085
+1402db057  MOVSD XMM10,qword ptr [R12]
+1402db05d  MOV RCX,qword ptr [RBP + 0x830]
+1402db064  TEST dword ptr [RCX + 0xc],0xffffff
+1402db06b  JZ 0x1402db085
+1402db06d  CALL 0x1416940c0
+1402db072  MOVAPD XMM11,XMM0
+1402db077  TEST dword ptr [RBP + 0x38c],0xffffff
+1402db081  JNZ 0x1402db096
+1402db083  JMP 0x1402db0b5
+1402db085  MOVSD XMM11,qword ptr [RCX]
+1402db08a  TEST dword ptr [RBP + 0x38c],0xffffff
+1402db094  JZ 0x1402db0b5
+1402db096  LEA RCX,[RBP + 0x380]
+1402db09d  CALL 0x1416940c0
+1402db0a2  MOVAPD XMM12,XMM0
+1402db0a7  TEST dword ptr [RBP + 0x37c],0xffffff
+1402db0b1  JNZ 0x1402db0ca
+1402db0b3  JMP 0x1402db0d8
+1402db0b5  MOVSD XMM12,qword ptr [RBP + 0x380]
+1402db0be  TEST dword ptr [RBP + 0x37c],0xffffff
+1402db0c8  JZ 0x1402db0d8
+1402db0ca  LEA RCX,[RBP + 0x370]
+1402db0d1  CALL 0x1416940c0
+1402db0d6  JMP 0x1402db0e0
+1402db0d8  MOVSD XMM0,qword ptr [RBP + 0x370]
+1402db0e0  CVTSD2SS XMM3,XMM10
+1402db0e5  CVTSD2SS XMM2,XMM11
+1402db0ea  XORPS XMM1,XMM1
+1402db0ed  CVTSD2SS XMM1,XMM12
+1402db0f2  CVTSD2SS XMM0,XMM0
+1402db0f6  CALL 0x1416cdb80
+1402db0fb  MOVAPS XMM1,XMM0
+1402db0fe  MOVAPD XMM0,XMM8
+1402db103  CALL 0x1416cd880
+1402db108  XORPS XMM1,XMM1
+1402db10b  CVTSS2SD XMM1,XMM0
+1402db10f  MOV RCX,qword ptr [RBP + 0x788]
+1402db116  CALL 0x140003f30
+1402db11b  MOV EDX,dword ptr [0x1420d5a28]
+1402db121  MOV RCX,qword ptr [RBP + 0x8c0]
+1402db128  MOV byte ptr [RSP + 0x28],0x0
+1402db12d  MOV byte ptr [RSP + 0x20],0x0
+1402db132  MOV R8D,0x80000000
+1402db138  LEA R9,[RBP + 0x520]
+1402db13f  CALL 0x1416cea80
+1402db144  MOV dword ptr [RBP + 0x87c],0x0
+1402db14e  MOV RAX,0x4050000000000000
+1402db158  MOV qword ptr [RBP + 0x870],RAX
+1402db15f  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402db167  LEA RCX,[RBP + 0x520]
+1402db16e  LEA RDX,[RBP + 0x870]
+1402db175  XOR R9D,R9D
+1402db178  CALL 0x1416d9df0
+1402db17d  TEST EAX,EAX
+1402db17f  JNZ 0x1402db370
+1402db185  MOV dword ptr [RBP + 0x810],0x55
+1402db18f  MOV EAX,dword ptr [RBP + 0x854]
+1402db195  BT R14D,EAX
+1402db199  JNC 0x1402db1a3
+1402db19b  MOV RCX,RDI
+1402db19e  CALL 0x140001b50
+1402db1a3  MOV qword ptr [RBP + 0x848],0x0
+1402db1ae  MOV RAX,0x500000000
+1402db1b8  MOV qword ptr [RBP + 0x850],RAX
+1402db1bf  MOV EAX,dword ptr [RBP + 0x844]
+1402db1c5  BT R14D,EAX
+1402db1c9  JNC 0x1402db1d7
+1402db1cb  LEA RCX,[RBP + 0x838]
+1402db1d2  CALL 0x140001b50
+1402db1d7  MOV qword ptr [RBP + 0x838],0x0
+1402db1e2  MOV RAX,0x500000000
+1402db1ec  MOV qword ptr [RBP + 0x840],RAX
+1402db1f3  MOV byte ptr [RSP + 0x28],0x0
+1402db1f8  MOV byte ptr [RSP + 0x20],0x0
+1402db1fd  MOV RCX,R15
+1402db200  MOV EDX,0x18e3a
+1402db205  MOV R8D,0x80000000
+1402db20b  LEA R9,[RBP + 0x370]
+1402db212  CALL 0x1416cfeb0
+1402db217  MOV byte ptr [RSP + 0x28],0x0
+1402db21c  MOV byte ptr [RSP + 0x20],0x0
+1402db221  MOV RCX,R15
+1402db224  MOV EDX,0x18e49
+1402db229  MOV R8D,0x80000000
+1402db22f  LEA R9,[RBP + 0x380]
+1402db236  CALL 0x1416cfeb0
+1402db23b  MOV RCX,R13
+1402db23e  LEA RDX,[0x1420b27f8]
+1402db245  CALL 0x140002730
+1402db24a  MOV qword ptr [RBP + 0x3a0],R13
+1402db251  LEA RCX,[RBP + 0x540]
+1402db258  LEA RDX,[0x1420b2808]
+1402db25f  CALL 0x140002730
+1402db264  LEA RAX,[RBP + 0x540]
+1402db26b  MOV qword ptr [RBP + 0x3a8],RAX
+1402db272  LEA RCX,[RBP + 0x550]
+1402db279  LEA RDX,[0x1420b2818]
+1402db280  CALL 0x140002730
+1402db285  LEA RAX,[RBP + 0x550]
+1402db28c  MOV qword ptr [RBP + 0x3b0],RAX
+1402db293  LEA RCX,[RBP + 0x560]
+1402db29a  LEA RDX,[0x1420b2828]
+1402db2a1  CALL 0x140002730
+1402db2a6  LEA RAX,[RBP + 0x560]
+1402db2ad  MOV qword ptr [RBP + 0x3b8],RAX
+1402db2b4  LEA RCX,[RBP + 0x570]
+1402db2bb  LEA RDX,[0x1420b2728]
+1402db2c2  CALL 0x140002730
+1402db2c7  LEA RAX,[RBP + 0x570]
+1402db2ce  MOV qword ptr [RBP + 0x3c0],RAX
+1402db2d5  LEA RCX,[RBP + 0x580]
+1402db2dc  LEA RDX,[RBP + 0x370]
+1402db2e3  CALL 0x1400019a0
+1402db2e8  LEA RAX,[RBP + 0x580]
+1402db2ef  MOV qword ptr [RBP + 0x3c8],RAX
+1402db2f6  LEA RCX,[RBP + 0x590]
+1402db2fd  LEA RDX,[RBP + 0x380]
+1402db304  CALL 0x1400019a0
+1402db309  LEA RAX,[RBP + 0x590]
+1402db310  MOV qword ptr [RBP + 0x3d0],RAX
+1402db317  LEA RCX,[RBP + 0x838]
+1402db31e  MOV EDX,0x4
+1402db323  MOV R8,RBX
+1402db326  CALL 0x1416cd660
+1402db32b  LEA RCX,[RBP + 0x5a0]
+1402db332  MOV RDX,RAX
+1402db335  CALL 0x1400019a0
+1402db33a  LEA RAX,[RBP + 0x5a0]
+1402db341  MOV qword ptr [RBP + 0x3d8],RAX
+1402db348  MOV RDX,qword ptr [RBP + 0x8a8]
+1402db34f  MOV RCX,qword ptr [RBP + 0x8c0]
+1402db356  LEA RAX,[RBP + 0x3c0]
+1402db35d  MOV qword ptr [RSP + 0x20],RAX
+1402db362  MOV R8,RDI
+1402db365  MOV R9D,0x4
+1402db36b  CALL 0x1400e28e0
+1402db370  MOV RCX,qword ptr [RBP + 0x8c0]
+1402db377  MOV RAX,qword ptr [RCX]
+1402db37a  MOV EDX,0x18e4d
+1402db37f  CALL qword ptr [RAX + 0x8]
+1402db382  MOV R12,RAX
+1402db385  MOV EAX,dword ptr [RBP + 0x768]
+1402db38b  MOV ECX,dword ptr [RBP + 0x76c]
+1402db391  MOV dword ptr [RBP + 0x87c],ECX
+1402db397  MOV dword ptr [RBP + 0x878],EAX
+1402db39d  BT R14D,ECX
+1402db3a1  JNC 0x1402db3b8
+1402db3a3  LEA RCX,[RBP + 0x870]
+1402db3aa  LEA RDX,[RBP + 0x760]
+1402db3b1  CALL 0x1402ec660
+1402db3b6  JMP 0x1402db3c6
+1402db3b8  MOV RAX,qword ptr [RBP + 0x760]
+1402db3bf  MOV qword ptr [RBP + 0x870],RAX
+1402db3c6  LEA RAX,[RBP + 0x870]
+1402db3cd  MOV RCX,RAX
+1402db3d0  MOVAPD XMM1,XMM9
+1402db3d5  CALL 0x140003f30
+1402db3da  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402db3e2  MOV RCX,R12
+1402db3e5  LEA RDX,[RBP + 0x870]
+1402db3ec  MOV R9B,0x1
+1402db3ef  CALL 0x1416d9df0
+1402db3f4  MOV R12D,EAX
+1402db3f7  MOV EAX,dword ptr [RBP + 0x87c]
+1402db3fd  BT R14D,EAX
+1402db401  JNC 0x1402db40f
+1402db403  LEA RCX,[RBP + 0x870]
+1402db40a  CALL 0x140001b50
+1402db40f  TEST R12D,R12D
+1402db412  JLE 0x1402dbaca
+1402db418  MOV RCX,qword ptr [RBP + 0x8c0]
+1402db41f  MOV RAX,qword ptr [RCX]
+1402db422  MOV EDX,0x18e4b
+1402db427  CALL qword ptr [RAX + 0x8]
+1402db42a  MOV R12,RAX
+1402db42d  LEA RCX,[RBP + 0x870]
+1402db434  LEA RDX,[RBP + 0x498]
+1402db43b  MOVAPD XMM2,XMM9
+1402db440  CALL 0x140003ba0
+1402db445  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402db44d  MOV RCX,R12
+1402db450  LEA RSI,[RBP + 0x870]
+1402db457  MOV RDX,RSI
+1402db45a  MOV R9B,0x1
+1402db45d  CALL 0x1416d9df0
+1402db462  CMP EAX,-0x2
+1402db465  MOV ECX,0x46
+1402db46a  SETNZ BL
+1402db46d  TEST EAX,EAX
+1402db46f  SETS R12B
+1402db473  MOV EAX,dword ptr [RBP + 0x87c]
+1402db479  BT ECX,EAX
+1402db47c  JNC 0x1402db486
+1402db47e  MOV RCX,RSI
+1402db481  CALL 0x140001b50
+1402db486  AND BL,R12B
+1402db489  MOV R14D,0x46
+1402db48f  LEA RSI,[RBP + 0x8b0]
+1402db496  LEA RBX,[RBP + 0x3a0]
+1402db49d  JZ 0x1402dbaca
+1402db4a3  MOV RCX,qword ptr [RBP + 0x8c0]
+1402db4aa  MOV RAX,qword ptr [RCX]
+1402db4ad  MOV EDX,0x18e3d
+1402db4b2  CALL qword ptr [RAX + 0x8]
+1402db4b5  MOV R12,RAX
+1402db4b8  MOV RCX,qword ptr [RBP + 0x8c0]
+1402db4bf  MOV RAX,qword ptr [RCX]
+1402db4c2  MOV EDX,0x189cf
+1402db4c7  CALL qword ptr [RAX + 0x10]
+1402db4ca  MOV qword ptr [RBP + 0x830],RAX
+1402db4d1  MOV EAX,dword ptr [RBP + 0x758]
+1402db4d7  MOV ECX,dword ptr [RBP + 0x75c]
+1402db4dd  MOV dword ptr [RBP + 0x87c],ECX
+1402db4e3  MOV dword ptr [RBP + 0x878],EAX
+1402db4e9  BT R14D,ECX
+1402db4ed  JNC 0x1402db504
+1402db4ef  LEA RCX,[RBP + 0x870]
+1402db4f6  LEA RDX,[RBP + 0x750]
+1402db4fd  CALL 0x1402ec660
+1402db502  JMP 0x1402db512
+1402db504  MOV RAX,qword ptr [RBP + 0x750]
+1402db50b  MOV qword ptr [RBP + 0x870],RAX
+1402db512  LEA RCX,[RBP + 0x870]
+1402db519  LEA RDX,[RBP + 0x360]
+1402db520  CALL 0x140003ca0
+1402db525  MOV EAX,dword ptr [R12 + 0xc]
+1402db52a  MOV dword ptr [RBP + 0x864],EAX
+1402db530  MOV ECX,dword ptr [R12 + 0x8]
+1402db535  MOV dword ptr [RBP + 0x860],ECX
+1402db53b  BT R14D,EAX
+1402db53f  JNC 0x1402db555
+1402db541  MOV RDX,R12
+1402db544  LEA R12,[RBP + 0x858]
+1402db54b  MOV RCX,R12
+1402db54e  CALL 0x1402ec660
+1402db553  JMP 0x1402db567
+1402db555  MOV RAX,qword ptr [R12]
+1402db559  MOV qword ptr [RBP + 0x858],RAX
+1402db560  LEA R12,[RBP + 0x858]
+1402db567  MOV RCX,R12
+1402db56a  MOV RDX,qword ptr [RBP + 0x830]
+1402db571  CALL 0x140003ca0
+1402db576  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402db57e  MOV RCX,R12
+1402db581  LEA RDX,[RBP + 0x870]
+1402db588  MOV R9B,0x1
+1402db58b  CALL 0x1416d9df0
+1402db590  MOV dword ptr [RBP + 0x830],EAX
+1402db596  MOV EAX,dword ptr [RBP + 0x864]
+1402db59c  BT R14D,EAX
+1402db5a0  JNC 0x1402db5aa
+1402db5a2  MOV RCX,R12
+1402db5a5  CALL 0x140001b50
+1402db5aa  MOV EAX,dword ptr [RBP + 0x87c]
+1402db5b0  BT R14D,EAX
+1402db5b4  JNC 0x1402db5c2
+1402db5b6  LEA RCX,[RBP + 0x870]
+1402db5bd  CALL 0x140001b50
+1402db5c2  CMP dword ptr [RBP + 0x830],0x0
+1402db5c9  JS 0x1402dbaca
+1402db5cf  MOV RCX,qword ptr [RBP + 0x8c0]
+1402db5d6  MOV RAX,qword ptr [RCX]
+1402db5d9  MOV EDX,0x189cf
+1402db5de  CALL qword ptr [RAX + 0x10]
+1402db5e1  MOV qword ptr [RBP + 0x830],RAX
+1402db5e8  MOV RCX,qword ptr [RBP + 0x8c0]
+1402db5ef  MOV RAX,qword ptr [RCX]
+1402db5f2  MOV EDX,0x18e3b
+1402db5f7  CALL qword ptr [RAX + 0x8]
+1402db5fa  MOV R12,RAX
+1402db5fd  MOV EAX,dword ptr [RBP + 0x718]
+1402db603  MOV ECX,dword ptr [RBP + 0x71c]
+1402db609  MOV dword ptr [RBP + 0x87c],ECX
+1402db60f  MOV dword ptr [RBP + 0x878],EAX
+1402db615  BT R14D,ECX
+1402db619  JNC 0x1402db630
+1402db61b  LEA RCX,[RBP + 0x870]
+1402db622  LEA RDX,[RBP + 0x710]
+1402db629  CALL 0x1402ec660
+1402db62e  JMP 0x1402db63e
+1402db630  MOV RAX,qword ptr [RBP + 0x710]
+1402db637  MOV qword ptr [RBP + 0x870],RAX
+1402db63e  LEA RSI,[RBP + 0x870]
+1402db645  MOV RCX,RSI
+1402db648  LEA RDX,[RBP + 0x360]
+1402db64f  CALL 0x140003ca0
+1402db654  MOV EAX,dword ptr [R12 + 0xc]
+1402db659  MOV dword ptr [RBP + 0x864],EAX
+1402db65f  MOV ECX,dword ptr [R12 + 0x8]
+1402db664  MOV dword ptr [RBP + 0x860],ECX
+1402db66a  BT R14D,EAX
+1402db66e  LEA RBX,[RBP + 0x858]
+1402db675  JNC 0x1402db684
+1402db677  MOV RCX,RBX
+1402db67a  MOV RDX,R12
+1402db67d  CALL 0x1402ec660
+1402db682  JMP 0x1402db68f
+1402db684  MOV RAX,qword ptr [R12]
+1402db688  MOV qword ptr [RBP + 0x858],RAX
+1402db68f  MOV R12D,0x46
+1402db695  MOV RCX,RBX
+1402db698  MOV RDX,qword ptr [RBP + 0x830]
+1402db69f  CALL 0x140003ca0
+1402db6a4  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402db6ac  MOV RCX,RBX
+1402db6af  MOV RDX,RSI
+1402db6b2  MOV R9B,0x1
+1402db6b5  CALL 0x1416d9df0
+1402db6ba  CMP EAX,-0x2
+1402db6bd  MOV RCX,RBX
+1402db6c0  SETNZ BL
+1402db6c3  TEST EAX,EAX
+1402db6c5  SETLE R14B
+1402db6c9  MOV EAX,dword ptr [RBP + 0x864]
+1402db6cf  BT R12D,EAX
+1402db6d3  JNC 0x1402db6da
+1402db6d5  CALL 0x140001b50
+1402db6da  MOV EAX,dword ptr [RBP + 0x87c]
+1402db6e0  BT R12D,EAX
+1402db6e4  JNC 0x1402db6ee
+1402db6e6  MOV RCX,RSI
+1402db6e9  CALL 0x140001b50
+1402db6ee  AND BL,R14B
+1402db6f1  MOV R14D,0x46
+1402db6f7  LEA RSI,[RBP + 0x8b0]
+1402db6fe  LEA RBX,[RBP + 0x3a0]
+1402db705  JZ 0x1402dbaca
+1402db70b  MOV dword ptr [RBP + 0x810],0x5c
+1402db715  MOV RCX,qword ptr [RBP + 0x8c0]
+1402db71c  MOV RAX,qword ptr [RCX]
+1402db71f  MOV EDX,0x18e3b
+1402db724  CALL qword ptr [RAX + 0x8]
+1402db727  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402db72f  MOV RCX,RAX
+1402db732  LEA RDX,[RBP + 0x750]
+1402db739  MOV R9B,0x1
+1402db73c  CALL 0x1416d9df0
+1402db741  CMP EAX,-0x2
+1402db744  JZ 0x1402db80a
+1402db74a  TEST EAX,EAX
+1402db74c  JNS 0x1402db80a
+1402db752  MOV dword ptr [RBP + 0x810],0x5d
+1402db75c  MOV RCX,qword ptr [RBP + 0x8c0]
+1402db763  MOV RAX,qword ptr [RCX]
+1402db766  MOV EDX,0x18e3d
+1402db76b  CALL qword ptr [RAX + 0x10]
+1402db76e  MOV qword ptr [RBP + 0x830],RAX
+1402db775  MOV RCX,qword ptr [RBP + 0x8c0]
+1402db77c  CALL 0x1416a8cb0
+1402db781  MOV RCX,qword ptr [RBP + 0x830]
+1402db788  LEA RDX,[RBP + 0x750]
+1402db78f  CALL 0x1400019a0
+1402db794  MOV ECX,0x1
+1402db799  CALL 0x1416a8c00
+1402db79e  MOV dword ptr [RBP + 0x810],0x5e
+1402db7a8  MOV RCX,qword ptr [RBP + 0x8c0]
+1402db7af  MOV RAX,qword ptr [RCX]
+1402db7b2  MOV EDX,0x18e3b
+1402db7b7  CALL qword ptr [RAX + 0x10]
+1402db7ba  MOV qword ptr [RBP + 0x788],RAX
+1402db7c1  MOV RCX,qword ptr [RBP + 0x8c0]
+1402db7c8  MOV RAX,qword ptr [RCX]
+1402db7cb  MOV EDX,0x187b4
+1402db7d0  CALL qword ptr [RAX + 0x8]
+1402db7d3  MOV R12,RAX
+1402db7d6  MOV RDX,qword ptr [RBP + 0x830]
+1402db7dd  MOV EAX,dword ptr [RDX + 0xc]
+1402db7e0  MOV dword ptr [RBP + 0x87c],EAX
+1402db7e6  MOV ECX,dword ptr [RDX + 0x8]
+1402db7e9  MOV dword ptr [RBP + 0x878],ECX
+1402db7ef  BT R14D,EAX
+1402db7f3  JNC 0x1402db907
+1402db7f9  LEA RCX,[RBP + 0x870]
+1402db800  CALL 0x1402ec660
+1402db805  JMP 0x1402db911
+1402db80a  MOV RCX,qword ptr [RBP + 0x8c0]
+1402db811  MOV RAX,qword ptr [RCX]
+1402db814  MOV EDX,0x18e3d
+1402db819  CALL qword ptr [RAX + 0x10]
+1402db81c  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402db824  MOV RCX,RAX
+1402db827  LEA RDX,[RBP + 0x710]
+1402db82e  MOV R9B,0x1
+1402db831  CALL 0x1416d9df0
+1402db836  TEST EAX,EAX
+1402db838  JLE 0x1402dbaca
+1402db83e  MOV dword ptr [RBP + 0x810],0x64
+1402db848  MOV RCX,qword ptr [RBP + 0x8c0]
+1402db84f  MOV RAX,qword ptr [RCX]
+1402db852  MOV EDX,0x18e3b
+1402db857  CALL qword ptr [RAX + 0x10]
+1402db85a  MOV R12,RAX
+1402db85d  MOV RCX,qword ptr [RBP + 0x8c0]
+1402db864  CALL 0x1416a8cb0
+1402db869  MOV RCX,R12
+1402db86c  LEA RDX,[RBP + 0x710]
+1402db873  CALL 0x1400019a0
+1402db878  MOV ECX,0x1
+1402db87d  CALL 0x1416a8c00
+1402db882  MOV dword ptr [RBP + 0x810],0x65
+1402db88c  MOV RCX,qword ptr [RBP + 0x8c0]
+1402db893  MOV RAX,qword ptr [RCX]
+1402db896  MOV EDX,0x18e3d
+1402db89b  CALL qword ptr [RAX + 0x10]
+1402db89e  MOV qword ptr [RBP + 0x830],RAX
+1402db8a5  MOV RCX,qword ptr [RBP + 0x8c0]
+1402db8ac  MOV RAX,qword ptr [RCX]
+1402db8af  MOV EDX,0x18e3b
+1402db8b4  CALL qword ptr [RAX + 0x10]
+1402db8b7  MOV R12,RAX
+1402db8ba  MOV RCX,qword ptr [RBP + 0x8c0]
+1402db8c1  MOV RAX,qword ptr [RCX]
+1402db8c4  MOV EDX,0x187b4
+1402db8c9  CALL qword ptr [RAX + 0x8]
+1402db8cc  MOV qword ptr [RBP + 0x788],RAX
+1402db8d3  MOV EAX,dword ptr [R12 + 0xc]
+1402db8d8  MOV dword ptr [RBP + 0x87c],EAX
+1402db8de  MOV ECX,dword ptr [R12 + 0x8]
+1402db8e3  MOV dword ptr [RBP + 0x878],ECX
+1402db8e9  BT R14D,EAX
+1402db8ed  JNC 0x1402db9e1
+1402db8f3  LEA RCX,[RBP + 0x870]
+1402db8fa  MOV RDX,R12
+1402db8fd  CALL 0x1402ec660
+1402db902  JMP 0x1402db9ec
+1402db907  MOV RAX,qword ptr [RDX]
+1402db90a  MOV qword ptr [RBP + 0x870],RAX
+1402db911  LEA RAX,[RBP + 0x870]
+1402db918  MOV RCX,RAX
+1402db91b  MOV RDX,R12
+1402db91e  CALL 0x140003e00
+1402db923  MOV RCX,qword ptr [RBP + 0x8c0]
+1402db92a  CALL 0x1416a8cb0
+1402db92f  MOV RCX,qword ptr [RBP + 0x788]
+1402db936  LEA RDX,[RBP + 0x870]
+1402db93d  CALL 0x1400019a0
+1402db942  MOV EAX,dword ptr [RBP + 0x87c]
+1402db948  BT R14D,EAX
+1402db94c  JNC 0x1402db95a
+1402db94e  LEA RCX,[RBP + 0x870]
+1402db955  CALL 0x140001b50
+1402db95a  MOV ECX,0x1
+1402db95f  CALL 0x1416a8c00
+1402db964  MOV dword ptr [RBP + 0x810],0x5f
+1402db96e  MOV RCX,qword ptr [RBP + 0x8c0]
+1402db975  MOV RAX,qword ptr [RCX]
+1402db978  MOV EDX,0x189cf
+1402db97d  CALL qword ptr [RAX + 0x10]
+1402db980  MOV R12,RAX
+1402db983  MOV RCX,qword ptr [RBP + 0x8c0]
+1402db98a  CALL 0x1416a8cb0
+1402db98f  MOV RCX,R12
+1402db992  LEA RDX,[RBP + 0x360]
+1402db999  CALL 0x1400019a0
+1402db99e  MOV ECX,0x1
+1402db9a3  CALL 0x1416a8c00
+1402db9a8  MOV dword ptr [RBP + 0x810],0x60
+1402db9b2  MOV RCX,qword ptr [RBP + 0x8c0]
+1402db9b9  MOV RAX,qword ptr [RCX]
+1402db9bc  MOV EDX,0x189c3
+1402db9c1  CALL qword ptr [RAX + 0x10]
+1402db9c4  MOV R12,RAX
+1402db9c7  MOV EAX,dword ptr [RAX + 0xc]
+1402db9ca  BT R14D,EAX
+1402db9ce  JNC 0x1402dbab3
+1402db9d4  MOV RCX,R12
+1402db9d7  CALL 0x140001b50
+1402db9dc  JMP 0x1402dbab3
+1402db9e1  MOV RAX,qword ptr [R12]
+1402db9e5  MOV qword ptr [RBP + 0x870],RAX
+1402db9ec  LEA R12,[RBP + 0x870]
+1402db9f3  MOV RCX,R12
+1402db9f6  MOV RDX,qword ptr [RBP + 0x788]
+1402db9fd  CALL 0x140003ca0
+1402dba02  MOV RCX,qword ptr [RBP + 0x8c0]
+1402dba09  CALL 0x1416a8cb0
+1402dba0e  MOV RCX,qword ptr [RBP + 0x830]
+1402dba15  MOV RDX,R12
+1402dba18  CALL 0x1400019a0
+1402dba1d  MOV EAX,dword ptr [RBP + 0x87c]
+1402dba23  BT R14D,EAX
+1402dba27  JNC 0x1402dba35
+1402dba29  LEA RCX,[RBP + 0x870]
+1402dba30  CALL 0x140001b50
+1402dba35  MOV ECX,0x1
+1402dba3a  CALL 0x1416a8c00
+1402dba3f  MOV dword ptr [RBP + 0x810],0x66
+1402dba49  MOV RCX,qword ptr [RBP + 0x8c0]
+1402dba50  MOV RAX,qword ptr [RCX]
+1402dba53  MOV EDX,0x189cf
+1402dba58  CALL qword ptr [RAX + 0x10]
+1402dba5b  MOV R12,RAX
+1402dba5e  MOV RCX,qword ptr [RBP + 0x8c0]
+1402dba65  CALL 0x1416a8cb0
+1402dba6a  MOV RCX,R12
+1402dba6d  LEA RDX,[RBP + 0x360]
+1402dba74  CALL 0x1400019a0
+1402dba79  MOV ECX,0x1
+1402dba7e  CALL 0x1416a8c00
+1402dba83  MOV dword ptr [RBP + 0x810],0x67
+1402dba8d  MOV RCX,qword ptr [RBP + 0x8c0]
+1402dba94  MOV RAX,qword ptr [RCX]
+1402dba97  MOV EDX,0x189c3
+1402dba9c  CALL qword ptr [RAX + 0x10]
+1402dba9f  MOV R12,RAX
+1402dbaa2  MOV EAX,dword ptr [RAX + 0xc]
+1402dbaa5  BT R14D,EAX
+1402dbaa9  JNC 0x1402dbab3
+1402dbaab  MOV RCX,R12
+1402dbaae  CALL 0x140001b50
+1402dbab3  MOV dword ptr [R12 + 0xc],0x0
+1402dbabc  MOV RAX,0x3ff0000000000000
+1402dbac6  MOV qword ptr [R12],RAX
+1402dbaca  MOV RCX,qword ptr [RBP + 0x8c0]
+1402dbad1  MOV RAX,qword ptr [RCX]
+1402dbad4  MOV EDX,0x18e3d
+1402dbad9  CALL qword ptr [RAX + 0x10]
+1402dbadc  MOV R12,RAX
+1402dbadf  MOV EAX,dword ptr [RBP + 0x758]
+1402dbae5  MOV ECX,dword ptr [RBP + 0x75c]
+1402dbaeb  MOV dword ptr [RBP + 0x87c],ECX
+1402dbaf1  MOV dword ptr [RBP + 0x878],EAX
+1402dbaf7  BT R14D,ECX
+1402dbafb  JNC 0x1402dbb12
+1402dbafd  LEA RCX,[RBP + 0x870]
+1402dbb04  LEA RDX,[RBP + 0x750]
+1402dbb0b  CALL 0x1402ec660
+1402dbb10  JMP 0x1402dbb20
+1402dbb12  MOV RAX,qword ptr [RBP + 0x750]
+1402dbb19  MOV qword ptr [RBP + 0x870],RAX
+1402dbb20  LEA RAX,[RBP + 0x870]
+1402dbb27  MOV RCX,RAX
+1402dbb2a  MOVAPD XMM1,XMM9
+1402dbb2f  CALL 0x140003f30
+1402dbb34  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402dbb3c  MOV RCX,R12
+1402dbb3f  LEA RDX,[RBP + 0x870]
+1402dbb46  MOV R9B,0x1
+1402dbb49  CALL 0x1416d9df0
+1402dbb4e  MOV R12D,EAX
+1402dbb51  MOV EAX,dword ptr [RBP + 0x87c]
+1402dbb57  BT R14D,EAX
+1402dbb5b  JNC 0x1402dbb69
+1402dbb5d  LEA RCX,[RBP + 0x870]
+1402dbb64  CALL 0x140001b50
+1402dbb69  TEST R12D,R12D
+1402dbb6c  JLE 0x1402d9c60
+1402dbb72  MOV RCX,qword ptr [RBP + 0x8c0]
+1402dbb79  MOV RAX,qword ptr [RCX]
+1402dbb7c  MOV EDX,0x18e3b
+1402dbb81  CALL qword ptr [RAX + 0x10]
+1402dbb84  MOV R12,RAX
+1402dbb87  LEA RCX,[RBP + 0x870]
+1402dbb8e  LEA RDX,[RBP + 0x710]
+1402dbb95  MOVAPD XMM2,XMM9
+1402dbb9a  CALL 0x140003ba0
+1402dbb9f  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402dbba7  MOV RCX,R12
+1402dbbaa  LEA RSI,[RBP + 0x870]
+1402dbbb1  MOV RDX,RSI
+1402dbbb4  MOV R9B,0x1
+1402dbbb7  CALL 0x1416d9df0
+1402dbbbc  CMP EAX,-0x2
+1402dbbbf  MOV ECX,0x46
+1402dbbc4  SETNZ BL
+1402dbbc7  TEST EAX,EAX
+1402dbbc9  SETS R12B
+1402dbbcd  MOV EAX,dword ptr [RBP + 0x87c]
+1402dbbd3  BT ECX,EAX
+1402dbbd6  JNC 0x1402dbbe0
+1402dbbd8  MOV RCX,RSI
+1402dbbdb  CALL 0x140001b50
+1402dbbe0  AND BL,R12B
+1402dbbe3  MOV R14D,0x46
+1402dbbe9  LEA RSI,[RBP + 0x8b0]
+1402dbbf0  LEA RBX,[RBP + 0x3a0]
+1402dbbf7  JZ 0x1402d9c60
+1402dbbfd  MOV RCX,qword ptr [RBP + 0x8c0]
+1402dbc04  MOV RAX,qword ptr [RCX]
+1402dbc07  MOV EDX,0x18e4d
+1402dbc0c  CALL qword ptr [RAX + 0x8]
+1402dbc0f  MOV R12,RAX
+1402dbc12  MOV RCX,qword ptr [RBP + 0x8c0]
+1402dbc19  MOV RAX,qword ptr [RCX]
+1402dbc1c  MOV EDX,0x18e26
+1402dbc21  CALL qword ptr [RAX + 0x10]
+1402dbc24  MOV qword ptr [RBP + 0x830],RAX
+1402dbc2b  MOV EAX,dword ptr [RBP + 0x768]
+1402dbc31  MOV ECX,dword ptr [RBP + 0x76c]
+1402dbc37  MOV dword ptr [RBP + 0x87c],ECX
+1402dbc3d  MOV dword ptr [RBP + 0x878],EAX
+1402dbc43  BT R14D,ECX
+1402dbc47  JNC 0x1402dbc5e
+1402dbc49  LEA RCX,[RBP + 0x870]
+1402dbc50  LEA RDX,[RBP + 0x760]
+1402dbc57  CALL 0x1402ec660
+1402dbc5c  JMP 0x1402dbc6c
+1402dbc5e  MOV RAX,qword ptr [RBP + 0x760]
+1402dbc65  MOV qword ptr [RBP + 0x870],RAX
+1402dbc6c  LEA RCX,[RBP + 0x870]
+1402dbc73  LEA RDX,[RBP + 0x330]
+1402dbc7a  CALL 0x140003ca0
+1402dbc7f  MOV EAX,dword ptr [R12 + 0xc]
+1402dbc84  MOV dword ptr [RBP + 0x7ec],EAX
+1402dbc8a  MOV ECX,dword ptr [R12 + 0x8]
+1402dbc8f  MOV dword ptr [RBP + 0x7e8],ECX
+1402dbc95  BT R14D,EAX
+1402dbc99  JNC 0x1402dbcaf
+1402dbc9b  MOV RDX,R12
+1402dbc9e  LEA R12,[RBP + 0x7e0]
+1402dbca5  MOV RCX,R12
+1402dbca8  CALL 0x1402ec660
+1402dbcad  JMP 0x1402dbcc1
+1402dbcaf  MOV RAX,qword ptr [R12]
+1402dbcb3  MOV qword ptr [RBP + 0x7e0],RAX
+1402dbcba  LEA R12,[RBP + 0x7e0]
+1402dbcc1  MOV RCX,R12
+1402dbcc4  MOV RDX,qword ptr [RBP + 0x830]
+1402dbccb  CALL 0x140003ca0
+1402dbcd0  MOV EAX,dword ptr [RBP + 0x7e8]
+1402dbcd6  MOV ECX,dword ptr [RBP + 0x7ec]
+1402dbcdc  MOV dword ptr [RBP + 0x864],ECX
+1402dbce2  MOV dword ptr [RBP + 0x860],EAX
+1402dbce8  BT R14D,ECX
+1402dbcec  JNC 0x1402dbd06
+1402dbcee  LEA R12,[RBP + 0x858]
+1402dbcf5  MOV RCX,R12
+1402dbcf8  LEA RDX,[RBP + 0x7e0]
+1402dbcff  CALL 0x1402ec660
+1402dbd04  JMP 0x1402dbd1b
+1402dbd06  MOV RAX,qword ptr [RBP + 0x7e0]
+1402dbd0d  MOV qword ptr [RBP + 0x858],RAX
+1402dbd14  LEA R12,[RBP + 0x858]
+1402dbd1b  MOV RCX,R12
+1402dbd1e  MOVAPD XMM1,XMM9
+1402dbd23  CALL 0x140003f30
+1402dbd28  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402dbd30  MOV RCX,R12
+1402dbd33  LEA RDX,[RBP + 0x870]
+1402dbd3a  MOV R9B,0x1
+1402dbd3d  CALL 0x1416d9df0
+1402dbd42  MOV dword ptr [RBP + 0x830],EAX
+1402dbd48  MOV EAX,dword ptr [RBP + 0x864]
+1402dbd4e  BT R14D,EAX
+1402dbd52  JNC 0x1402dbd5c
+1402dbd54  MOV RCX,R12
+1402dbd57  CALL 0x140001b50
+1402dbd5c  MOV EAX,dword ptr [RBP + 0x7ec]
+1402dbd62  BT R14D,EAX
+1402dbd66  JNC 0x1402dbd74
+1402dbd68  LEA RCX,[RBP + 0x7e0]
+1402dbd6f  CALL 0x140001b50
+1402dbd74  MOV EAX,dword ptr [RBP + 0x87c]
+1402dbd7a  BT R14D,EAX
+1402dbd7e  JNC 0x1402dbd8c
+1402dbd80  LEA RCX,[RBP + 0x870]
+1402dbd87  CALL 0x140001b50
+1402dbd8c  CMP dword ptr [RBP + 0x830],0x0
+1402dbd93  JS 0x1402d9c60
+1402dbd99  MOV RCX,qword ptr [RBP + 0x8c0]
+1402dbda0  MOV RAX,qword ptr [RCX]
+1402dbda3  MOV EDX,0x18e26
+1402dbda8  CALL qword ptr [RAX + 0x10]
+1402dbdab  MOV qword ptr [RBP + 0x830],RAX
+1402dbdb2  MOV RCX,qword ptr [RBP + 0x8c0]
+1402dbdb9  MOV RAX,qword ptr [RCX]
+1402dbdbc  MOV EDX,0x18e4b
+1402dbdc1  CALL qword ptr [RAX + 0x8]
+1402dbdc4  MOV R12,RAX
+1402dbdc7  MOV EAX,dword ptr [RBP + 0x4a0]
+1402dbdcd  MOV ECX,dword ptr [RBP + 0x4a4]
+1402dbdd3  MOV dword ptr [RBP + 0x87c],ECX
+1402dbdd9  MOV dword ptr [RBP + 0x878],EAX
+1402dbddf  BT R14D,ECX
+1402dbde3  JNC 0x1402dbdfa
+1402dbde5  LEA RCX,[RBP + 0x870]
+1402dbdec  LEA RDX,[RBP + 0x498]
+1402dbdf3  CALL 0x1402ec660
+1402dbdf8  JMP 0x1402dbe08
+1402dbdfa  MOV RAX,qword ptr [RBP + 0x498]
+1402dbe01  MOV qword ptr [RBP + 0x870],RAX
+1402dbe08  LEA RCX,[RBP + 0x870]
+1402dbe0f  LEA RDX,[RBP + 0x330]
+1402dbe16  CALL 0x140003ca0
+1402dbe1b  MOV RDX,R12
+1402dbe1e  MOV EAX,dword ptr [R12 + 0xc]
+1402dbe23  MOV dword ptr [RBP + 0x7ec],EAX
+1402dbe29  MOV ECX,dword ptr [R12 + 0x8]
+1402dbe2e  MOV dword ptr [RBP + 0x7e8],ECX
+1402dbe34  BT R14D,EAX
+1402dbe38  JNC 0x1402dbe4b
+1402dbe3a  LEA R12,[RBP + 0x7e0]
+1402dbe41  MOV RCX,R12
+1402dbe44  CALL 0x1402ec660
+1402dbe49  JMP 0x1402dbe5c
+1402dbe4b  MOV RAX,qword ptr [RDX]
+1402dbe4e  MOV qword ptr [RBP + 0x7e0],RAX
+1402dbe55  LEA R12,[RBP + 0x7e0]
+1402dbe5c  MOV RCX,R12
+1402dbe5f  MOV RDX,qword ptr [RBP + 0x830]
+1402dbe66  CALL 0x140003ca0
+1402dbe6b  LEA R12,[RBP + 0x858]
+1402dbe72  MOV RCX,R12
+1402dbe75  LEA RDX,[RBP + 0x7e0]
+1402dbe7c  MOVAPD XMM2,XMM9
+1402dbe81  CALL 0x140003ba0
+1402dbe86  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402dbe8e  MOV RCX,R12
+1402dbe91  LEA RDX,[RBP + 0x870]
+1402dbe98  MOV R9B,0x1
+1402dbe9b  CALL 0x1416d9df0
+1402dbea0  CMP EAX,-0x2
+1402dbea3  SETNZ byte ptr [RBP + 0x830]
+1402dbeaa  TEST EAX,EAX
+1402dbeac  SETLE byte ptr [RBP + 0x788]
+1402dbeb3  MOV EAX,dword ptr [RBP + 0x864]
+1402dbeb9  BT R14D,EAX
+1402dbebd  JNC 0x1402dbec7
+1402dbebf  MOV RCX,R12
+1402dbec2  CALL 0x140001b50
+1402dbec7  MOV EAX,dword ptr [RBP + 0x7ec]
+1402dbecd  BT R14D,EAX
+1402dbed1  JNC 0x1402dbedf
+1402dbed3  LEA RCX,[RBP + 0x7e0]
+1402dbeda  CALL 0x140001b50
+1402dbedf  MOV EAX,dword ptr [RBP + 0x87c]
+1402dbee5  BT R14D,EAX
+1402dbee9  JNC 0x1402dbef7
+1402dbeeb  LEA RCX,[RBP + 0x870]
+1402dbef2  CALL 0x140001b50
+1402dbef7  MOVZX EAX,byte ptr [RBP + 0x788]
+1402dbefe  AND byte ptr [RBP + 0x830],AL
+1402dbf04  JZ 0x1402d9c60
+1402dbf0a  MOV dword ptr [RBP + 0x810],0x6b
+1402dbf14  MOV RCX,qword ptr [RBP + 0x8c0]
+1402dbf1b  MOV RAX,qword ptr [RCX]
+1402dbf1e  MOV EDX,0x18e4b
+1402dbf23  CALL qword ptr [RAX + 0x8]
+1402dbf26  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402dbf2e  MOV RCX,RAX
+1402dbf31  LEA RDX,[RBP + 0x760]
+1402dbf38  MOV R9B,0x1
+1402dbf3b  CALL 0x1416d9df0
+1402dbf40  CMP EAX,-0x2
+1402dbf43  JZ 0x1402d9c60
+1402dbf49  TEST EAX,EAX
+1402dbf4b  JNS 0x1402d9c60
+1402dbf51  MOV RCX,qword ptr [RBP + 0x8c0]
+1402dbf58  MOV RAX,qword ptr [RCX]
+1402dbf5b  MOV EDX,0x1881e
+1402dbf60  CALL qword ptr [RAX + 0x8]
+1402dbf63  MOV dword ptr [RBP + 0x87c],0x0
+1402dbf6d  MOV qword ptr [RBP + 0x870],0x0
+1402dbf78  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402dbf80  MOV RCX,RAX
+1402dbf83  LEA RDX,[RBP + 0x870]
+1402dbf8a  XOR R9D,R9D
+1402dbf8d  CALL 0x1416d9df0
+1402dbf92  TEST EAX,EAX
+1402dbf94  JNZ 0x1402d9c60
+1402dbf9a  MOV dword ptr [RBP + 0x810],0x6d
+1402dbfa4  MOV RCX,qword ptr [RBP + 0x8c0]
+1402dbfab  MOV RAX,qword ptr [RCX]
+1402dbfae  MOV EDX,0x18e4d
+1402dbfb3  CALL qword ptr [RAX + 0x10]
+1402dbfb6  MOV R12,RAX
+1402dbfb9  MOV RCX,qword ptr [RBP + 0x8c0]
+1402dbfc0  CALL 0x1416a8cb0
+1402dbfc5  MOV RCX,R12
+1402dbfc8  LEA RDX,[RBP + 0x760]
+1402dbfcf  CALL 0x1400019a0
+1402dbfd4  MOV ECX,0x1
+1402dbfd9  CALL 0x1416a8c00
+1402dbfde  MOV dword ptr [RBP + 0x810],0x6e
+1402dbfe8  MOV RCX,qword ptr [RBP + 0x8c0]
+1402dbfef  MOV RAX,qword ptr [RCX]
+1402dbff2  MOV EDX,0x18e4b
+1402dbff7  CALL qword ptr [RAX + 0x10]
+1402dbffa  MOV qword ptr [RBP + 0x830],RAX
+1402dc001  MOV RCX,qword ptr [RBP + 0x8c0]
+1402dc008  MOV RAX,qword ptr [RCX]
+1402dc00b  MOV EDX,0x18e4d
+1402dc010  CALL qword ptr [RAX + 0x10]
+1402dc013  MOV R12,RAX
+1402dc016  MOV RCX,qword ptr [RBP + 0x8c0]
+1402dc01d  MOV RAX,qword ptr [RCX]
+1402dc020  MOV EDX,0x1877f
+1402dc025  CALL qword ptr [RAX + 0x8]
+1402dc028  MOV qword ptr [RBP + 0x788],RAX
+1402dc02f  MOV EAX,dword ptr [R12 + 0xc]
+1402dc034  MOV dword ptr [RBP + 0x87c],EAX
+1402dc03a  MOV ECX,dword ptr [R12 + 0x8]
+1402dc03f  MOV dword ptr [RBP + 0x878],ECX
+1402dc045  BT R14D,EAX
+1402dc049  JNC 0x1402dc05c
+1402dc04b  LEA RCX,[RBP + 0x870]
+1402dc052  MOV RDX,R12
+1402dc055  CALL 0x1402ec660
+1402dc05a  JMP 0x1402dc067
+1402dc05c  MOV RAX,qword ptr [R12]
+1402dc060  MOV qword ptr [RBP + 0x870],RAX
+1402dc067  LEA R12,[RBP + 0x870]
+1402dc06e  MOV RCX,R12
+1402dc071  MOV RDX,qword ptr [RBP + 0x788]
+1402dc078  CALL 0x140003e00
+1402dc07d  MOV RCX,qword ptr [RBP + 0x8c0]
+1402dc084  CALL 0x1416a8cb0
+1402dc089  MOV RCX,qword ptr [RBP + 0x830]
+1402dc090  MOV RDX,R12
+1402dc093  CALL 0x1400019a0
+1402dc098  MOV EAX,dword ptr [RBP + 0x87c]
+1402dc09e  BT R14D,EAX
+1402dc0a2  JNC 0x1402dc0b0
+1402dc0a4  LEA RCX,[RBP + 0x870]
+1402dc0ab  CALL 0x140001b50
+1402dc0b0  MOV ECX,0x1
+1402dc0b5  CALL 0x1416a8c00
+1402dc0ba  MOV dword ptr [RBP + 0x810],0x6f
+1402dc0c4  MOV RCX,qword ptr [RBP + 0x8c0]
+1402dc0cb  MOV RAX,qword ptr [RCX]
+1402dc0ce  MOV EDX,0x18e26
+1402dc0d3  CALL qword ptr [RAX + 0x10]
+1402dc0d6  MOV R12,RAX
+1402dc0d9  MOV RCX,qword ptr [RBP + 0x8c0]
+1402dc0e0  CALL 0x1416a8cb0
+1402dc0e5  MOV RCX,R12
+1402dc0e8  LEA RDX,[RBP + 0x330]
+1402dc0ef  CALL 0x1400019a0
+1402dc0f4  MOV ECX,0x1
+1402dc0f9  CALL 0x1416a8c00
+1402dc0fe  MOV dword ptr [RBP + 0x810],0x70
+1402dc108  MOV RCX,qword ptr [RBP + 0x8c0]
+1402dc10f  MOV RAX,qword ptr [RCX]
+1402dc112  MOV EDX,0x18b43
+1402dc117  CALL qword ptr [RAX + 0x10]
+1402dc11a  MOV R12,RAX
+1402dc11d  MOV EAX,dword ptr [RAX + 0xc]
+1402dc120  BT R14D,EAX
+1402dc124  JNC 0x1402dc12e
+1402dc126  MOV RCX,R12
+1402dc129  CALL 0x140001b50
+1402dc12e  MOV dword ptr [R12 + 0xc],0x0
+1402dc137  MOV RAX,0x3ff0000000000000
+1402dc141  MOV qword ptr [R12],RAX
+1402dc145  MOV dword ptr [RBP + 0x810],0x71
+1402dc14f  MOV RCX,qword ptr [RBP + 0x8c0]
+1402dc156  MOV RAX,qword ptr [RCX]
+1402dc159  MOV EDX,0x18b42
+1402dc15e  CALL qword ptr [RAX + 0x10]
+1402dc161  MOV R12,RAX
+1402dc164  MOV EAX,dword ptr [RAX + 0xc]
+1402dc167  BT R14D,EAX
+1402dc16b  JNC 0x1402dc175
+1402dc16d  MOV RCX,R12
+1402dc170  CALL 0x140001b50
+1402dc175  MOV dword ptr [R12 + 0xc],0x0
+1402dc17e  MOV RAX,0x3ff0000000000000
+1402dc188  MOV qword ptr [R12],RAX
+1402dc18c  MOV dword ptr [RBP + 0x810],0x72
+1402dc196  MOV RCX,qword ptr [RBP + 0x8c0]
+1402dc19d  MOV RAX,qword ptr [RCX]
+1402dc1a0  MOV EDX,0x189c2
+1402dc1a5  CALL qword ptr [RAX + 0x10]
+1402dc1a8  MOV R12,RAX
+1402dc1ab  MOV EAX,dword ptr [RAX + 0xc]
+1402dc1ae  BT R14D,EAX
+1402dc1b2  JNC 0x1402dc1bc
+1402dc1b4  MOV RCX,R12
+1402dc1b7  CALL 0x140001b50
+1402dc1bc  MOV dword ptr [R12 + 0xc],0x0
+1402dc1c5  MOV RAX,0x4020000000000000
+1402dc1cf  MOV qword ptr [R12],RAX
+1402dc1d3  MOV dword ptr [RBP + 0x810],0x73
+1402dc1dd  MOV RCX,qword ptr [RBP + 0x8c0]
+1402dc1e4  MOV RAX,qword ptr [RCX]
+1402dc1e7  MOV EDX,0x18b3f
+1402dc1ec  CALL qword ptr [RAX + 0x10]
+1402dc1ef  MOV R12,RAX
+1402dc1f2  MOV EAX,dword ptr [RAX + 0xc]
+1402dc1f5  BT R14D,EAX
+1402dc1f9  JNC 0x1402dc203
+1402dc1fb  MOV RCX,R12
+1402dc1fe  CALL 0x140001b50
+1402dc203  MOV dword ptr [R12 + 0xc],0x0
+1402dc20c  MOV RAX,0x4020000000000000
+1402dc216  MOV qword ptr [R12],RAX
+1402dc21a  MOV RCX,qword ptr [RBP + 0x8c0]
+1402dc221  MOV RAX,qword ptr [RCX]
+1402dc224  MOV EDX,0x1898f
+1402dc229  CALL qword ptr [RAX + 0x8]
+1402dc22c  MOV dword ptr [RBP + 0x87c],0x0
+1402dc236  MOV qword ptr [RBP + 0x870],0x0
+1402dc241  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402dc249  MOV RCX,RAX
+1402dc24c  LEA RDX,[RBP + 0x870]
+1402dc253  MOV R9B,0x1
+1402dc256  CALL 0x1416d9df0
+1402dc25b  TEST EAX,EAX
+1402dc25d  JLE 0x1402dc2bf
+1402dc25f  MOV dword ptr [RBP + 0x810],0x74
+1402dc269  MOV EDX,dword ptr [0x1420d59e8]
+1402dc26f  MOV RCX,qword ptr [RBP + 0x8c0]
+1402dc276  MOV byte ptr [RSP + 0x28],0x0
+1402dc27b  MOV byte ptr [RSP + 0x20],0x0
+1402dc280  MOV R8D,0x80000000
+1402dc286  LEA R9,[RBP + 0x320]
+1402dc28d  CALL 0x1416cea80
+1402dc292  LEA RCX,[RBP + 0x148]
+1402dc299  LEA RDX,[RBP + 0x320]
+1402dc2a0  CALL 0x1400019a0
+1402dc2a5  MOV RCX,R15
+1402dc2a8  MOV EDX,0x189c4
+1402dc2ad  MOV R8D,0x80000000
+1402dc2b3  LEA R9,[RBP + 0x148]
+1402dc2ba  CALL 0x1416d0720
+1402dc2bf  MOV byte ptr [RSP + 0x28],0x0
+1402dc2c4  MOV byte ptr [RSP + 0x20],0x0
+1402dc2c9  MOV RCX,R15
+1402dc2cc  MOV EDX,0x18afe
+1402dc2d1  MOV R8D,0x80000000
+1402dc2d7  LEA R9,[RBP + 0x158]
+1402dc2de  CALL 0x1416cfeb0
+1402dc2e3  MOV dword ptr [RBP + 0x87c],0x0
+1402dc2ed  MOV RAX,0x3ff0000000000000
+1402dc2f7  MOV qword ptr [RBP + 0x870],RAX
+1402dc2fe  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402dc306  LEA RCX,[RBP + 0x158]
+1402dc30d  LEA RDX,[RBP + 0x870]
+1402dc314  XOR R9D,R9D
+1402dc317  CALL 0x1416d9df0
+1402dc31c  TEST EAX,EAX
+1402dc31e  JNZ 0x1402d9c60
+1402dc324  MOV dword ptr [RBP + 0x810],0x75
+1402dc32e  MOV EAX,dword ptr [RBP + 0x854]
+1402dc334  BT R14D,EAX
+1402dc338  JNC 0x1402dc342
+1402dc33a  MOV RCX,RDI
+1402dc33d  CALL 0x140001b50
+1402dc342  MOV qword ptr [RBP + 0x848],0x0
+1402dc34d  MOV RAX,0x500000000
+1402dc357  MOV qword ptr [RBP + 0x850],RAX
+1402dc35e  MOV EDX,dword ptr [0x1420d5a28]
+1402dc364  MOV RCX,qword ptr [RBP + 0x8c0]
+1402dc36b  MOV byte ptr [RSP + 0x28],0x0
+1402dc370  MOV byte ptr [RSP + 0x20],0x0
+1402dc375  MOV R8D,0x80000000
+1402dc37b  LEA R9,[RBP + 0x520]
+1402dc382  CALL 0x1416cea80
+1402dc387  MOV RCX,R13
+1402dc38a  LEA RDX,[RBP + 0x520]
+1402dc391  CALL 0x1400019a0
+1402dc396  MOV qword ptr [RBP + 0x3a0],R13
+1402dc39d  LEA RCX,[RBP + 0x540]
+1402dc3a4  LEA RDX,[0x1420b27d8]
+1402dc3ab  CALL 0x140002730
+1402dc3b0  LEA RAX,[RBP + 0x540]
+1402dc3b7  MOV qword ptr [RBP + 0x3a8],RAX
+1402dc3be  MOV EAX,dword ptr [0x1420da330]
+1402dc3c4  MOV RDX,qword ptr [RBP + 0x8a8]
+1402dc3cb  MOV RCX,qword ptr [RBP + 0x8c0]
+1402dc3d2  MOV qword ptr [RSP + 0x28],RBX
+1402dc3d7  MOV dword ptr [RSP + 0x20],EAX
+1402dc3db  MOV R8,RDI
+1402dc3de  MOV R9D,0x2
+1402dc3e4  CALL 0x1416ab210
+1402dc3e9  MOV dword ptr [RBP + 0x87c],0x0
+1402dc3f3  MOV RCX,0x3ff0000000000000
+1402dc3fd  MOV qword ptr [RBP + 0x870],RCX
+1402dc404  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402dc40c  MOV RCX,RAX
+1402dc40f  LEA RDX,[RBP + 0x870]
+1402dc416  XOR R9D,R9D
+1402dc419  CALL 0x1416d9df0
+1402dc41e  TEST EAX,EAX
+1402dc420  JNZ 0x1402d9c60
+1402dc426  MOV dword ptr [RBP + 0x810],0x76
+1402dc430  MOV EAX,dword ptr [RBP + 0x844]
+1402dc436  BT R14D,EAX
+1402dc43a  JNC 0x1402dc448
+1402dc43c  LEA RCX,[RBP + 0x838]
+1402dc443  CALL 0x140001b50
+1402dc448  MOV qword ptr [RBP + 0x838],0x0
+1402dc453  MOV RAX,0x500000000
+1402dc45d  MOV qword ptr [RBP + 0x840],RAX
+1402dc464  MOV RCX,qword ptr [RBP + 0x8c0]
+1402dc46b  MOV RAX,qword ptr [RCX]
+1402dc46e  MOV EDX,0x18e26
+1402dc473  CALL qword ptr [RAX + 0x10]
+1402dc476  MOV R12,RAX
+1402dc479  MOV EDX,dword ptr [0x1420d59e8]
+1402dc47f  MOV RCX,qword ptr [RBP + 0x8c0]
+1402dc486  MOV byte ptr [RSP + 0x28],0x0
+1402dc48b  MOV byte ptr [RSP + 0x20],0x0
+1402dc490  MOV R8D,0x80000000
+1402dc496  LEA R9,[RBP + 0x320]
+1402dc49d  CALL 0x1416cea80
+1402dc4a2  LEA RCX,[RBP + 0x550]
+1402dc4a9  LEA RDX,[RBP + 0x320]
+1402dc4b0  CALL 0x1400019a0
+1402dc4b5  LEA RAX,[RBP + 0x550]
+1402dc4bc  MOV qword ptr [RBP + 0x3b0],RAX
+1402dc4c3  LEA RCX,[RBP + 0x560]
+1402dc4ca  MOV RDX,R12
+1402dc4cd  CALL 0x1400019a0
+1402dc4d2  LEA RAX,[RBP + 0x560]
+1402dc4d9  MOV qword ptr [RBP + 0x3b8],RAX
+1402dc4e0  MOV RDX,qword ptr [RBP + 0x8a8]
+1402dc4e7  MOV RCX,qword ptr [RBP + 0x8c0]
+1402dc4ee  LEA RAX,[RBP + 0x3b0]
+1402dc4f5  MOV qword ptr [RSP + 0x20],RAX
+1402dc4fa  LEA R8,[RBP + 0x838]
+1402dc501  MOV R9D,0x2
+1402dc507  CALL 0x140061cf0
+1402dc50c  JMP 0x1402d9c60
+1402dc511  MOV RCX,qword ptr [RBP + 0x868]
+1402dc518  MOV RAX,qword ptr [RCX]
+1402dc51b  MOV EDX,0x18af6
+1402dc520  CALL qword ptr [RAX + 0x8]
+1402dc523  MOV RCX,RAX
+1402dc526  CALL 0x1416927d0
+1402dc52b  TEST AL,AL
+1402dc52d  JZ 0x1402dce02
+1402dc533  MOV dword ptr [RBP + 0x780],0x2
+1402dc53d  MOV RCX,qword ptr [RBP + 0x868]
+1402dc544  MOV RAX,qword ptr [RCX]
+1402dc547  MOV EDX,0x18e4b
+1402dc54c  CALL qword ptr [RAX + 0x10]
+1402dc54f  MOV RDI,RAX
+1402dc552  MOV RCX,qword ptr [RBP + 0x868]
+1402dc559  MOV RAX,qword ptr [RCX]
+1402dc55c  MOV EDX,0x18e26
+1402dc561  CALL qword ptr [RAX + 0x8]
+1402dc564  MOV RSI,RAX
+1402dc567  MOV RCX,qword ptr [RBP + 0x868]
+1402dc56e  CALL 0x1416a8cb0
+1402dc573  MOV RCX,RDI
+1402dc576  MOV RDX,RSI
+1402dc579  CALL 0x140003ca0
+1402dc57e  MOV ECX,0x1
+1402dc583  CALL 0x1416a8c00
+1402dc588  MOV dword ptr [RBP + 0x780],0x3
+1402dc592  MOV RCX,qword ptr [RBP + 0x868]
+1402dc599  MOV RAX,qword ptr [RCX]
+1402dc59c  MOV EDX,0x18e4d
+1402dc5a1  CALL qword ptr [RAX + 0x10]
+1402dc5a4  MOV RDI,RAX
+1402dc5a7  MOV RCX,qword ptr [RBP + 0x868]
+1402dc5ae  CALL 0x1416a8cb0
+1402dc5b3  MOV RCX,RDI
+1402dc5b6  MOV RDX,RSI
+1402dc5b9  CALL 0x140003ca0
+1402dc5be  MOV ECX,0x1
+1402dc5c3  CALL 0x1416a8c00
+1402dc5c8  MOV dword ptr [RBP + 0x780],0x4
+1402dc5d2  MOV RCX,qword ptr [RBP + 0x868]
+1402dc5d9  MOV RAX,qword ptr [RCX]
+1402dc5dc  MOV EDX,0x18e3b
+1402dc5e1  CALL qword ptr [RAX + 0x10]
+1402dc5e4  MOV RDI,RAX
+1402dc5e7  MOV RCX,qword ptr [RBP + 0x868]
+1402dc5ee  MOV RAX,qword ptr [RCX]
+1402dc5f1  MOV EDX,0x189cf
+1402dc5f6  CALL qword ptr [RAX + 0x8]
+1402dc5f9  MOV RSI,RAX
+1402dc5fc  MOV RCX,qword ptr [RBP + 0x868]
+1402dc603  CALL 0x1416a8cb0
+1402dc608  MOV RCX,RDI
+1402dc60b  MOV RDX,RSI
+1402dc60e  CALL 0x140003ca0
+1402dc613  MOV ECX,0x1
+1402dc618  CALL 0x1416a8c00
+1402dc61d  MOV dword ptr [RBP + 0x780],0x5
+1402dc627  MOV RCX,qword ptr [RBP + 0x868]
+1402dc62e  MOV RAX,qword ptr [RCX]
+1402dc631  MOV EDX,0x18e3d
+1402dc636  CALL qword ptr [RAX + 0x10]
+1402dc639  MOV RDI,RAX
+1402dc63c  MOV RCX,qword ptr [RBP + 0x868]
+1402dc643  CALL 0x1416a8cb0
+1402dc648  MOV RCX,RDI
+1402dc64b  MOV RDX,RSI
+1402dc64e  CALL 0x140003ca0
+1402dc653  MOV ECX,0x1
+1402dc658  CALL 0x1416a8c00
+1402dc65d  JMP 0x1402dce02
+1402dc662  MOV EAX,dword ptr [RBP + 0x2dc]
+1402dc668  MOV ESI,0x46
+1402dc66d  BT ESI,EAX
+1402dc670  JNC 0x1402dc67e
+1402dc672  LEA RCX,[RBP + 0x2d0]
+1402dc679  CALL 0x140001b50
+1402dc67e  MOV EAX,dword ptr [RBP + 0x39c]
+1402dc684  BT ESI,EAX
+1402dc687  JNC 0x1402dc695
+1402dc689  LEA RCX,[RBP + 0x390]
+1402dc690  CALL 0x140001b50
+1402dc695  MOV EAX,dword ptr [RBP + 0x74c]
+1402dc69b  MOV ESI,0x46
+1402dc6a0  BT ESI,EAX
+1402dc6a3  JNC 0x1402dc6b1
+1402dc6a5  LEA RCX,[RBP + 0x740]
+1402dc6ac  CALL 0x140001b50
+1402dc6b1  MOV EAX,dword ptr [RBP + 0x73c]
+1402dc6b7  BT ESI,EAX
+1402dc6ba  JNC 0x1402dc6c8
+1402dc6bc  LEA RCX,[RBP + 0x730]
+1402dc6c3  CALL 0x140001b50
+1402dc6c8  MOV EAX,dword ptr [RBP + 0x7dc]
+1402dc6ce  MOV ESI,0x46
+1402dc6d3  BT ESI,EAX
+1402dc6d6  JNC 0x1402dc6e4
+1402dc6d8  LEA RCX,[RBP + 0x7d0]
+1402dc6df  CALL 0x140001b50
+1402dc6e4  MOV EAX,dword ptr [RBP + 0x7cc]
+1402dc6ea  BT ESI,EAX
+1402dc6ed  JNC 0x1402dc6fb
+1402dc6ef  LEA RCX,[RBP + 0x7c0]
+1402dc6f6  CALL 0x140001b50
+1402dc6fb  MOV EAX,dword ptr [RBP + 0x844]
+1402dc701  MOV ESI,0x46
+1402dc706  BT ESI,EAX
+1402dc709  JNC 0x1402dc717
+1402dc70b  LEA RCX,[RBP + 0x838]
+1402dc712  CALL 0x140001b50
+1402dc717  MOV EAX,dword ptr [RBP + 0x854]
+1402dc71d  BT ESI,EAX
+1402dc720  JNC 0x1402dc72e
+1402dc722  LEA RCX,[RBP + 0x848]
+1402dc729  CALL 0x140001b50
+1402dc72e  MOV EAX,dword ptr [RBP + 0x164]
+1402dc734  MOV ESI,0x46
+1402dc739  BT ESI,EAX
+1402dc73c  JNC 0x1402dc74a
+1402dc73e  LEA RCX,[RBP + 0x158]
+1402dc745  CALL 0x140001b50
+1402dc74a  MOV EAX,dword ptr [RBP + 0x154]
+1402dc750  BT ESI,EAX
+1402dc753  JNC 0x1402dc761
+1402dc755  LEA RCX,[RBP + 0x148]
+1402dc75c  CALL 0x140001b50
+1402dc761  MOV EAX,dword ptr [RBP + 0x38c]
+1402dc767  MOV ESI,0x46
+1402dc76c  BT ESI,EAX
+1402dc76f  JNC 0x1402dc77d
+1402dc771  LEA RCX,[RBP + 0x380]
+1402dc778  CALL 0x140001b50
+1402dc77d  MOV EAX,dword ptr [RBP + 0x37c]
+1402dc783  BT ESI,EAX
+1402dc786  JNC 0x1402dc794
+1402dc788  LEA RCX,[RBP + 0x370]
+1402dc78f  CALL 0x140001b50
+1402dc794  MOV EAX,dword ptr [RBP + 0x144]
+1402dc79a  MOV ESI,0x46
+1402dc79f  BT ESI,EAX
+1402dc7a2  JNC 0x1402dc7b0
+1402dc7a4  LEA RCX,[RBP + 0x138]
+1402dc7ab  CALL 0x140001b50
+1402dc7b0  MOV EAX,dword ptr [RBP + 0x134]
+1402dc7b6  BT ESI,EAX
+1402dc7b9  JNC 0x1402dc7c7
+1402dc7bb  LEA RCX,[RBP + 0x128]
+1402dc7c2  CALL 0x140001b50
+1402dc7c7  MOV EAX,dword ptr [RBP + 0x124]
+1402dc7cd  MOV ESI,0x46
+1402dc7d2  BT ESI,EAX
+1402dc7d5  JNC 0x1402dc7e3
+1402dc7d7  LEA RCX,[RBP + 0x118]
+1402dc7de  CALL 0x140001b50
+1402dc7e3  MOV EAX,dword ptr [RBP + 0x114]
+1402dc7e9  BT ESI,EAX
+1402dc7ec  JNC 0x1402dc7fa
+1402dc7ee  LEA RCX,[RBP + 0x108]
+1402dc7f5  CALL 0x140001b50
+1402dc7fa  MOV EAX,dword ptr [RBP + 0x104]
+1402dc800  MOV ESI,0x46
+1402dc805  BT ESI,EAX
+1402dc808  JNC 0x1402dc816
+1402dc80a  LEA RCX,[RBP + 0xf8]
+1402dc811  CALL 0x140001b50
+1402dc816  MOV EAX,dword ptr [RBP + 0xf4]
+1402dc81c  BT ESI,EAX
+1402dc81f  JNC 0x1402dc82d
+1402dc821  LEA RCX,[RBP + 0xe8]
+1402dc828  CALL 0x140001b50
+1402dc82d  MOV EAX,dword ptr [RBP + 0x27c]
+1402dc833  MOV ESI,0x46
+1402dc838  BT ESI,EAX
+1402dc83b  JNC 0x1402dc849
+1402dc83d  LEA RCX,[RBP + 0x270]
+1402dc844  CALL 0x140001b50
+1402dc849  MOV EAX,dword ptr [RBP + 0x2cc]
+1402dc84f  BT ESI,EAX
+1402dc852  JNC 0x1402dc860
+1402dc854  LEA RCX,[RBP + 0x2c0]
+1402dc85b  CALL 0x140001b50
+1402dc860  MOV EAX,dword ptr [RBP + 0x26c]
+1402dc866  MOV ESI,0x46
+1402dc86b  BT ESI,EAX
+1402dc86e  JNC 0x1402dc87c
+1402dc870  LEA RCX,[RBP + 0x260]
+1402dc877  CALL 0x140001b50
+1402dc87c  MOV EAX,dword ptr [RBP + 0x2bc]
+1402dc882  BT ESI,EAX
+1402dc885  JNC 0x1402dc893
+1402dc887  LEA RCX,[RBP + 0x2b0]
+1402dc88e  CALL 0x140001b50
+1402dc893  MOV EAX,dword ptr [RBP + 0xe4]
+1402dc899  MOV ESI,0x46
+1402dc89e  BT ESI,EAX
+1402dc8a1  JNC 0x1402dc8af
+1402dc8a3  LEA RCX,[RBP + 0xd8]
+1402dc8aa  CALL 0x140001b50
+1402dc8af  MOV EAX,dword ptr [RBP + 0x52c]
+1402dc8b5  BT ESI,EAX
+1402dc8b8  JNC 0x1402dc8c6
+1402dc8ba  LEA RCX,[RBP + 0x520]
+1402dc8c1  CALL 0x140001b50
+1402dc8c6  MOV EAX,dword ptr [RBP + 0xd4]
+1402dc8cc  MOV ESI,0x46
+1402dc8d1  BT ESI,EAX
+1402dc8d4  JNC 0x1402dc8e2
+1402dc8d6  LEA RCX,[RBP + 0xc8]
+1402dc8dd  CALL 0x140001b50
+1402dc8e2  MOV EAX,dword ptr [RBP + 0x72c]
+1402dc8e8  BT ESI,EAX
+1402dc8eb  JNC 0x1402dc8f9
+1402dc8ed  LEA RCX,[RBP + 0x720]
+1402dc8f4  CALL 0x140001b50
+1402dc8f9  MOV EAX,dword ptr [RBP + 0x32c]
+1402dc8ff  MOV ESI,0x46
+1402dc904  BT ESI,EAX
+1402dc907  JNC 0x1402dc915
+1402dc909  LEA RCX,[RBP + 0x320]
+1402dc910  CALL 0x140001b50
+1402dc915  MOV EAX,dword ptr [RBP + 0x51c]
+1402dc91b  BT ESI,EAX
+1402dc91e  JNC 0x1402dc92c
+1402dc920  LEA RCX,[RBP + 0x510]
+1402dc927  CALL 0x140001b50
+1402dc92c  MOV EAX,dword ptr [RBP + 0x4c4]
+1402dc932  MOV ESI,0x46
+1402dc937  BT ESI,EAX
+1402dc93a  JNC 0x1402dc948
+1402dc93c  LEA RCX,[RBP + 0x4b8]
+1402dc943  CALL 0x140001b50
+1402dc948  MOV EAX,dword ptr [RBP + 0x4b4]
+1402dc94e  BT ESI,EAX
+1402dc951  JNC 0x1402dc95f
+1402dc953  LEA RCX,[RBP + 0x4a8]
+1402dc95a  CALL 0x140001b50
+1402dc95f  MOV EAX,dword ptr [RBP + 0x4fc]
+1402dc965  MOV ESI,0x46
+1402dc96a  BT ESI,EAX
+1402dc96d  JNC 0x1402dc97b
+1402dc96f  LEA RCX,[RBP + 0x4f0]
+1402dc976  CALL 0x140001b50
+1402dc97b  MOV EAX,dword ptr [RBP + 0x31c]
+1402dc981  BT ESI,EAX
+1402dc984  JNC 0x1402dc992
+1402dc986  LEA RCX,[RBP + 0x310]
+1402dc98d  CALL 0x140001b50
+1402dc992  MOV EAX,dword ptr [RBP + 0x82c]
+1402dc998  MOV ESI,0x46
+1402dc99d  BT ESI,EAX
+1402dc9a0  JNC 0x1402dc9ae
+1402dc9a2  LEA RCX,[RBP + 0x820]
+1402dc9a9  CALL 0x140001b50
+1402dc9ae  MOV EAX,dword ptr [RBP + 0x79c]
+1402dc9b4  BT ESI,EAX
+1402dc9b7  JNC 0x1402dc9c5
+1402dc9b9  LEA RCX,[RBP + 0x790]
+1402dc9c0  CALL 0x140001b50
+1402dc9c5  MOV EAX,dword ptr [RBP + 0x2ac]
+1402dc9cb  MOV ESI,0x46
+1402dc9d0  BT ESI,EAX
+1402dc9d3  JNC 0x1402dc9e1
+1402dc9d5  LEA RCX,[RBP + 0x2a0]
+1402dc9dc  CALL 0x140001b50
+1402dc9e1  MOV EAX,dword ptr [RBP + 0x29c]
+1402dc9e7  BT ESI,EAX
+1402dc9ea  JNC 0x1402dc9f8
+1402dc9ec  LEA RCX,[RBP + 0x290]
+1402dc9f3  CALL 0x140001b50
+1402dc9f8  MOV EAX,dword ptr [RBP + 0x7ac]
+1402dc9fe  MOV ESI,0x46
+1402dca03  BT ESI,EAX
+1402dca06  JNC 0x1402dca14
+1402dca08  LEA RCX,[RBP + 0x7a0]
+1402dca0f  CALL 0x140001b50
+1402dca14  MOV EAX,dword ptr [RBP + 0x28c]
+1402dca1a  BT ESI,EAX
+1402dca1d  JNC 0x1402dca2b
+1402dca1f  LEA RCX,[RBP + 0x280]
+1402dca26  CALL 0x140001b50
+1402dca2b  MOV EAX,dword ptr [RBP + 0x7bc]
+1402dca31  MOV ESI,0x46
+1402dca36  BT ESI,EAX
+1402dca39  JNC 0x1402dca47
+1402dca3b  LEA RCX,[RBP + 0x7b0]
+1402dca42  CALL 0x140001b50
+1402dca47  MOV EAX,dword ptr [RBP + 0x36c]
+1402dca4d  BT ESI,EAX
+1402dca50  JNC 0x1402dca5e
+1402dca52  LEA RCX,[RBP + 0x360]
+1402dca59  CALL 0x140001b50
+1402dca5e  MOV EAX,dword ptr [RBP + 0x33c]
+1402dca64  MOV ESI,0x46
+1402dca69  BT ESI,EAX
+1402dca6c  JNC 0x1402dca7a
+1402dca6e  LEA RCX,[RBP + 0x330]
+1402dca75  CALL 0x140001b50
+1402dca7a  MOV EAX,dword ptr [RBP + 0x4a4]
+1402dca80  BT ESI,EAX
+1402dca83  JNC 0x1402dca91
+1402dca85  LEA RCX,[RBP + 0x498]
+1402dca8c  CALL 0x140001b50
+1402dca91  MOV EAX,dword ptr [RBP + 0x71c]
+1402dca97  MOV ESI,0x46
+1402dca9c  BT ESI,EAX
+1402dca9f  JNC 0x1402dcaad
+1402dcaa1  LEA RCX,[RBP + 0x710]
+1402dcaa8  CALL 0x140001b50
+1402dcaad  MOV EAX,dword ptr [RBP + 0x76c]
+1402dcab3  BT ESI,EAX
+1402dcab6  JNC 0x1402dcac4
+1402dcab8  LEA RCX,[RBP + 0x760]
+1402dcabf  CALL 0x140001b50
+1402dcac4  MOV EAX,dword ptr [RBP + 0x75c]
+1402dcaca  MOV ESI,0x46
+1402dcacf  BT ESI,EAX
+1402dcad2  JNC 0x1402dcae0
+1402dcad4  LEA RCX,[RBP + 0x750]
+1402dcadb  CALL 0x140001b50
+1402dcae0  MOV EAX,dword ptr [RBP + 0x50c]
+1402dcae6  BT ESI,EAX
+1402dcae9  JNC 0x1402dcaf7
+1402dcaeb  LEA RCX,[RBP + 0x500]
+1402dcaf2  CALL 0x140001b50
+1402dcaf7  MOV EAX,dword ptr [RBP + 0x70c]
+1402dcafd  MOV ESI,0x46
+1402dcb02  BT ESI,EAX
+1402dcb05  JNC 0x1402dcb13
+1402dcb07  LEA RCX,[RBP + 0x700]
+1402dcb0e  CALL 0x140001b50
+1402dcb13  MOV EAX,dword ptr [RBP + 0x6fc]
+1402dcb19  BT ESI,EAX
+1402dcb1c  JNC 0x1402dcb2a
+1402dcb1e  LEA RCX,[RBP + 0x6f0]
+1402dcb25  CALL 0x140001b50
+1402dcb2a  MOV EAX,dword ptr [RBP + 0x6ec]
+1402dcb30  MOV ESI,0x46
+1402dcb35  BT ESI,EAX
+1402dcb38  JNC 0x1402dcb46
+1402dcb3a  LEA RCX,[RBP + 0x6e0]
+1402dcb41  CALL 0x140001b50
+1402dcb46  MOV EAX,dword ptr [RBP + 0x6dc]
+1402dcb4c  BT ESI,EAX
+1402dcb4f  JNC 0x1402dcb5d
+1402dcb51  LEA RCX,[RBP + 0x6d0]
+1402dcb58  CALL 0x140001b50
+1402dcb5d  MOV EAX,dword ptr [RBP + 0x6cc]
+1402dcb63  MOV ESI,0x46
+1402dcb68  BT ESI,EAX
+1402dcb6b  JNC 0x1402dcb79
+1402dcb6d  LEA RCX,[RBP + 0x6c0]
+1402dcb74  CALL 0x140001b50
+1402dcb79  MOV EAX,dword ptr [RBP + 0x6bc]
+1402dcb7f  BT ESI,EAX
+1402dcb82  JNC 0x1402dcb90
+1402dcb84  LEA RCX,[RBP + 0x6b0]
+1402dcb8b  CALL 0x140001b50
+1402dcb90  MOV EAX,dword ptr [RBP + 0x6ac]
+1402dcb96  MOV ESI,0x46
+1402dcb9b  BT ESI,EAX
+1402dcb9e  JNC 0x1402dcbac
+1402dcba0  LEA RCX,[RBP + 0x6a0]
+1402dcba7  CALL 0x140001b50
+1402dcbac  MOV EAX,dword ptr [RBP + 0x69c]
+1402dcbb2  BT ESI,EAX
+1402dcbb5  JNC 0x1402dcbc3
+1402dcbb7  LEA RCX,[RBP + 0x690]
+1402dcbbe  CALL 0x140001b50
+1402dcbc3  MOV EAX,dword ptr [RBP + 0x68c]
+1402dcbc9  MOV ESI,0x46
+1402dcbce  BT ESI,EAX
+1402dcbd1  JNC 0x1402dcbdf
+1402dcbd3  LEA RCX,[RBP + 0x680]
+1402dcbda  CALL 0x140001b50
+1402dcbdf  MOV EAX,dword ptr [RBP + 0x67c]
+1402dcbe5  BT ESI,EAX
+1402dcbe8  JNC 0x1402dcbf6
+1402dcbea  LEA RCX,[RBP + 0x670]
+1402dcbf1  CALL 0x140001b50
+1402dcbf6  MOV EAX,dword ptr [RBP + 0x66c]
+1402dcbfc  MOV ESI,0x46
+1402dcc01  BT ESI,EAX
+1402dcc04  JNC 0x1402dcc12
+1402dcc06  LEA RCX,[RBP + 0x660]
+1402dcc0d  CALL 0x140001b50
+1402dcc12  MOV EAX,dword ptr [RBP + 0x65c]
+1402dcc18  BT ESI,EAX
+1402dcc1b  JNC 0x1402dcc29
+1402dcc1d  LEA RCX,[RBP + 0x650]
+1402dcc24  CALL 0x140001b50
+1402dcc29  MOV EAX,dword ptr [RBP + 0x64c]
+1402dcc2f  MOV ESI,0x46
+1402dcc34  BT ESI,EAX
+1402dcc37  JNC 0x1402dcc45
+1402dcc39  LEA RCX,[RBP + 0x640]
+1402dcc40  CALL 0x140001b50
+1402dcc45  MOV EAX,dword ptr [RBP + 0x63c]
+1402dcc4b  BT ESI,EAX
+1402dcc4e  JNC 0x1402dcc5c
+1402dcc50  LEA RCX,[RBP + 0x630]
+1402dcc57  CALL 0x140001b50
+1402dcc5c  MOV EAX,dword ptr [RBP + 0x62c]
+1402dcc62  MOV ESI,0x46
+1402dcc67  BT ESI,EAX
+1402dcc6a  JNC 0x1402dcc78
+1402dcc6c  LEA RCX,[RBP + 0x620]
+1402dcc73  CALL 0x140001b50
+1402dcc78  MOV EAX,dword ptr [RBP + 0x61c]
+1402dcc7e  BT ESI,EAX
+1402dcc81  JNC 0x1402dcc8f
+1402dcc83  LEA RCX,[RBP + 0x610]
+1402dcc8a  CALL 0x140001b50
+1402dcc8f  MOV EAX,dword ptr [RBP + 0x60c]
+1402dcc95  MOV ESI,0x46
+1402dcc9a  BT ESI,EAX
+1402dcc9d  JNC 0x1402dccab
+1402dcc9f  LEA RCX,[RBP + 0x600]
+1402dcca6  CALL 0x140001b50
+1402dccab  MOV EAX,dword ptr [RBP + 0x5fc]
+1402dccb1  BT ESI,EAX
+1402dccb4  JNC 0x1402dccc2
+1402dccb6  LEA RCX,[RBP + 0x5f0]
+1402dccbd  CALL 0x140001b50
+1402dccc2  MOV EAX,dword ptr [RBP + 0x5ec]
+1402dccc8  MOV ESI,0x46
+1402dcccd  BT ESI,EAX
+1402dccd0  JNC 0x1402dccde
+1402dccd2  LEA RCX,[RBP + 0x5e0]
+1402dccd9  CALL 0x140001b50
+1402dccde  MOV EAX,dword ptr [RBP + 0x5dc]
+1402dcce4  BT ESI,EAX
+1402dcce7  JNC 0x1402dccf5
+1402dcce9  LEA RCX,[RBP + 0x5d0]
+1402dccf0  CALL 0x140001b50
+1402dccf5  MOV EAX,dword ptr [RBP + 0x5cc]
+1402dccfb  MOV ESI,0x46
+1402dcd00  BT ESI,EAX
+1402dcd03  JNC 0x1402dcd11
+1402dcd05  LEA RCX,[RBP + 0x5c0]
+1402dcd0c  CALL 0x140001b50
+1402dcd11  MOV EAX,dword ptr [RBP + 0x5bc]
+1402dcd17  BT ESI,EAX
+1402dcd1a  JNC 0x1402dcd28
+1402dcd1c  LEA RCX,[RBP + 0x5b0]
+1402dcd23  CALL 0x140001b50
+1402dcd28  MOV EAX,dword ptr [RBP + 0x5ac]
+1402dcd2e  MOV ESI,0x46
+1402dcd33  BT ESI,EAX
+1402dcd36  JNC 0x1402dcd44
+1402dcd38  LEA RCX,[RBP + 0x5a0]
+1402dcd3f  CALL 0x140001b50
+1402dcd44  MOV EAX,dword ptr [RBP + 0x59c]
+1402dcd4a  BT ESI,EAX
+1402dcd4d  JNC 0x1402dcd5b
+1402dcd4f  LEA RCX,[RBP + 0x590]
+1402dcd56  CALL 0x140001b50
+1402dcd5b  MOV EAX,dword ptr [RBP + 0x58c]
+1402dcd61  MOV ESI,0x46
+1402dcd66  BT ESI,EAX
+1402dcd69  JNC 0x1402dcd77
+1402dcd6b  LEA RCX,[RBP + 0x580]
+1402dcd72  CALL 0x140001b50
+1402dcd77  MOV EAX,dword ptr [RBP + 0x57c]
+1402dcd7d  BT ESI,EAX
+1402dcd80  JNC 0x1402dcd8e
+1402dcd82  LEA RCX,[RBP + 0x570]
+1402dcd89  CALL 0x140001b50
+1402dcd8e  MOV EAX,dword ptr [RBP + 0x56c]
+1402dcd94  MOV ESI,0x46
+1402dcd99  BT ESI,EAX
+1402dcd9c  JNC 0x1402dcdaa
+1402dcd9e  LEA RCX,[RBP + 0x560]
+1402dcda5  CALL 0x140001b50
+1402dcdaa  MOV EAX,dword ptr [RBP + 0x55c]
+1402dcdb0  BT ESI,EAX
+1402dcdb3  JNC 0x1402dcdc1
+1402dcdb5  LEA RCX,[RBP + 0x550]
+1402dcdbc  CALL 0x140001b50
+1402dcdc1  MOV EAX,dword ptr [RBP + 0x54c]
+1402dcdc7  MOV ESI,0x46
+1402dcdcc  BT ESI,EAX
+1402dcdcf  JNC 0x1402dcddd
+1402dcdd1  LEA RCX,[RBP + 0x540]
+1402dcdd8  CALL 0x140001b50
+1402dcddd  MOV EAX,dword ptr [RBP + 0x53c]
+1402dcde3  BT ESI,EAX
+1402dcde6  JNC 0x1402dcdf4
+1402dcde8  LEA RCX,[RBP + 0x530]
+1402dcdef  CALL 0x140001b50
+1402dcdf4  MOV RAX,qword ptr [RBP + 0x800]
+1402dcdfb  MOV qword ptr [0x142182d78],RAX
+1402dce02  MOV dword ptr [RBP + 0x780],0x9
+1402dce0c  MOV EAX,dword ptr [RBP + 0x7fc]
+1402dce12  MOV ECX,0x46
+1402dce17  BT ECX,EAX
+1402dce1a  JNC 0x1402dce28
+1402dce1c  LEA RCX,[RBP + 0x7f0]
+1402dce23  CALL 0x140001b50
+1402dce28  MOV qword ptr [RBP + 0x7f0],0x0
+1402dce33  MOV RAX,0x500000000
+1402dce3d  MOV qword ptr [RBP + 0x7f8],RAX
+1402dce44  MOV RDX,qword ptr [RBP + 0x4e8]
+1402dce4b  MOV RCX,qword ptr [RBP + 0x868]
+1402dce52  MOV qword ptr [RSP + 0x20],0x0
+1402dce5b  LEA R8,[RBP + 0x7f0]
+1402dce62  XOR R9D,R9D
+1402dce65  CALL 0x14003d740
+1402dce6a  MOV dword ptr [RBP + 0x780],0xa
+1402dce74  MOV RCX,qword ptr [RBP + 0x868]
+1402dce7b  MOV RAX,qword ptr [RCX]
+1402dce7e  MOV EDX,0x18afc
+1402dce83  CALL qword ptr [RAX + 0x10]
+1402dce86  MOV RSI,RAX
+1402dce89  MOV EAX,dword ptr [RAX + 0xc]
+1402dce8c  MOV ECX,0x46
+1402dce91  BT ECX,EAX
+1402dce94  JNC 0x1402dce9e
+1402dce96  MOV RCX,RSI
+1402dce99  CALL 0x140001b50
+1402dce9e  MOV dword ptr [RSI + 0xc],0x0
+1402dcea5  MOV qword ptr [RSI],0x0
+1402dceac  MOV RCX,qword ptr [RBP + 0x868]
+1402dceb3  MOV RAX,qword ptr [RCX]
+1402dceb6  MOV EDX,0x189a1
+1402dcebb  CALL qword ptr [RAX + 0x8]
+1402dcebe  MOV dword ptr [RBP + 0x53c],0x0
+1402dcec8  MOV RCX,0x3ff0000000000000
+1402dced2  MOV qword ptr [RBP + 0x530],RCX
+1402dced9  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402dcee1  LEA RDX,[RBP + 0x530]
+1402dcee8  MOV RCX,RAX
+1402dceeb  XOR R9D,R9D
+1402dceee  CALL 0x1416d9df0
+1402dcef3  TEST EAX,EAX
+1402dcef5  JNZ 0x1402dcf46
+1402dcef7  MOV RCX,qword ptr [RBP + 0x868]
+1402dcefe  MOV RAX,qword ptr [RCX]
+1402dcf01  MOV EDX,0x188a5
+1402dcf06  CALL qword ptr [RAX + 0x8]
+1402dcf09  MOV dword ptr [RBP + 0x53c],0x0
+1402dcf13  MOV RCX,0x3ff0000000000000
+1402dcf1d  MOV qword ptr [RBP + 0x530],RCX
+1402dcf24  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402dcf2c  LEA RDX,[RBP + 0x530]
+1402dcf33  MOV RCX,RAX
+1402dcf36  XOR R9D,R9D
+1402dcf39  CALL 0x1416d9df0
+1402dcf3e  TEST EAX,EAX
+1402dcf40  JZ 0x1402dd63f
+1402dcf46  MOV RCX,qword ptr [RBP + 0x868]
+1402dcf4d  MOV RAX,qword ptr [RCX]
+1402dcf50  MOV EDX,0x188a6
+1402dcf55  CALL qword ptr [RAX + 0x8]
+1402dcf58  MOV dword ptr [RBP + 0x53c],0x0
+1402dcf62  MOV qword ptr [RBP + 0x530],0x0
+1402dcf6d  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402dcf75  LEA RDX,[RBP + 0x530]
+1402dcf7c  MOV RCX,RAX
+1402dcf7f  MOV R9B,0x1
+1402dcf82  CALL 0x1416d9df0
+1402dcf87  TEST EAX,EAX
+1402dcf89  JLE 0x1402dd0d8
+1402dcf8f  MOV dword ptr [RBP + 0x780],0x2f
+1402dcf99  MOV EAX,dword ptr [RBP + 0x7fc]
+1402dcf9f  MOV ECX,0x46
+1402dcfa4  BT ECX,EAX
+1402dcfa7  JNC 0x1402dcfb5
+1402dcfa9  LEA RCX,[RBP + 0x7f0]
+1402dcfb0  CALL 0x140001b50
+1402dcfb5  MOV qword ptr [RBP + 0x7f0],0x0
+1402dcfc0  MOV RAX,0x500000000
+1402dcfca  MOV qword ptr [RBP + 0x7f8],RAX
+1402dcfd1  MOV RCX,qword ptr [RBP + 0x868]
+1402dcfd8  MOV RAX,qword ptr [RCX]
+1402dcfdb  MOV EDX,0x188a6
+1402dcfe0  CALL qword ptr [RAX + 0x8]
+1402dcfe3  MOV RDI,RAX
+1402dcfe6  MOV RCX,qword ptr [RBP + 0x868]
+1402dcfed  MOV RAX,qword ptr [RCX]
+1402dcff0  MOV EDX,0x189cf
+1402dcff5  CALL qword ptr [RAX + 0x10]
+1402dcff8  MOV RSI,RAX
+1402dcffb  LEA RBX,[RBP + 0x1a0]
+1402dd002  MOV RCX,RBX
+1402dd005  MOV RDX,RAX
+1402dd008  CALL 0x1400019a0
+1402dd00d  MOV qword ptr [RBP + -0x40],RBX
+1402dd011  LEA RBX,[RBP + 0x1b0]
+1402dd018  LEA RDX,[0x142180080]
+1402dd01f  MOV RCX,RBX
+1402dd022  CALL 0x140002730
+1402dd027  MOV qword ptr [RBP + -0x38],RBX
+1402dd02b  MOV dword ptr [RBP + 0x53c],0x0
+1402dd035  MOV RAX,0x3fb999999999999a
+1402dd03f  MOV qword ptr [RBP + 0x530],RAX
+1402dd046  LEA RCX,[RBP + 0x530]
+1402dd04d  MOV RDX,RDI
+1402dd050  CALL 0x140001fe0
+1402dd055  LEA RDI,[RBP + 0x1c0]
+1402dd05c  LEA RDX,[RBP + 0x530]
+1402dd063  MOV RCX,RDI
+1402dd066  CALL 0x1400019a0
+1402dd06b  MOV EAX,dword ptr [RBP + 0x53c]
+1402dd071  MOV ECX,0x46
+1402dd076  BT ECX,EAX
+1402dd079  JNC 0x1402dd087
+1402dd07b  LEA RCX,[RBP + 0x530]
+1402dd082  CALL 0x140001b50
+1402dd087  MOV qword ptr [RBP + -0x30],RDI
+1402dd08b  MOV RDX,qword ptr [RBP + 0x4e8]
+1402dd092  MOV RCX,qword ptr [RBP + 0x868]
+1402dd099  LEA RAX,[RBP + -0x40]
+1402dd09d  MOV qword ptr [RSP + 0x20],RAX
+1402dd0a2  LEA R8,[RBP + 0x7f0]
+1402dd0a9  MOV R9D,0x3
+1402dd0af  CALL 0x14003b450
+1402dd0b4  MOV RDI,RAX
+1402dd0b7  MOV RCX,qword ptr [RBP + 0x868]
+1402dd0be  CALL 0x1416a8cb0
+1402dd0c3  MOV RCX,RSI
+1402dd0c6  MOV RDX,RDI
+1402dd0c9  CALL 0x1400019a0
+1402dd0ce  MOV ECX,0x1
+1402dd0d3  CALL 0x1416a8c00
+1402dd0d8  MOV RCX,qword ptr [RBP + 0x868]
+1402dd0df  MOV RAX,qword ptr [RCX]
+1402dd0e2  MOV EDX,0x188a7
+1402dd0e7  CALL qword ptr [RAX + 0x8]
+1402dd0ea  MOV RCX,RAX
+1402dd0ed  CALL 0x1416927d0
+1402dd0f2  TEST AL,AL
+1402dd0f4  JZ 0x1402dd13e
+1402dd0f6  MOV dword ptr [RBP + 0x780],0x31
+1402dd100  MOV RCX,qword ptr [RBP + 0x868]
+1402dd107  MOV RAX,qword ptr [RCX]
+1402dd10a  MOV EDX,0x1898f
+1402dd10f  CALL qword ptr [RAX + 0x10]
+1402dd112  MOV RSI,RAX
+1402dd115  MOV EAX,dword ptr [RAX + 0xc]
+1402dd118  MOV ECX,0x46
+1402dd11d  BT ECX,EAX
+1402dd120  JNC 0x1402dd12a
+1402dd122  MOV RCX,RSI
+1402dd125  CALL 0x140001b50
+1402dd12a  MOV dword ptr [RSI + 0xc],0x0
+1402dd131  MOV RAX,0x3ff0000000000000
+1402dd13b  MOV qword ptr [RSI],RAX
+1402dd13e  MOV RCX,qword ptr [RBP + 0x868]
+1402dd145  MOV RAX,qword ptr [RCX]
+1402dd148  MOV EDX,0x18b8c
+1402dd14d  CALL qword ptr [RAX + 0x8]
+1402dd150  MOV dword ptr [RBP + 0x53c],0x0
+1402dd15a  MOV qword ptr [RBP + 0x530],0x0
+1402dd165  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402dd16d  LEA RDX,[RBP + 0x530]
+1402dd174  MOV RCX,RAX
+1402dd177  XOR R9D,R9D
+1402dd17a  CALL 0x1416d9df0
+1402dd17f  TEST EAX,EAX
+1402dd181  JNZ 0x1402dd1fd
+1402dd183  MOV dword ptr [RBP + 0x780],0x33
+1402dd18d  MOV RCX,qword ptr [RBP + 0x868]
+1402dd194  MOV RAX,qword ptr [RCX]
+1402dd197  MOV EDX,0x189cf
+1402dd19c  CALL qword ptr [RAX + 0x10]
+1402dd19f  MOV RSI,RAX
+1402dd1a2  MOV EAX,dword ptr [RAX + 0xc]
+1402dd1a5  MOV ECX,0x46
+1402dd1aa  BT ECX,EAX
+1402dd1ad  JNC 0x1402dd1b7
+1402dd1af  MOV RCX,RSI
+1402dd1b2  CALL 0x140001b50
+1402dd1b7  MOV dword ptr [RSI + 0xc],0x0
+1402dd1be  MOV qword ptr [RSI],0x0
+1402dd1c5  MOV RCX,qword ptr [RBP + 0x868]
+1402dd1cc  MOV RAX,qword ptr [RCX]
+1402dd1cf  MOV EDX,0x18e26
+1402dd1d4  CALL qword ptr [RAX + 0x10]
+1402dd1d7  MOV RSI,RAX
+1402dd1da  MOV EAX,dword ptr [RAX + 0xc]
+1402dd1dd  MOV ECX,0x46
+1402dd1e2  BT ECX,EAX
+1402dd1e5  JNC 0x1402dd1ef
+1402dd1e7  MOV RCX,RSI
+1402dd1ea  CALL 0x140001b50
+1402dd1ef  MOV dword ptr [RSI + 0xc],0x0
+1402dd1f6  MOV qword ptr [RSI],0x0
+1402dd1fd  MOV dword ptr [RBP + 0x780],0x35
+1402dd207  MOV RCX,qword ptr [RBP + 0x868]
+1402dd20e  MOV RAX,qword ptr [RCX]
+1402dd211  MOV EDX,0x18e3a
+1402dd216  CALL qword ptr [RAX + 0x10]
+1402dd219  MOV RSI,RAX
+1402dd21c  MOV EDX,dword ptr [0x1420d58e8]
+1402dd222  MOV RCX,qword ptr [RBP + 0x868]
+1402dd229  MOV byte ptr [RSP + 0x28],0x0
+1402dd22e  MOV byte ptr [RSP + 0x20],0x0
+1402dd233  LEA R9,[RBP + 0x340]
+1402dd23a  MOV R8D,0x80000000
+1402dd240  CALL 0x1416cea80
+1402dd245  MOV RCX,qword ptr [RBP + 0x868]
+1402dd24c  CALL 0x1416a8cb0
+1402dd251  LEA RDX,[RBP + 0x340]
+1402dd258  MOV RCX,RSI
+1402dd25b  CALL 0x1400019a0
+1402dd260  MOV ECX,0x1
+1402dd265  CALL 0x1416a8c00
+1402dd26a  MOV dword ptr [RBP + 0x780],0x37
+1402dd274  MOV RCX,qword ptr [RBP + 0x868]
+1402dd27b  MOV RAX,qword ptr [RCX]
+1402dd27e  MOV EDX,0x18e49
+1402dd283  CALL qword ptr [RAX + 0x10]
+1402dd286  MOV RSI,RAX
+1402dd289  MOV EDX,dword ptr [0x1420d58f8]
+1402dd28f  MOV RCX,qword ptr [RBP + 0x868]
+1402dd296  MOV byte ptr [RSP + 0x28],0x0
+1402dd29b  MOV byte ptr [RSP + 0x20],0x0
+1402dd2a0  LEA R9,[RBP + 0x350]
+1402dd2a7  MOV R8D,0x80000000
+1402dd2ad  CALL 0x1416cea80
+1402dd2b2  MOV RCX,qword ptr [RBP + 0x868]
+1402dd2b9  CALL 0x1416a8cb0
+1402dd2be  LEA RDX,[RBP + 0x350]
+1402dd2c5  MOV RCX,RSI
+1402dd2c8  CALL 0x1400019a0
+1402dd2cd  MOV ECX,0x1
+1402dd2d2  CALL 0x1416a8c00
+1402dd2d7  MOV EAX,dword ptr [RBP + 0xc4]
+1402dd2dd  MOV ESI,0x46
+1402dd2e2  BT ESI,EAX
+1402dd2e5  JNC 0x1402dd2f3
+1402dd2e7  LEA RCX,[RBP + 0xb8]
+1402dd2ee  CALL 0x140001b50
+1402dd2f3  MOV EAX,dword ptr [RBP + 0xb4]
+1402dd2f9  BT ESI,EAX
+1402dd2fc  JNC 0x1402dd30a
+1402dd2fe  LEA RCX,[RBP + 0xa8]
+1402dd305  CALL 0x140001b50
+1402dd30a  MOV EAX,dword ptr [RBP + 0xa4]
+1402dd310  MOV ESI,0x46
+1402dd315  BT ESI,EAX
+1402dd318  JNC 0x1402dd326
+1402dd31a  LEA RCX,[RBP + 0x98]
+1402dd321  CALL 0x140001b50
+1402dd326  MOV EAX,dword ptr [RBP + 0x94]
+1402dd32c  BT ESI,EAX
+1402dd32f  JNC 0x1402dd33d
+1402dd331  LEA RCX,[RBP + 0x88]
+1402dd338  CALL 0x140001b50
+1402dd33d  MOV EAX,dword ptr [RBP + 0x84]
+1402dd343  MOV ESI,0x46
+1402dd348  BT ESI,EAX
+1402dd34b  JNC 0x1402dd356
+1402dd34d  LEA RCX,[RBP + 0x78]
+1402dd351  CALL 0x140001b50
+1402dd356  MOV EAX,dword ptr [RBP + 0x74]
+1402dd359  BT ESI,EAX
+1402dd35c  JNC 0x1402dd367
+1402dd35e  LEA RCX,[RBP + 0x68]
+1402dd362  CALL 0x140001b50
+1402dd367  MOV EAX,dword ptr [RBP + 0x64]
+1402dd36a  MOV ESI,0x46
+1402dd36f  BT ESI,EAX
+1402dd372  JNC 0x1402dd37d
+1402dd374  LEA RCX,[RBP + 0x58]
+1402dd378  CALL 0x140001b50
+1402dd37d  MOV EAX,dword ptr [RBP + 0x54]
+1402dd380  BT ESI,EAX
+1402dd383  JNC 0x1402dd38e
+1402dd385  LEA RCX,[RBP + 0x48]
+1402dd389  CALL 0x140001b50
+1402dd38e  MOV EAX,dword ptr [RBP + 0x44]
+1402dd391  MOV ESI,0x46
+1402dd396  BT ESI,EAX
+1402dd399  JNC 0x1402dd3a4
+1402dd39b  LEA RCX,[RBP + 0x38]
+1402dd39f  CALL 0x140001b50
+1402dd3a4  MOV EAX,dword ptr [RBP + 0x34]
+1402dd3a7  BT ESI,EAX
+1402dd3aa  JNC 0x1402dd3b5
+1402dd3ac  LEA RCX,[RBP + 0x28]
+1402dd3b0  CALL 0x140001b50
+1402dd3b5  MOV EAX,dword ptr [RBP + 0x30c]
+1402dd3bb  MOV ESI,0x46
+1402dd3c0  BT ESI,EAX
+1402dd3c3  JNC 0x1402dd3d1
+1402dd3c5  LEA RCX,[RBP + 0x300]
+1402dd3cc  CALL 0x140001b50
+1402dd3d1  MOV EAX,dword ptr [RBP + 0x7fc]
+1402dd3d7  BT ESI,EAX
+1402dd3da  JNC 0x1402dd3e8
+1402dd3dc  LEA RCX,[RBP + 0x7f0]
+1402dd3e3  CALL 0x140001b50
+1402dd3e8  MOV EAX,dword ptr [RBP + 0x184]
+1402dd3ee  MOV ESI,0x46
+1402dd3f3  BT ESI,EAX
+1402dd3f6  JNC 0x1402dd404
+1402dd3f8  LEA RCX,[RBP + 0x178]
+1402dd3ff  CALL 0x140001b50
+1402dd404  MOV EAX,dword ptr [RBP + 0x174]
+1402dd40a  BT ESI,EAX
+1402dd40d  JNC 0x1402dd41b
+1402dd40f  LEA RCX,[RBP + 0x168]
+1402dd416  CALL 0x140001b50
+1402dd41b  MOV EAX,dword ptr [RBP + 0x4e4]
+1402dd421  MOV ESI,0x46
+1402dd426  BT ESI,EAX
+1402dd429  JNC 0x1402dd437
+1402dd42b  LEA RCX,[RBP + 0x4d8]
+1402dd432  CALL 0x140001b50
+1402dd437  MOV EAX,dword ptr [RBP + 0x2fc]
+1402dd43d  BT ESI,EAX
+1402dd440  JNC 0x1402dd44e
+1402dd442  LEA RCX,[RBP + 0x2f0]
+1402dd449  CALL 0x140001b50
+1402dd44e  MOV EAX,dword ptr [RBP + 0x2ec]
+1402dd454  MOV ESI,0x46
+1402dd459  BT ESI,EAX
+1402dd45c  JNC 0x1402dd46a
+1402dd45e  LEA RCX,[RBP + 0x2e0]
+1402dd465  CALL 0x140001b50
+1402dd46a  MOV EAX,dword ptr [RBP + 0x35c]
+1402dd470  BT ESI,EAX
+1402dd473  JNC 0x1402dd481
+1402dd475  LEA RCX,[RBP + 0x350]
+1402dd47c  CALL 0x140001b50
+1402dd481  MOV EAX,dword ptr [RBP + 0x34c]
+1402dd487  MOV ESI,0x46
+1402dd48c  BT ESI,EAX
+1402dd48f  JNC 0x1402dd49d
+1402dd491  LEA RCX,[RBP + 0x340]
+1402dd498  CALL 0x140001b50
+1402dd49d  MOV EAX,dword ptr [RBP + 0x25c]
+1402dd4a3  BT ESI,EAX
+1402dd4a6  JNC 0x1402dd4b4
+1402dd4a8  LEA RCX,[RBP + 0x250]
+1402dd4af  CALL 0x140001b50
+1402dd4b4  MOV EAX,dword ptr [RBP + 0x24c]
+1402dd4ba  MOV ESI,0x46
+1402dd4bf  BT ESI,EAX
+1402dd4c2  JNC 0x1402dd4d0
+1402dd4c4  LEA RCX,[RBP + 0x240]
+1402dd4cb  CALL 0x140001b50
+1402dd4d0  MOV EAX,dword ptr [RBP + 0x23c]
+1402dd4d6  BT ESI,EAX
+1402dd4d9  JNC 0x1402dd4e7
+1402dd4db  LEA RCX,[RBP + 0x230]
+1402dd4e2  CALL 0x140001b50
+1402dd4e7  MOV EAX,dword ptr [RBP + 0x22c]
+1402dd4ed  MOV ESI,0x46
+1402dd4f2  BT ESI,EAX
+1402dd4f5  JNC 0x1402dd503
+1402dd4f7  LEA RCX,[RBP + 0x220]
+1402dd4fe  CALL 0x140001b50
+1402dd503  MOV EAX,dword ptr [RBP + 0x21c]
+1402dd509  BT ESI,EAX
+1402dd50c  JNC 0x1402dd51a
+1402dd50e  LEA RCX,[RBP + 0x210]
+1402dd515  CALL 0x140001b50
+1402dd51a  MOV EAX,dword ptr [RBP + 0x20c]
+1402dd520  MOV ESI,0x46
+1402dd525  BT ESI,EAX
+1402dd528  JNC 0x1402dd536
+1402dd52a  LEA RCX,[RBP + 0x200]
+1402dd531  CALL 0x140001b50
+1402dd536  MOV EAX,dword ptr [RBP + 0x1fc]
+1402dd53c  BT ESI,EAX
+1402dd53f  JNC 0x1402dd54d
+1402dd541  LEA RCX,[RBP + 0x1f0]
+1402dd548  CALL 0x140001b50
+1402dd54d  MOV EAX,dword ptr [RBP + 0x1ec]
+1402dd553  MOV ESI,0x46
+1402dd558  BT ESI,EAX
+1402dd55b  JNC 0x1402dd569
+1402dd55d  LEA RCX,[RBP + 0x1e0]
+1402dd564  CALL 0x140001b50
+1402dd569  MOV EAX,dword ptr [RBP + 0x1dc]
+1402dd56f  BT ESI,EAX
+1402dd572  JNC 0x1402dd580
+1402dd574  LEA RCX,[RBP + 0x1d0]
+1402dd57b  CALL 0x140001b50
+1402dd580  MOV EAX,dword ptr [RBP + 0x1cc]
+1402dd586  MOV ESI,0x46
+1402dd58b  BT ESI,EAX
+1402dd58e  JNC 0x1402dd59c
+1402dd590  LEA RCX,[RBP + 0x1c0]
+1402dd597  CALL 0x140001b50
+1402dd59c  MOV EAX,dword ptr [RBP + 0x1bc]
+1402dd5a2  BT ESI,EAX
+1402dd5a5  JNC 0x1402dd5b3
+1402dd5a7  LEA RCX,[RBP + 0x1b0]
+1402dd5ae  CALL 0x140001b50
+1402dd5b3  MOV EAX,dword ptr [RBP + 0x1ac]
+1402dd5b9  MOV ECX,0x46
+1402dd5be  BT ECX,EAX
+1402dd5c1  JNC 0x1402dd5cf
+1402dd5c3  LEA RCX,[RBP + 0x1a0]
+1402dd5ca  CALL 0x140001b50
+1402dd5cf  MOV RAX,qword ptr [RBP + 0x770]
+1402dd5d6  MOV qword ptr [0x142182d78],RAX
+1402dd5dd  MOVAPS XMM6,xmmword ptr [RBP + 0x8d0]
+1402dd5e4  MOVAPS XMM7,xmmword ptr [RBP + 0x8e0]
+1402dd5eb  MOVAPS XMM8,xmmword ptr [RBP + 0x8f0]
+1402dd5f3  MOVAPS XMM9,xmmword ptr [RBP + 0x900]
+1402dd5fb  MOVAPS XMM10,xmmword ptr [RBP + 0x910]
+1402dd603  MOVAPS XMM11,xmmword ptr [RBP + 0x920]
+1402dd60b  MOVAPS XMM12,xmmword ptr [RBP + 0x930]
+1402dd613  MOVAPS XMM13,xmmword ptr [RBP + 0x940]
+1402dd61b  MOVAPS XMM14,xmmword ptr [RBP + 0x950]
+1402dd623  MOVAPS XMM15,xmmword ptr [RBP + 0x960]
+1402dd62b  ADD RSP,0x9f8
+1402dd632  POP RBX
+1402dd633  POP RDI
+1402dd634  POP RSI
+1402dd635  POP R12
+1402dd637  POP R13
+1402dd639  POP R14
+1402dd63b  POP R15
+1402dd63d  POP RBP
+1402dd63e  RET
+1402dd63f  MOV dword ptr [RBP + 0x780],0xc
+1402dd649  MOV RCX,qword ptr [RBP + 0x868]
+1402dd650  MOV RAX,qword ptr [RCX]
+1402dd653  MOV EDX,0x18e3b
+1402dd658  CALL qword ptr [RAX + 0x10]
+1402dd65b  MOV RSI,RAX
+1402dd65e  XORPD XMM0,XMM0
+1402dd662  MOVAPD xmmword ptr [RBP + 0x3a0],XMM0
+1402dd66a  MOV byte ptr [RSP + 0x28],0x0
+1402dd66f  MOV byte ptr [RSP + 0x20],0x0
+1402dd674  LEA R9,[RBP + 0x3a0]
+1402dd67b  MOV ECX,0x40
+1402dd680  MOV EDX,0x18e3d
+1402dd685  MOV R8D,0x80000000
+1402dd68b  CALL 0x1416d0010
+1402dd690  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402dd698  LEA RDX,[RBP + 0x3a0]
+1402dd69f  MOV RCX,RSI
+1402dd6a2  MOV R9B,0x1
+1402dd6a5  CALL 0x1416d9df0
+1402dd6aa  CMP EAX,-0x2
+1402dd6ad  JZ 0x1402dcf46
+1402dd6b3  TEST EAX,EAX
+1402dd6b5  JG 0x1402dcf46
+1402dd6bb  MOV dword ptr [RBP + 0x780],0xd
+1402dd6c5  MOV RCX,qword ptr [RBP + 0x868]
+1402dd6cc  MOV RAX,qword ptr [RCX]
+1402dd6cf  MOV EDX,0x18e3d
+1402dd6d4  CALL qword ptr [RAX + 0x10]
+1402dd6d7  MOV RSI,RAX
+1402dd6da  XORPD XMM0,XMM0
+1402dd6de  MOVAPD xmmword ptr [RBP + 0x870],XMM0
+1402dd6e6  MOV byte ptr [RSP + 0x28],0x0
+1402dd6eb  MOV byte ptr [RSP + 0x20],0x0
+1402dd6f0  LEA R9,[RBP + 0x870]
+1402dd6f7  MOV ECX,0x40
+1402dd6fc  MOV EDX,0x18e3b
+1402dd701  MOV R8D,0x80000000
+1402dd707  CALL 0x1416d0010
+1402dd70c  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402dd714  LEA RDX,[RBP + 0x870]
+1402dd71b  MOV RCX,RSI
+1402dd71e  MOV R9B,0x1
+1402dd721  CALL 0x1416d9df0
+1402dd726  TEST EAX,EAX
+1402dd728  JS 0x1402dcf46
+1402dd72e  MOV dword ptr [RBP + 0x780],0xe
+1402dd738  MOV RCX,qword ptr [RBP + 0x868]
+1402dd73f  MOV RAX,qword ptr [RCX]
+1402dd742  MOV EDX,0x18e4b
+1402dd747  CALL qword ptr [RAX + 0x10]
+1402dd74a  MOV RSI,RAX
+1402dd74d  XORPD XMM0,XMM0
+1402dd751  MOVAPD xmmword ptr [RBP + 0x800],XMM0
+1402dd759  MOV byte ptr [RSP + 0x28],0x0
+1402dd75e  MOV byte ptr [RSP + 0x20],0x0
+1402dd763  LEA R9,[RBP + 0x800]
+1402dd76a  MOV ECX,0x40
+1402dd76f  MOV EDX,0x18e4d
+1402dd774  MOV R8D,0x80000000
+1402dd77a  CALL 0x1416d0010
+1402dd77f  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402dd787  LEA RDX,[RBP + 0x800]
+1402dd78e  MOV RCX,RSI
+1402dd791  MOV R9B,0x1
+1402dd794  CALL 0x1416d9df0
+1402dd799  CMP EAX,-0x2
+1402dd79c  JZ 0x1402dcf46
+1402dd7a2  TEST EAX,EAX
+1402dd7a4  JG 0x1402dcf46
+1402dd7aa  MOV dword ptr [RBP + 0x780],0xf
+1402dd7b4  MOV RCX,qword ptr [RBP + 0x868]
+1402dd7bb  MOV RAX,qword ptr [RCX]
+1402dd7be  MOV EDX,0x18e4d
+1402dd7c3  CALL qword ptr [RAX + 0x10]
+1402dd7c6  MOV RSI,RAX
+1402dd7c9  XORPD XMM0,XMM0
+1402dd7cd  MOVAPD xmmword ptr [RBP + 0x8b0],XMM0
+1402dd7d5  MOV byte ptr [RSP + 0x28],0x0
+1402dd7da  MOV byte ptr [RSP + 0x20],0x0
+1402dd7df  LEA R9,[RBP + 0x8b0]
+1402dd7e6  MOV ECX,0x40
+1402dd7eb  MOV EDX,0x18e4b
+1402dd7f0  MOV R8D,0x80000000
+1402dd7f6  CALL 0x1416d0010
+1402dd7fb  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402dd803  LEA RDX,[RBP + 0x8b0]
+1402dd80a  MOV RCX,RSI
+1402dd80d  MOV R9B,0x1
+1402dd810  CALL 0x1416d9df0
+1402dd815  TEST EAX,EAX
+1402dd817  JS 0x1402dcf46
+1402dd81d  MOV dword ptr [RBP + 0x780],0x11
+1402dd827  MOV EDX,dword ptr [0x1420d58e8]
+1402dd82d  MOV RCX,qword ptr [RBP + 0x868]
+1402dd834  MOV byte ptr [RSP + 0x28],0x0
+1402dd839  MOV byte ptr [RSP + 0x20],0x0
+1402dd83e  LEA R9,[RBP + 0x340]
+1402dd845  MOV R8D,0x80000000
+1402dd84b  CALL 0x1416cea80
+1402dd850  MOV EDX,dword ptr [0x1420d58f8]
+1402dd856  MOV RCX,qword ptr [RBP + 0x868]
+1402dd85d  MOV byte ptr [RSP + 0x28],0x0
+1402dd862  MOV byte ptr [RSP + 0x20],0x0
+1402dd867  LEA R9,[RBP + 0x350]
+1402dd86e  MOV R8D,0x80000000
+1402dd874  CALL 0x1416cea80
+1402dd879  MOV EDX,dword ptr [0x1420d58e8]
+1402dd87f  LEA R9,[RBP + 0x2e0]
+1402dd886  MOV ECX,0x40
+1402dd88b  MOV R8D,0x80000000
+1402dd891  CALL 0x1416ab670
+1402dd896  MOV EDX,dword ptr [0x1420d58f8]
+1402dd89c  LEA R9,[RBP + 0x2f0]
+1402dd8a3  MOV ECX,0x40
+1402dd8a8  MOV R8D,0x80000000
+1402dd8ae  CALL 0x1416ab670
+1402dd8b3  TEST dword ptr [RBP + 0x2fc],0xffffff
+1402dd8bd  JZ 0x1402dd8de
+1402dd8bf  LEA RCX,[RBP + 0x2f0]
+1402dd8c6  CALL 0x1416940c0
+1402dd8cb  MOVAPD XMM8,XMM0
+1402dd8d0  TEST dword ptr [RBP + 0x2ec],0xffffff
+1402dd8da  JNZ 0x1402dd8f3
+1402dd8dc  JMP 0x1402dd911
+1402dd8de  MOVSD XMM8,qword ptr [RBP + 0x2f0]
+1402dd8e7  TEST dword ptr [RBP + 0x2ec],0xffffff
+1402dd8f1  JZ 0x1402dd911
+1402dd8f3  LEA RCX,[RBP + 0x2e0]
+1402dd8fa  CALL 0x1416940c0
+1402dd8ff  MOVAPD XMM7,XMM0
+1402dd903  TEST dword ptr [RBP + 0x35c],0xffffff
+1402dd90d  JNZ 0x1402dd925
+1402dd90f  JMP 0x1402dd943
+1402dd911  MOVSD XMM7,qword ptr [RBP + 0x2e0]
+1402dd919  TEST dword ptr [RBP + 0x35c],0xffffff
+1402dd923  JZ 0x1402dd943
+1402dd925  LEA RCX,[RBP + 0x350]
+1402dd92c  CALL 0x1416940c0
+1402dd931  MOVAPD XMM6,XMM0
+1402dd935  TEST dword ptr [RBP + 0x34c],0xffffff
+1402dd93f  JNZ 0x1402dd957
+1402dd941  JMP 0x1402dd965
+1402dd943  MOVSD XMM6,qword ptr [RBP + 0x350]
+1402dd94b  TEST dword ptr [RBP + 0x34c],0xffffff
+1402dd955  JZ 0x1402dd965
+1402dd957  LEA RCX,[RBP + 0x340]
+1402dd95e  CALL 0x1416940c0
+1402dd963  JMP 0x1402dd96d
+1402dd965  MOVSD XMM0,qword ptr [RBP + 0x340]
+1402dd96d  CVTSD2SS XMM3,XMM8
+1402dd972  XORPS XMM2,XMM2
+1402dd975  CVTSD2SS XMM2,XMM7
+1402dd979  CVTSD2SS XMM1,XMM6
+1402dd97d  CVTSD2SS XMM0,XMM0
+1402dd981  CALL 0x1416cdb80
+1402dd986  MOVAPD XMM6,XMM0
+1402dd98a  MOV EAX,dword ptr [RBP + 0x4e4]
+1402dd990  MOV ECX,0x46
+1402dd995  BT ECX,EAX
+1402dd998  JNC 0x1402dd9a6
+1402dd99a  LEA RCX,[RBP + 0x4d8]
+1402dd9a1  CALL 0x140001b50
+1402dd9a6  MOV dword ptr [RBP + 0x4e4],0x0
+1402dd9b0  XORPS XMM0,XMM0
+1402dd9b3  CVTSS2SD XMM0,XMM6
+1402dd9b7  MOVSD qword ptr [RBP + 0x4d8],XMM0
+1402dd9bf  XORPD XMM0,XMM0
+1402dd9c3  MOVAPD xmmword ptr [RBP + 0x500],XMM0
+1402dd9cb  MOV byte ptr [RSP + 0x28],0x0
+1402dd9d0  MOV byte ptr [RSP + 0x20],0x0
+1402dd9d5  LEA R9,[RBP + 0x500]
+1402dd9dc  MOV ECX,0x40
+1402dd9e1  MOV EDX,0x18864
+1402dd9e6  MOV R8D,0x80000000
+1402dd9ec  CALL 0x1416d0010
+1402dd9f1  MOV dword ptr [RBP + 0x53c],0x0
+1402dd9fb  MOV qword ptr [RBP + 0x530],0x0
+1402dda06  MOVSD XMM2,qword ptr [0x1420f6b08]
+1402dda0e  LEA RCX,[RBP + 0x500]
+1402dda15  LEA RDX,[RBP + 0x530]
+1402dda1c  MOV R9B,0x1
+1402dda1f  CALL 0x1416d9df0
+1402dda24  CMP EAX,-0x2
+1402dda27  JZ 0x1402dcf46
+1402dda2d  TEST EAX,EAX
+1402dda2f  JG 0x1402dcf46
+1402dda35  MOV dword ptr [RBP + 0x780],0x13
+1402dda3f  MOV RAX,qword ptr [RBP + 0x188]
+1402dda46  MOV EAX,dword ptr [RAX + 0xc]
+1402dda49  MOV ECX,0x46
+1402dda4e  BT ECX,EAX
+1402dda51  JNC 0x1402dda5f
+1402dda53  MOV RCX,qword ptr [RBP + 0x188]
+1402dda5a  CALL 0x140001b50
+1402dda5f  MOV RAX,qword ptr [RBP + 0x188]
+1402dda66  MOV dword ptr [RAX + 0xc],0x0
+1402dda6d  MOV qword ptr [RAX],0x0
+1402dda74  MOV dword ptr [RBP + 0x780],0x16
+1402dda7e  XORPD XMM0,XMM0
+1402dda82  MOVAPD xmmword ptr [RBP + 0x750],XMM0
+1402dda8a  MOV byte ptr [RSP + 0x28],0x0
+1402dda8f  MOV byte ptr [RSP + 0x20],0x0
+1402dda94  LEA R9,[RBP + 0x750]
+1402dda9b  MOV ECX,0x40
+1402ddaa0  MOV EDX,0x189cf
+1402ddaa5  MOV R8D,0x80000000
+1402ddaab  CALL 0x1416d0010
+1402ddab0  TEST dword ptr [RBP + 0x4e4],0xffffff
+1402ddaba  JZ 0x1402ddaca
+1402ddabc  LEA RCX,[RBP + 0x4d8]
+1402ddac3  CALL 0x1416940c0
+1402ddac8  JMP 0x1402ddad2
+1402ddaca  MOVSD XMM0,qword ptr [RBP + 0x4d8]
+1402ddad2  XORPS XMM1,XMM1
+1402ddad5  CVTSD2SS XMM1,XMM0
+1402ddad9  MOVSS XMM0,dword ptr [0x141983928]
+1402ddae1  CALL 0x1416cd800
+1402ddae6  XORPS XMM1,XMM1
+1402ddae9  CVTSS2SD XMM1,XMM0
+1402ddaed  LEA RCX,[RBP + 0x750]
+1402ddaf4  CALL 0x140003f30
+1402ddaf9  LEA R9,[RBP + 0x750]
+1402ddb00  MOV ECX,0x40
+1402ddb05  MOV EDX,0x189cf
+1402ddb0a  MOV R8D,0x80000000
+1402ddb10  CALL 0x1416d0790
+1402ddb15  MOV dword ptr [RBP + 0x780],0x17
+1402ddb1f  XORPS XMM0,XMM0
+1402ddb22  MOVAPS xmmword ptr [RBP + 0x760],XMM0
+1402ddb29  MOV byte ptr [RSP + 0x28],0x0
+1402ddb2e  MOV byte ptr [RSP + 0x20],0x0
+1402ddb33  LEA R9,[RBP + 0x760]
+1402ddb3a  MOV ECX,0x40
+1402ddb3f  MOV EDX,0x18e26
+1402ddb44  MOV R8D,0x80000000
+1402ddb4a  CALL 0x1416d0010
+1402ddb4f  TEST dword ptr [RBP + 0x4e4],0xffffff
+1402ddb59  JZ 0x1402ddb69
+1402ddb5b  LEA RCX,[RBP + 0x4d8]
+1402ddb62  CALL 0x1416940c0
+1402ddb67  JMP 0x1402ddb71
+1402ddb69  MOVSD XMM0,qword ptr [RBP + 0x4d8]
+1402ddb71  XORPS XMM1,XMM1
+1402ddb74  CVTSD2SS XMM1,XMM0
+1402ddb78  MOVSS XMM0,dword ptr [0x141983928]
+1402ddb80  CALL 0x1416cd880
+1402ddb85  XORPS XMM1,XMM1
+1402ddb88  CVTSS2SD XMM1,XMM0
+1402ddb8c  LEA RCX,[RBP + 0x760]
+1402ddb93  CALL 0x140003f30
+1402ddb98  LEA R9,[RBP + 0x760]
+1402ddb9f  MOV ECX,0x40
+1402ddba4  MOV EDX,0x18e26
+1402ddba9  MOV R8D,0x80000000
+1402ddbaf  CALL 0x1416d0790
+1402ddbb4  MOV dword ptr [RBP + 0x780],0x18
+1402ddbbe  MOV RCX,qword ptr [RBP + 0x868]
+1402ddbc5  MOV RAX,qword ptr [RCX]
+1402ddbc8  MOV EDX,0x189cf
+1402ddbcd  CALL qword ptr [RAX + 0x10]
+1402ddbd0  MOV RSI,RAX
+1402ddbd3  LEA RCX,[RBP + 0x530]
+1402ddbda  LEA RDX,[RBP + 0x4d8]
+1402ddbe1  MOV R8D,0xb4
+1402ddbe7  CALL 0x140017bd0
+1402ddbec  TEST dword ptr [RBP + 0x53c],0xffffff
+1402ddbf6  JZ 0x1402ddc06
+1402ddbf8  LEA RCX,[RBP + 0x530]
+1402ddbff  CALL 0x1416940c0
+1402ddc04  JMP 0x1402ddc0e
+1402ddc06  MOVSD XMM0,qword ptr [RBP + 0x530]
+1402ddc0e  XORPS XMM1,XMM1
+1402ddc11  CVTSD2SS XMM1,XMM0
+1402ddc15  MOVSS XMM0,dword ptr [0x141983928]
+1402ddc1d  CALL 0x1416cd800
+1402ddc22  XORPS XMM1,XMM1
+1402ddc25  CVTSS2SD XMM1,XMM0
+1402ddc29  MOV RCX,RSI
+1402ddc2c  CALL 0x140003f30
+1402ddc31  MOV EAX,dword ptr [RBP + 0x53c]
+1402ddc37  MOV ECX,0x46
+1402ddc3c  BT ECX,EAX
+1402ddc3f  JNC 0x1402ddc4d
+1402ddc41  LEA RCX,[RBP + 0x530]
+1402ddc48  CALL 0x140001b50
+1402ddc4d  MOV dword ptr [RBP + 0x780],0x19
+1402ddc57  MOV RCX,qword ptr [RBP + 0x868]
+1402ddc5e  MOV RAX,qword ptr [RCX]
+1402ddc61  MOV EDX,0x18e26
+1402ddc66  CALL qword ptr [RAX + 0x10]
+1402ddc69  MOV RSI,RAX
+1402ddc6c  LEA RCX,[RBP + 0x530]
+1402ddc73  LEA RDX,[RBP + 0x4d8]
+1402ddc7a  MOV R8D,0xb4
+1402ddc80  CALL 0x140017bd0
+1402ddc85  TEST dword ptr [RBP + 0x53c],0xffffff
+1402ddc8f  JZ 0x1402ddc9f
+1402ddc91  LEA RCX,[RBP + 0x530]
+1402ddc98  CALL 0x1416940c0
+1402ddc9d  JMP 0x1402ddca7
+1402ddc9f  MOVSD XMM0,qword ptr [RBP + 0x530]
+1402ddca7  XORPS XMM1,XMM1
+1402ddcaa  CVTSD2SS XMM1,XMM0
+1402ddcae  MOVSS XMM0,dword ptr [0x141983928]
+1402ddcb6  CALL 0x1416cd880
+1402ddcbb  XORPS XMM1,XMM1
+1402ddcbe  CVTSS2SD XMM1,XMM0
+1402ddcc2  MOV RCX,RSI
+1402ddcc5  CALL 0x140003f30
+1402ddcca  MOV EAX,dword ptr [RBP + 0x53c]
+1402ddcd0  MOV ESI,0x46
+1402ddcd5  BT ESI,EAX
+1402ddcd8  JNC 0x1402ddce6
+1402ddcda  LEA RCX,[RBP + 0x530]
+1402ddce1  CALL 0x140001b50
+1402ddce6  MOV dword ptr [RBP + 0x780],0x1a
+1402ddcf0  MOV EAX,dword ptr [RBP + 0x50c]
+1402ddcf6  BT ESI,EAX
+1402ddcf9  JNC 0x1402ddd07
+1402ddcfb  LEA RCX,[RBP + 0x500]
+1402ddd02  CALL 0x140001b50
+1402ddd07  MOV dword ptr [RBP + 0x50c],0x0
+1402ddd11  MOV RAX,0x4039000000000000
+1402ddd1b  MOV qword ptr [RBP + 0x500],RAX
+1402ddd22  LEA R9,[RBP + 0x500]
+1402ddd29  MOV ECX,0x40
+1402ddd2e  MOV EDX,0x18864
+1402ddd33  MOV R8D,0x80000000
+1402ddd39  CALL 0x1416d0790
+1402ddd3e  MOV dword ptr [RBP + 0x780],0x1b
+1402ddd48  XORPD XMM0,XMM0
+1402ddd4c  MOVAPD xmmword ptr [RBP + 0x710],XMM0
+1402ddd54  MOV byte ptr [RSP + 0x28],0x0
+1402ddd59  MOV byte ptr [RSP + 0x20],0x0
+1402ddd5e  LEA R9,[RBP + 0x710]
+1402ddd65  MOV ECX,0x40
+1402ddd6a  MOV EDX,0x189cb
+1402ddd6f  MOV R8D,0x80000000
+1402ddd75  CALL 0x1416d0010
+1402ddd7a  MOV dword ptr [RBP + 0x53c],0x0
+1402ddd84  MOV RAX,0x3ff0000000000000
+1402ddd8e  MOV qword ptr [RBP + 0x530],RAX
+1402ddd95  LEA RCX,[RBP + 0x710]
+1402ddd9c  LEA RDX,[RBP + 0x530]
+1402ddda3  CALL 0x140003e00
+1402ddda8  MOV EAX,dword ptr [RBP + 0x53c]
+1402dddae  MOV ECX,0x46
+1402dddb3  BT ECX,EAX
+1402dddb6  JNC 0x1402dddc4
+1402dddb8  LEA RCX,[RBP + 0x530]
+1402dddbf  CALL 0x140001b50
+1402dddc4  LEA R9,[RBP + 0x710]
+1402dddcb  MOV ECX,0x40
+1402dddd0  MOV EDX,0x189cb
+1402dddd5  MOV R8D,0x80000000
+1402ddddb  CALL 0x1416d0790
+1402ddde0  MOV dword ptr [RBP + 0x780],0x1c
+1402dddea  MOV RAX,qword ptr [RBP + 0x190]
+1402dddf1  MOV EAX,dword ptr [RAX + 0xc]
+1402dddf4  MOV ESI,0x46
+1402dddf9  BT ESI,EAX
+1402dddfc  JNC 0x1402dde0a
+1402dddfe  MOV RCX,qword ptr [RBP + 0x190]
+1402dde05  CALL 0x140001b50
+1402dde0a  MOV RAX,qword ptr [RBP + 0x190]
+1402dde11  MOV dword ptr [RAX + 0xc],0x0
+1402dde18  MOV RCX,0x3ff0000000000000
+1402dde22  MOV qword ptr [RAX],RCX
+1402dde25  MOV dword ptr [RBP + 0x780],0x1d
+1402dde2f  MOV RAX,qword ptr [RBP + 0x198]
+1402dde36  MOV EAX,dword ptr [RAX + 0xc]
+1402dde39  BT ESI,EAX
+1402dde3c  JNC 0x1402dde4a
+1402dde3e  MOV RCX,qword ptr [RBP + 0x198]
+1402dde45  CALL 0x140001b50
+1402dde4a  MOV RCX,qword ptr [RBP + 0x198]
+1402dde51  MOV dword ptr [RCX + 0xc],0x0
+1402dde58  MOV RAX,0x4000000000000000
+1402dde62  MOV qword ptr [RCX],RAX
+1402dde65  MOV dword ptr [RBP + 0x780],0x1e
+1402dde6f  LEA RCX,[RBP + 0x530]
+1402dde76  LEA RDX,[RBP + 0x4d8]
+1402dde7d  MOV R8D,0xb4
+1402dde83  CALL 0x140017bd0
+1402dde88  MOV RCX,qword ptr [0x14218ecf8]
+1402dde8f  CALL 0x1416a8cb0
+1402dde94  LEA RDX,[RBP + 0x530]
+1402dde9b  MOV RCX,qword ptr [RBP + -0x48]
+1402dde9f  CALL 0x1400019a0
+1402ddea4  MOV EAX,dword ptr [RBP + 0x53c]
+1402ddeaa  MOV ESI,0x46
+1402ddeaf  BT ESI,EAX
+1402ddeb2  JNC 0x1402ddec0
+1402ddeb4  LEA RCX,[RBP + 0x530]
+1402ddebb  CALL 0x140001b50
+1402ddec0  MOV ECX,0x1
+1402ddec5  CALL 0x1416a8c00
+1402ddeca  MOV dword ptr [RBP + 0x780],0x1f
+1402dded4  MOV EAX,dword ptr [RBP + 0x7fc]
+1402ddeda  BT ESI,EAX
+1402ddedd  JNC 0x1402ddeeb
+1402ddedf  LEA RCX,[RBP + 0x7f0]
+1402ddee6  CALL 0x140001b50
+1402ddeeb  MOV qword ptr [RBP + 0x7f0],0x0
+1402ddef6  MOV RAX,0x500000000
+1402ddf00  MOV qword ptr [RBP + 0x7f8],RAX
+1402ddf07  LEA RDX,[0x1420b4f58]
+1402ddf0e  LEA RCX,[RBP + 0x1a0]
+1402ddf15  CALL 0x140002730
+1402ddf1a  LEA RAX,[RBP + 0x1a0]
+1402ddf21  MOV qword ptr [RBP + -0x40],RAX
+1402ddf25  MOV RDX,qword ptr [RBP + 0x4e8]
+1402ddf2c  MOV RCX,qword ptr [RBP + 0x868]
+1402ddf33  LEA RAX,[RBP + -0x40]
+1402ddf37  MOV qword ptr [RSP + 0x20],RAX
+1402ddf3c  LEA R8,[RBP + 0x7f0]
+1402ddf43  MOV R9D,0x1
+1402ddf49  CALL 0x140087080
+1402ddf4e  MOV EAX,0x3
+1402ddf53  LEA RDI,[RBP + 0x168]
+1402ddf5a  LEA R13,[RBP + 0x530]
+1402ddf61  LEA R14,[RBP + 0x868]
+1402ddf68  LEA R15,[RBP + 0x4e8]
+1402ddf6f  LEA R12,[RBP + 0x2e0]
+1402ddf76  LEA RSI,[RBP + 0x2f0]
+1402ddf7d  MOV RBX,0x4050000000000000
+1402ddf87  MOV dword ptr [RBP + 0x830],EAX
+1402ddf8d  TEST EAX,EAX
+1402ddf8f  JG 0x1402ddfb7
+1402ddf91  JMP 0x1402de250
+1402ddfa0  MOV EAX,dword ptr [RBP + 0x830]
+1402ddfa6  ADD EAX,-0x1
+1402ddfa9  MOV dword ptr [RBP + 0x830],EAX
+1402ddfaf  TEST EAX,EAX
+1402ddfb1  JLE 0x1402de250
+1402ddfb7  MOV dword ptr [RBP + 0x780],0x20
+1402ddfc1  MOV EAX,dword ptr [RBP + 0x7fc]
+1402ddfc7  MOV ECX,0x46
+1402ddfcc  BT ECX,EAX
+1402ddfcf  JNC 0x1402ddfdd
+1402ddfd1  LEA RCX,[RBP + 0x7f0]
+1402ddfd8  CALL 0x140001b50
+1402ddfdd  MOV qword ptr [RBP + 0x7f0],0x0
+1402ddfe8  MOV RAX,0x500000000
+1402ddff2  MOV qword ptr [RBP + 0x7f8],RAX
+1402ddff9  MOV EDX,dword ptr [0x1420d58e8]
+1402ddfff  MOV RCX,qword ptr [RBP + 0x4e8]
+1402de006  MOV byte ptr [RSP + 0x28],0x0
+1402de00b  MOV byte ptr [RSP + 0x20],0x0
+1402de010  MOV R8D,0x80000000
+1402de016  MOV R9,RDI
+1402de019  CALL 0x1416cea80
+1402de01e  MOV EDX,dword ptr [0x1420d58f8]
+1402de024  MOV RCX,qword ptr [RBP + 0x4e8]
+1402de02b  MOV byte ptr [RSP + 0x28],0x0
+1402de030  MOV byte ptr [RSP + 0x20],0x0
+1402de035  MOV R8D,0x80000000
+1402de03b  LEA R9,[RBP + 0x178]
+1402de042  CALL 0x1416cea80
+1402de047  LEA RCX,[RBP + 0x1a0]
+1402de04e  MOV RDX,RDI
+1402de051  CALL 0x1400019a0
+1402de056  LEA RAX,[RBP + 0x1a0]
+1402de05d  MOV qword ptr [RBP + -0x40],RAX
+1402de061  LEA RCX,[RBP + 0x1b0]
+1402de068  LEA RDX,[RBP + 0x178]
+1402de06f  CALL 0x1400019a0
+1402de074  LEA RAX,[RBP + 0x1b0]
+1402de07b  MOV qword ptr [RBP + -0x38],RAX
+1402de07f  LEA RCX,[RBP + 0x1c0]
+1402de086  LEA RDX,[0x1420b4f68]
+1402de08d  CALL 0x140002730
+1402de092  LEA RAX,[RBP + 0x1c0]
+1402de099  MOV qword ptr [RBP + -0x30],RAX
+1402de09d  LEA RCX,[RBP + 0x1d0]
+1402de0a4  LEA RDX,[0x1420b4f78]
+1402de0ab  CALL 0x140002730
+1402de0b0  LEA RAX,[RBP + 0x1d0]
+1402de0b7  MOV qword ptr [RBP + -0x28],RAX
+1402de0bb  MOV EAX,dword ptr [0x1420da400]
+1402de0c1  MOV RDX,qword ptr [RBP + 0x4e8]
+1402de0c8  MOV RCX,qword ptr [RBP + 0x868]
+1402de0cf  LEA RDI,[RBP + -0x40]
+1402de0d3  MOV qword ptr [RSP + 0x28],RDI
+1402de0d8  MOV dword ptr [RSP + 0x20],EAX
+1402de0dc  LEA R8,[RBP + 0x7f0]
+1402de0e3  MOV R9D,0x4
+1402de0e9  CALL 0x1416ab210
+1402de0ee  MOV RCX,R13
+1402de0f1  MOV RDX,R14
+1402de0f4  MOV R8,R15
+1402de0f7  MOV R9,RAX
+1402de0fa  CALL 0x1416ab810
+1402de0ff  TEST EAX,EAX
+1402de101  JLE 0x1402de216
+1402de107  NOP word ptr [RAX + RAX*0x1]
+1402de110  MOV dword ptr [RBP + 0x780],0x22
+1402de11a  MOV RCX,qword ptr [RBP + 0x868]
+1402de121  MOV RAX,qword ptr [RCX]
+1402de124  MOV EDX,0x18e3f
+1402de129  CALL qword ptr [RAX + 0x10]
+1402de12c  MOV RDI,RAX
+1402de12f  MOV EDX,dword ptr [0x1420d58e8]
+1402de135  MOV ECX,0x40
+1402de13a  MOV R8D,0x80000000
+1402de140  MOV R9,R12
+1402de143  CALL 0x1416ab670
+1402de148  MOV RCX,qword ptr [RBP + 0x868]
+1402de14f  CALL 0x1416a8cb0
+1402de154  MOV RCX,RDI
+1402de157  MOV RDX,R12
+1402de15a  CALL 0x1400019a0
+1402de15f  MOV ECX,0x1
+1402de164  CALL 0x1416a8c00
+1402de169  MOV dword ptr [RBP + 0x780],0x23
+1402de173  MOV RCX,qword ptr [RBP + 0x868]
+1402de17a  MOV RAX,qword ptr [RCX]
+1402de17d  MOV EDX,0x18e4f
+1402de182  CALL qword ptr [RAX + 0x10]
+1402de185  MOV RDI,RAX
+1402de188  MOV EDX,dword ptr [0x1420d58f8]
+1402de18e  MOV ECX,0x40
+1402de193  MOV R8D,0x80000000
+1402de199  MOV R9,RSI
+1402de19c  CALL 0x1416ab670
+1402de1a1  MOV RCX,qword ptr [RBP + 0x868]
+1402de1a8  CALL 0x1416a8cb0
+1402de1ad  MOV RCX,RDI
+1402de1b0  MOV RDX,RSI
+1402de1b3  CALL 0x1400019a0
+1402de1b8  MOV ECX,0x1
+1402de1bd  CALL 0x1416a8c00
+1402de1c2  MOV dword ptr [RBP + 0x780],0x24
+1402de1cc  MOV RCX,qword ptr [RBP + 0x868]
+1402de1d3  MOV RAX,qword ptr [RCX]
+1402de1d6  MOV EDX,0x18942
+1402de1db  CALL qword ptr [RAX + 0x10]
+1402de1de  MOV RDI,RAX
+1402de1e1  MOV EAX,dword ptr [RAX + 0xc]
+1402de1e4  MOV ECX,0x46
+1402de1e9  BT ECX,EAX
+1402de1ec  JNC 0x1402de1f6
+1402de1ee  MOV RCX,RDI
+1402de1f1  CALL 0x140001b50
+1402de1f6  MOV dword ptr [RDI + 0xc],0x0
+1402de1fd  MOV qword ptr [RDI],RBX
+1402de200  MOV RCX,R13
+1402de203  MOV RDX,R14
+1402de206  MOV R8,R15
+1402de209  CALL 0x1416abe60
+1402de20e  TEST AL,AL
+1402de210  JNZ 0x1402de110
+1402de216  MOV RCX,R13
+1402de219  MOV RDX,R14
+1402de21c  MOV R8,R15
+1402de21f  CALL 0x1416ab620
+1402de224  MOV RCX,qword ptr [RBP + 0x540]
+1402de22b  TEST RCX,RCX
+1402de22e  LEA RDI,[RBP + 0x168]
+1402de235  JZ 0x1402ddfa0
+1402de23b  CALL 0x141695b90
+1402de240  MOV qword ptr [RBP + 0x540],0x0
+1402de24b  JMP 0x1402ddfa0
+1402de250  MOV dword ptr [RBP + 0x780],0x27
+1402de25a  MOV EAX,dword ptr [RBP + 0x7fc]
+1402de260  MOV ESI,0x46
+1402de265  BT ESI,EAX
+1402de268  JNC 0x1402de276
+1402de26a  LEA RCX,[RBP + 0x7f0]
+1402de271  CALL 0x140001b50
+1402de276  MOV qword ptr [RBP + 0x7f0],0x0
+1402de281  MOV RAX,0x500000000
+1402de28b  MOV qword ptr [RBP + 0x7f8],RAX
+1402de292  MOV EAX,dword ptr [RBP + 0x30c]
+1402de298  BT ESI,EAX
+1402de29b  JNC 0x1402de2a9
+1402de29d  LEA RCX,[RBP + 0x300]
+1402de2a4  CALL 0x140001b50
+1402de2a9  MOV qword ptr [RBP + 0x300],0x0
+1402de2b4  MOV RAX,0x500000000
+1402de2be  MOV qword ptr [RBP + 0x308],RAX
+1402de2c5  LEA RDX,[0x1420b4f88]
+1402de2cc  LEA RSI,[RBP + 0x1a0]
+1402de2d3  MOV RCX,RSI
+1402de2d6  CALL 0x140002730
+1402de2db  MOV qword ptr [RBP + -0x40],RSI
+1402de2df  LEA RDX,[0x1420b4f98]
+1402de2e6  LEA RCX,[RBP + 0x1b0]
+1402de2ed  CALL 0x140002730
+1402de2f2  LEA RAX,[RBP + 0x1b0]
+1402de2f9  MOV qword ptr [RBP + -0x38],RAX
+1402de2fd  LEA RDX,[0x1420b4fa8]
+1402de304  LEA RCX,[RBP + 0x1c0]
+1402de30b  CALL 0x140002730
+1402de310  LEA RAX,[RBP + 0x1c0]
+1402de317  MOV qword ptr [RBP + -0x30],RAX
+1402de31b  LEA RDX,[0x1420b4fb8]
+1402de322  LEA RCX,[RBP + 0x1d0]
+1402de329  CALL 0x140002730
+1402de32e  LEA RAX,[RBP + 0x1d0]
+1402de335  MOV qword ptr [RBP + -0x28],RAX
+1402de339  MOV EDX,dword ptr [0x1420d58e8]
+1402de33f  MOV RCX,qword ptr [RBP + 0x868]
+1402de346  MOV byte ptr [RSP + 0x28],0x0
+1402de34b  MOV byte ptr [RSP + 0x20],0x0
+1402de350  LEA R9,[RBP + 0x340]
+1402de357  MOV R8D,0x80000000
+1402de35d  CALL 0x1416cea80
+1402de362  MOV EDX,dword ptr [0x1420d58f8]
+1402de368  MOV RCX,qword ptr [RBP + 0x868]
+1402de36f  MOV byte ptr [RSP + 0x28],0x0
+1402de374  MOV byte ptr [RSP + 0x20],0x0
+1402de379  LEA R9,[RBP + 0x350]
+1402de380  MOV R8D,0x80000000
+1402de386  CALL 0x1416cea80
+1402de38b  LEA RCX,[RBP + 0x300]
+1402de392  LEA R8,[RBP + -0x40]
+1402de396  MOV EDX,0x4
+1402de39b  CALL 0x1416cd660
+1402de3a0  LEA RSI,[RBP + 0x1e0]
+1402de3a7  MOV RCX,RSI
+1402de3aa  MOV RDX,RAX
+1402de3ad  CALL 0x1400019a0
+1402de3b2  MOV qword ptr [RBP + -0x20],RSI
+1402de3b6  LEA RSI,[RBP + 0x1f0]
+1402de3bd  LEA RDX,[0x1420b4fc8]
+1402de3c4  MOV RCX,RSI
+1402de3c7  CALL 0x140002730
+1402de3cc  MOV qword ptr [RBP + -0x18],RSI
+1402de3d0  LEA RSI,[RBP + 0x200]
+1402de3d7  LEA RDX,[0x142180080]
+1402de3de  MOV RCX,RSI
+1402de3e1  CALL 0x140002730
+1402de3e6  MOV qword ptr [RBP + -0x10],RSI
+1402de3ea  MOVSD XMM0,qword ptr [0x141983968]
+1402de3f2  MOVSD XMM1,qword ptr [0x141983970]
+1402de3fa  CALL 0x1416cdc60
+1402de3ff  MOVAPD XMM6,XMM0
+1402de403  LEA RSI,[RBP + 0x210]
+1402de40a  MOV EAX,dword ptr [RBP + 0x21c]
+1402de410  MOV ECX,0x46
+1402de415  BT ECX,EAX
+1402de418  JNC 0x1402de422
+1402de41a  MOV RCX,RSI
+1402de41d  CALL 0x140001b50
+1402de422  MOV dword ptr [RBP + 0x21c],0x0
+1402de42c  MOVSD qword ptr [RBP + 0x210],XMM6
+1402de434  MOV qword ptr [RBP + -0x8],RSI
+1402de438  LEA RSI,[RBP + 0x220]
+1402de43f  LEA RDX,[0x1420b4fd8]
+1402de446  MOV RCX,RSI
+1402de449  CALL 0x140002730
+1402de44e  MOV qword ptr [RBP],RSI
+1402de452  LEA RSI,[RBP + 0x230]
+1402de459  LEA RDX,[0x142180080]
+1402de460  MOV RCX,RSI
+1402de463  CALL 0x140002730
+1402de468  MOV qword ptr [RBP + 0x8],RSI
+1402de46c  LEA RSI,[RBP + 0x240]
+1402de473  LEA RDX,[RBP + 0x340]
+1402de47a  MOV RCX,RSI
+1402de47d  CALL 0x1400019a0
+1402de482  MOV qword ptr [RBP + 0x10],RSI
+1402de486  LEA RSI,[RBP + 0x250]
+1402de48d  LEA RDX,[RBP + 0x350]
+1402de494  MOV RCX,RSI
+1402de497  CALL 0x1400019a0
+1402de49c  LEA RAX,[RBP + -0x20]
+1402de4a0  MOV qword ptr [RBP + 0x18],RSI
+1402de4a4  MOV RDX,qword ptr [RBP + 0x4e8]
+1402de4ab  MOV RCX,qword ptr [RBP + 0x868]
+1402de4b2  MOV qword ptr [RSP + 0x20],RAX
+1402de4b7  LEA R8,[RBP + 0x7f0]
+1402de4be  MOV R9D,0x8
+1402de4c4  CALL 0x1400d4470
+1402de4c9  MOV dword ptr [RBP + 0x780],0x28
+1402de4d3  MOV RCX,qword ptr [RBP + 0x868]
+1402de4da  MOV RAX,qword ptr [RCX]
+1402de4dd  MOV EDX,0x18768
+1402de4e2  CALL qword ptr [RAX + 0x10]
+1402de4e5  MOV RSI,RAX
+1402de4e8  MOV EAX,dword ptr [RAX + 0xc]
+1402de4eb  MOV ECX,0x46
+1402de4f0  BT ECX,EAX
+1402de4f3  JNC 0x1402de4fd
+1402de4f5  MOV RCX,RSI
+1402de4f8  CALL 0x140001b50
+1402de4fd  MOV dword ptr [RSI + 0xc],0x0
+1402de504  MOV RAX,0x4066800000000000
+1402de50e  MOV qword ptr [RSI],RAX
+1402de511  JMP 0x1402dcf46
+1402ec660  PUSH RSI
+1402ec661  PUSH RDI
+1402ec662  SUB RSP,0x28
+1402ec666  MOV RDI,RDX
+1402ec669  MOV RSI,RCX
+1402ec66c  MOV EAX,0xffffff
+1402ec671  AND EAX,dword ptr [RDX + 0xc]
+1402ec674  CMP EAX,0x1
+1402ec677  JZ 0x1402ec6a5
+1402ec679  CMP EAX,0x6
+1402ec67c  JZ 0x1402ec6b6
+1402ec67e  CMP EAX,0x2
+1402ec681  JNZ 0x1402ec6d8
+1402ec683  MOV RCX,qword ptr [RDI]
+1402ec686  MOV qword ptr [RSI],RCX
+1402ec689  TEST RCX,RCX
+1402ec68c  JZ 0x1402ec6d8
+1402ec68e  CALL 0x1416ba900
+1402ec693  MOV RCX,qword ptr [RSI]
+1402ec696  CALL 0x1416ba910
+1402ec69b  CALL 0x1416a5890
+1402ec6a0  MOV RDX,qword ptr [RSI]
+1402ec6a3  JMP 0x1402ec6ca
+1402ec6a5  MOV RAX,qword ptr [RDI]
+1402ec6a8  TEST RAX,RAX
+1402ec6ab  JZ 0x1402ec6b1
+1402ec6ad  ADD dword ptr [RAX + 0x8],0x1
+1402ec6b1  MOV qword ptr [RSI],RAX
+1402ec6b4  JMP 0x1402ec6d8
+1402ec6b6  MOV RAX,qword ptr [RDI]
+1402ec6b9  MOV qword ptr [RSI],RAX
+1402ec6bc  CMP qword ptr [RDI],0x0
+1402ec6c0  JZ 0x1402ec6d8
+1402ec6c2  CALL 0x1416a5890
+1402ec6c7  MOV RDX,qword ptr [RDI]
+1402ec6ca  MOV RCX,RAX
+1402ec6cd  ADD RSP,0x28
+1402ec6d1  POP RDI
+1402ec6d2  POP RSI
+1402ec6d3  JMP 0x1416be750
+1402ec6d8  NOP
+1402ec6d9  ADD RSP,0x28
+1402ec6dd  POP RDI
+1402ec6de  POP RSI
+1402ec6df  RET

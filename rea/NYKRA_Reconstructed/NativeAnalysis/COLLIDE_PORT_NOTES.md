@@ -156,6 +156,12 @@ plataformas móveis e as escritas finais).
 
 ## 4. Achado de 23/11 que muda o escopo desta tarefa
 
+> **Correção de 21/12: este achado está errado.** A busca de 23/11 olhou só os decompilados que existiam. Uma busca do id
+> `0x18826` no `.text` do `.exe` achou 15 usos em 6 funções, e o próprio `map_load` grava `collision_list[n] = instância`
+> para todo filho de `parEntity` (`phase1_lifted/gml_Script_map_load.gml.txt:870`; o `map_load` do projeto também faz
+> isso). O original `oControl/Alarm_1.gml` também enche a lista. O laço de `COLLIDE`/`parEntity_Step_2` **não é inerte**:
+> é o caminho real da colisão jogador × objeto. Ver plano §7, P24.
+
 `collision_list` **nunca é preenchida** no jogo original. A busca pelo id da variável (`0x18826`) em
 todos os decompilados encontra apenas três arquivos:
 
