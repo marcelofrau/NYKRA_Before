@@ -395,6 +395,8 @@
     {"id":{"name":"sSigil_Fear","path":"sprites/sSigil_Fear/sSigil_Fear.yy",},},
     {"id":{"name":"sTelarod_player","path":"sprites/sTelarod_player/sTelarod_player.yy",},},
     {"id":{"name":"sTiles","path":"sprites/sTiles/sTiles.yy",},},
+    {"id":{"name":"string_n","path":"scripts/string_n/string_n.yy",},},
+    {"id":{"name":"string_wordbreak","path":"scripts/string_wordbreak/string_wordbreak.yy",},},
     {"id":{"name":"sUI_aenox","path":"sprites/sUI_aenox/sUI_aenox.yy",},},
     {"id":{"name":"sUI_bag","path":"sprites/sUI_bag/sUI_bag.yy",},},
     {"id":{"name":"sVIEW_CONSTRICT","path":"sprites/sVIEW_CONSTRICT/sVIEW_CONSTRICT.yy",},},

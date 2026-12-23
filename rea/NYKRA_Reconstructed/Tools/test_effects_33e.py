@@ -56,7 +56,27 @@ class EffectsTests(unittest.TestCase):
             self.assertNotIn(gone, s)
         scripts = (REA / "Tools/generate_project_scripts.py").read_text(encoding="utf-8")
         self.assertNotIn('"_SET_SCENE", "goto_map"]', scripts)
-        self.assertIn('"goto_map"]', scripts)
+        self.assertIn('"goto_map",', scripts)
+
+    def test_death_screen_text_helpers_match_the_yyc(self):
+        # 23/12: string_n (0x140086660) and string_wordbreak (0x140133cf0), so oPlayer/Draw_75 shows its text
+        n = active("scripts/string_n/string_n.gml")
+        for fragment in ("function string_n(_text, _t) {", "floor(string_length(_text) * _t);", "if (_t <= 0) return \"\";",
+                         "repeat (_n) {", "_out += string_char_at(_text, _i);"):
+            self.assertIn(fragment, n)
+        w = active("scripts/string_wordbreak/string_wordbreak.gml")
+        for fragment in ("function string_wordbreak(_text, _len, _brk, _split) {", "if (is_real(_brk)) _brk = \"\\n\";",
+                         "if (string_width(string_copy(_str, 1, _pos)) > _len) {",
+                         "_out += string_copy(_str, 1, _pos - 1) + string(_brk);",
+                         "_str = string_copy(_str, _pos, string_length(_str) - (_pos - 1));",
+                         "_out += string_copy(_str, 1, _last) + string(_brk);",
+                         "_str = string_copy(_str, _last + 1, string_length(_str) - _last);",
+                         "if (string_char_at(_str, _pos) == \" \") _last = _pos;"):
+            self.assertIn(fragment, w)
+        stubs = (PROJECT / "scripts/provisional_player_stubs/provisional_player_stubs.gml").read_text(encoding="utf-8")
+        for name in ("string_n", "string_wordbreak"):
+            self.assertNotIn(f"function {name}(", stubs)
+        self.assertIn("function string_n_glitch(", stubs)  # still a stub
 
 
 if __name__ == "__main__":

@@ -30,9 +30,7 @@ STUBS = {
     "mask_draw": ("0", "effect (stage 2)"),
     "mask_reset": ("0", "effect (stage 2)"),
     "mask_set": ("0", "effect (stage 2)"),
-    "string_n": ("\"\"", "text (stage 3)"),
     "string_n_glitch": ("\"\"", "text (stage 3)"),
-    "string_wordbreak": ("\"\"", "text (stage 3)"),
 }
 SOURCES = ["oPlayer", "oEo", "parNote", "oControl", "oCamera"]
 
