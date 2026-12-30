@@ -47,7 +47,7 @@ class MainMenuTests(unittest.TestCase):
             self.assertNotIn("PROFILES", s, f.name)
             for call in ("directory_destroy", "file_delete", "file_rename", "file_text_open_write", "ini_write"):
                 self.assertNotIn(call, s, f.name)
-        self.assertIn("SAVE_V1_FILE", active(MENU / "Create_0.gml"))
+        self.assertIn("save_v1_profile_state(_i + 1) == \"game\"", active(MENU / "Create_0.gml"))  # 3.4d1
 
     def test_draw_locals_do_not_shadow_instance_variables(self):
         # F5 30/12: a `var _snd` in the NEA talk made every `_snd` of Draw_0 local ("local variable _snd not set").

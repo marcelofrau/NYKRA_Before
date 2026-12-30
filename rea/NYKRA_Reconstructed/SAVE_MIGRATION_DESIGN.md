@@ -85,3 +85,81 @@ A gravação não destrói instâncias nem muda estado do jogo (§5.9). **A conf
 ## 8. Fora do V1
 
 Vários slots e menu de carregar (com o `rmMM`), save manual, migração de saves antigas, semear capítulos a partir dos templates (§5.8: se um dia for preciso, um semeador próprio e testado).
+
+> Os vários slots e o menu de carregar passam para o 3.4d (§9).
+
+## 9. 3.4d: perfis Heptaverse e histórico de saves (aprovado pelo usuário em 30/12)
+
+Pedido do usuário (30/12): vários saves para carregar um ponto do passado, ligados aos perfis Heptaverse do menu; o jogo novo nunca apaga nada, "o menos destrutivo possivel". A proposta foi aprovada em 30/12 ("manda bala"), com estas respostas:
+1. "uma por sala e ao fechar o jogo, pra rotacionar o save ne.. agora autosave pode ser mais granular". Lido assim: o autosave gira um arquivo atual e pode ficar mais frequente; o histórico ganha uma entrada por sala nova e outra ao fechar o jogo.
+2. Poda: "nenhuma por enquanto".
+3. HISTORY como 4ª opção do perfil.
+4. Capítulos 2-7: "aparecem apagados".
+5. F8: "fica como um debug temporario nosso e depois no final a gente tira".
+6. Apagar perfil: "seria legal existir com confirmacao, movendo pra pasta trash".
+7. Ordem 3.4d1 → 4.1c → 3.4d2: "sim".
+
+### 9.1 O que o original tem (fonte: `oMainMenu/Create_0.gml` do projeto, statements do YYC entre colchetes; `dlg_eng.lang` `[GENERAL]`)
+
+- 7 perfis, `hept_profile[0..6]`, um por pasta `PROFILES/HEPTAVERSE_1..7` ([294]-[303]); `global.PROFILE = hept_sel + 1`.
+- Perfil vazio: `CREATE HEPTAVERSE`. Perfil cheio: `INITIATE HEPTAVERSE`, `options`, `CHAPTER SELECT` (`1-ORIGIN` .. `7-REALITY`), com a confirmação `OVERWRITE THIS HEPTAVERSE?` `yes`/`cancel` (`close_chapter_sure`, [6], `Draw_73`).
+- O fim do menu apagava a pasta do perfil (S15); no projeto isso já não existe (P86).
+- O desenho da tela ([13-300] do `Draw_0`) é o 4.1c. O 3.4d define os dados e o que cada opção faz.
+
+### 9.2 Duas camadas por perfil
+
+- **Atual** (`current.json` + `current.bak`): gira a cada autosave (porta, `PATH`, `goto_map(...,1)`, fechar o jogo), como o `slot0` do 3.4c. Pode ficar mais granular depois sem encher o disco.
+- **Histórico** (`h000001.json`, ...): entra uma entrada quando a sala gravada é diferente da sala da entrada mais nova, ao fechar o jogo e num jogo novo. **Uma entrada nunca é reescrita nem apagada.**
+- Carregar: `current.json`; se inválido, `current.bak`; depois o histórico, da entrada mais nova para a mais velha.
+- Tamanho: o `slot0.json` atual tem 427 bytes. Sem poda por enquanto (resposta 2).
+
+### 9.3 Arquivos (no sandbox, nunca `PROFILES/`)
+
+```
+SAVE_V1/hept1/current.json      atual (gira)
+SAVE_V1/hept1/current.bak       o atual anterior
+SAVE_V1/hept1/h000001.json      histórico, imutável, numerado em sequência
+SAVE_V1/hept1/*.tmp             só durante uma gravação
+...
+SAVE_V1/hept7/
+SAVE_V1/trash/                  perfis apagados pelo jogador (3.4d2)
+SAVE_V1/slot0.json, slot0.bak   legado do 3.4c: copiado uma vez, nunca apagado nem lido depois
+```
+
+- Pasta `hept<PROFILE>`, `PROFILE` 1..7 como no original.
+- Envelope e hash iguais à §2. O corpo ganha `meta`, que entra no hash: `{ "time":"2026-12-30 21:14:03", "reason":"room", "from":-1 }`. `reason` ∈ `room`, `quit`, `new-game`, `migrated`, `load`. `from` = número da entrada carregada (`load`) ou -1. `time` montado com `current_year` etc., sem locale.
+- Jogo novo: corpo `{ "fresh": true, "meta": ... }`, sem `world`/`player`. Ao carregar, começa jogo novo naquele perfil.
+- Cada arquivo é gravado em `.tmp`, relido e conferido pelo hash, e só então renomeado. Se falhar, o `.tmp` é apagado e os arquivos que já existiam ficam como estavam. Uma entrada nova nunca ocupa um nome que já existe.
+- A lista do histórico vem de `file_find_first("SAVE_V1/hept<N>/h*.json")`. O selftest do boot confere que o `file_find` funciona no sandbox.
+
+### 9.4 O que cada ação faz
+
+| Ação | Efeito em disco |
+|---|---|
+| `CREATE HEPTAVERSE` (perfil vazio) | nada até o primeiro autosave |
+| `INITIATE HEPTAVERSE` | carrega (§9.2); se for jogo novo, começa a intro |
+| autosave | gira o atual; acrescenta uma entrada se a sala mudou ou se o jogo está fechando |
+| `CHAPTER SELECT` → `1-ORIGIN` → `yes` | guarda o atual no histórico (se ainda não estiver lá), escreve o marcador de jogo novo no atual e no histórico, começa a intro |
+| `CHAPTER SELECT` → `2..7` | aparecem apagados e não fazem nada (resposta 4; linha P no 4.1c) |
+| **HISTORY** → entrada K → `yes` (3.4d2) | guarda o atual como no jogo novo, escreve o corpo de K como atual e como entrada `load` (`from: K`), carrega |
+| apagar perfil (3.4d2) | confirmação; a pasta `hept<N>` vai inteira para `SAVE_V1/trash/hept<N>_<data>`, copiada e conferida antes de sair do lugar |
+| F8 (debug nosso, sai no fim) | o mesmo que `1-ORIGIN`, sem tela; a gravação fica desligada até reiniciar |
+
+No menu, o perfil conta como cheio quando tem um estado para retomar (substitui o P87). Caso aceito: se o jogador começa um jogo novo e fecha durante a intro (sem autosave, `game_start == 1`), o próximo boot lê o marcador e começa de novo. Nada se perde.
+
+### 9.5 Migração do 3.4c
+
+Na primeira partida com o código novo, se o `hept1` não tem arquivos e o `SAVE_V1/slot0.json` (ou o `.bak`) é válido, o corpo dele vira `hept1/current.json` e `hept1/h000001.json`, com `reason: "migrated"`. O `slot0.*` fica onde está e não é lido de novo. Registro no `f5.log`.
+
+### 9.6 A tela HISTORY (3.4d2, depois do 4.1c; é desvio, ganha uma linha P)
+
+- É uma quarta opção no submenu do perfil cheio, depois de `CHAPTER SELECT`, desenhada com a fonte, as cores e os sons da lista de capítulos portada no 4.1c.
+- Uma linha por entrada, a mais nova em cima: `#12  30/12 21:14  rmMal_1  room  2 books`. Uma entrada estragada aparece como `damaged` e não carrega.
+- ↑/↓ escolhem e → pede a confirmação `LOAD THIS POINT?`, com o `yes`/`cancel` do original (`chapter_loady/n`). ← volta.
+- Textos novos em inglês, direto no código, porque o `dlg_eng.lang` é Included File e não se edita.
+
+### 9.7 Ordem
+
+1. **3.4d1**: as duas camadas, a migração, o F8 sem apagar e o menu lendo o perfil 1. A tela continua com o P88.
+2. **4.1c**: a tela Heptaverse do asm, lendo os 7 perfis.
+3. **3.4d2**: a tela HISTORY e o apagar perfil com lixeira.

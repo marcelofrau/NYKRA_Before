@@ -228,10 +228,12 @@ slow_intro_an_s = 1;                                                    // [299]
 //         }
 //     }
 // P87, NOT in the YYC (plan 4.1b, decided with the user on 30/12: nothing touches PROFILES/, the menu never destroys a save).
-// Profile slot 0 is the Save V1 slot (SAVE_V1_FILE / SAVE_V1_BAK, scripts/save_v1); slots 1..6 stay empty. Upgrade: the Save V1
-// history (plan 3.4d) fills the other slots.
+// 3.4d1 (30/12, SAVE_MIGRATION_DESIGN.md section 9): profile n is the folder SAVE_V1/hept<n> (scripts/save_v1). Until the
+// Heptaverse screen is ported (4.1c, P88) only profile 1 is used, and it counts when it has a state to resume ("game"); a
+// new-game marker (F8) or no file leaves the new-game path. save_v1_migrate copies the 3.4c slot0.json into hept1 once.
+save_v1_migrate();
 for (var _i = 0; _i < 7; _i++) {
-    if ((_i == 0) && (file_exists(SAVE_V1_FILE) || file_exists(SAVE_V1_BAK))) {
+    if ((_i == 0) && (save_v1_profile_state(_i + 1) == "game")) {
         hept_profile[_i] = 1;                                           // [302]
         max_profiles += 1;                                              // [303]
     }
