@@ -306,7 +306,7 @@ class OControlVerbatimTests(unittest.TestCase):
                 self.assertNotRegex(ours, r"\barray_(length_1d|height_2d|length_2d)\(")
             else:
                 self.assertEqual(ours, original, f.name)
-        self.assertEqual(patch_total, 4 + 18)  # START_GAME, final_scene, fnt7 glyphs (P66, P76, Create_0), rmIntro (P64, Other_4), 18 audio guards (P74, Step_1)
+        self.assertEqual(patch_total, 4 + 18 + 1)  # START_GAME, final_scene, fnt7 glyphs (P66, P76, Create_0), rmIntro (P64, Other_4), 18 audio guards (P74, Step_1), A in dialogues (P80, Step_1)
         self.assertEqual({k: v for k, v in generator.COMPAT.items()},
                          {("oControl", "Draw_73.gml"): {"array_length_1d": 7, "array_height_2d": 6, "array_length_2d": 4},
                           ("oControl", "Step_1.gml"): {"array_length_1d": 2}})

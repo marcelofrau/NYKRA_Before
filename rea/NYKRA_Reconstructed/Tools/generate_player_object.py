@@ -170,6 +170,20 @@ def _audio_guard():
 
 PATCHES[("oControl", "Step_1.gml")] = PATCHES.get(("oControl", "Step_1.gml"), []) + _audio_guard()
 
+# P80 (user, 30/12: "da pra fazer o A tbm atuar como o pra cima quando o dialogo ta aberto?"). Not original. While a dialogue is
+# open, the pad's A (F_d) presses global.kku once per press, which is the key parDialogue/Draw_73 advances with (lines 469, 525),
+# instead of holding Space, so Keu does not jump mid-conversation. kku is released again on the next step unless the D-pad/stick
+# holds up (GPU); with the dialogue closed, A jumps as before. An A that is still held when the dialogue closes (the press that
+# ended the last line) does not jump until it is released (global.gp_a_dlg; F5 of 30/12: "ele fechou e a Keu pulou").
+# Same line, line count unchanged.
+PATCHES[("oControl", "Step_1.gml")].append((
+    "if gamepad_button_check(i,F_d)  {keyboard_key_press(vk_space); GPJ=1} else  keyboard_key_release(vk_space);",
+    "if gamepad_button_check(i,F_d)  {if (DIALOGUE_OPEN!=0) {keyboard_key_release(vk_space); if gamepad_button_check_pressed(i,F_d) keyboard_key_press(global.kku); global.gp_a_dlg=1;} "
+    "else if (variable_global_exists(\"gp_a_dlg\") && global.gp_a_dlg) keyboard_key_release(vk_space); "
+    "else keyboard_key_press(vk_space); GPJ=1} else  {keyboard_key_release(vk_space); global.gp_a_dlg=0;} "
+    "if (GPU==-1 && !(DIALOGUE_OPEN!=0 && gamepad_button_check_pressed(i,F_d))) keyboard_key_release(global.kku); // P80, not original: A advances an open dialogue",
+))
+
 # P65: functions that GameMaker 2.3+ no longer has, replaced token by token in the event text (line count unchanged).
 # (object, event file) -> {old function: expected number of calls}. array_length_1d(a) and array_height_2d(a) become
 # array_length(a); array_length_2d(a, i) becomes array_length(a[i]). A count that differs fails the generator.

@@ -141,7 +141,7 @@ for (var i = 0; i < gp_num; i++;) {
 			if gamepad_button_check(i,gp_padd) || gamepad_axis_value(i,gp_axislv)>0.3 {keyboard_key_press(vk_down); GPD=1;}
 			else if (!gamepad_button_check(i,gp_padd) && !(gamepad_axis_value(i,gp_axislv)>0.3)) {keyboard_key_release(vk_down);}
 
-			if gamepad_button_check(i,F_d)  {keyboard_key_press(vk_space); GPJ=1} else  keyboard_key_release(vk_space);
+			if gamepad_button_check(i,F_d)  {if (DIALOGUE_OPEN!=0) {keyboard_key_release(vk_space); if gamepad_button_check_pressed(i,F_d) keyboard_key_press(global.kku); global.gp_a_dlg=1;} else if (variable_global_exists("gp_a_dlg") && global.gp_a_dlg) keyboard_key_release(vk_space); else keyboard_key_press(vk_space); GPJ=1} else  {keyboard_key_release(vk_space); global.gp_a_dlg=0;} if (GPU==-1 && !(DIALOGUE_OPEN!=0 && gamepad_button_check_pressed(i,F_d))) keyboard_key_release(global.kku); // P80, not original: A advances an open dialogue
 			if gamepad_button_check(i,F_u)  keyboard_key_press(global.key_inv) else  keyboard_key_release(global.key_inv);
 			if gamepad_button_check(i,F_l)  keyboard_key_press(global.key_aenox) else  keyboard_key_release(global.key_aenox);
 			if gamepad_button_check(i,gp_shoulderrb)  keyboard_key_press(global.key_telarod); else  {keyboard_key_release(global.key_telarod);};
