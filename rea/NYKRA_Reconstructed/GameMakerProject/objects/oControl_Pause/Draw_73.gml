@@ -111,15 +111,23 @@ if (quit == 2) {
         draw_ui_arrow(0, mean(_xr, mean(_xr, _cmx)), _cmy, 1, draw_get_colour());               // [127] 1.0 at 0x1420b9aa0
         if (ui_sel2 == 0) {                                                                     // [129] list of the six options
             ui_sel += keyboard_check_pressed(40) - keyboard_check_pressed(38);                  // [130]
+            // P84, NOT in the YYC (user's F5 of 30/12: "a opcao de gamepad eu acho meio sem sentido, sempre suportar ambos controles
+            // ... a gente pode tirar ela e deixar sempre ligado como eh feito hoje"). The Gamepad row (op[4]) is hidden: the selection
+            // skips it, and the loop below leaves it out and closes the gap. op[4] is still loaded and written back by config_set, so
+            // the config file keeps its keys; no code reads "Gamepad" (root GML and the project), the pad always works (P79/oControl).
+            if (ui_sel == 4) ui_sel += keyboard_check_pressed(40) ? 1 : -1;
+            // end P84
             ui_sel = clamp(ui_sel, 0, 5);                                                       // [131] 5.0 at 0x1420b9b20
             draw_set_halign(fa_right);                                                          // [133] func_0x1416b8460(2)
             var _h = string_height("| mMqwejG'") + 2;                                           // [142] string 0x1420b99a3; FUN_140001c50(+=, 2)
             for (var _i = 0; _i < 6; _i++) {                                                    // [143]
+                if (_i == 4) continue;                                                          // P84: Gamepad row hidden
+                var _row = _i - (_i > 4) + 0.5;                                                 // P84: 5 rows, centred like the YYC's 6 (YYC: _i)
                 draw_set_colour((ui_sel == _i) ? $ffff00 : $ff8000);                            // [144] table 0x1419880e0 = 0xff8000, 0x1419880e8 = 0xffff00
                 if (_i == 5) {                                                                  // [145] the last row (Controls) shows only its name
-                    draw_text(_cmx, (_cmy - (2.5 * _h)) + (_i * _h), op[_i][0] + ((ui_sel == _i) ? " <" : " "));   // [146] strings 0x1420b99b1, 0x1420b99b4
+                    draw_text(_cmx, (_cmy - (2.5 * _h)) + (_row * _h), op[_i][0] + ((ui_sel == _i) ? " <" : " "));   // [146] strings 0x1420b99b1, 0x1420b99b4
                 } else {
-                    draw_text(_cmx, (_cmy - (2.5 * _h)) + (_i * _h), op[_i][0] + ": " + string(op[_i][1]) + ((ui_sel == _i) ? " <" : " "));   // [145] ": " at 0x1420b99ae
+                    draw_text(_cmx, (_cmy - (2.5 * _h)) + (_row * _h), op[_i][0] + ": " + string(op[_i][1]) + ((ui_sel == _i) ? " <" : " "));   // [145] ": " at 0x1420b99ae
                 }
             }
             draw_set_colour($ff8000);                                                           // [148]

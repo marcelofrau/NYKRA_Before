@@ -52,6 +52,15 @@ class PauseTests(unittest.TestCase):
                          "global.SOUND_VOLUME = op[0][1] / 100;", "snd_click_back()", "snd_click_enter()"):
             self.assertIn(fragment, s)
 
+    def test_gamepad_option_is_hidden(self):
+        # P84 (user, 30/12): the Gamepad row is skipped and not drawn; the other rows keep the YYC code.
+        s = active(PAUSE / "Draw_73.gml")
+        self.assertIn("if (ui_sel == 4) ui_sel += keyboard_check_pressed(40) ? 1 : -1;", s)
+        self.assertIn("if (_i == 4) continue;", s)
+        self.assertLess(s.index("ui_sel += keyboard_check_pressed(40) - keyboard_check_pressed(38);"), s.index("if (ui_sel == 4)"))
+        self.assertLess(s.index("if (ui_sel == 4)"), s.index("ui_sel = clamp(ui_sel, 0, 5);"))
+        self.assertIn('config_set("Settings", op[4][0], op[4][1]);', s)
+
     def test_ptaloth_page_matches_the_yyc(self):
         # P69 (30/12): Draw_73 statements 241-330 and the Create_0 sigil methods.
         s = active(PAUSE / "Draw_73.gml")
