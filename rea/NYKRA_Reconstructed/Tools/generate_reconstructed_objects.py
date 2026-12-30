@@ -69,6 +69,9 @@ OBJECTS = {
     "oFlash": (None, None, False, None),
     "oFlash_lighting": ("parFX", None, False, None),
     "oFx_poly": ("parFX", None, False, None),
+    # 23/12 (plan 4.1): the pause menu the original oControl/Draw_73 creates on ESC (Index 80, no parent, no sprite):
+    # Create_0, Alarm_0, Step_1, Draw_73, Draw_77 from the YYC (decompiled/ocontrol_pause, ocontrol_pause_fn); P68-P70.
+    "oControl_Pause": (None, None, False, None),
 }
 
 

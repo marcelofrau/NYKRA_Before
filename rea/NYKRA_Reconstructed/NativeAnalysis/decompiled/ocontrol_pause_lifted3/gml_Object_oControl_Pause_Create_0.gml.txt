@@ -1,0 +1,61 @@
+// lifted from gml_Object_oControl_Pause_Create_0.c
+// void gml_Object_oControl_Pause_Create_0(longlong *param_1,undefined8 param_2)
+{
+    // ?? undefined8 *local_b8 [2];
+    // ?? undefined1 local_58 [12];
+    // ?? local_88 = param_2;
+    depth = 1000;
+    EXIT = 0;
+    pause_surf = -1;
+    pause_buff = -1;
+    pause_obj = 0;
+    quit = 0;
+    player_control = 0;
+    fade = 1;
+    bg_fade = 1;
+    sure = 0;
+    ui = 0;
+    ui_sel = 0;
+    ui_sel2 = 0;
+    option_save = 0;
+    // ?? FUN_1416ab000(lVar4,0x1420b9840);
+    op[0][1] = 0;
+    // ?? FUN_1416ab000(lVar4,0x1420b9847);
+    op[1][1] = 0;
+    // ?? FUN_1416ab000(lVar4,0x1420b984d);
+    op[2][1] = 0;
+    // ?? FUN_1416ab000(lVar4,0x1420b9856);
+    op[3][1] = 0;
+    // ?? FUN_1416ab000(lVar4,0x1420b9861);
+    op[4][1] = 0;
+    // ?? FUN_1416ab000(lVar4,0x1420b9869);
+    op[5][1] = 0;
+    // ?? FUN_1416abf10(local_58,FUN_1407113f0,0);
+    sigil_struct = v58;
+    // ?? FUN_1416ab000(lVar4,0x1420b9872);
+    sigils = ds_list_create();
+    sigil_sel = 0;
+    sigil_sel_anx = 0;
+    sigil_sel_any = 0;
+    CELL_S = 42;
+    CELL_Sd2 = floor(CELL_S / 2);
+    v58 = CELL_Sd2 - 1;
+    CELL_Sd2m1 = v58;
+    SIGIL_S = 16;
+    v128 = file_text_open_read(file_path);
+    while( true ) {
+        if (file_text_eof(v128)) break;
+        file_text_readln(v128);
+        // ?? ppuVar8 = local_b8;
+        ds_list_add(sigils, snap_from_json());
+    }
+    file_text_close(v128);
+    // ?? FUN_1416abf10(local_58,FUN_140711dd0,param_1);
+    draw_circle_width = v58;
+    // ?? FUN_1416abf10(local_58,FUN_1407136b0,param_1);
+    draw_sigil = v58;
+    // ?? FUN_1416abf10(local_58,FUN_14071cac0,param_1);
+    __draw_sigil_calcposx = v58;
+    // ?? FUN_1416abf10(local_58,FUN_14071cf00,param_1);
+    __draw_sigil_calcposy = v58;
+}

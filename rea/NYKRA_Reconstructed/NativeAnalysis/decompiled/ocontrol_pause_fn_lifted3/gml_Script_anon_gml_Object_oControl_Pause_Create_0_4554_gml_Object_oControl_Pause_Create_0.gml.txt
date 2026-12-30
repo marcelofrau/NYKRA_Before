@@ -1,0 +1,24 @@
+// lifted from gml_Script_anon_gml_Object_oControl_Pause_Create_0_4554_gml_Object_oControl_Pause_Create_0.c
+// ?? undefined8 *
+// ?? gml_Script_anon_gml_Object_oControl_Pause_Create_0_4554_gml_Object_oControl_Pause_Create_0
+// ?? (longlong *param_1,undefined8 param_2,undefined8 *param_3)
+{
+    // ?? *(undefined4 *)((longlong)param_3 + 0xc) = 5;
+    // ?? *param_3 = 0;
+    // ?? func_0x0001416abe30();
+    // ?? uVar1 = FUN_1416ab750(DAT_1420df030/*gml_Script_anon_gml_Object_oControl_Pause_Create_0_4554_gml_Object_oControl_Pause_Create_0*/);
+    // ?? func_0x0001416ab800(param_1);
+    // ?? func_0x0001416abe50(param_1,uVar1);
+    // ?? uVar2 = FUN_1416ab210(param_1,param_2,&local_58,9,DAT_1420da000/*@@NewGMLArray@@*/,&local_158);
+    points = uVar2;
+    circle_top = 0;
+    circle_middle = 0;
+    circle_bottom = 0;
+    dot_top = 0;
+    dot_bottom = 0;
+    // ?? FUN_1416ab000(lVar3,0x142180940);
+    // ?? FUN_1416ab000(lVar3,0x142180940);
+    // ?? FUN_1416ab000(lVar3,0x142180940);
+    // ?? FUN_1416ab000(lVar3,0x142180940);
+    // ?? return param_3;
+}

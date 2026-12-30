@@ -1,0 +1,21 @@
+// lifted from gml_Object_oControl_Pause_Draw_77.c
+// void gml_Object_oControl_Pause_Draw_77(longlong *param_1,undefined8 param_2)
+{
+    if (quit == 1) {
+        // ?? uVar4 = 0x40080000;
+    }
+    else {
+        if (quit != 3) goto code_r0x00014072231c;
+        v70 = -1;
+        // ?? func_0x0001416cf780(param_1,DAT_1420d5d78/*view_surface_id*/,0,&local_70);
+        // ?? uVar4 = 0x40000000;
+    }
+    quit = (ulonglong)uVar4 << 0x20;
+    // ?? code_r0x00014072231c:
+    if (EXIT == 1) {
+        instance_activate_all();
+        oControl.quit = 2;
+        audio_resume_all();
+        instance_destroy();
+    }
+}

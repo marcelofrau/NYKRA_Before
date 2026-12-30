@@ -38,7 +38,8 @@ HAND_SCRIPTS = ["reach_tween", "set_game_screen", "set_controls", "config_get", 
                 "goto_map",  # 22/12: ported from the YYC (SAVE_INVESTIGATION.md S16)
                 "string_n", "string_wordbreak",  # 23/12: ported from the YYC for the death screen (oPlayer/Draw_75)
                 "string_n_glitch", "draw_sprite_glitch", "mask_set", "mask_draw", "mask_reset",  # 23/12, plan 3.3e: oPlayer stubs
-                "create_flash", "create_lighting_flash", "create_poly"]  # 23/12, plan 3.3e: they spawn oFlash, oFlash_lighting, oFx_poly
+                "create_flash", "create_lighting_flash", "create_poly",  # 23/12, plan 3.3e: they spawn oFlash, oFlash_lighting, oFx_poly
+                "snd_click_left", "snd_click_right", "snap_from_json"]  # 23/12, plan 4.1: used by oControl_Pause
 
 GET_2D = re.compile(r"array_get_2D\((\w+),\s*(\w+),\s*(\w+)\)")
 LENGTH_1D = re.compile(r"array_length_1d\(([^()]+)\)")

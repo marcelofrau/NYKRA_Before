@@ -27,6 +27,11 @@ Tipos: 0 real, 1 string, 2 array, 3 ponteiro, 5 indefinido, 6 objeto/instância,
 | `FUN_14145c770(&d, s)` | cópia de valor contado por referência (string/array), no ramo `0x46 >> tipo` de uma leitura; sem efeito no GML | uso em `parControlsTut_Draw_73` e `oIntro_Controls_Draw_73`; corpo não lido; média |
 | `FUN_1401121d0(d, s)` | cópia de RValue com contagem de referência (string/array/objeto, máscara `0x46`); para reais é ruído | `draw_sprite_glitch.c` (porter, 23/12); média |
 | `FUN_1416ab750(nome)` | marca de entrada do script (perfil/pilha de chamadas); ruído | início de todo `gml_Script_*`; alta |
+| `FUN_1416f7fa0(0, 0)` | `game_end()` | só 3 chamadores no `.exe`: `oControl_Draw_73` (a raiz tem um `game_end()` vivo, `oControl/Draw_73.gml:691`), `oControl_Pause_Draw_73`, `o3d_CONTROL_Step_2` (fork, 23/12); alta |
+| `FUN_1416f1520(x1, y1, x2, y2, outline)` | `draw_rectangle` | `oControl_Pause_Step_1.c` (fork, 23/12); média |
+| `func_0x0001416b86c0(surf)` / `FUN_1416e34b0()` | `surface_set_target` / `surface_reset_target` | `oControl_Pause_Step_1.c` (fork, 23/12); média |
+| `func_0x0001416cf780(self, view_surface_id, i, &v)` | `view_surface_id[i] = v` (escrita em array builtin) | `oControl_Pause_Step_1.c`, `Draw_77.c` (fork, 23/12); média |
+| `FUN_1416d0790(79, var, ...)` | `oControl.var = v` (ver a linha do `FUN_1416d0720`) | `oControl_Pause_Draw_77.c` (`oControl.quit = 2`) (fork, 23/12); alta |
 | `FUN_1416ab000(d, str)` | `d = str`, string a partir de um `char*` (libera o valor antigo se for string/array/objeto, máscara `0x46`) | args `s_sound_voice_Keu_1420c26b0` e endereços ímpares (`0x1420b25a2`, `0x1420b216e`); alta (22/12) |
 
 **Constantes no `.bss` (item 14, 22/12):** nada escreve nos endereços `DAT_1421...` zerados. `NativeAnalysis/scripts/find_rip_refs.py` achou só `lea rdx,[rip+X]` nas próprias funções GML, nenhuma escrita RIP-relativa e nenhuma tabela de ponteiros. O valor sai de quem recebe o endereço:

@@ -1,0 +1,33 @@
+// lifted from gml_Script_config_set.c
+// ?? undefined8 *
+// ?? gml_Script_config_set
+// ?? (undefined8 param_1,undefined8 param_2,undefined8 *param_3,int param_4,undefined8 *param_5 )
+{
+    // ?? *(undefined4 *)((longlong)param_3 + 0xc) = 5;
+    // ?? *param_3 = 0;
+    // ?? FUN_1416ab750(DAT_1420dd270/*gml_Script_config_set*/);
+    // ?? FUN_141700990(0x1420b3318);
+    if (param_4 < 1) {
+        puVar1 = &0;
+    }
+    else {
+        // ?? puVar1 = (undefined *)*param_5;
+    }
+    v88 = puVar1;
+    if (param_4 < 2) {
+        puVar1 = &0;
+    }
+    else {
+        // ?? puVar1 = (undefined *)param_5[1];
+    }
+    v78 = puVar1;
+    if (param_4 < 3) {
+        puVar1 = &0;
+    }
+    else {
+        // ?? puVar1 = (undefined *)param_5[2];
+    }
+    ini_write_string(v88, v78, puVar1);
+    ini_close();
+    // ?? return param_3;
+}

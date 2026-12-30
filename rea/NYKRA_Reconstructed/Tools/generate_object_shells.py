@@ -45,6 +45,7 @@ HAND_WRITTEN = {
     "oIntro_Controls",  # 04/12, plan 0.7 item 3: Create_0, Alarm_0, Draw_73 from the YYC (generate_reconstructed_objects.py)
     "oFlashline",  # 22/12, plan 3.3e (P27): Create_0, Draw_73 from the YYC (generate_reconstructed_objects.py)
     "oFlash", "oFlash_lighting", "oFx_poly",  # 23/12, plan 3.3e (P27): Create_0, Draw_73 from the YYC (generate_reconstructed_objects.py)
+    "oControl_Pause",  # 23/12, plan 4.1: pause menu from the YYC (generate_reconstructed_objects.py)
     "parControlsTut", "oControls_bag",  # 22/12, plan 0.7 item 15: parent Create_0/Alarm_0/Draw_73, child Create_0 (generate_reconstructed_objects.py)
     "parDialogue",  # plan 0.7 item 6: the 6 original events (Tools/generate_player_object.py)
     "parNote", "oNote",  # stage 3: parNote's 4 original events; oNote only links the sprite (generate_player_object.py)

@@ -1,0 +1,9 @@
+// lifted from gml_Script_snd_click_back.c
+// ?? undefined8 * gml_Script_snd_click_back(undefined8 param_1,undefined8 param_2,undefined8 *param_3)
+{
+    // ?? *(undefined4 *)((longlong)param_3 + 0xc) = 5;
+    // ?? *param_3 = 0;
+    // ?? FUN_1416ab750(DAT_1420dcf10/*gml_Script_snd_click_back*/);
+    param_3 = choose(73, 74, 75, 76);
+    // ?? return param_3;
+}
