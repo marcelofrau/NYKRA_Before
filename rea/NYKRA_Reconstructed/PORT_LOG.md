@@ -537,3 +537,12 @@ Modelo e regras: `MASTER_RECONSTRUCTION_PLAN.md` §0.6. Um bloco é escrito **du
 - P78: as dicas do gamepad do YYC têm 3 espaços depois do botão; ficou 1 (`oIntro_Controls/Draw_73`, `oControls_bag/Create_0`), a pedido ("parece ter muito espacamento entre o glyph e o dash"). As dicas de teclado não mudam.
 - Testes: `Tools/test_gamepad_glyphs.py` (3), `test_ointro_controls.py` atualizado.
 - Resultado: **aceito** (F5 do usuário, 30/12): "ficou perfeito tudo. aprova os 2".
+
+## 30/12/2026 — P80: o A do gamepad passa o diálogo (desvio pedido pelo usuário)
+
+- Pedido: "da pra fazer o A tbm atuar como o pra cima quando o dialogo ta aberto? tipo passar pro proximo dialogo".
+- Fonte: o mapeamento do gamepad do `oControl/Step_1` original (raiz, linha 127: A = `F_d` = `gp_face1` segura o espaço). O `parDialogue/Draw_73` avança com `keyboard_check_pressed(global.kku)` (linhas 469 e 525), e o `oPlayer` não bloqueia o controle com o diálogo aberto.
+- Mudança: uma linha, por `PATCHES` em `Tools/generate_player_object.py`. Com `DIALOGUE_OPEN != 0`, o A aperta `global.kku` uma vez por toque e solta o espaço. O `kku` é solto no passo seguinte, se o D-pad ou o analógico não estiverem para cima (`GPU`). O A que fecha a última fala só volta a pular depois de solto (`global.gp_a_dlg`).
+- Primeiro F5: "o ultimo dialogo quando apareceu e eu apertei o A, ele fechou e a Keu pulou". Corrigido com o `gp_a_dlg`.
+- Teste: `OControlVerbatimTests` (o patch é desfeito e o resto continua idêntico à raiz; total de patches 4 + 18 + 1).
+- Resultado: F5 do usuário 30/12, "tudo aprovado"; commit `d1fa646`.

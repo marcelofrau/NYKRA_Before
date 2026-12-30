@@ -10,13 +10,14 @@ Ponto de retomada. **Este arquivo é reescrito a cada sessão, não empilhado.**
   - `d2b8940`: item 23, Save V1 (3.4c), com o selftest de boot;
   - `84acdfe`: item 21, 4.1a, o `oControl` original da raiz (P64–P67, P74 áudio, P75 `MUSIC_GROUP`, P76 ícones do `fnt7`);
   - `4f653e6`: P77/P78, botões Xbox preenchidos e 1 espaço nas dicas do gamepad;
-  - mais os docs (`8c59fd6`, `9d8fe4d` e o commit desta atualização).
-- Fechados na §7: P1, P6, P11, P62, P63, P75. Desvios ativos: P74, P76, P77, P78, P79.
+  - `d1fa646`: P80, o A do gamepad passa o diálogo aberto como a ↑ e não pula (o A que fecha a última fala só pula depois de solto); F5 30/12 "tudo aprovado";
+  - mais os docs (`8c59fd6`, `9d8fe4d`, `40b192b` e o commit desta atualização).
+- Fechados na §7: P1, P6, P11, P62, P63, P75. Desvios ativos: P74, P76, P77, P78, P79, P80.
 - Suíte: 139 testes, só o erro conhecido de `test_save_v1_format`. A IDE do usuário é a `2026.1.1.34` (runtime `2026.1.1.30`).
 
 ## 2. Trabalho sem commit
 
-- Nenhum além do pedido em curso (§4).
+- Nenhum.
 
 ## 3. Pendente de validação pelo usuário (F5)
 
@@ -26,14 +27,13 @@ Ponto de retomada. **Este arquivo é reescrito a cada sessão, não empilhado.**
 
 ## 4. Pedidos e decisões do usuário em aberto
 
-- **30/12, em curso:** o botão A do gamepad deve passar o diálogo como a seta ↑ ("da pra fazer o A tbm atuar como o pra cima quando o dialogo ta aberto? tipo passar pro proximo dialogo"). É desvio do original (linha nova na §7).
 - Itens 16 e 10 (build original e fechamento do 3.3) semifechados, para o fim (usuário, 23/12).
 
 ## 5. Próximo
 
-1. O pedido do A no diálogo (§4), com F5.
-2. Pausa: páginas de opções (P68) e ptaloth (P69), do YYC (`ocontrol_pause`, `ocontrol_pause_fn`).
-3. O próximo passo do 4.1 na §0.7.
+1. Pausa: página de opções (P68, `Draw_73` statements 126-240 + `config_set`, já decompilados em `ocontrol_pause` e `ocontrol_pause_fn`) e página ptaloth (P69, statements 241-330 + os 5 métodos do `Create_0`). Peça grande: Opus/fork, não o `nykra-porter`.
+2. O resto do 4.1 (plano §2, Fase 4): boot `INIT → rmMM → rmMAIN` e o menu principal (`oMainMenu`, não decompilado, 568 KB), `set_controls` completo, P16. Com o menu sai o P64 (`rmIntro`), o P72 (o `load_GENERAL` decide jogo novo/carregado) e a tecla de debug F8 do save.
+3. Começar cada item com o levantamento da regra da Fase 4 (`list_level_objects.py`, `survey_object_dependencies.py`) e lista de F5 de pelo menos ~10 linhas antes de pedir teste (usuário, 23/12).
 
 ## 6. Cuidados que continuam valendo
 
@@ -46,8 +46,9 @@ Ponto de retomada. **Este arquivo é reescrito a cada sessão, não empilhado.**
 ## 7. Prompt para retomar
 
 ```text
-Leia rea/NYKRA_Reconstructed/SESSION_HANDOFF.md (inteiro) e o MASTER_RECONSTRUCTION_PLAN.md §0, §0.6 (divisão por tamanho), §0.7 e §7.
-Os itens 20 a 23 e os botões Xbox estão commitados e com push (F5 aprovado em 28-30/12). Em curso: o A do gamepad passando o diálogo.
-Regras: comandos de linha pelo nykra-runner; F5 é meu; o ok de commit vale só para o commit que eu nomear.
-Depois, as páginas P68/P69 da pausa ou o próximo passo do 4.1.
+Leia rea/NYKRA_Reconstructed/SESSION_HANDOFF.md (inteiro) e o MASTER_RECONSTRUCTION_PLAN.md §0, §0.6, §0.7, §2 (Fase 4, linha 4.1) e §7.
+Estado: tudo até d1fa646 commitado e com push; F5 aprovado em 28-30/12 (itens 20-23, botões Xbox P77/P78, A no diálogo P80). Nada sem commit.
+Próximo: as páginas de opções (P68) e ptaloth (P69) da pausa, do YYC (lotes ocontrol_pause e ocontrol_pause_fn), e depois o resto do 4.1 (boot INIT -> rmMM -> rmMAIN e menu principal).
+Fluxo: acumule trabalho e me dê uma tabela de F5 com pelo menos ~10 linhas; eu respondo por linha; depois commit por grupo e push. Leia o f5.log você mesmo.
+Regras: comandos de linha pelo nykra-runner; builds e F5 são meus; "aceito" só com minhas palavras e o hash.
 ```
