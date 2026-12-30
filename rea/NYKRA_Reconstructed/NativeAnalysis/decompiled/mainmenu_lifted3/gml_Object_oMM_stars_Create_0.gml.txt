@@ -1,0 +1,66 @@
+// lifted from gml_Object_oMM_stars_Create_0.c
+// void gml_Object_oMM_stars_Create_0(longlong *param_1,undefined8 param_2)
+{
+    // ?? undefined1 local_110 [12];
+    r = 0;
+    rr = 0;
+    xpp = xprevious;
+    ypp = yprevious;
+    v120 = camera_get_view_height(cam);
+    v100 = camera_get_view_x(cam) + (camera_get_view_width(cam) / 2);
+    // ?? uVar14 = 0x40000000;
+    v90 = camera_get_view_y(cam) + (v120 / 2);
+    vf0 = v90;
+    point_distance(x, y, v100, vf0);
+    dVar9 = random(v120);
+    vc0 = dVar9;
+    ve0 = x;
+    vd0 = y;
+    if ((local_e4 & 0xffffff) == 0) {
+        // ?? uVar4 = (undefined4)local_f0;
+    }
+    else {
+        uVar1 = vf0;
+        // ?? uVar4 = (undefined4)uVar1;
+    }
+    if ((local_f4 & 0xffffff) == 0) {
+        // ?? uVar5 = (undefined4)local_100;
+    }
+    else {
+        uVar1 = v100;
+        // ?? uVar5 = (undefined4)uVar1;
+    }
+    if ((local_c4 & 0xffffff) == 0) {
+        // ?? uVar6 = (undefined4)local_d0;
+    }
+    else {
+        uVar1 = vd0;
+        // ?? uVar6 = (undefined4)uVar1;
+    }
+    // ?? fVar7 = (float)FUN_1416cdb80((float)dVar9,CONCAT44(uVar8,(float)(double)CONCAT44(uVar13,uVar6)),CONCAT44(uVar14,(float)(double)CONCAT44(uVar12,uVar5)),(float)(double)CONCAT44(uVar11,uVar4));
+    vb0 = fVar7 + -180.0;
+    if ((local_a4 & 0xffffff) == 0) {
+        // ?? uVar8 = SUB84(local_b0,0);
+    }
+    else {
+        uVar3 = vb0;
+        // ?? uVar8 = (undefined4)uVar3;
+    }
+    vc0 = vc0;
+    // ?? fVar7 = (float)FUN_1416cd800((float)dVar9,(float)(double)CONCAT44(uVar14,uVar8));
+    v90 = v100;
+    // ?? FUN_140003f30(&local_90,(double)fVar7);
+    cpx = v90;
+    if ((local_a4 & 0xffffff) == 0) {
+        // ?? uVar8 = SUB84(local_b0,0);
+    }
+    else {
+        uVar10 = vb0;
+        // ?? uVar8 = (undefined4)uVar10;
+    }
+    // ?? fVar7 = (float)FUN_1416cd880((float)dVar9,(float)(double)CONCAT44(uVar14,uVar8));
+    v90 = vf0;
+    // ?? FUN_140003f30(&local_90,(double)fVar7);
+    cpy = v90;
+    DIS = point_distance(x, y, cpx, cpy);
+}

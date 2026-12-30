@@ -1,0 +1,5 @@
+// lifted from gml_Room_INIT_Create.c
+// void gml_Room_INIT_Create(undefined8 param_1)
+{
+    // ?? func_0x0001416f8330();
+}

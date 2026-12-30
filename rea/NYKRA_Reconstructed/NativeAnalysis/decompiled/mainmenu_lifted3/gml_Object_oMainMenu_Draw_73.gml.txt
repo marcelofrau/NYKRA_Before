@@ -1,0 +1,149 @@
+// lifted from gml_Object_oMainMenu_Draw_73.c
+// void gml_Object_oMainMenu_Draw_73(longlong *param_1,undefined8 param_2)
+{
+    // ?? local_70 = param_2;
+    // ?? local_180 = (undefined8 *)
+    // ?? local_2b8 = (undefined8 *)
+    if (endes == 1) {
+        if (nea1 == 1) {
+            if (neago1 == 1) {
+                if (mm_close == 0) {
+                    v58 = 0;
+                    if (close_chapter_sure > v58) {
+                        draw_rectangle_view(?, 1);
+                        draw_set_alpha(1);
+                        draw_set_font(FONT_MAIN);
+                        draw_set_colour(0x4400ff);
+                        draw_set_halign(1);
+                        draw_set_valign(1);
+                        draw_text(CMX, CMY, _hepta_chload);
+                        draw_ui_arrow(?, CMX, mean(v180, mean(v180, CMY)), ?, 4456703);
+                        v128 = v180;
+                        v108 = CMX;
+                        v80 = mean(v128, CMY);
+                        draw_text(v108, v80, _hepta_chloadn);
+                        draw_set_colour(0x220088);
+                        // ?? local_4c = *(uint *)((longlong)local_180 + 0xc);
+                        // ?? local_50 = *(undefined4 *)(local_180 + 1);
+                        if ((0x46U >> (local_4c & 0x1f) & 1) == 0) {
+                            // ?? local_58 = *local_180;
+                        }
+                        else {
+                            // ?? FUN_14166ea40(&local_58);
+                        }
+                        v58 += CH;
+                        v128 = v58;
+                        // ?? local_4c = *(uint *)((longlong)local_180 + 0xc);
+                        // ?? local_50 = *(undefined4 *)(local_180 + 1);
+                        if ((0x46U >> (local_4c & 0x1f) & 1) == 0) {
+                            // ?? local_58 = *local_180;
+                        }
+                        else {
+                            // ?? FUN_14166ea40(&local_58);
+                        }
+                        v58 += CH;
+                        v108 = v58;
+                        v80 = mean(v108, mean(v128, CMY));
+                        draw_ui_arrow(?, CMX, v80, 2, 2228360);
+                        // ?? local_60._4_4_ = 5;
+                        // ?? local_4c = *(uint *)((longlong)local_180 + 0xc);
+                        // ?? local_50 = *(undefined4 *)(local_180 + 1);
+                        if ((0x46U >> (local_4c & 0x1f) & 1) == 0) {
+                            // ?? local_58 = *local_180;
+                        }
+                        else {
+                            // ?? FUN_14166ea40(&local_58);
+                        }
+                        v58 += CH;
+                        v128 = v58;
+                        v108 = CMX;
+                        v80 = mean(v128, CMY);
+                        draw_text(v108, v80, _hepta_chloady);
+                        draw_set_colour(0x4400ff);
+                        v58 = 1;
+                        if (close_chapter_sure == v58) {
+                            if (!keyboard_check_pressed(kkd)) {
+                                // ?? local_60._4_4_ = 5;
+                                if (keyboard_check_pressed(kku)) {
+                                    close_chapter_sure = 0;
+                                    close_chapter = -1;
+                                    v80 = snd_click_back();
+                                    v108 = ?;
+                                    play_sound(v80, 10, v108, 1, 1, ?);
+                                    // ?? local_60._4_4_ = 5;
+                                    v128 = kku;
+                                    keyboard_key_release(v128);
+                                }
+                            }
+                            else {
+                                close = 1;
+                                close_made = 1;
+                                close_chapter_sure = 0;
+                                _hepta_opt_sel = 0;
+                                hept_loading = 0;
+                                hept_made = 1;
+                                // ?? local_60._4_4_ = 5;
+                                v80 = snd_click_enter();
+                                v128 = v80;
+                                v108 = ?;
+                                play_sound(v128, 10, v108, 1, 1, ?);
+                                // ?? v80 = FUN_1416cfcc0(0x4f);
+                                v58 = -1;
+                                // ?? FUN_1416d0790(0x4f,0x18b04/*var:MUSIC*/,0,&local_58);
+                                // ?? CMY = FUN_1416cfcc0(0x4f);
+                                oControl.game_loadchapter = close_chapter;
+                            }
+                        }
+                        else {
+                            switch(*(uint *)((longlong)close_chapter_sure + 0xc) & 0xffffff) {
+                                case 0:
+                                case 0xd:
+                                close_chapter_sure = *close_chapter_sure + -1.0;
+                                break;
+                                case 1:
+                                close_chapter_sure = close_chapter_sure + -1.0;
+                                // ?? *(int *)((longlong)close_chapter_sure + 0xc) = 0;
+                                break;
+                                default:
+                                // ?? FUN_140001d70(&UNK_141982eda,close_chapter_sure,close_chapter_sure);
+                                break;
+                                case 7:
+                                // ?? *(int *)close_chapter_sure = *(int *)close_chapter_sure + -1;
+                                break;
+                                case 10:
+                                close_chapter_sure = ((longlong)*close_chapter_sure + -1);
+                            }
+                        }
+                    }
+                    draw_set_alpha(0x3eaaaaab);
+                    draw_set_font(FONT_MAIN);
+                    draw_set_colour(0x4400ff);
+                    draw_set_halign(0);
+                    draw_set_valign(0);
+                    // ?? local_60._4_4_ = 5;
+                    // ?? local_4c = *(uint *)((longlong)local_2b8 + 0xc);
+                    // ?? local_50 = *(undefined4 *)(local_2b8 + 1);
+                    if ((0x46U >> (local_4c & 0x1f) & 1) == 0) {
+                        // ?? local_58 = *local_2b8;
+                    }
+                    else {
+                        // ?? FUN_14166ea40(&local_58);
+                    }
+                    v58 += 3;
+                    v128 = v58;
+                    // ?? local_4c = *(uint *)((longlong)local_180 + 0xc);
+                    // ?? local_50 = *(undefined4 *)(local_180 + 1);
+                    if ((0x46U >> (local_4c & 0x1f) & 1) == 0) {
+                        // ?? local_58 = *local_180;
+                    }
+                    else {
+                        // ?? FUN_14166ea40(&local_58);
+                    }
+                    v58 += 2;
+                    // ?? FUN_1416ab000(&local_108,0x1420cdc98);
+                    draw_text_transformed(v128, v58, v108, 0.5, 0.5, ?);
+                }
+            }
+        }
+    }
+}

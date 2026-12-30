@@ -1,0 +1,5 @@
+// lifted from gml_Object_oIntro_Step_1.c
+// void gml_Object_oIntro_Step_1(longlong *param_1)
+{
+    TrG = rotate_go;
+}

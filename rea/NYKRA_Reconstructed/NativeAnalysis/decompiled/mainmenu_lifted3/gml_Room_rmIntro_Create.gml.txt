@@ -1,0 +1,7 @@
+// lifted from gml_Room_rmIntro_Create.c
+// void gml_Room_rmIntro_Create(undefined8 param_1)
+{
+    if (oControl.game_start == 0) {
+        // ?? func_0x0001416f8330();
+    }
+}

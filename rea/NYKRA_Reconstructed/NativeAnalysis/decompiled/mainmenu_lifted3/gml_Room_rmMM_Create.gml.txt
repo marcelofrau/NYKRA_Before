@@ -1,0 +1,7 @@
+// lifted from gml_Room_rmMM_Create.c
+// void gml_Room_rmMM_Create(undefined8 param_1)
+{
+    if (oControl.main_menu == 0) {
+        // ?? func_0x0001416f8330();
+    }
+}

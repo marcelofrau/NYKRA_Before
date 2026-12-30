@@ -1,0 +1,52 @@
+// lifted from gml_Object_oMM_stars_Draw_0.c
+// void gml_Object_oMM_stars_Draw_0(longlong *param_1,undefined8 param_2)
+{
+    // ?? undefined1 local_2f0 [12];
+    v1c0 = sqr(point_distance(x, y, cpx, cpy) / DIS) * 2;
+    draw_set_alpha(1);
+    draw_set_colour(c_iiem);
+    draw_line_width(x, y, xpp, ypp, v1c0);
+    x = reach_tween(x, cpx, 32);
+    y = reach_tween(y, cpy, 32);
+    // ?? FUN_140003ba0(local_2f0,&local_1c0,0x3f847ae147ae147b/*0.01*/);
+    if (v2f0 < 0) {
+        instance_destroy();
+    }
+    ve0 = xprevious;
+    vd0 = yprevious;
+    if ((local_c4 & 0xffffff) == 0) {
+        // ?? uVar7 = (undefined4)local_d0;
+    }
+    else {
+        uVar6 = vd0;
+        // ?? uVar7 = (undefined4)uVar6;
+    }
+    if ((local_d4 & 0xffffff) == 0) {
+        // ?? uVar8 = (undefined4)local_e0;
+        // ?? uVar1 = *(uint *)((longlong)local_1a0 + 0xc);
+    }
+    else {
+        uVar6 = ve0;
+        // ?? uVar8 = (undefined4)uVar6;
+        // ?? uVar1 = *(uint *)((longlong)local_1a0 + 0xc);
+    }
+    if ((uVar1 & 0xffffff) == 0) {
+        // ?? uVar9 = (undefined4)*local_1a0;
+        // ?? uVar1 = *(uint *)((longlong)local_1a8 + 0xc);
+    }
+    else {
+        // ?? uVar6 = FUN_1416940c0();
+        // ?? uVar9 = (undefined4)uVar6;
+        // ?? uVar1 = *(uint *)((longlong)local_1a8 + 0xc);
+    }
+    if ((uVar1 & 0xffffff) == 0) {
+        // ?? dVar11 = *local_1a8;
+    }
+    else {
+        // ?? dVar11 = (double)FUN_1416940c0();
+    }
+    // ?? fVar10 = (float)FUN_1416cdb80((float)dVar11,(float)(double)CONCAT44(uVar14,uVar9),(float)(double)CONCAT44(uVar13,uVar8),(float)(double)CONCAT44(uVar12,uVar7));
+    direction = fVar10 + -180.0;
+    xpp = reach_tween(xpp, xprevious, 2);
+    ypp = reach_tween(ypp, yprevious, 2);
+}

@@ -1,0 +1,16 @@
+// lifted from gml_Object_oIntro_Alarm_0.c
+// void gml_Object_oIntro_Alarm_0(longlong *param_1,undefined8 param_2)
+{
+    anim = 1;
+    if (anim == 1) {
+        gpb1x = camera_get_view_width(cam) / 2;
+        gpb1y = camera_get_view_height(cam) / 2;
+        gpb2x = camera_get_view_width(cam) / 2;
+        gpb2y = camera_get_view_height(cam) / 2;
+        gpb3x = camera_get_view_width(cam) / 2;
+        gpb3y = camera_get_view_height(cam) / 2;
+        gpb4x = camera_get_view_width(cam) / 2;
+        gpb4y = camera_get_view_height(cam) / 2;
+        pbanim = point_distance(pb2x, pb2y, gpb2x, gpb2y);
+    }
+}

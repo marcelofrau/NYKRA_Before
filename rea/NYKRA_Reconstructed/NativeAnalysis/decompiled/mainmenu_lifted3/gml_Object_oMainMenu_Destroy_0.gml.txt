@@ -1,0 +1,35 @@
+// lifted from gml_Object_oMainMenu_Destroy_0.c
+// void gml_Object_oMainMenu_Destroy_0(longlong *param_1,undefined8 param_2)
+{
+    // ?? undefined8 *local_70 [2];
+    if (i_surf != -1) {
+        if (surface_exists(i_surf)) {
+            surface_free();
+        }
+    }
+    if (i_surf_final != -1) {
+        if (surface_exists(i_surf_final)) {
+            surface_free();
+        }
+    }
+    if (i_surf_FINAL != -1) {
+        if (surface_exists(i_surf_FINAL)) {
+            surface_free();
+        }
+    }
+    if (surf_mm != -1) {
+        if (surface_exists(surf_mm)) {
+            surface_free();
+        }
+    }
+    if (surf != -1) {
+        if (surface_exists(surf)) {
+            surface_free();
+        }
+    }
+    if (surf != -1) {
+        if (surface_exists(surf2)) {
+            surface_free();
+        }
+    }
+}

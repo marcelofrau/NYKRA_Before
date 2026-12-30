@@ -1,0 +1,5 @@
+// lifted from gml_Object_oMainMenu_Alarm_3.c
+// void gml_Object_oMainMenu_Alarm_3(longlong *param_1)
+{
+    neago1 = 1;
+}

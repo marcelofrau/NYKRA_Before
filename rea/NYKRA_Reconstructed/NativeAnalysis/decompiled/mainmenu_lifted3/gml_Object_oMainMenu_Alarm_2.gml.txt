@@ -1,0 +1,5 @@
+// lifted from gml_Object_oMainMenu_Alarm_2.c
+// void gml_Object_oMainMenu_Alarm_2(longlong *param_1)
+{
+    annea2 = 3;
+}

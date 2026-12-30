@@ -1,0 +1,7 @@
+// lifted from gml_Object_oMainMenu_Alarm_1.c
+// void gml_Object_oMainMenu_Alarm_1(longlong *param_1)
+{
+    annea2 = 2;
+    antextsh = 1;
+    alarm[2] = 240;
+}
