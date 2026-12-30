@@ -7,15 +7,24 @@ global.LOG_LEVEL = 1;
 global.logged_once = {};
 global.log_t0 = get_timer();
 // Every line is also appended to f5.log in the game's save folder (game_save_id, normally %LOCALAPPDATA%\NYKRA_VerticalSlice\),
-// which is wiped at each start, so an assistant can grep the last run instead of the user pasting the IDE output.
-// It is a debug file, not a save: it has nothing to do with the save code.
+// so an assistant can grep the runs instead of the user pasting the IDE output. It is a debug file, not a save: it has nothing
+// to do with the save code. 30/12 (user: "deixar os ultimos 5 logs"): at each start the previous runs move down one place,
+// f5.log -> f5.1.log -> ... -> f5.4.log, and the oldest is dropped, so f5.log is this run and f5.1..f5.4.log the four before.
 global.log_file = game_save_id + "f5.log";
-if (file_exists(global.log_file)) file_delete(global.log_file);
+global.LOG_KEEP = 4;
+if (file_exists(game_save_id + "f5." + string(global.LOG_KEEP) + ".log")) file_delete(game_save_id + "f5." + string(global.LOG_KEEP) + ".log");
+for (var _k = global.LOG_KEEP - 1; _k >= 1; _k--) {
+    if (file_exists(game_save_id + "f5." + string(_k) + ".log")) file_rename(game_save_id + "f5." + string(_k) + ".log", game_save_id + "f5." + string(_k + 1) + ".log");
+}
+if (file_exists(global.log_file)) file_rename(global.log_file, game_save_id + "f5.1.log");
+if (file_exists(global.log_file)) file_delete(global.log_file);   // only if the rename failed: never append to an old run
 // runtime errors that end the game never reach show_debug_message, so write them to the file too (the game still ends)
 exception_unhandled_handler(function(_ex) {
     log_level(0, "EXCEPTION: " + string(_ex.longMessage) + " | " + string(_ex.stacktrace));
     return 0;
 });
+// first line of every run: when it started, so the five kept logs can be told apart
+log_level(0, "run started " + date_datetime_string(date_current_datetime()));
 
 /// @description log_level(level, msg): prints "[1234 ms] msg" when LOG_LEVEL reaches level (level 0 = always)
 function log_level(_level, _msg) {

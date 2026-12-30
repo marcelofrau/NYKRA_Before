@@ -95,8 +95,10 @@ class ProvisionalControllerTests(unittest.TestCase):
         gate = read(PROJECT / "scripts" / "debug_log" / "debug_log.gml")
         self.assertIn("global.LOG_LEVEL = 1;", gate)
         # 27/11: every line is mirrored to f5.log in game_save_id (wiped at start) so the log can be grepped instead of pasted
+        # 30/12: the last five runs are kept (f5.log, f5.1.log .. f5.4.log), moved down one place at each start
         for fragment in ('game_save_id + "f5.log"', "file_delete(global.log_file)", "file_text_open_append(global.log_file)",
-                         "exception_unhandled_handler("):
+                         "exception_unhandled_handler(", 'file_rename(global.log_file, game_save_id + "f5.1.log")',
+                         "global.LOG_KEEP = 4;", '"run started "'):
             self.assertIn(fragment, gate)
         for function in ("log_note", "log_verbose", "log_once"):
             self.assertRegex(gate, rf"(?m)^function {function}\(", function)
