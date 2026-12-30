@@ -4,24 +4,17 @@ Ponto de retomada. **Este arquivo é reescrito a cada sessão, não empilhado.**
 
 ## 1. Onde estamos
 
-- Branch `reconstruction-attempt-pickle`. Último commit com push: `fc77b13`. Depois dele, em 30/12: `d4b5c54` (análise dos lotes `mainmenu*`, sem código) e `495f6b6` (item 24: páginas de opções P68 e ptaloth P69 da pausa, `config_get` P15, assets), mais o commit de docs deste handoff. O push sai junto com este commit de docs.
-- O F5 do usuário aprovou o item 24 em `495f6b6` (tabela de 16 linhas; palavras no `PORT_LOG.md`). P68, P69 e P15 fecharam (§7.2 do plano); P81, P82 e P83 seguem abertos.
-- Suíte em `495f6b6`: 141 testes, só o erro conhecido de `test_save_v1_format`. Passou também no worktree limpo do `495f6b6`. A IDE do usuário é a `2026.1.1.34` (runtime `2026.1.1.30`).
+- Branch `reconstruction-attempt-pickle`, com push. Em 30/12: `d4b5c54` (análise dos lotes `mainmenu*`, sem código), `495f6b6` (item 24: páginas de opções P68 e ptaloth P69 da pausa, `config_get` P15, assets), `0e3506a` (docs), `f539143` (P84: linha Gamepad escondida a pedido do usuário) e o commit de docs deste handoff.
+- F5 do usuário: item 24 aprovado em `495f6b6` (tabela de 16 linhas; palavras no `PORT_LOG.md`); P84 "confirmado.. pode seguir" em `f539143`. P68, P69 e P15 fecharam (§7.2 do plano); P81, P82 e P83 seguem abertos.
+- Suíte: 142 testes, só o erro conhecido de `test_save_v1_format`. A IDE do usuário é a `2026.1.1.34` (runtime `2026.1.1.30`).
 
 ## 2. Trabalho sem commit
 
-**P84: linha Gamepad escondida na página de opções** (pedido do usuário, 30/12; desvio, não original)
-- `GameMakerProject/objects/oControl_Pause/Draw_73.gml`, `Tools/test_pause_41.py` (`test_gamepad_option_is_hidden`).
+- Nenhum. (Em andamento: o asm do `oMainMenu_Draw_0`, lote novo `omainmenu_draw0_asm`, para o plano do menu.)
 
 ## 3. Pendente de validação pelo usuário (F5)
 
-Item 24, P84. Responda por linha.
-
-| # | O que olhar | Onde | Esperado | Se falhar |
-|---|---|---|---|---|
-| 1 | Opção Gamepad sumiu (P84) | ESC, ← | 5 linhas (Volume, Shake, Language, Fullscreen, Controls), centradas; ↑/↓ pulam de Fullscreen para Controls e de volta; Controls continua editável | print |
-
-Dica: para voltar aos valores originais, apague `%LOCALAPPDATA%\NYKRA_VerticalSlice\config` (está com Volume 50, Shake 60).
+- Nada. O `config` do sandbox está com Volume 50 e Shake 60 (gravados no teste); para voltar ao original, apague `%LOCALAPPDATA%\NYKRA_VerticalSlice\config`.
 
 ## 4. Pedidos e decisões do usuário em aberto
 
@@ -29,13 +22,12 @@ Dica: para voltar aos valores originais, apague `%LOCALAPPDATA%\NYKRA_VerticalSl
 
 ## 5. Próximo
 
-1. F5 do P84 e commit.
-2. Plano do menu do 4.1, **a propor ao usuário antes de código**:
+1. Plano do menu do 4.1, **a propor ao usuário antes de código**:
    - O `oMainMenu_Draw_0` (568 KB, timeout do Ghidra) sai pelo asm: `DisassembleRange.java` de `0x1415e1450` a `0x14166c180`.
    - O resto (`Create_0` 75 KB decompilado, `Draw_73`, alarmes, `Destroy`, `oMM_stars`, `oIntro`) já está no lote `mainmenu`.
    - Código de criação das salas: `INIT` sempre chama `func_0x1416f8330` (provável `room_goto_next`), `rmMM` se `oControl.main_menu == 0`, `rmIntro` se `oControl.game_start == 0`.
    - Com o menu saem o P64 (`rmIntro`), o P72 e a tecla de debug F8 do save; também `set_controls` completo e P16.
-3. Começar cada item com o levantamento da regra da Fase 4 (`list_level_objects.py`, `survey_object_dependencies.py`) e lista de F5 de pelo menos ~10 linhas antes de pedir teste (usuário, 23/12).
+2. Começar cada item com o levantamento da regra da Fase 4 (`list_level_objects.py`, `survey_object_dependencies.py`) e lista de F5 de pelo menos ~10 linhas antes de pedir teste (usuário, 23/12).
 
 ## 6. Cuidados que continuam valendo
 
@@ -50,8 +42,8 @@ Dica: para voltar aos valores originais, apague `%LOCALAPPDATA%\NYKRA_VerticalSl
 
 ```text
 Leia rea/NYKRA_Reconstructed/SESSION_HANDOFF.md (inteiro) e o MASTER_RECONSTRUCTION_PLAN.md §0, §0.6, §0.7, §2 (Fase 4, linha 4.1) e §7.
-Estado: tudo até o commit de docs de 30/12 (depois de 495f6b6) commitado e com push; F5 do item 24 aprovado em 30/12. Sem commit: P84 (linha Gamepad escondida na página de opções), sem F5.
-Próximo: F5 do P84 e commit; depois o plano do menu do 4.1 (oMainMenu_Draw_0 de 568 KB pelo asm, 0x1415e1450 a 0x14166c180; boot INIT -> rmMM -> rmMAIN), a me propor antes de código.
+Estado: tudo até o commit de docs de 30/12 (depois de f539143) commitado e com push; F5 do item 24 (495f6b6) e do P84 (f539143) aprovados em 30/12. Nada sem commit.
+Próximo: o plano do menu do 4.1 (oMainMenu_Draw_0 de 568 KB pelo asm, 0x1415e1450 a 0x14166c180; boot INIT -> rmMM -> rmMAIN), a me propor antes de código.
 Fluxo: acumule trabalho e me dê uma tabela de F5 com pelo menos ~10 linhas; eu respondo por linha; depois commit por grupo e push. Leia o f5.log você mesmo.
 Regras: comandos de linha pelo nykra-runner; builds e F5 são meus; "aceito" só com minhas palavras e o hash.
 ```
