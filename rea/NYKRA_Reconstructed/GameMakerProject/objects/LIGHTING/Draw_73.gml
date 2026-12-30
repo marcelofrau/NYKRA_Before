@@ -135,12 +135,12 @@ if instance_exists(oPlayer) {//&& oPlayer.draw!=0 {
 //~ 		}
 //~ 	}
 	
-//~ 	if instance_number(oFx_Spark)>=1 {
-//~ 		with(oFx_Spark) {
-//~ 			draw_circle_color((x-cx),(y-cy),(min(speed/2,1)*16)+random_range(-1,1),merge_color(c_black,merge_color(colour1,colour2,0.5),min(speed,1)/2),c_black,0);
-//~ 			draw_circle_color((x-cx),(y-cy),((min(speed/2,1)*16)+random_range(-1,1))*2.5,merge_color(c_black,merge_color(colour1,colour2,0.5),min(speed,1)/4),c_black,0);
-//~ 		}
-//~ 	}
+	if instance_number(oFx_Spark)>=1 {
+		with(oFx_Spark) {
+			draw_circle_color((x-cx),(y-cy),(min(speed/2,1)*16)+random_range(-1,1),merge_color(c_black,merge_color(colour1,colour2,0.5),min(speed,1)/2),c_black,0);
+			draw_circle_color((x-cx),(y-cy),((min(speed/2,1)*16)+random_range(-1,1))*2.5,merge_color(c_black,merge_color(colour1,colour2,0.5),min(speed,1)/4),c_black,0);
+		}
+	}
 	
 //~ 	if instance_number(oEo_Chamber)>=1 {
 //~ 		with(oEo_Chamber) {
@@ -677,13 +677,13 @@ if instance_exists(oPlayer) {//&& oPlayer.draw!=0 {
 //~ 		draw_rectangle(-1,-1,cw+4,ch+4,0);
 //~ 	}
 	
-//~ 	if instance_number(oFlash_lighting)>=1 {
-//~ 		with(oFlash_lighting) {
-//~ 			draw_set_alpha(clamp(anim,0,1));
-//~ 			draw_set_colour(c);
-//~ 			draw_rectangle(-1,-1,cw+4,ch+4,0);
-//~ 		}
-//~ 	}
+	if instance_number(oFlash_lighting)>=1 {
+		with(oFlash_lighting) {
+			draw_set_alpha(clamp(anim,0,1));
+			draw_set_colour(c);
+			draw_rectangle(-1,-1,cw+4,ch+4,0);
+		}
+	}
 	draw_set_alpha(1);
 	//if instance_number(parSPRITELIGHT)>=1 {
 //~ 		with(parSPRITELIGHT) {
@@ -713,9 +713,9 @@ if instance_exists(oPlayer) {//&& oPlayer.draw!=0 {
 		if (t mod 5)==0 draw_circle_colour(mean(xd,x)-cx,mean(yd,y)-cy,point_distance(xd,yd,x,y)+2,merge_color(c_black,colour,1-sqr(1-anim)),c_black,0);
 	}
 	
-//~ 	with(oFx_poly) {
-//~ 		if glow draw_circle_colour(x-cx,y-cy,lerp(er,sr,anim)*3,merge_color(c_black,c,1-sqr(1-anim)),c_black,0);
-//~ 	}
+	with(oFx_poly) {
+		if glow draw_circle_colour(x-cx,y-cy,lerp(er,sr,anim)*3,merge_color(c_black,c,1-sqr(1-anim)),c_black,0);
+	}
 	
 //~ 	with(oTsukuru) {
 //~ 		if visible draw_circle_colour((x-cx)-2,(y-cy)-10,16.5,$a280ff,c_black,0);
