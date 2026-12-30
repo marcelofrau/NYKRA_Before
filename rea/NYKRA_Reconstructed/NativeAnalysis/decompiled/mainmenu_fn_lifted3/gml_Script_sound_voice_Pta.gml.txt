@@ -1,0 +1,9 @@
+// lifted from gml_Script_sound_voice_Pta.c
+// ?? undefined8 * gml_Script_sound_voice_Pta(undefined8 param_1,undefined8 param_2,undefined8 *param_3)
+{
+    // ?? *(undefined4 *)((longlong)param_3 + 0xc) = 5;
+    // ?? *param_3 = 0;
+    // ?? FUN_1416ab750(DAT_1420dc470/*gml_Script_sound_voice_Pta*/);
+    param_3 = choose(164, 165, 166, 167, 168, 169, 170, 171);
+    // ?? return param_3;
+}

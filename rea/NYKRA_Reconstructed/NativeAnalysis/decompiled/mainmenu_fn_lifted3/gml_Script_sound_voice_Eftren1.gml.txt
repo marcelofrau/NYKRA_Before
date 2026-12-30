@@ -1,0 +1,10 @@
+// lifted from gml_Script_sound_voice_Eftren1.c
+// ?? undefined8 *
+// ?? gml_Script_sound_voice_Eftren1(undefined8 param_1,undefined8 param_2,undefined8 *param_3)
+{
+    // ?? *(undefined4 *)((longlong)param_3 + 0xc) = 5;
+    // ?? *param_3 = 0;
+    // ?? FUN_1416ab750(DAT_1420dc5f0/*gml_Script_sound_voice_Eftren1*/);
+    param_3 = choose(246, 247, 248, 249, 250, 251, 252, 253, 254, 255);
+    // ?? return param_3;
+}

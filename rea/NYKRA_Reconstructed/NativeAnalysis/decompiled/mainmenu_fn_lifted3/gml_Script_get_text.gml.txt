@@ -1,0 +1,39 @@
+// lifted from gml_Script_get_text.c
+// ?? undefined8 *
+// ?? gml_Script_get_text(undefined8 param_1,undefined8 param_2,undefined8 *param_3,int param_4,undefined8 *param_5)
+{
+    vd8 = 0;
+    // ?? local_78 = (undefined8 *)0x0;
+    // ?? local_100 = param_2;
+    // ?? *(undefined4 *)((longlong)param_3 + 0xc) = 5;
+    // ?? *param_3 = 0;
+    // ?? FUN_1416ab750(DAT_1420dd7f0/*gml_Script_get_text*/);
+    // ?? FUN_1416ab000(&local_88,0x14217f610);
+    if (param_4 < 1) {
+        puVar2 = &0;
+    }
+    else {
+        // ?? puVar2 = (undefined *)*param_5;
+    }
+    vc0 = puVar2;
+    if (param_4 < 2) {
+        puVar2 = &0;
+    }
+    else {
+        // ?? puVar2 = (undefined *)param_5[1];
+    }
+    // ?? func_0x0001416ce870(param_1,DAT_1420d59d8/*working_directory*/,0x80000000,&local_78);
+    v68 = v78 + LANGUAGE_FILE;
+    if (((local_5c & 0xffffff) == 1) && (local_68 != (undefined8 *)0x0)) {
+        // ?? LANGUAGE_FILE = *local_68;
+    }
+    else {
+        // ?? LANGUAGE_FILE = 0;
+    }
+    // ?? FUN_141700990(LANGUAGE_FILE);
+    // ?? FUN_1416ab000(&local_d8,0x14217f610);
+    v88 = ini_read_string(vc0, puVar2, vd8);
+    ini_close();
+    param_3 = v88;
+    // ?? return param_3;
+}

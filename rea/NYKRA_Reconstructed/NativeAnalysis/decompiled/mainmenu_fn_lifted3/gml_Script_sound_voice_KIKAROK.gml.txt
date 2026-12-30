@@ -1,0 +1,10 @@
+// lifted from gml_Script_sound_voice_KIKAROK.c
+// ?? undefined8 *
+// ?? gml_Script_sound_voice_KIKAROK(undefined8 param_1,undefined8 param_2,undefined8 *param_3)
+{
+    // ?? *(undefined4 *)((longlong)param_3 + 0xc) = 5;
+    // ?? *param_3 = 0;
+    // ?? FUN_1416ab750(DAT_1420dc510/*gml_Script_sound_voice_KIKAROK*/);
+    param_3 = choose(203, 204, 205, 206, 207);
+    // ?? return param_3;
+}

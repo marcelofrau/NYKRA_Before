@@ -1,0 +1,9 @@
+// lifted from gml_Script_sound_voice_Taff.c
+// ?? undefined8 * gml_Script_sound_voice_Taff(undefined8 param_1,undefined8 param_2,undefined8 *param_3)
+{
+    // ?? *(undefined4 *)((longlong)param_3 + 0xc) = 5;
+    // ?? *param_3 = 0;
+    // ?? FUN_1416ab750(DAT_1420dc4b0/*gml_Script_sound_voice_Taff*/);
+    param_3 = choose(186, 187, 188, 189, 190, 191, 192, 193, 194, 195);
+    // ?? return param_3;
+}

@@ -1,0 +1,20 @@
+// lifted from gml_Script_iiem_shake.c
+// ?? undefined8 * gml_Script_iiem_shake(undefined8 param_1,undefined8 param_2,undefined8 *param_3)
+{
+    // ?? *(undefined4 *)((longlong)param_3 + 0xc) = 5;
+    // ?? *param_3 = 0;
+    // ?? FUN_1416ab750(DAT_1420dcc80/*gml_Script_iiem_shake*/);
+    uVar1 = choose(?, 1, ?, ?);
+    // ?? puVar2 = (undefined8 *)FUN_1416cd660(&local_60,4,&local_1a8);
+    if ((*(uint *)((longlong)puVar2 + 0xc) & 0xffffff) == 0) {
+        // ?? uVar3 = (undefined4)*puVar2;
+    }
+    else {
+        uVar3 = puVar2;
+    }
+    // ?? puVar2 = (undefined8 *)FUN_1416cd660(&local_70,4,&local_1c8);
+    local_80 = random_range(uVar4, uVar3);
+    v80 *= uVar1;
+    param_3 = v80;
+    // ?? return param_3;
+}

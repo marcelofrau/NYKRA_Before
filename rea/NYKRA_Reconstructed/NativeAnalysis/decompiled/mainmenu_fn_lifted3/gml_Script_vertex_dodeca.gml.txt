@@ -1,0 +1,1183 @@
+// lifted from gml_Script_vertex_dodeca.c
+// ?? undefined8 *
+// ?? gml_Script_vertex_dodeca
+// ?? (undefined8 param_1,undefined8 param_2,undefined8 *param_3,int param_4,undefined8 *param_5 )
+{
+    // ?? *(undefined4 *)((longlong)param_3 + 0xc) = 5;
+    // ?? *param_3 = 0;
+    // ?? FUN_1416ab750(DAT_1420dd7b0/*gml_Script_vertex_dodeca*/);
+    v88 = 2;
+    vc8 = (1 + sqrt(5)) / 2;
+    v68 = vc8 - 1;
+    v58 = v68 * v88;
+    vd8 = v58;
+    if (param_4 < 5) {
+        puVar2 = &0;
+    }
+    else {
+        // ?? puVar2 = (undefined *)param_5[4];
+    }
+    v128 = puVar2;
+    vc8 *= v88;
+    if (param_4 < 1) {
+        puVar2 = &0;
+    }
+    else {
+        // ?? puVar2 = (undefined *)*param_5;
+    }
+    v118 = puVar2;
+    if (param_4 < 2) {
+        puVar2 = &0;
+    }
+    else {
+        // ?? puVar2 = (undefined *)param_5[1];
+    }
+    v108 = puVar2;
+    if (param_4 < 3) {
+        puVar2 = &0;
+    }
+    else {
+        // ?? puVar2 = (undefined *)param_5[2];
+    }
+    vf8 = puVar2;
+    if (param_4 < 4) {
+        puVar2 = &0;
+    }
+    else {
+        // ?? puVar2 = (undefined *)param_5[3];
+    }
+    ve8 = puVar2;
+    if ((local_7c & 0xffffff) == 0) {
+        v68 = v88;
+    }
+    else {
+        local_68 = v88;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v188 = v68 + v108;
+    v58 = v88 + vf8;
+    v178 = v58;
+    if ((local_7c & 0xffffff) == 0) {
+        v68 = v88;
+    }
+    else {
+        local_68 = v88;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + ve8;
+    vertex_point_add(v118, v188, v178, v58, v128);
+    v58 += v108;
+    v188 = v58;
+    if ((0x46U >> (local_cc & 0x1f) & 1) == 0) {
+        v58 = vd8;
+    }
+    else {
+        // ?? FUN_14019f410(&local_58,&local_d8);
+    }
+    v58 += vf8;
+    v178 = v58;
+    if ((local_bc & 0xffffff) == 0) {
+        v68 = vc8;
+    }
+    else {
+        local_68 = vc8;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + ve8;
+    vertex_point_add(v118, v188, v178, v58, v128);
+    v58 += v108;
+    v188 = v58;
+    if ((local_cc & 0xffffff) == 0) {
+        v68 = vd8;
+    }
+    else {
+        local_68 = vd8;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + vf8;
+    v178 = v58;
+    if ((local_bc & 0xffffff) == 0) {
+        v68 = vc8;
+    }
+    else {
+        local_68 = vc8;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + ve8;
+    vertex_point_add(v118, v188, v178, v58, v128);
+    if ((local_7c & 0xffffff) == 0) {
+        v68 = v88;
+    }
+    else {
+        local_68 = v88;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + v108;
+    v188 = v58;
+    if ((local_7c & 0xffffff) == 0) {
+        v68 = v88;
+    }
+    else {
+        local_68 = v88;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + vf8;
+    v178 = v58;
+    if ((local_7c & 0xffffff) == 0) {
+        v68 = v88;
+    }
+    else {
+        local_68 = v88;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + ve8;
+    vertex_point_add(v118, v188, v178, v58, v128);
+    if ((local_7c & 0xffffff) == 0) {
+        v68 = v88;
+    }
+    else {
+        local_68 = v88;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + v108;
+    v188 = v58;
+    if ((local_7c & 0xffffff) == 0) {
+        v68 = v88;
+    }
+    else {
+        local_68 = v88;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + vf8;
+    v178 = v58;
+    if ((local_7c & 0xffffff) == 0) {
+        v68 = v88;
+    }
+    else {
+        local_68 = v88;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + ve8;
+    vertex_point_add(v118, v188, v178, v58, v128);
+    if ((local_cc & 0xffffff) == 0) {
+        v68 = vd8;
+    }
+    else {
+        local_68 = vd8;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + v108;
+    v188 = v58;
+    if ((local_bc & 0xffffff) == 0) {
+        v68 = vc8;
+    }
+    else {
+        local_68 = vc8;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + vf8;
+    v178 = v58;
+    v58 += ve8;
+    vertex_point_add(v118, v188, v178, v58, v128);
+    if ((local_7c & 0xffffff) == 0) {
+        v68 = v88;
+    }
+    else {
+        local_68 = v88;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + v108;
+    v188 = v58;
+    if ((0x46U >> (local_7c & 0x1f) & 1) == 0) {
+        v58 = v88;
+    }
+    else {
+        // ?? FUN_14019f410(&local_58,&local_88);
+    }
+    v58 += vf8;
+    v178 = v58;
+    if ((0x46U >> (local_7c & 0x1f) & 1) == 0) {
+        v58 = v88;
+    }
+    else {
+        // ?? FUN_14019f410(&local_58,&local_88);
+    }
+    v58 += ve8;
+    vertex_point_add(v118, v188, v178, v58, v128);
+    if ((local_bc & 0xffffff) == 0) {
+        v68 = vc8;
+    }
+    else {
+        local_68 = vc8;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + v108;
+    v188 = v58;
+    v58 += vf8;
+    v178 = v58;
+    if ((0x46U >> (local_cc & 0x1f) & 1) == 0) {
+        v58 = vd8;
+    }
+    else {
+        // ?? FUN_14019f410(&local_58,&local_d8);
+    }
+    v58 += ve8;
+    vertex_point_add(v118, v188, v178, v58, v128);
+    if ((local_bc & 0xffffff) == 0) {
+        v68 = vc8;
+    }
+    else {
+        local_68 = vc8;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + v108;
+    v188 = v58;
+    v58 += vf8;
+    v178 = v58;
+    if ((0x46U >> (local_cc & 0x1f) & 1) == 0) {
+        v58 = vd8;
+    }
+    else {
+        // ?? FUN_14019f410(&local_58,&local_d8);
+    }
+    v58 += ve8;
+    vertex_point_add(v118, v188, v178, v58, v128);
+    if ((local_bc & 0xffffff) == 0) {
+        v68 = vc8;
+    }
+    else {
+        local_68 = vc8;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + v108;
+    v188 = v58;
+    v58 += vf8;
+    v178 = v58;
+    if ((local_cc & 0xffffff) == 0) {
+        v68 = vd8;
+    }
+    else {
+        local_68 = vd8;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + ve8;
+    vertex_point_add(v118, v188, v178, v58, v128);
+    if ((local_bc & 0xffffff) == 0) {
+        v68 = vc8;
+    }
+    else {
+        local_68 = vc8;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + v108;
+    v188 = v58;
+    v58 += vf8;
+    v178 = v58;
+    if ((local_cc & 0xffffff) == 0) {
+        v68 = vd8;
+    }
+    else {
+        local_68 = vd8;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + ve8;
+    vertex_point_add(v118, v188, v178, v58, v128);
+    if ((local_7c & 0xffffff) == 0) {
+        v68 = v88;
+    }
+    else {
+        local_68 = v88;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + v108;
+    v188 = v58;
+    if ((0x46U >> (local_7c & 0x1f) & 1) == 0) {
+        v58 = v88;
+    }
+    else {
+        // ?? FUN_14019f410(&local_58,&local_88);
+    }
+    v58 += vf8;
+    v178 = v58;
+    if ((local_7c & 0xffffff) == 0) {
+        v68 = v88;
+    }
+    else {
+        local_68 = v88;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + ve8;
+    vertex_point_add(v118, v188, v178, v58, v128);
+    if ((local_7c & 0xffffff) == 0) {
+        v68 = v88;
+    }
+    else {
+        local_68 = v88;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + v108;
+    v188 = v58;
+    if ((local_7c & 0xffffff) == 0) {
+        v68 = v88;
+    }
+    else {
+        local_68 = v88;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + vf8;
+    v178 = v58;
+    if ((local_7c & 0xffffff) == 0) {
+        v68 = v88;
+    }
+    else {
+        local_68 = v88;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + ve8;
+    vertex_point_add(v118, v188, v178, v58, v128);
+    if ((local_bc & 0xffffff) == 0) {
+        v68 = vc8;
+    }
+    else {
+        local_68 = vc8;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + v108;
+    v188 = v58;
+    v58 += vf8;
+    v178 = v58;
+    if ((local_cc & 0xffffff) == 0) {
+        v68 = vd8;
+    }
+    else {
+        local_68 = vd8;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + ve8;
+    vertex_point_add(v118, v188, v178, v58, v128);
+    if ((local_7c & 0xffffff) == 0) {
+        v68 = v88;
+    }
+    else {
+        local_68 = v88;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + v108;
+    v188 = v58;
+    if ((0x46U >> (local_7c & 0x1f) & 1) == 0) {
+        v58 = v88;
+    }
+    else {
+        // ?? FUN_14019f410(&local_58,&local_88);
+    }
+    v58 += vf8;
+    v178 = v58;
+    if ((local_7c & 0xffffff) == 0) {
+        v68 = v88;
+    }
+    else {
+        local_68 = v88;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + ve8;
+    vertex_point_add(v118, v188, v178, v58, v128);
+    if ((local_cc & 0xffffff) == 0) {
+        v68 = vd8;
+    }
+    else {
+        local_68 = vd8;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + v108;
+    v188 = v58;
+    if ((0x46U >> (local_bc & 0x1f) & 1) == 0) {
+        v58 = vc8;
+    }
+    else {
+        // ?? FUN_14019f410(&local_58,&local_c8);
+    }
+    v58 += vf8;
+    v178 = v58;
+    v58 += ve8;
+    vertex_point_add(v118, v188, v178, v58, v128);
+    if ((local_bc & 0xffffff) == 0) {
+        v68 = vc8;
+    }
+    else {
+        local_68 = vc8;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + v108;
+    v188 = v58;
+    v58 += vf8;
+    v178 = v58;
+    if ((0x46U >> (local_cc & 0x1f) & 1) == 0) {
+        v58 = vd8;
+    }
+    else {
+        // ?? FUN_14019f410(&local_58,&local_d8);
+    }
+    v58 += ve8;
+    vertex_point_add(v118, v188, v178, v58, v128);
+    if ((local_7c & 0xffffff) == 0) {
+        v68 = v88;
+    }
+    else {
+        local_68 = v88;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + v108;
+    v188 = v58;
+    if ((local_7c & 0xffffff) == 0) {
+        v68 = v88;
+    }
+    else {
+        local_68 = v88;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + vf8;
+    v178 = v58;
+    if ((0x46U >> (local_7c & 0x1f) & 1) == 0) {
+        v58 = v88;
+    }
+    else {
+        // ?? FUN_14019f410(&local_58,&local_88);
+    }
+    v58 += ve8;
+    vertex_point_add(v118, v188, v178, v58, v128);
+    v58 += v108;
+    v188 = v58;
+    if ((0x46U >> (local_cc & 0x1f) & 1) == 0) {
+        v58 = vd8;
+    }
+    else {
+        // ?? FUN_14019f410(&local_58,&local_d8);
+    }
+    v58 += vf8;
+    v178 = v58;
+    if ((local_bc & 0xffffff) == 0) {
+        v68 = vc8;
+    }
+    else {
+        local_68 = vc8;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + ve8;
+    vertex_point_add(v118, v188, v178, v58, v128);
+    v58 += v108;
+    v188 = v58;
+    if ((local_cc & 0xffffff) == 0) {
+        v68 = vd8;
+    }
+    else {
+        local_68 = vd8;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + vf8;
+    v178 = v58;
+    if ((local_bc & 0xffffff) == 0) {
+        v68 = vc8;
+    }
+    else {
+        local_68 = vc8;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + ve8;
+    vertex_point_add(v118, v188, v178, v58, v128);
+    if ((local_cc & 0xffffff) == 0) {
+        v68 = vd8;
+    }
+    else {
+        local_68 = vd8;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + v108;
+    v188 = v58;
+    if ((local_bc & 0xffffff) == 0) {
+        v68 = vc8;
+    }
+    else {
+        local_68 = vc8;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + vf8;
+    v178 = v58;
+    v58 += ve8;
+    vertex_point_add(v118, v188, v178, v58, v128);
+    v58 = vd8 + v108;
+    v188 = v58;
+    if ((local_bc & 0xffffff) == 0) {
+        v68 = vc8;
+    }
+    else {
+        local_68 = vc8;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + vf8;
+    v178 = v58;
+    v58 += ve8;
+    vertex_point_add(v118, v188, v178, v58, v128);
+    v58 = vd8 + v108;
+    v188 = v58;
+    if ((local_bc & 0xffffff) == 0) {
+        v68 = vc8;
+    }
+    else {
+        local_68 = vc8;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + vf8;
+    v178 = v58;
+    v58 += ve8;
+    vertex_point_add(v118, v188, v178, v58, v128);
+    v58 = v88 + v108;
+    v188 = v58;
+    if ((local_7c & 0xffffff) == 0) {
+        v68 = v88;
+    }
+    else {
+        local_68 = v88;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + vf8;
+    v178 = v58;
+    if ((0x46U >> (local_7c & 0x1f) & 1) == 0) {
+        v58 = v88;
+    }
+    else {
+        // ?? FUN_14019f410(&local_58,&local_88);
+    }
+    v58 += ve8;
+    vertex_point_add(v118, v188, v178, v58, v128);
+    v58 = v88 + v108;
+    v188 = v58;
+    if ((local_7c & 0xffffff) == 0) {
+        v68 = v88;
+    }
+    else {
+        local_68 = v88;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + vf8;
+    v178 = v58;
+    if ((0x46U >> (local_7c & 0x1f) & 1) == 0) {
+        v58 = v88;
+    }
+    else {
+        // ?? FUN_14019f410(&local_58,&local_88);
+    }
+    v58 += ve8;
+    vertex_point_add(v118, v188, v178, v58, v128);
+    v58 += v108;
+    v188 = v58;
+    if ((local_cc & 0xffffff) == 0) {
+        v68 = vd8;
+    }
+    else {
+        local_68 = vd8;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + vf8;
+    v178 = v58;
+    if ((0x46U >> (local_bc & 0x1f) & 1) == 0) {
+        v58 = vc8;
+    }
+    else {
+        // ?? FUN_14019f410(&local_58,&local_c8);
+    }
+    v58 += ve8;
+    vertex_point_add(v118, v188, v178, v58, v128);
+    v58 += v108;
+    v188 = v58;
+    if ((local_cc & 0xffffff) == 0) {
+        v68 = vd8;
+    }
+    else {
+        local_68 = vd8;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + vf8;
+    v178 = v58;
+    if ((0x46U >> (local_bc & 0x1f) & 1) == 0) {
+        v58 = vc8;
+    }
+    else {
+        // ?? FUN_14019f410(&local_58,&local_c8);
+    }
+    v58 += ve8;
+    vertex_point_add(v118, v188, v178, v58, v128);
+    v58 += v108;
+    v188 = v58;
+    if ((0x46U >> (local_cc & 0x1f) & 1) == 0) {
+        v58 = vd8;
+    }
+    else {
+        // ?? FUN_14019f410(&local_58,&local_d8);
+    }
+    v58 += vf8;
+    v178 = v58;
+    if ((0x46U >> (local_bc & 0x1f) & 1) == 0) {
+        v58 = vc8;
+    }
+    else {
+        // ?? FUN_14019f410(&local_58,&local_c8);
+    }
+    v58 += ve8;
+    vertex_point_add(v118, v188, v178, v58, v128);
+    v58 += v108;
+    v188 = v58;
+    if ((0x46U >> (local_cc & 0x1f) & 1) == 0) {
+        v58 = vd8;
+    }
+    else {
+        // ?? FUN_14019f410(&local_58,&local_d8);
+    }
+    v58 += vf8;
+    v178 = v58;
+    if ((0x46U >> (local_bc & 0x1f) & 1) == 0) {
+        v58 = vc8;
+    }
+    else {
+        // ?? FUN_14019f410(&local_58,&local_c8);
+    }
+    v58 += ve8;
+    vertex_point_add(v118, v188, v178, v58, v128);
+    v58 = v88 + v108;
+    v188 = v58;
+    if ((0x46U >> (local_7c & 0x1f) & 1) == 0) {
+        v58 = v88;
+    }
+    else {
+        // ?? FUN_14019f410(&local_58,&local_88);
+    }
+    v58 += vf8;
+    v178 = v58;
+    if ((0x46U >> (local_7c & 0x1f) & 1) == 0) {
+        v58 = v88;
+    }
+    else {
+        // ?? FUN_14019f410(&local_58,&local_88);
+    }
+    v58 += ve8;
+    vertex_point_add(v118, v188, v178, v58, v128);
+    v58 = v88 + v108;
+    v188 = v58;
+    if ((0x46U >> (local_7c & 0x1f) & 1) == 0) {
+        v58 = v88;
+    }
+    else {
+        // ?? FUN_14019f410(&local_58,&local_88);
+    }
+    v58 += vf8;
+    v178 = v58;
+    if ((0x46U >> (local_7c & 0x1f) & 1) == 0) {
+        v58 = v88;
+    }
+    else {
+        // ?? FUN_14019f410(&local_58,&local_88);
+    }
+    v58 += ve8;
+    vertex_point_add(v118, v188, v178, v58, v128);
+    v58 = vd8 + v108;
+    v188 = v58;
+    if ((0x46U >> (local_bc & 0x1f) & 1) == 0) {
+        v58 = vc8;
+    }
+    else {
+        // ?? FUN_14019f410(&local_58,&local_c8);
+    }
+    v58 += vf8;
+    v178 = v58;
+    v58 += ve8;
+    vertex_point_add(v118, v188, v178, v58, v128);
+    v58 = vd8 + v108;
+    v188 = v58;
+    if ((0x46U >> (local_bc & 0x1f) & 1) == 0) {
+        v58 = vc8;
+    }
+    else {
+        // ?? FUN_14019f410(&local_58,&local_c8);
+    }
+    v58 += vf8;
+    v178 = v58;
+    v58 += ve8;
+    vertex_point_add(v118, v188, v178, v58, v128);
+    if ((local_cc & 0xffffff) == 0) {
+        v68 = vd8;
+    }
+    else {
+        local_68 = vd8;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + v108;
+    v188 = v58;
+    if ((0x46U >> (local_bc & 0x1f) & 1) == 0) {
+        v58 = vc8;
+    }
+    else {
+        // ?? FUN_14019f410(&local_58,&local_c8);
+    }
+    v58 += vf8;
+    v178 = v58;
+    v58 += ve8;
+    vertex_point_add(v118, v188, v178, v58, v128);
+    if ((local_cc & 0xffffff) == 0) {
+        v68 = vd8;
+    }
+    else {
+        local_68 = vd8;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + v108;
+    v188 = v58;
+    if ((0x46U >> (local_bc & 0x1f) & 1) == 0) {
+        v58 = vc8;
+    }
+    else {
+        // ?? FUN_14019f410(&local_58,&local_c8);
+    }
+    v58 += vf8;
+    v178 = v58;
+    v58 += ve8;
+    vertex_point_add(v118, v188, v178, v58, v128);
+    if ((local_7c & 0xffffff) == 0) {
+        v68 = v88;
+    }
+    else {
+        local_68 = v88;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + v108;
+    v188 = v58;
+    if ((0x46U >> (local_7c & 0x1f) & 1) == 0) {
+        v58 = v88;
+    }
+    else {
+        // ?? FUN_14019f410(&local_58,&local_88);
+    }
+    v58 += vf8;
+    v178 = v58;
+    if ((0x46U >> (local_7c & 0x1f) & 1) == 0) {
+        v58 = v88;
+    }
+    else {
+        // ?? FUN_14019f410(&local_58,&local_88);
+    }
+    v58 += ve8;
+    vertex_point_add(v118, v188, v178, v58, v128);
+    if ((local_cc & 0xffffff) == 0) {
+        v68 = vd8;
+    }
+    else {
+        local_68 = vd8;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + v108;
+    v188 = v58;
+    if ((local_bc & 0xffffff) == 0) {
+        v68 = vc8;
+    }
+    else {
+        local_68 = vc8;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + vf8;
+    v178 = v58;
+    v58 += ve8;
+    vertex_point_add(v118, v188, v178, v58, v128);
+    if ((local_7c & 0xffffff) == 0) {
+        v68 = v88;
+    }
+    else {
+        local_68 = v88;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + v108;
+    v188 = v58;
+    if ((local_7c & 0xffffff) == 0) {
+        v68 = v88;
+    }
+    else {
+        local_68 = v88;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + vf8;
+    v178 = v58;
+    if ((0x46U >> (local_7c & 0x1f) & 1) == 0) {
+        v58 = v88;
+    }
+    else {
+        // ?? FUN_14019f410(&local_58,&local_88);
+    }
+    v58 += ve8;
+    vertex_point_add(v118, v188, v178, v58, v128);
+    if ((local_7c & 0xffffff) == 0) {
+        v68 = v88;
+    }
+    else {
+        local_68 = v88;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + v108;
+    v188 = v58;
+    if ((local_7c & 0xffffff) == 0) {
+        v68 = v88;
+    }
+    else {
+        local_68 = v88;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + vf8;
+    v178 = v58;
+    if ((0x46U >> (local_7c & 0x1f) & 1) == 0) {
+        v58 = v88;
+    }
+    else {
+        // ?? FUN_14019f410(&local_58,&local_88);
+    }
+    v58 += ve8;
+    vertex_point_add(v118, v188, v178, v58, v128);
+    v58 += v108;
+    v188 = v58;
+    if ((local_cc & 0xffffff) == 0) {
+        v68 = vd8;
+    }
+    else {
+        local_68 = vd8;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + vf8;
+    v178 = v58;
+    if ((0x46U >> (local_bc & 0x1f) & 1) == 0) {
+        v58 = vc8;
+    }
+    else {
+        // ?? FUN_14019f410(&local_58,&local_c8);
+    }
+    v58 += ve8;
+    vertex_point_add(v118, v188, v178, v58, v128);
+    if ((local_7c & 0xffffff) == 0) {
+        v68 = v88;
+    }
+    else {
+        local_68 = v88;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + v108;
+    v188 = v58;
+    if ((0x46U >> (local_7c & 0x1f) & 1) == 0) {
+        v58 = v88;
+    }
+    else {
+        // ?? FUN_14019f410(&local_58,&local_88);
+    }
+    v58 += vf8;
+    v178 = v58;
+    if ((0x46U >> (local_7c & 0x1f) & 1) == 0) {
+        v58 = v88;
+    }
+    else {
+        // ?? FUN_14019f410(&local_58,&local_88);
+    }
+    v58 += ve8;
+    vertex_point_add(v118, v188, v178, v58, v128);
+    v58 += v108;
+    v188 = v58;
+    if ((0x46U >> (local_cc & 0x1f) & 1) == 0) {
+        v58 = vd8;
+    }
+    else {
+        // ?? FUN_14019f410(&local_58,&local_d8);
+    }
+    v58 += vf8;
+    v178 = v58;
+    if ((0x46U >> (local_bc & 0x1f) & 1) == 0) {
+        v58 = vc8;
+    }
+    else {
+        // ?? FUN_14019f410(&local_58,&local_c8);
+    }
+    v58 += ve8;
+    vertex_point_add(v118, v188, v178, v58, v128);
+    v58 = vd8 + v108;
+    v188 = v58;
+    if ((local_bc & 0xffffff) == 0) {
+        v68 = vc8;
+    }
+    else {
+        local_68 = vc8;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + vf8;
+    v178 = v58;
+    v58 += ve8;
+    vertex_point_add(v118, v188, v178, v58, v128);
+    v58 = v88 + v108;
+    v188 = v58;
+    if ((local_7c & 0xffffff) == 0) {
+        v68 = v88;
+    }
+    else {
+        local_68 = v88;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + vf8;
+    if ((local_7c & 0xffffff) == 0) {
+        v68 = v88;
+    }
+    else {
+        local_68 = v88;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    vertex_point_add(v118, v188, v58, v68 + ve8, v128);
+    v58 = vc8 + v108;
+    v188 = v58;
+    v58 += vf8;
+    v178 = v58;
+    if ((local_cc & 0xffffff) == 0) {
+        v68 = vd8;
+    }
+    else {
+        local_68 = vd8;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    vertex_point_add(v118, v188, v178, v68 + ve8, v128);
+    v58 = v88 + v108;
+    v188 = v58;
+    if ((local_7c & 0xffffff) == 0) {
+        v68 = v88;
+    }
+    else {
+        local_68 = v88;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + vf8;
+    if ((local_7c & 0xffffff) == 0) {
+        v68 = v88;
+    }
+    else {
+        local_68 = v88;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    vertex_point_add(v118, v188, v58, v68 + ve8, v128);
+    v58 = vc8 + v108;
+    v188 = v58;
+    v58 += vf8;
+    v178 = v58;
+    if ((0x46U >> (local_cc & 0x1f) & 1) == 0) {
+        v58 = vd8;
+    }
+    else {
+        // ?? FUN_14019f410(&local_58,&local_d8);
+    }
+    v58 += ve8;
+    vertex_point_add(v118, v188, v178, v58, v128);
+    v58 = vc8 + v108;
+    v188 = v58;
+    v58 += vf8;
+    v178 = v58;
+    if ((local_cc & 0xffffff) == 0) {
+        v68 = vd8;
+    }
+    else {
+        local_68 = vd8;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    vertex_point_add(v118, v188, v178, v68 + ve8, v128);
+    v58 = v88 + v108;
+    v188 = v58;
+    if ((local_7c & 0xffffff) == 0) {
+        v68 = v88;
+    }
+    else {
+        local_68 = v88;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + vf8;
+    v178 = v58;
+    if ((0x46U >> (local_7c & 0x1f) & 1) == 0) {
+        v58 = v88;
+    }
+    else {
+        // ?? FUN_14019f410(&local_58,&local_88);
+    }
+    v58 += ve8;
+    vertex_point_add(v118, v188, v178, v58, v128);
+    v58 = vc8 + v108;
+    v188 = v58;
+    v58 += vf8;
+    v178 = v58;
+    if ((0x46U >> (local_cc & 0x1f) & 1) == 0) {
+        v58 = vd8;
+    }
+    else {
+        // ?? FUN_14019f410(&local_58,&local_d8);
+    }
+    v58 += ve8;
+    vertex_point_add(v118, v188, v178, v58, v128);
+    v58 = v88 + v108;
+    v188 = v58;
+    if ((local_7c & 0xffffff) == 0) {
+        v68 = v88;
+    }
+    else {
+        local_68 = v88;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + vf8;
+    v178 = v58;
+    if ((local_7c & 0xffffff) == 0) {
+        v68 = v88;
+    }
+    else {
+        local_68 = v88;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + ve8;
+    vertex_point_add(v118, v188, v178, v58, v128);
+    v58 += v108;
+    v188 = v58;
+    if ((local_cc & 0xffffff) == 0) {
+        v68 = vd8;
+    }
+    else {
+        local_68 = vd8;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + vf8;
+    if ((local_bc & 0xffffff) == 0) {
+        v68 = vc8;
+    }
+    else {
+        local_68 = vc8;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    vertex_point_add(v118, v188, v58, v68 + ve8, v128);
+    v58 = vc8 + v108;
+    v188 = v58;
+    v58 += vf8;
+    v178 = v58;
+    if ((0x46U >> (local_cc & 0x1f) & 1) == 0) {
+        v58 = vd8;
+    }
+    else {
+        // ?? FUN_14019f410(&local_58,&local_d8);
+    }
+    v58 += ve8;
+    vertex_point_add(v118, v188, v178, v58, v128);
+    v58 = v88 + v108;
+    v188 = v58;
+    if ((0x46U >> (local_7c & 0x1f) & 1) == 0) {
+        v58 = v88;
+    }
+    else {
+        // ?? FUN_14019f410(&local_58,&local_88);
+    }
+    v58 += vf8;
+    v178 = v58;
+    if ((0x46U >> (local_7c & 0x1f) & 1) == 0) {
+        v58 = v88;
+    }
+    else {
+        // ?? FUN_14019f410(&local_58,&local_88);
+    }
+    v58 += ve8;
+    vertex_point_add(v118, v188, v178, v58, v128);
+    v58 = vc8 + v108;
+    v188 = v58;
+    v58 += vf8;
+    v178 = v58;
+    if ((local_cc & 0xffffff) == 0) {
+        v68 = vd8;
+    }
+    else {
+        local_68 = vd8;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    vertex_point_add(v118, v188, v178, v68 + ve8, v128);
+    v58 = v88 + v108;
+    v188 = v58;
+    if ((0x46U >> (local_7c & 0x1f) & 1) == 0) {
+        v58 = v88;
+    }
+    else {
+        // ?? FUN_14019f410(&local_58,&local_88);
+    }
+    v58 += vf8;
+    v178 = v58;
+    if ((local_7c & 0xffffff) == 0) {
+        v68 = v88;
+    }
+    else {
+        local_68 = v88;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    vertex_point_add(v118, v188, v178, v68 + ve8, v128);
+    v58 = vd8 + v108;
+    v188 = v58;
+    if ((0x46U >> (local_bc & 0x1f) & 1) == 0) {
+        v58 = vc8;
+    }
+    else {
+        // ?? FUN_14019f410(&local_58,&local_c8);
+    }
+    v58 += vf8;
+    v178 = v58;
+    v58 += ve8;
+    vertex_point_add(v118, v188, v178, v58, v128);
+    v58 = v88 + v108;
+    v188 = v58;
+    if ((0x46U >> (local_7c & 0x1f) & 1) == 0) {
+        v58 = v88;
+    }
+    else {
+        // ?? FUN_14019f410(&local_58,&local_88);
+    }
+    v58 += vf8;
+    v178 = v58;
+    if ((local_7c & 0xffffff) == 0) {
+        v68 = v88;
+    }
+    else {
+        local_68 = v88;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    vertex_point_add(v118, v188, v178, v68 + ve8, v128);
+    v58 = v88 + v108;
+    v188 = v58;
+    if ((0x46U >> (local_7c & 0x1f) & 1) == 0) {
+        v58 = v88;
+    }
+    else {
+        // ?? FUN_14019f410(&local_58,&local_88);
+    }
+    v58 += vf8;
+    v178 = v58;
+    if ((local_7c & 0xffffff) == 0) {
+        v68 = v88;
+    }
+    else {
+        local_68 = v88;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    v58 = v68 + ve8;
+    vertex_point_add(v118, v188, v178, v58, v128);
+    v58 += v108;
+    v188 = v58;
+    if ((0x46U >> (local_cc & 0x1f) & 1) == 0) {
+        v58 = vd8;
+    }
+    else {
+        // ?? FUN_14019f410(&local_58,&local_d8);
+    }
+    v58 += vf8;
+    if ((local_bc & 0xffffff) == 0) {
+        v68 = vc8;
+    }
+    else {
+        local_68 = vc8;
+    }
+    // ?? local_68 = local_68 ^ 0x8000000000000000/*0*/;
+    vertex_point_add(v118, v188, v58, v68 + ve8, v128);
+    // ?? return param_3;
+}

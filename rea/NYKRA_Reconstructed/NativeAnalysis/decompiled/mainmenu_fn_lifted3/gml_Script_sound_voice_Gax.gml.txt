@@ -1,0 +1,9 @@
+// lifted from gml_Script_sound_voice_Gax.c
+// ?? undefined8 * gml_Script_sound_voice_Gax(undefined8 param_1,undefined8 param_2,undefined8 *param_3)
+{
+    // ?? *(undefined4 *)((longlong)param_3 + 0xc) = 5;
+    // ?? *param_3 = 0;
+    // ?? FUN_1416ab750(DAT_1420dc670/*gml_Script_sound_voice_Gax*/);
+    param_3 = choose(513, 514, 515, 516, 518, 519, 520, 521, 522);
+    // ?? return param_3;
+}

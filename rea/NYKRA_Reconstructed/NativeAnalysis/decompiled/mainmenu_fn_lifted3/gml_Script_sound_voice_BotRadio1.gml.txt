@@ -1,0 +1,10 @@
+// lifted from gml_Script_sound_voice_BotRadio1.c
+// ?? undefined8 *
+// ?? gml_Script_sound_voice_BotRadio1(undefined8 param_1,undefined8 param_2,undefined8 *param_3)
+{
+    // ?? *(undefined4 *)((longlong)param_3 + 0xc) = 5;
+    // ?? *param_3 = 0;
+    // ?? FUN_1416ab750(DAT_1420dc650/*gml_Script_sound_voice_BotRadio1*/);
+    param_3 = choose(509, 510, 511, 512, 507, 508);
+    // ?? return param_3;
+}
