@@ -40,6 +40,6 @@ sound_choir = 0;
 charge = 0;
 
 // The original tests `game_start == 1` before this, and leaves in_fade at 0 otherwise.
-if (game_start == 1) {
+if (oControl.game_start == 1) {
     in_fade = 1;
 }

@@ -13,3 +13,15 @@ function inv_delete(_a0 = undefined, _a1 = undefined, _a2 = undefined) {
     stub_log("inv_delete", "inventory (stage 3)");
     return 0;
 }
+
+/// @description inv_create(...): STUB, inventory (stage 3); oControl/Draw_73 calls it inside with (_inover)
+function inv_create(_a0 = undefined) {
+    stub_log("inv_create", "inventory (stage 3); oControl/Draw_73 calls it inside with (_inover)");
+    return 0;
+}
+
+/// @description layer_move_tilemap(...): STUB, level editor tile shift (oControl/Draw_73), not part of the vertical slice
+function layer_move_tilemap(_a0 = undefined, _a1 = undefined, _a2 = undefined) {
+    stub_log("layer_move_tilemap", "level editor tile shift (oControl/Draw_73), not part of the vertical slice");
+    return 0;
+}

@@ -1,53 +1,34 @@
-// Room Start of the PROVISIONAL oControl (plan section 7, P1): load rmMal_Origin through
-// the reconstructed map_load, the way oControl/Other_4.gml does for a new game.
-// START_GAME = 1 (as shipped), so map_load calls load_game(), a loud stub that reads nothing (P6).
-if (boot_done) exit;
-boot_done = true;
+// Original oControl/Other_4.gml, copied verbatim by Tools/generate_player_object.py
+if START_GAME==0 exit;
 
-// The original calls set_game_screen at Game Start (oControl/Other_2.gml). It builds the camera, sets
-// the window and creates oCamera when there is no player yet. The original Other_4 also sets mode = 3
-// for a new game (below, provisional) because oControl/Draw_73:105 forces mode = 3 when START_GAME == 1.
+if room==asset_get_index("rmIntro") || game_start==1 || main_menu!=0 {event_user(1); mode=-1;} // P64, not original: the original reads room==rmIntro (rmIntro is not in the project)
+
+if room==rmMAIN {
+	
+	load_GENERAL();
+	
+	game_start_rm = CURRENTROOM;
+	planet = CURRENT_PLANET;
+	
+	if (game_start==1 || (game_start_rm!="")) {
+		if game_start_rm=="" {
+			map_load(working_directory + "level_data/" + "rmMal_Origin.rmlvl","rmMal_Origin");
+		} else {
+			mode = 3;
+			file_input = 0;
+		
+			map_load(working_directory + "level_data/" + game_start_rm + ".rmlvl",game_start_rm);
+			load_CHARACTER();
+			load_CONTROL();
+			_SET_SCENE();
+			game_start_rm = "";
+		};
+		mode = 3;
+		file_input = 0;
+	}
+	
+	game_loadchapter = -1;
+}
+
 set_game_screen();
-
-var _room_name = "rmMal_Origin";
-var _path = working_directory + "level_data/" + _room_name + ".rmlvl";
-if (!file_exists(_path)) {
-    level_report = ["Level file not found: " + _path];
-    log_note("oControl: " + level_report[0]);
-    exit;
-}
-
-map_load(_path, _room_name);
-
-// Report what map_load created, grouped by object type.
-var _counts = ds_map_create();
-for (var _i = 0; _i < ds_list_size(obj_list); _i++) {
-    var _inst = ds_list_find_value(obj_list, _i);
-    if (instance_exists(_inst)) {
-        var _name = object_get_name(_inst.object_index);
-        _counts[? _name] = (ds_map_exists(_counts, _name) ? _counts[? _name] : 0) + 1;
-    }
-}
-level_report = [
-    "map_load: " + CURRENTROOM + " " + string(mw) + "x" + string(mh) + " planet " + string(planet),
-    "objects in obj_list: " + string(ds_list_size(obj_list)) + " (declared in the level file: see log)",
-    "decorative sprites aFRONT/aBACK: " + string(ds_list_size(asset_list[0])) + "/" + string(ds_list_size(asset_list[1]))
-];
-var _key = ds_map_find_first(_counts);
-while (!is_undefined(_key)) {
-    array_push(level_report, "  " + _key + " x" + string(_counts[? _key]));
-    _key = ds_map_find_next(_counts, _key);
-}
-ds_map_destroy(_counts);
-// The milestone line "map_load: <room> ..." is logged by map_load itself (every load, not only the boot);
-// the per-type breakdown only at LOG_LEVEL 2 (the overlay in Draw_64 shows the same list on screen).
-for (var _l = 3; _l < array_length(level_report); _l++) log_verbose("oControl: " + level_report[_l]);
-
-// The player is not created here: the end of oOrigin/Draw_0 (statement 0x96) creates him, like the YYC.
-// Original oControl/Other_4.gml:25-26 (root), after the map_load of a new game: mode = 3, file_input = 0.
-// shortcut: the room is always rmMal_Origin and load_GENERAL is not ported (the original reads CURRENTROOM and
-// game_start_rm from the save), upgrade with the original oControl (4.1).
-if (game_start == 1) {
-    mode = 3;
-    file_input = 0;
-}
+alarm[2] = 2;

@@ -1,56 +1,201 @@
-// PROVISIONAL minimal oControl (MASTER_RECONSTRUCTION_PLAN.md section 7, row P1).
-// It only provides what the reconstructed map_load / clear_objects / _SET_SCENE /
-// reset_files read from oControl. The original oControl (editor, UI, music, saves)
-// replaces this object in Phase 4 "Base global". Values are copied from the
-// original oControl/Create_0.gml unless a comment says otherwise.
+// Original oControl/Create_0.gml, copied verbatim by Tools/generate_player_object.py
 
-// The shipped build sets START_GAME = 1 (YYC gml_Object_oControl_Create_0, decompiled/ocontrol_create_annotated .c:406-411,
-// 0x3ff0000000000000); the 0 in the author's root Create_0.gml is the editor value. game_start, game_dialogue and
-// main_menu copy it, so the intro (game_start) and the dialogue overlay (game_dialogue) are on from the start.
-// Saves stay off: load_game/save_game are loud stubs that write nothing (P6), until Save V1 (3.4).
-START_GAME = 1;
-globalvar game_start;      // the original reads it as a global (scope 0x4f in oOrigin)
-game_start = START_GAME;   // oOrigin/Alarm_0 clears it when anim reaches 6; a loaded game (4.1) sets it by game_start_rm
-CONTROL_MODE = 0;
+final_scene = 0; CONTROL_MODE = 0; // P66, not original: the shipped build sets final_scene = 0 here (.c:339-343)
+
+randomise();
+global.D_NUMBER = round(mean(7777,irandom_range(1001,7000)));
+
+//uBlur = shader_get_uniform(shBloom,"Blur");
+FPS = 0;
+FPS_N = 0;
+
+START_GAME = 1; // P66, not original: the original has 0 (editor value); the shipped build has 1 (.c:406-411)
+
+EO_SPAWN = 0;
+//if (START_GAME) EO_SPAWN = 0;
+
+if START_GAME {	
+	gml_release_mode(1);
+	gml_pragma("PNGCrush");
+	gml_pragma("UnityBuild", "true");
+}
+
+chmusic = -1;
+chmusic_n = -1;
+chmusic_id = -1;
+
+global.PROFILE = 1;
+
+touch_max = 5;
+for (var i = 0; i < touch_max; ++i) {
+	touch[i,0] = "";
+	touch[i,1] = "";
+	touch[i,2] = "";
+	//touch[i,3] = "";
+}
+
+global.touch_left		= -1;
+global.touch_right		= -1;
+global.touch_up			= -1;
+global.touch_down		= -1;
+global.touch_jump		= -1;
+global.touch_aenox		= -1;
+global.touch_telarod	= -1;
+global.touch_eo			= -1;
+global.touch_inv		= -1;
+
+dragging = 0;
+drag_sx = 0;
+drag_sy = 0;
+drag_x = 0;
+drag_y = 0;
+drag_xv = 0;
+drag_yv = 0;
+
+pause_surf = -1;
+pause_obj = 0;
+//if room_previous(room)!=-1 START_GAME = 1;
+
+/*if START_GAME==0 {
+	var _files = file_find_first(working_directory +"*.SAVE",0);
+	if _files!="" {
+		file_delete(working_directory +_files)
+		_files = file_find_next();
+		while(_files!="") {
+			file_delete(working_directory +_files)
+			_files = file_find_next();
+			if _files=="" break;
+		}
+	}
+	file_find_close();
+};*/
+
+GPL=-1;GPR=-1;GPU=-1;GPD=-1;GPJ=-1;
+quit = 0;
+quit_dt = 0;
+depth = -100;
+randomise();
+
+Praedim_level = 5;
+Praedim_elevator_level = 0;
+
+alarm[0] = 6;
 planet = 0;
-horizon = 0;
-map_n = 0;
-mode = 0;
-globalvar DIALOGUE_OPEN;   // global in the original oControl (the player's events read it)
-DIALOGUE_OPEN = 0;
-FADE_COLOUR = c_black;
-// Globals the original oPlayer events read (player stage 1), copied from oControl/Create_0.gml.
-global.D_NUMBER = round(mean(7777, irandom_range(1001, 7000)));
+globalvar CURRENT_PLANET;
+globalvar SOUND_VOLUME;
+globalvar CX;
+globalvar CY;
+globalvar CW;
+globalvar CH;
+globalvar CMX;
+globalvar CMY;
 globalvar CHYP;
+
+globalvar LANGUAGE_FILE;
+LANGUAGE_FILE = "dlg_eng.lang";
+
+collision_list = 0;
+collision_list[0] = noone;
+
+planet_name[0] = "MALDIS";
+planet_name[1] = "MEXULTA";
+planet_name[2] = "ARTHEK";
+planet_name[3] = "IRNEM";
+planet_name[4] = "SEPTEON";
+planet_name[5] = "QUORNEM";
+planet_name[6] = "IIEDAKAMA";
+
+CX = 0; //camera_get_view_x(cam);
+CY = 0; //camera_get_view_y(cam);
+CW = 0; //camera_get_view_width(cam);
+CH = 0; //camera_get_view_height(cam);
+CMX = 0; //CX+(CW/2);
+CMY = 0; //CY+(CH/2);
 CHYP = 0;
-globalvar DIALOGUE_X;
-globalvar DIALOGUE_Y;
-globalvar DIALOGUE_ID;
-DIALOGUE_X = 0;
-DIALOGUE_Y = 0;
-DIALOGUE_ID = noone;
-globalvar LETTERBOX;
-LETTERBOX = 0;
-globalvar GLITCH;
-GLITCH = 0;
-globalvar c_iiem;
-c_iiem = $4400ff;
-globalvar c_ink;
-c_ink = make_colour_rgb(16, 8, 32);
-globalvar c_light;
-c_light = make_colour_rgb(56, 38, 33);
-globalvar c_blackink;
-c_blackink = merge_colour(c_ink, c_black, 0.5);
-globalvar c_edgb;
-globalvar c_edgbb;
-globalvar c_edgbbb;
-c_edgb = $ff7700;
-c_edgbb = merge_colour(c_blue, c_edgb, 0.5);
-c_edgbbb = merge_colour(c_blue, c_edgbb, 0.5);
-globalvar ITEM;
-ITEM = 0;
-ITEM[0,0] = 0;
-// Fonts, copied unchanged from the original oControl/Create_0.gml (lines 198-229): sprite fonts (plan P28 resolved).
+
+//SOUND_VOLUME = 1;
+CURRENT_PLANET = 0;
+horizon = 0;
+
+pre_volume = 1;
+
+main_menu = START_GAME;
+
+FADE_COLOUR = c_black;
+
+anim1 = 0;
+/*
+symbols = 7;
+symbol_an = 0;
+symbol_go = 0;
+
+symbol_title_an = 0;
+symbol_title_an2 = 0;
+symbol_title_go = 0;
+symbol_fade = 16;
+*/
+game_start = START_GAME;
+game_dialogue = START_GAME;
+game_start_rm = "";
+game_loadchapter = -1;
+CHAPTER = 0;
+TEST_ARRAY[0] = "T1";
+TEST_ARRAY[1] = "T2";
+//TEST_ARRAY[2] = "T3";
+
+TEST_ARRAY2[0,0] = "T1";
+TEST_ARRAY2[1,0] = "T2";
+//TEST_ARRAY2[2,0] = "T3";
+TEST_ARRAY2[0,1] = "T1";
+TEST_ARRAY2[1,1] = "T2";
+//TEST_ARRAY2[2,1] = "T3";
+GAME_CHAPTER[0,0] = 0;
+GAME_CHAPTER[0,1] = 0; // Praedim Arrive
+GAME_CHAPTER[0,2] = 0; // Taff Boldemo
+GAME_CHAPTER[0,3] = 0; // Boldemo Break
+GAME_CHAPTER[0,4] = 0;
+GAME_CHAPTER[0,5] = 0; // Praedim Arrive at Daipen
+
+GAME_CHAPTER[1,0] = 0; // -
+GAME_CHAPTER[1,1] = 0; // finish conversation Taff club
+GAME_CHAPTER[1,2] = 0; // Enter Mex atmos
+GAME_CHAPTER[1,3] = 0; // Mexulta Stronghold
+GAME_CHAPTER[1,4] = 0; // Mexulta Stronghold ANIMATION
+GAME_CHAPTER[1,5] = EO_SPAWN; // EO PARTS
+GAME_CHAPTER[2,0] = 0; // 
+GAME_CHAPTER[3,0] = 0; // Has coat
+GAME_CHAPTER[3,1] = 0; // LANRIN
+GAME_CHAPTER[4,0] = 0; // Matriarch
+
+BOLDEMO_LINK[0] = 0; // MALDIS
+BOLDEMO_LINK[1] = 1; // MEXULTA
+BOLDEMO_LINK[2] = 0; // ARTHEK
+BOLDEMO_LINK[3] = 1; // IRNEM
+BOLDEMO_LINK[4] = 1; // SEPTEON
+BOLDEMO_LINK[5] = 1; // QUORNEM
+BOLDEMO_LINK[6] = 0; // IIEDAKAMA
+
+file_inputnan = 0;
+
+randomise();
+/*
+for(var i=0; i<symbols; i++) {
+	symbol[i,0] = 0; // ANIM
+	
+	symbol[i,1] = 0; // tl
+	symbol[i,2] = 0; // tc
+	symbol[i,3] = 0; // tr
+	symbol[i,4] = 0; // ml
+	symbol[i,5] = 0; // mc
+	symbol[i,6] = 0; // mr
+	symbol[i,7] = 0; // bl
+	symbol[i,8] = 0; // bc
+	symbol[i,9] = 0; // br
+	
+	symbol[i,10] = 0; // CIRCLE
+}*/
+
+scale = 1;
 globalvar fnt4;
 fnt4 = font_add_sprite_ext(sFont4,"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890!?.\\:,/_-+=><[]",1,1);
 
@@ -76,76 +221,262 @@ globalvar fntBIG;
 fntBIG = font_add_sprite_ext(sFontBig,"ABCDEFGHIJKLMNOPQRSTUVWXYZ",1,2 );
 
 globalvar fnt7;
-fnt7 = font_add_sprite_ext(sFont7," ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz`1234567890-=[]\\;',./~!@#$%^&*()_+{}|:\"<>?ū",1,1);
+fnt7 = font_add_sprite_ext(sFont7," ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz`1234567890-=[]\\;',./~!@#$%^&*()_+{}|:\"<>?ū"+chr(700)+chr(701)+chr(702)+chr(703),1,1); // P76, not original: the shipped string has the 4 gamepad glyphs
 
 globalvar FONT_MAIN;
 FONT_MAIN = fnt7;
 
 globalvar FONT_MAIN_SMALL;
 FONT_MAIN_SMALL = fnt1;
-globalvar LANGUAGE_FILE;
-LANGUAGE_FILE = "dlg_eng.lang";
-anim1 = 0;
-game_dialogue = START_GAME;
-EO_SPAWN = 0;
-GAME_CHAPTER[0,0] = 0;
-GAME_CHAPTER[0,1] = 0;
-GAME_CHAPTER[0,2] = 0;
-GAME_CHAPTER[0,3] = 0;
-GAME_CHAPTER[0,4] = 0;
-GAME_CHAPTER[0,5] = 0;
-GAME_CHAPTER[1,0] = 0;
-GAME_CHAPTER[1,1] = 0;
-GAME_CHAPTER[1,2] = 0;
-GAME_CHAPTER[1,3] = 0;
-GAME_CHAPTER[1,4] = 0;
-GAME_CHAPTER[1,5] = EO_SPAWN;
-GAME_CHAPTER[2,0] = 0;
-GAME_CHAPTER[3,0] = 0;
-GAME_CHAPTER[3,1] = 0;
-GAME_CHAPTER[4,0] = 0;
 
-globalvar CURRENT_PLANET;
-CURRENT_PLANET = 0;
+globalvar tick;
+tick = random(1000.0000);
+
+globalvar DIALOGUE_OPEN;
+globalvar DIALOGUE_X;
+globalvar DIALOGUE_Y;
+globalvar DIALOGUE_ID;
+
+DIALOGUE_OPEN = 0;
+DIALOGUE_X = 0;
+DIALOGUE_Y = 0;
+DIALOGUE_ID = noone;
+
+globalvar LETTERBOX;
+LETTERBOX = 0;
+
+globalvar c_iiem;
+c_iiem = $4400ff;//make_colour_rgb(255,0,64);
+
+globalvar GLITCH;
+GLITCH = 0;
+
+cam_scale = 1;
+cam_scale_d = 1;
+
+draw_set_font(FONT_MAIN);
+
+file = ds_list_create();
+
+reset_files();
+
+DEBUG = "";
+
+file_sel = 0;
+file_current = "NEW_LEVEL";
+file_input = 0;
+file_inputn = -1;
+keyboard_string = file_current;
+
+tile_dx1 = -1;
+tile_dy1 = -1;
+tile_dx2 = -1;
+tile_dy2 = -1;
+_inover = noone;
+_inovern = -1;
+
 globalvar GRV_SPD;
 GRV_SPD = 0.218;
+
+//if !directory_exists(working_directory + "datafiles/") directory_create(working_directory + "datafiles/");
+
+globalvar map;
+globalvar tick;
+globalvar tick360;
+globalvar obj_list;
+globalvar obj_list_size;
+collide_list = ds_list_create();
+globalvar c_ink;
+c_ink = make_colour_rgb(16,8,32);
+
+globalvar c_light;
+c_light = make_colour_rgb(56,38,33);
 globalvar CURRENTROOM;
 CURRENTROOM = "";
 
-// Camera view and its centre, refreshed by Draw_0.gml (original oControl/Create_0.gml lines 85-113).
-globalvar CX;
-globalvar CY;
-globalvar CW;
-globalvar CH;
-globalvar CMX;
-globalvar CMY;
-CX = 0;
-CY = 0;
-CW = 0;
-CH = 0;
-CMX = 0;
-CMY = 0;
+globalvar c_blackink;
+c_blackink = merge_colour(c_ink,c_black,0.5);
 
-// Global clock in seconds, used by the leaves and the grass (see Step_1.gml).
-globalvar tick;
-globalvar tick360;
-tick = random(1000.0000);
+obj_list_size = 0;
+
+randomize();
 tick_n = random(1000);
 tick360 = irandom(360);
-globalvar map;
-globalvar obj_list;
+
+asset_sel = -1;
+asset_sel_dx = 0;
+asset_sel_dy = 0;
+asset_hold = 0;
+
+globalvar ps_eo;
+globalvar pem_eo;
+globalvar pt_eo;
+globalvar c_edgb;
+globalvar c_edgbb;
+globalvar c_edgbbb;
+c_edgb = $ff7700;
+c_edgbb = merge_colour(c_blue,c_edgb,0.5);
+c_edgbbb = merge_colour(c_blue,c_edgbb,0.5);
+globalvar cam_glitch;
+cam_glitch = 0;
+
+ps_eo = part_system_create();
+part_system_depth(ps_eo,-1);
+
+pem_eo = part_emitter_create(ps_eo);
+pt_eo = part_type_create();
+//part_type_sprite(pt_eo,sPixel,0,0,0);//////////////////////////////////////////////
+part_type_life(pt_eo,120,240);
+part_type_alpha3(pt_eo,1,1,0);
+part_type_speed(pt_eo,0.1,0.2,-0.002,0.01);
+part_type_direction(pt_eo,0,360,0.01,0.01);
+part_type_blend(pt_eo,1);
+part_type_colour3(pt_eo,c_aqua,c_blue,16744192);
+
+_sp = 0;
+
+tile_sel = ds_list_create();
+tile_selx = -1;
+tile_sely = -1;
+_mw = 0;
+_mh = 0;
+min_mw = 0;
+min_mh = 0;
+max_mw = 0;
+max_mh = 0;
+
+/*
+var mmm;
+mmm=map_load("MAP");
+map = mmm[0];
+mw = mmm[1];
+mh = mmm[2];
+map_n = mmm[3];
+mmm = 0;
+*/
+mode = 0;
+tile = 0;
+//tile_g[0
+mid_click = 0;
+mid_clickx = 0;
+mid_clicky = 0;
+mc_difx = 0;
+mc_dify = 0;
+mc_x = 0;
+mc_y = 0;
+in_mc = 0;
+_layer_n = 1;
+_layer[0] = "tFRONT_over";
+_layer[1] = "tFRONT";
+_layer[2] = "tFRONT_bg";
+_layer[3] = "tBACK_over";
+_layer[4] = "tBACK";
+_layer[5] = "tBACK_bg";
+asset_layer[0] = "aFRONT";
+asset_layer[1] = "aBACK";
+asset_layern = 0;
+
+asset_list = 0;
+asset_list[0] = ds_list_create();
+asset_list[1] = ds_list_create();
+
+
+fps_n = 0;
+fps_n_t = 0;
+fps_n_tt = 0;
+map_n = 0;
+var n = 0;
+sel = 0;
 globalvar map_id;
+map_id[n,0] = "Air";
+map_id[n,1] = 0;
+map_id[n,2] = 0;
 
-// Camera read by map_load, oCamera and the leaves. In the original it is a GLOBAL variable (the
-// decompiled leaves read it from the global scope); set_game_screen (called in Other_4) creates it.
-globalvar cam;
-cam = -1;
+_ob = 0;
+_ob_an = 0;
+_ob_depth = 0;
+max_obj = 0;
+for(;;) {
+	max_obj += 1;
+	if !object_exists(max_obj) {max_obj-=1; break;};
+}
 
-// Settings read from the original "config" file (original oControl/Create_0.gml lines 474-487).
-globalvar SOUND_VOLUME;
+///add_item(n,name,plural_name,weight,price,rarety,extraction);
+//
+globalvar ITEM;
+ITEM = 0;
+ITEM[0,0] = 0;
+
+globalvar UTILITY;
+UTILITY = 0;
+UTILITY[0,0] = 0;
+/*
+add_item(0,0,4,1,30,0,0,0); // WIRE
+add_item(1,0,1,0,60,0,0,0); // SCREW
+add_item(2,0,10,2,120,0,0,0); // LIGHT BULB
+add_item(3,0,12,2,30,0,0,0); // METAL SHEETS
+add_item(4,0,8,2,30,0,0,0); // FUSE
+add_item(5,0,40,3,170,0,0,0); // OZAR SHARD
+add_item(6,0,18,1,100,0,3,3); // HEATSINK
+
+add_utility(0,0,1,1,2,2,1,3,1,5,1); // TORCH
+*/
+/*
+add_item(0,"Bauxite","Bauxite",900,0,0,0,1,0,0,0,0);
+add_item(1,"Aluminium","Aluminium",700,0,0,0,0,0,0,0,0);
+add_item(2,"Al. Sheets","Al. Sheets",600,0,0,0,0,1,0,0,0);
+add_item(3,"Hematite","Hematite",3200,0,0,0,4,0,0,0,0);
+add_item(4,"Iron","Iron",3000,0,0,0,0,0,0,0,0);
+add_item(5,"Fe. Rods","Fe. Rods",2800,0,0,0,0,4,0,0,0);
+add_item(6,"Malachite","Malachite",4200,0,0,0,7,0,0,0,0);
+add_item(7,"Copper","Copper",4000,0,0,0,0,0,0,0,0);
+add_item(8,"Cu. Wire","Cu. Wire",3800,0,0,0,0,7,0,0,0);
+add_item(9,"Heatsink","Heatsinks",150,0,1,0,0,0,0,0,0);
+add_item(10,"Screw","Screws",20,0,0,0,0,0,0,0,0);
+add_item(11,"Inductor","Inductors",50,0,0,0,0,0,0,0,0);
+add_item(12,"Circuit","Circuits",100,0,0,0,0,0,0,0,0);
+add_item(13,"RAM","RAM",150,0,1,0,0,0,0,0,0);
+add_item(14,"CPU","CPUs",200,0,2,0,0,0,0,0,0);
+add_item(15,"GPU Card","GPU Cards",550,0,0,0,0,0,0,0,0);
+add_item(16,"Processor","Processors",50,0,1,0,0,0,0,0,0);
+add_item(17,"Super-CPU","Super-CPUs",300,0,2,0,0,0,0,0,0);
+add_item(18,"Capacitor","Capacitors",20,0,0,0,0,0,0,0,0);
+add_item(19,"Transistor","Transistors",20,0,0,0,0,0,0,0,0);
+add_item(20,"Transformer","Transformers",100,0,0,0,0,0,0,0,0);
+add_item(21,"Fuse","Fuses",30,0,0,0,0,0,0,0,0);
+add_item(22,"Mem. Card","Mem. Cards",30,0,2,0,0,0,0,0,0);
+add_item(23,"Key","Key",60,0,2,0,0,0,0,0,0);
+add_item(24,"Stabiliser","Stabilisers",5,0,1,0,0,0,0,1,25);
+add_item(25,"Stabilise-X","Stabilise-X",10,0,2,0,0,0,0,1,50);
+//add_item(25,"Ozar Shard","Stabilise-X",10,0,2,0,0,0,0,1,50);
+
+/*add_item(0,"Chip","Chips",100,0,0,2);
+add_item(1,"CPU","CPUs",200,0,2,0);
+add_item(2,"RAM","RAM",100,0,1,0);
+add_item(3,"Circuit","Circuit",150,0,0,1);
+add_item(4,"Capacitor","Capacitors",20,0,0,2);
+add_item(5,"Heatsink","Heatsinks",150,0,0,1);
+add_item(6,"Inductor","Inductors",50,0,1,2);
+add_item(7,"Transformer","Transformers",100,0,1,2);
+add_item(8,"Wire","Wires",50,0,0,2);
+add_item(9,"Vacuum Tube","Vacuum Tubes",20,0,1,2);
+add_item(10,"Metal Sheet","Metal Sheets",250,0,0,1);
+add_item(11,"LED","LEDs",20,0,0,2);
+add_item(12,"Bulb","Bulbs",100,0,0,0);
+add_item(13,"Display","Displays",300,0,1,1);
+add_item(14,"Transistor","Transistors",20,0,0,2);
+add_item(15,"Optic","Optics",250,0,2,2);
+add_item(16,"Screw","Screws",20,0,0,1);
+add_item(17,"Mem.Card","Mem.Cards",20,0,2,0);
+add_item(18,"Key","Keys",50,0,1,0);
+add_item(19,"GPU Card","GPU Cards",300,0,2,0);*/
+
+//VOLUME = (config_get("Settings","Volume",1)/100);
 SOUND_VOLUME = (config_get("Settings","Volume",1)/100);
+global.t_SOUND_VOLUME = -1;
 global.SHAKE = (config_get("Settings","Shake",1)/100);
 global.CONTROLS = round(real(config_get("Settings","Controls",1)));
+
 global.kkl = vk_left;
 global.kkr = vk_right;
 global.kku = vk_up;
@@ -156,96 +487,191 @@ global.key_telarod = (ord("S"));
 global.key_eo = (ord("F"));
 global.key_inv = (ord("E"));
 
-collision_list = [];
-collision_list[0] = noone;
-
-// Level file list (reset_files) and the current file name map_load updates.
-file = ds_list_create();
-reset_files();
-file_sel = 0;
-file_current = "NEW_LEVEL";
-file_input = 0;
-
-MUSIC[0] = -1;   // background music
-MUSIC[1] = -1;   // ambience fx
-MUSIC[2] = -1;   // ambience bg
-MUSIC_ID[0] = -1;
-MUSIC_ID[1] = -1;
-MUSIC_ID[2] = -1;
 PLAYING_MUSIC[0] = -1;
 PLAYING_MUSIC[1] = -1;
 PLAYING_MUSIC[2] = -1;
+
+MUSIC_ID[0] = -1; // BACKGROUND MUSIC
+MUSIC_ID[1] = -1; // AMBIENCE FX
+MUSIC_ID[2] = -1; // AMBIENCE BG
+
+MUSIC[0] = -1; // BACKGROUND MUSIC
+MUSIC[1] = -1; // AMBIENCE FX
+MUSIC[2] = -1; // AMBIENCE BG
+
 VOLUME = 1;
-pre_volume = 1;
-music_volume = 1;
+music_volume = VOLUME;
 
-// Layer names used by map_load.
-_layer = ["tFRONT_over", "tFRONT", "tFRONT_bg", "tBACK_over", "tBACK", "tBACK_bg"];
-asset_layer = ["aFRONT", "aBACK"];
-asset_list = [ds_list_create(), ds_list_create()];
+n = 1;
+map_id[n,0] = "Sld Grass";
+map_id[n,1] = 1; // SOLID TYPE
+map_id[n,2] = 8388479; // COLOUR
+map_id[n,3] = 16; // height
+map_id[n,4] = noone; // spawned object
+map_id[n,5] = 0; // DEPTH of Obj
+map_id[n,6] = 16; // y2
 
-// P8: no sound assets exist in the project yet. _SET_SCENE reads these names inside
-// with (oControl), so they are -1 (= no sound). Delete this block when the sounds are
-// imported, otherwise these variables would shadow the real assets.
-sndAmb_inside = -1;
-// sndAmb_windbirds imported as a real GMSound asset (do not shadow it here)
-sndM_Amb_1 = -1;
-sndM_Maldis = -1;
-sndM_Praedim = -1;
-sndM_ServerFarms = -1;
-sndM_Confide = -1;
-sndM_EO = -1;
-sndM_Stronghold = -1;
-sndOMWARN = -1;
-sndM_Mexulta = -1;
-sndM_Arthek = -1;
-sndM_Irnem = -1;
-sndM_Septeon = -1;
-sndM_WindLoop = -1;
-sndM_EDG = -1;
-sndM_Quornem = -1;
-sndM_Iiedakama = -1;
+n = 2;
+map_id[n,0] = "JT Grass";
+map_id[n,1] = 2; // SOLID TYPE
+map_id[n,2] = 8388479; // COLOUR
+map_id[n,3] = 8; // height
+map_id[n,4] = noone; // spawned object
+map_id[n,5] = 0; // DEPTH of Obj
+map_id[n,6] = 16; // y2
 
-// Level state (the original builds this in event_user(2) / Other_12).
-mw = 32;
-mh = 24;
-map = [];
-map[mw, mh] = 0;
-obj_list = ds_list_create();
+n = 3;
+map_id[n,0] = "PLACE PLAYER";
+map_id[n,1] = 0; // SOLID TYPE
+map_id[n,2] = c_red; // COLOUR
+map_id[n,3] = 12; // height
+map_id[n,4] = oPlace_Player; // spawned object
+map_id[n,5] = 0; // DEPTH of Obj
+map_id[n,6] = 16; // y2
 
-// Collision cell table. Row n = [name, solid type, colour, height, spawned object, depth, y2].
-// Only [4] (object) and [5] (depth) are read by map_load; the rest is kept for the editor.
-// c_iiem is not defined yet, so rows 18 and 19 use c_white (editor-only colour).
-map_id[0, 0] = "Air";
-map_id[0, 1] = 0;
-map_id[0, 2] = 0;
-var _rows = [
-    ["Sld Grass", 1, 8388479, 16, noone, 0, 16],
-    ["JT Grass", 2, 8388479, 8, noone, 0, 16],
-    ["PLACE PLAYER", 0, c_red, 12, oPlace_Player, 0, 16],
-    ["Sld Dirt", 1, c_orange, 16, noone, 0, 16],
-    ["JT Dirt", 2, c_orange, 8, noone, 0, 16],
-    ["Sld Wood", 1, c_yellow, 16, noone, 0, 16],
-    ["JT Wood", 2, c_yellow, 8, noone, 0, 16],
-    ["Sld Stone", 1, c_ltgray, 16, noone, 0, 16],
-    ["JT Stone", 2, c_ltgray, 8, noone, 0, 16],
-    ["Sld Metal", 1, c_white, 16, noone, 0, 16],
-    ["JT Metal", 2, c_white, 8, noone, 0, 16],
-    ["Sld Sand", 1, c_yellow, 16, noone, 0, 16],
-    ["JT Sand", 2, c_yellow, 8, noone, 0, 16],
-    ["Sld Carpet", 1, c_purple, 16, noone, 0, 16],
-    ["JT Carpet", 2, c_purple, 8, noone, 0, 16],
-    ["Sld Water", 1, $ff7700, 16, noone, 0, 16],
-    ["JT Water", 2, $ff7700, 8, noone, 0, 16],
-    ["GRAB BLOCK", 1, c_white, 12, noone, 0, 16],
-    ["IIEM", 1, c_white, 16, noone, 0, 16]
-];
-for (var _r = 0; _r < array_length(_rows); _r++) {
-    for (var _c = 0; _c < 7; _c++) {
-        map_id[_r + 1, _c] = _rows[_r][_c];
-    }
-}
+n = 4;
+map_id[n,0] = "Sld Dirt";
+map_id[n,1] = 1; // SOLID TYPE
+map_id[n,2] = c_orange; // COLOUR
+map_id[n,3] = 16; // height
+map_id[n,4] = noone; // spawned object
+map_id[n,5] = 0; // DEPTH of Obj
+map_id[n,6] = 16; // y2
 
-// Diagnostics shown by Draw_64: filled by Other_4 after map_load.
-boot_done = false;
-level_report = [];
+n = 5;
+map_id[n,0] = "JT Dirt";
+map_id[n,1] = 2; // SOLID TYPE
+map_id[n,2] = c_orange; // COLOUR
+map_id[n,3] = 8; // height
+map_id[n,4] = noone; // spawned object
+map_id[n,5] = 0; // DEPTH of Obj
+map_id[n,6] = 16; // y2
+
+n = 6;
+map_id[n,0] = "Sld Wood";
+map_id[n,1] = 1; // SOLID TYPE
+map_id[n,2] = c_yellow; // COLOUR
+map_id[n,3] = 16; // height
+map_id[n,4] = noone; // spawned object
+map_id[n,5] = 0; // DEPTH of Obj
+map_id[n,6] = 16; // y2
+
+n = 7;
+map_id[n,0] = "JT Wood";
+map_id[n,1] = 2; // SOLID TYPE
+map_id[n,2] = c_yellow; // COLOUR
+map_id[n,3] = 8; // height
+map_id[n,4] = noone; // spawned object
+map_id[n,5] = 0; // DEPTH of Obj
+map_id[n,6] = 16; // y2
+
+n = 8;
+map_id[n,0] = "Sld Stone";
+map_id[n,1] = 1; // SOLID TYPE
+map_id[n,2] = c_ltgray; // COLOUR
+map_id[n,3] = 16; // height
+map_id[n,4] = noone; // spawned object
+map_id[n,5] = 0; // DEPTH of Obj
+map_id[n,6] = 16; // y2
+
+n = 9;
+map_id[n,0] = "JT Stone";
+map_id[n,1] = 2; // SOLID TYPE
+map_id[n,2] = c_ltgray; // COLOUR
+map_id[n,3] = 8; // height
+map_id[n,4] = noone; // spawned object
+map_id[n,5] = 0; // DEPTH of Obj
+map_id[n,6] = 16; // y2
+
+n = 10;
+map_id[n,0] = "Sld Metal";
+map_id[n,1] = 1; // SOLID TYPE
+map_id[n,2] = c_white; // COLOUR
+map_id[n,3] = 16; // height
+map_id[n,4] = noone; // spawned object
+map_id[n,5] = 0; // DEPTH of Obj
+map_id[n,6] = 16; // y2
+
+n = 11;
+map_id[n,0] = "JT Metal";
+map_id[n,1] = 2; // SOLID TYPE
+map_id[n,2] = c_white; // COLOUR
+map_id[n,3] = 8; // height
+map_id[n,4] = noone; // spawned object
+map_id[n,5] = 0; // DEPTH of Obj
+map_id[n,6] = 16; // y2
+
+n = 12;
+map_id[n,0] = "Sld Sand";
+map_id[n,1] = 1; // SOLID TYPE
+map_id[n,2] = c_yellow; // COLOUR
+map_id[n,3] = 16; // height
+map_id[n,4] = noone; // spawned object
+map_id[n,5] = 0; // DEPTH of Obj
+map_id[n,6] = 16; // y2
+
+n = 13;
+map_id[n,0] = "JT Sand";
+map_id[n,1] = 2; // SOLID TYPE
+map_id[n,2] = c_yellow; // COLOUR
+map_id[n,3] = 8; // height
+map_id[n,4] = noone; // spawned object
+map_id[n,5] = 0; // DEPTH of Obj
+map_id[n,6] = 16; // y2
+
+n = 14;
+map_id[n,0] = "Sld Carpet";
+map_id[n,1] = 1; // SOLID TYPE
+map_id[n,2] = c_purple; // COLOUR
+map_id[n,3] = 16; // height
+map_id[n,4] = noone; // spawned object
+map_id[n,5] = 0; // DEPTH of Obj
+map_id[n,6] = 16; // y2
+
+n = 15;
+map_id[n,0] = "JT Carpet";
+map_id[n,1] = 2; // SOLID TYPE
+map_id[n,2] = c_purple; // COLOUR
+map_id[n,3] = 8; // height
+map_id[n,4] = noone; // spawned object
+map_id[n,5] = 0; // DEPTH of Obj
+map_id[n,6] = 16; // y2
+
+n = 16;
+map_id[n,0] = "Sld Water";
+map_id[n,1] = 1; // SOLID TYPE
+map_id[n,2] = c_edgb; // COLOUR
+map_id[n,3] = 16; // height
+map_id[n,4] = noone; // spawned object
+map_id[n,5] = 0; // DEPTH of Obj
+map_id[n,6] = 16; // y2
+
+n = 17;
+map_id[n,0] = "JT Water";
+map_id[n,1] = 2; // SOLID TYPE
+map_id[n,2] = c_edgb; // COLOUR
+map_id[n,3] = 8; // height
+map_id[n,4] = noone; // spawned object
+map_id[n,5] = 0; // DEPTH of Obj
+map_id[n,6] = 16; // y2
+
+n = 18;
+map_id[n,0] = "GRAB BLOCK";
+map_id[n,1] = 1; // SOLID TYPE
+map_id[n,2] = c_iiem; // COLOUR
+map_id[n,3] = 12; // height
+map_id[n,4] = noone; // spawned object
+map_id[n,5] = 0; // DEPTH of Obj
+map_id[n,6] = 16; // y2
+
+n = 19;
+map_id[n,0] = "IIEM";
+map_id[n,1] = 1; // SOLID TYPE
+map_id[n,2] = c_iiem; // COLOUR
+map_id[n,3] = 16; // height
+map_id[n,4] = noone; // spawned object
+map_id[n,5] = 0; // DEPTH of Obj
+map_id[n,6] = 16; // y2
+
+
+event_user(2);

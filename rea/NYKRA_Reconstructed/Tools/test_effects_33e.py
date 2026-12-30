@@ -81,7 +81,7 @@ class EffectsTests(unittest.TestCase):
     def test_player_effect_scripts_and_objects_33e(self):
         # 23/12: the last oPlayer stubs except inv_delete (the bag system is commented out in the original)
         stubs = (PROJECT / "scripts/provisional_player_stubs/provisional_player_stubs.gml").read_text(encoding="utf-8")
-        self.assertEqual(re.findall(r"^function (\w+)\(", stubs, re.M), ["stub_log", "inv_delete"])
+        self.assertEqual(re.findall(r"^function (\w+)\(", stubs, re.M), ["stub_log", "inv_delete", "inv_create", "layer_move_tilemap"])
         g = active("scripts/string_n_glitch/string_n_glitch.gml")
         for fragment in ("if (_t == 1) return _text;", "chr(irandom_range(33, 128))", "_i += 1;"):
             self.assertIn(fragment, g)

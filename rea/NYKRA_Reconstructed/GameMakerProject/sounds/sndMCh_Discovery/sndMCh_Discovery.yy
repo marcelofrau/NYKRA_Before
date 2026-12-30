@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"sndMCh_Discovery",
+  "audioGroupId":{
+    "name":"MUSIC_GROUP",
+    "path":"audiogroups/MUSIC_GROUP",
+  },
+  "bitDepth":1,
+  "channelFormat":1,
+  "compression":1,
+  "compressionQuality":4,
+  "conversionMode":0,
+  "duration":130.124626,
+  "exportDir":"",
+  "name":"sndMCh_Discovery",
+  "parent":{
+    "name":"Sounds",
+    "path":"folders/Sounds.yy",
+  },
+  "preload":false,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"sndMCh_Discovery.ogg",
+  "volume":1.0,
+}

@@ -20,17 +20,17 @@ class VisualFixTests(unittest.TestCase):
     def test_sky_draw_begin_is_registered_and_safe(self):
         yy = load_yy(PROJECT / "objects/oControl/oControl.yy")
         self.assertIn((8, 72), [(e["eventType"], e["eventNum"]) for e in yy["eventList"]])
+        # 4.1a: Draw_72 is the author's event (the provisional planet 0 sky is gone); it switches on planet and draws the Maldis sky
         draw = code("objects/oControl/Draw_72.gml")
-        for fragment in ("CURRENT_PLANET == 0", "make_colour_rgb(0, 170, 255)", "c_aqua", "draw_rectangle_colour"):
-            self.assertIn(fragment, draw)
-        for fragment in ("if (_camera < 0) _camera = view_camera[0];", "view_camera[0]"):
+        original = (REA.parents[1] / "oControl" / "Draw_72.gml").read_text(encoding="utf-8")
+        self.assertTrue(draw.endswith(original))
+        for fragment in ("planet = CURRENT_PLANET;", "switch(planet) {", "make_colour_rgb(0,170,255)", "c_aqua", "draw_rectangle_colour"):
             self.assertIn(fragment, draw)
         for name in ("sMal_bg1", "sMal_bg2", "sMal_bg3", "sMal_bg4"):
             self.assertIn(name, draw)
         self.assertIn("draw_bg_tiled_hwave(sMal_bg2,", draw)
         self.assertIn("draw_bg_tiled_h(sMal_bg3,", draw)
         self.assertIn("draw_bg_tiled_h(sMal_bg4,", draw)
-        self.assertNotIn("sPraedim_Mal", draw)
 
     def test_maldis_sky_assets_and_scripts_are_registered(self):
         yyp = (PROJECT / "NYKRA_VerticalSlice.yyp").read_text(encoding="utf-8")
@@ -466,8 +466,8 @@ class VisualFixTests(unittest.TestCase):
         events = [(e["eventType"], e["eventNum"]) for e in yy["eventList"]]
         for event in ((0, 0), (2, 0), (3, 0), (8, 0), (8, 72)):
             self.assertIn(event, events)
-        # the provisional oControl keeps CHYP live (original oControl/Step_1.gml:11)
-        self.assertIn("CHYP = (sqrt(sqr(CW)+sqr(CH))/2);", code("objects/oControl/Draw_0.gml"))
+        # the author's oControl/Step_1.gml:11 keeps CHYP live (4.1a: the provisional copy in Draw_0 is gone)
+        self.assertIn("CHYP = (sqrt(sqr(CW)+sqr(CH))/2);", code("objects/oControl/Step_1.gml"))
         # the effect scripts are ported (create_spark 04/12, create_flashline 22/12, create_poly 23/12): none is a stub any more
         player_stubs = code("scripts/provisional_player_stubs/provisional_player_stubs.gml")
         for name in ("create_poly", "create_flashline", "create_spark"):

@@ -18,8 +18,8 @@ def _name(line):
     return re.search(r'"name":"([^"]+)"', line).group(1)
 
 
-def update_yyp(yyp_path, add_resources=(), remove_resources=(), add_folders=()):
-    """add_resources: [(name, relative .yy path)]; add_folders: [(name, folderPath)]."""
+def update_yyp(yyp_path, add_resources=(), remove_resources=(), add_folders=(), add_audio_groups=()):
+    """add_resources: [(name, relative .yy path)]; add_folders: [(name, folderPath)]; add_audio_groups: [name]."""
     yyp = Path(yyp_path)
     text = yyp.read_text(encoding="utf-8")
     match = _block(text, "resources")
@@ -35,5 +35,11 @@ def update_yyp(yyp_path, add_resources=(), remove_resources=(), add_folders=()):
         if f'"name":"{name}"' not in match.group(2):
             line = (f'    {{"$GMFolder":"","%Name":"{name}","folderPath":"{folder_path}",'
                     f'"name":"{name}","resourceType":"GMFolder","resourceVersion":"2.0",}},')
+            text = text[:match.end(2)] + "\n" + line + text[match.end(2):]
+    for name in add_audio_groups:  # same entry the IDE wrote for audiogroup_default
+        match = _block(text, "AudioGroups")
+        if f'"name":"{name}"' not in match.group(2):
+            line = (f'    {{"$GMAudioGroup":"v1","%Name":"{name}","exportDir":"","name":"{name}",'
+                    '"resourceType":"GMAudioGroup","resourceVersion":"2.0","targets":-1,},')
             text = text[:match.end(2)] + "\n" + line + text[match.end(2):]
     yyp.write_text(text, encoding="utf-8", newline="\n")

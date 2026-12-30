@@ -1,4 +1,4 @@
-// Original oControl/KeyRelease_117.gml (F6), copied verbatim (plan 0.7 item 6): the only way to turn game_dialogue on while START_GAME is 0 (P6).
+// Original oControl/KeyRelease_117.gml, copied verbatim by Tools/generate_player_object.py
 if START_GAME exit;
 game_dialogue = 1;
 START_GAME = 1;

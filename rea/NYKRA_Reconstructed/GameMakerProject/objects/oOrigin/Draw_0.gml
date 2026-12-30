@@ -5,7 +5,7 @@
 // and only statements 2, 4 and 0x1e run.
 
 // statement 2 (.c:439-447)
-if (game_start == 1) {
+if (oControl.game_start == 1) {
     LETTERBOX = 1;
 }
 

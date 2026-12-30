@@ -23,6 +23,8 @@ NAME = "provisional_player_stubs"
 # name -> what the stub returns (a GML expression) and why it is not reconstructed yet
 STUBS = {
     "inv_delete": ("0", "inventory (stage 3)"),
+    "inv_create": ("0", "inventory (stage 3); oControl/Draw_73 calls it inside with (_inover)"),
+    "layer_move_tilemap": ("0", "level editor tile shift (oControl/Draw_73), not part of the vertical slice"),
 }
 SOURCES = ["oPlayer", "oEo", "parNote", "oControl", "oCamera"]
 
@@ -160,7 +162,11 @@ def main():
             texts.append(strip(f.read_text(encoding="utf-8", errors="replace")))
     sound_names = set(sd.load_asset_order().get("sounds", []))
     # per file: an unterminated /* comment in one event must not swallow the next file
-    used = sorted({i for f in (REPO / "oPlayer").glob("*.gml")
+    # 4.1a: the original oControl reads sound names too (Step_0 chapter music), and _SET_SCENE reads the scene sounds inside
+    # with (oControl); with the provisional oControl gone, nothing but these globals is left to resolve them (P8).
+    sources = [*(REPO / "oPlayer").glob("*.gml"), *(REPO / "oControl").glob("*.gml"),
+               PROJECT / "scripts" / "_SET_SCENE" / "_SET_SCENE.gml"]
+    used = sorted({i for f in sources
                    for i in sd.identifiers(f.read_text(encoding="utf-8", errors="replace")) if i in sound_names})
     # a sound that Tools/generate_sounds.py has imported is a real asset: no placeholder
     used = [n for n in used if not (PROJECT / "sounds" / n / f"{n}.yy").exists()]

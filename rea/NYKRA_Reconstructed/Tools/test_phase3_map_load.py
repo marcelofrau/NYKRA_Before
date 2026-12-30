@@ -75,7 +75,10 @@ class ProvisionalControllerTests(unittest.TestCase):
         functions = re.findall(r"^function (\w+)\([^)]*\)", stubs, re.M)
         # Every stub declares its parameters (GM1019 rejects extra arguments otherwise).
         self.assertIn("function inv_add_obj(_item, _count, _instance)", stubs)
-        self.assertEqual(sorted(functions), ["col_move", "inv_add_obj"])
+        # 4.1a: the author's oControl also calls map_save (editor).
+        self.assertEqual(sorted(functions), ["col_move", "inv_add_obj", "map_save"])
+        self.assertIn("function map_save(_path = undefined)", stubs)  # the editor save is loud and writes nothing
+        self.assertNotRegex(re.search(r"function map_save.*?\n\}", stubs, re.S).group(0), r"file_|buffer_|ini_")
         self.assertEqual(len(re.findall(r'log_(?:once|note)\([^\n]*"STUB ', stubs)), len(functions))
         # No project code may write PROFILES (comments may name it); no other file may define these names.
         for path in PROJECT.glob("**/*.gml"):
@@ -134,24 +137,35 @@ class ProvisionalControllerTests(unittest.TestCase):
     def test_globals_read_by_other_objects_are_global_not_instance_variables(self):
         # The leaves read these from the global scope (DAT_14218ecf8 in the decompilation), so an
         # instance variable of oControl is invisible to them ("not set before reading it").
+        # 4.1a: the author's Create_0 declares them. `cam` is declared by set_game_screen (the original script), and
+        # `game_start` is an instance variable of oControl (the YYC reads oControl.game_start, scope 0x4f), not a global.
         create = code(PROJECT / "objects" / "oControl" / "Create_0.gml")
-        for name in ("cam", "tick", "CMX", "CMY", "CX", "CY", "CW", "CH", "game_start"):
+        for name in ("tick", "CMX", "CMY", "CX", "CY", "CW", "CH"):
             self.assertRegex(create, rf"globalvar {name};", name)
+        self.assertRegex(code(PROJECT / "scripts" / "set_game_screen" / "set_game_screen.gml"), r"globalvar cam;")
+        self.assertNotRegex(create, r"globalvar game_start;")
+        self.assertIn("game_start = START_GAME;", create)
 
-    def test_boot_loads_rmMal_origin_through_map_load_only(self):
+    def test_boot_is_the_original_other_4_and_loads_rmMal_origin_through_map_load(self):
+        # 4.1a: the provisional boot (boot_done, level_report, Draw_64) is gone; the author's Other_4 runs, with the load_* stubs
         boot = code(PROJECT / "objects" / "oControl" / "Other_4.gml")
-        self.assertIn('var _room_name = "rmMal_Origin";', boot)
-        self.assertIn("map_load(_path, _room_name);", boot)
+        self.assertIn('map_load(working_directory + "level_data/" + "rmMal_Origin.rmlvl","rmMal_Origin");', boot)
+        self.assertIn("set_game_screen();", boot)
+        self.assertNotIn("boot_done", boot)
+        self.assertFalse((PROJECT / "objects" / "oControl" / "Draw_64.gml").exists())
         self.assertNotRegex(boot, r"\b(load_game|save_game|map_save|buffer_load)\s*\(")
 
     def test_sound_placeholders_cover_every_sound_named_by_set_scene(self):
+        # 4.1a: the author's oControl does not define them; they are globals of provisional_sounds (P8), never shadowing an asset
         create = read(PROJECT / "objects" / "oControl" / "Create_0.gml")
+        placeholders = read(PROJECT / "scripts" / "provisional_sounds" / "provisional_sounds.gml")
         scene = read(PROJECT / "scripts" / "_SET_SCENE" / "_SET_SCENE.gml")
         for sound in sorted(set(re.findall(r"\bsnd\w+", scene))):
+            self.assertNotIn(f"{sound} = -1;", create, f"{sound} must not be defined by oControl")
             if (PROJECT / "sounds" / sound / f"{sound}.yy").exists():
-                self.assertNotIn(f"{sound} = -1;", create, f"{sound} asset must not be shadowed")
+                self.assertNotIn(f"{sound} = -1;", placeholders, f"{sound} asset must not be shadowed")
             else:
-                self.assertIn(f"{sound} = -1;", create, sound)
+                self.assertIn(f"globalvar {sound};\n{sound} = -1;", placeholders, sound)
 
     def test_room_loads_through_oControl_and_has_the_layers_map_load_looks_up(self):
         room = load_yy(PROJECT / "rooms" / "rmMAIN" / "rmMAIN.yy")

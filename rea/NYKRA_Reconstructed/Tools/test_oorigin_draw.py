@@ -30,7 +30,7 @@ class OriginDrawTests(unittest.TestCase):
 
     def test_origin_draw_block_matches_the_yyc_constants(self):
         draw = active(code("objects/oOrigin/Draw_0.gml"))
-        for fragment in ("if (game_start == 1) {", "LETTERBOX = 1;", "gpu_set_blendmode(bm_add);",
+        for fragment in ("if (oControl.game_start == 1) {", "LETTERBOX = 1;", "gpu_set_blendmode(bm_add);",
                          "var _dist = sqrt(sqr(_cw) + sqr(_ch)) * 0.9;", "var _t = anim_t2 * anim_t;",
                          "if (195 * _t < _dist)", "if (400 * _t < _dist)", "if (1000 * _t < _dist)", "if (3000 * _t < _dist)",
                          "play_sound(sndSpawn_1, 10, 0, 1, 0.666666666666667, 0);",

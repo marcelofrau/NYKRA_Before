@@ -258,10 +258,69 @@ class PlayerObjectTests(unittest.TestCase):
     def test_boot_enters_play_mode_but_the_origin_cutscene_creates_the_player(self):
         # P21 closed: the end of oOrigin/Draw_0 (0x96) creates the player, not the boot.
         boot = code_of("objects/oControl/Other_4.gml")
-        self.assertIn("if (game_start == 1) {", boot)
+        self.assertIn("if (game_start==1 || (game_start_rm!=\"\")) {", boot)  # 4.1a: the author's Other_4 (the provisional boot is gone)
         self.assertNotIn("instance_create_depth(_origin.x, _origin.y - 32, 0, oPlayer)", boot)
         self.assertNotIn("oPlayer.x", boot)
         self.assertIn("mode = 3;", boot)
+
+
+class OControlVerbatimTests(unittest.TestCase):
+    """Milestone 4.1a: the author's 25 oControl events replace the provisional object."""
+
+    def test_25_events_are_the_original_except_the_registered_patches(self):
+        spec = importlib.util.spec_from_file_location("generate_player_object", REA / "Tools" / "generate_player_object.py")
+        generator = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(generator)
+        root = REA.parents[1] / "oControl"
+        files = sorted(root.glob("*.gml"))
+        self.assertEqual(len(files), 25)
+        out = PROJECT / "objects" / "oControl"
+        self.assertEqual(sorted(p.name for p in out.glob("*.gml")), [f.name for f in files])  # no provisional leftovers (Draw_64)
+        ours_yy, root_yy = load_yy(out / "oControl.yy"), load_yy(root / "oControl.yy")
+        events = lambda yy: sorted((e["eventType"], e["eventNum"]) for e in yy["eventList"])
+        self.assertEqual(events(ours_yy), events(root_yy))
+        self.assertIn((13, 66), events(ours_yy))  # Gesture events
+        self.assertEqual((ours_yy["persistent"], ours_yy["parentObjectId"], ours_yy["spriteId"]), (True, None, None))
+        patch_total = 0
+        for f in files:
+            original = f.read_text(encoding="utf-8")
+            ours = (out / f.name).read_text(encoding="utf-8")
+            header = f"// Original oControl/{f.name}, copied verbatim by Tools/generate_player_object.py\n"
+            self.assertTrue(ours.startswith(header), f.name)
+            ours = ours[len(header):]
+            compat = generator.COMPAT.get(("oControl", f.name))
+            if compat:  # P65: header line, then the replaced text
+                self.assertTrue(ours.startswith(generator.COMPAT_HEADER), f.name)
+                ours = ours[len(generator.COMPAT_HEADER):]
+            debug = generator.DEBUG_PREFIX.get(("oControl", f.name), "")  # P67
+            self.assertTrue(ours.startswith(debug), f.name)
+            ours = ours[len(debug):]
+            self.assertEqual(bool(debug), f.name == "Step_1.gml")
+            for old, new_text in generator.PATCHES.get(("oControl", f.name), []):  # P64, P66: undo them
+                self.assertEqual(ours.count(new_text), 1, new_text)
+                ours = ours.replace(new_text, old)
+                patch_total += 1
+            if compat:  # P65: only the three removed functions differ, line count unchanged
+                self.assertEqual(ours, generator.apply_compat(f.name, original, compat), f.name)
+                self.assertEqual(len(ours.split("\n")), len(original.split("\n")))
+                self.assertNotRegex(ours, r"\barray_(length_1d|height_2d|length_2d)\(")
+            else:
+                self.assertEqual(ours, original, f.name)
+        self.assertEqual(patch_total, 4 + 18)  # START_GAME, final_scene, fnt7 glyphs (P66, P76, Create_0), rmIntro (P64, Other_4), 18 audio guards (P74, Step_1)
+        self.assertEqual({k: v for k, v in generator.COMPAT.items()},
+                         {("oControl", "Draw_73.gml"): {"array_length_1d": 7, "array_height_2d": 6, "array_length_2d": 4},
+                          ("oControl", "Step_1.gml"): {"array_length_1d": 2}})
+        # the shipped values (YYC .c:339-343 and .c:406-411) and the stand-in for the missing room
+        create = (out / "Create_0.gml").read_text(encoding="utf-8")
+        self.assertIn("final_scene = 0; CONTROL_MODE = 0; // P66", create)
+        self.assertIn("START_GAME = 1; // P66", create)
+        self.assertIn('room==asset_get_index("rmIntro")', (out / "Other_4.gml").read_text(encoding="utf-8"))
+        # P67: the input logger reads state and logs only, and sits before the original text
+        step = (out / "Step_1.gml").read_text(encoding="utf-8")
+        self.assertLess(step.index("// end of P67 debug"), step.index("set_controls();"))
+        self.assertNotRegex(step[:step.index("// end of P67 debug")], r"\b(game_dialogue|mode)\s*=[^=]")
+        # MUSIC_GROUP (oControl/Step_0:36) is an audio group of the project
+        self.assertIn('"name":"MUSIC_GROUP"', (PROJECT / "NYKRA_VerticalSlice.yyp").read_text(encoding="utf-8"))
 
 
 class EntityCollisionTests(unittest.TestCase):

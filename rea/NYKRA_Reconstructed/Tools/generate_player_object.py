@@ -8,6 +8,7 @@ they are copied verbatim under a one-line header (plan section 2, milestone 3.3)
 here is everything they call: the reconstructed scripts, provisional_player_stubs and the imported assets.
 The generated .yy files keep the original flags, parent, sprite and mask from objects-metadata.json.
 """
+import re
 import sys
 from pathlib import Path
 
@@ -18,13 +19,14 @@ from yyp_edit import update_yyp  # noqa: E402
 REA = TOOLS.parent
 REPO = REA.parents[1]
 PROJECT = REA / "GameMakerProject"
-EVENT_TYPES = {"Create": 0, "Destroy": 1, "Alarm": 2, "Step": 3, "Collision": 4, "Other": 7, "Draw": 8, "KeyPress": 9, "KeyRelease": 10}
+EVENT_TYPES = {"Create": 0, "Destroy": 1, "Alarm": 2, "Step": 3, "Collision": 4, "Other": 7, "Draw": 8, "KeyPress": 9, "KeyRelease": 10, "Gesture": 13}
 # object -> (parent object or None, sprite or None, mask sprite or None, persistent)
 OBJECTS = {
     "oPlayer": ("parEntity", "sBnd_player", "sBnd_player", True),
     "parNote": (None, "sNote_Small", None, False),
     "oNote": ("parNote", "sNote_Small", None, False),  # no events of its own (only an empty PreCreate)
     "parDialogue": ("parSAVE", None, None, False),  # dialogue system (plan 0.7 item 6): 6 original events, no sprite
+    "oControl": (None, None, None, True),  # milestone 4.1a: the author's 25 events replace the provisional object (flags from objects-metadata.json)
 }
 
 
@@ -56,6 +58,23 @@ DEBUG_PREFIX = {
         "}\n"
         "dbg_t = on ? dlg_t : -1;\n"
         "// end of P48 debug; the original follows\n"
+    ),
+    ("oControl", "Step_1.gml"): (
+        "// P67 debug (not original): one timestamped line per key press, so an F5 report shows what was pressed and when.\n"
+        "// It only reads state and logs. Remove when no longer needed.\n"
+        "if (global.LOG_LEVEL >= 1) {\n"
+        '    if (keyboard_check_pressed(global.kkl)) log_note("input: left");\n'
+        '    if (keyboard_check_pressed(global.kkr)) log_note("input: right");\n'
+        '    if (keyboard_check_pressed(global.kku)) log_note("input: up");\n'
+        '    if (keyboard_check_pressed(global.kkd)) log_note("input: down");\n'
+        '    if (keyboard_check_pressed(global.kkj)) log_note("input: jump");\n'
+        '    if (keyboard_check_pressed(global.key_aenox)) log_note("input: aenox");\n'
+        '    if (keyboard_check_pressed(global.key_telarod)) log_note("input: telarod");\n'
+        '    if (keyboard_check_pressed(global.key_eo)) log_note("input: eo");\n'
+        '    if (keyboard_check_pressed(global.key_inv)) log_note("input: inventory");\n'
+        '    if (keyboard_check_pressed(vk_f6)) log_note("input: F6 (game_dialogue is " + string(game_dialogue) + " before KeyRelease_117)");\n'
+        "}\n"
+        "// end of P67 debug; the original follows\n"
     ),
 }
 
@@ -114,7 +133,90 @@ PATCHES = {
         ("draw_circle(_x2-1,_y2+2.5,4.75,0);", "draw_circle(_x2,_y2+2.5,4.75,0);" + P61.format(old="_x2-1")),
         ("draw_circle(cmx-1,mean(_y1+8,cy+ch)+11,5.5,0);", "draw_circle(cmx,mean(_y1+8,cy+ch)+11,5.5,0);" + P61.format(old="cmx-1")),
     ],
+    # P66 (milestone 4.1a): the author's Create_0 has the editor values. The shipped build starts with START_GAME = 1
+    # (YYC gml_Object_oControl_Create_0, ocontrol_create_annotated .c:406-411) and has final_scene = 0 as its line 2 (.c:339-343).
+    ("oControl", "Create_0.gml"): [
+        ("CONTROL_MODE = 0;\n\nrandomise();", "final_scene = 0; CONTROL_MODE = 0; // P66, not original: the shipped build sets final_scene = 0 here (.c:339-343)\n\nrandomise();"),
+        # P76: the shipped build's fnt7 string has four more glyphs than this source (exe 0x20b6590: ..."<>?ū" + U+02BC..U+02BF,
+        # 100 chars = the 100 frames of sFont7). Without them chr(700)-chr(703), the gamepad button hints, draw nothing.
+        ('|:\\"<>?ū",1,1);', '|:\\"<>?ū"+chr(700)+chr(701)+chr(702)+chr(703),1,1); // P76, not original: the shipped string has the 4 gamepad glyphs'),
+        ("START_GAME = 0;\n\nEO_SPAWN", "START_GAME = 1; // P66, not original: the original has 0 (editor value); the shipped build has 1 (.c:406-411)\n\nEO_SPAWN"),
+    ],
+    # P64: rmIntro is not in the vertical slice, and a bare unknown asset name is a runtime error on every Room Start.
+    ("oControl", "Other_4.gml"): [
+        ("if room==rmIntro || game_start==1 || main_menu!=0 {event_user(1); mode=-1;}",
+         'if room==asset_get_index("rmIntro") || game_start==1 || main_menu!=0 {event_user(1); mode=-1;} // P64, not original: the original reads room==rmIntro (rmIntro is not in the project)'),
+    ],
 }
+
+# P74: the shipped runtime ignored audio calls on handle -1; LTS 2026 stops with "Index did not map to an existing audio
+# asset" (F5 of 23/12, oControl/Step_1 line 190). Each live music call is guarded on the handle, line count unchanged.
+# Remove when every MUSIC[k] the scenes set is a real sound and the handles start valid.
+def _audio_guard():
+    lines = []
+    for k in range(3):
+        target = "(1/4.5)*VOLUME" if k == 0 else "1"
+        for call in (f"audio_sound_gain(PLAYING_MUSIC[{k}],0,3000);", f"audio_sound_pitch(PLAYING_MUSIC[{k}],1);",
+                     f"audio_sound_gain(PLAYING_MUSIC[{k}],0,0);", f"audio_sound_gain(PLAYING_MUSIC[{k}],{target},3000);"):
+            lines.append((call, f"if (PLAYING_MUSIC[{k}]!=-1) {call} // P74"))
+        play = f"PLAYING_MUSIC[{k}] = audio_play_sound(MUSIC[{k}],1,1);"
+        lines.append((play, f"PLAYING_MUSIC[{k}] = (MUSIC[{k}]!=-1) ? audio_play_sound(MUSIC[{k}],1,1) : -1; // P74"))
+    for call in ("if (VOLUME>0 && audio_is_paused(PLAYING_MUSIC[0])) audio_resume_sound(PLAYING_MUSIC[0]);",
+                 "audio_sound_gain(PLAYING_MUSIC[0],(1/4.5)*VOLUME,1000);",
+                 "if (VOLUME<=0 && audio_sound_get_gain(PLAYING_MUSIC[0])<=(0.075)) audio_pause_sound(PLAYING_MUSIC[0]);"):
+        lines.append((call, f"if (PLAYING_MUSIC[0]!=-1) {call} // P74"))
+    return lines
+
+
+PATCHES[("oControl", "Step_1.gml")] = PATCHES.get(("oControl", "Step_1.gml"), []) + _audio_guard()
+
+# P65: functions that GameMaker 2.3+ no longer has, replaced token by token in the event text (line count unchanged).
+# (object, event file) -> {old function: expected number of calls}. array_length_1d(a) and array_height_2d(a) become
+# array_length(a); array_length_2d(a, i) becomes array_length(a[i]). A count that differs fails the generator.
+COMPAT = {
+    ("oControl", "Draw_73.gml"): {"array_length_1d": 7, "array_height_2d": 6, "array_length_2d": 4},
+    ("oControl", "Step_1.gml"): {"array_length_1d": 2},
+}
+COMPAT_HEADER = ("// P65 (not original): array_length_1d, array_height_2d and array_length_2d are written array_length (GameMaker 2.3+), "
+                 "see COMPAT in Tools/generate_player_object.py\n")
+
+
+def split_args(text, start):
+    """Top-level arguments of the call whose '(' ends just before `start`; returns (args, index after the ')')."""
+    depth, args, begin, i = 1, [], start, start
+    while depth:
+        c = text[i]
+        if c in "([{":
+            depth += 1
+        elif c in ")]}":
+            depth -= 1
+        elif c == "," and depth == 1:
+            args.append(text[begin:i])
+            begin = i + 1
+        i += 1
+    args.append(text[begin:i - 1])
+    return args, i
+
+
+def apply_compat(label, text, counts):
+    for old, expected in counts.items():
+        found = len(re.findall(rf"\b{old}\(", text))
+        if found != expected:
+            raise SystemExit(f"{label}: {old} found {found} times, expected {expected} (COMPAT)")
+        if old != "array_length_2d":
+            text = re.sub(rf"\b{old}\(", "array_length(", text)
+            continue
+        out, pos = [], 0
+        for m in list(re.finditer(rf"\b{old}\(", text)):
+            if m.start() < pos:
+                raise SystemExit(f"{label}: nested {old} call")
+            args, end = split_args(text, m.end())
+            if len(args) != 2:
+                raise SystemExit(f"{label}: {old} with {len(args)} arguments")
+            out += [text[pos:m.start()], f"array_length({args[0].strip()}[{args[1].strip()}])"]
+            pos = end
+        text = "".join(out) + text[pos:]
+    return text
 
 
 def generate(name, parent, sprite, mask, persistent):
@@ -122,6 +224,10 @@ def generate(name, parent, sprite, mask, persistent):
     out.mkdir(parents=True, exist_ok=True)
     files = sorted((REPO / name).glob("*.gml"))
     events = []
+    for stale in sorted(out.glob("*.gml")):  # a provisional event the original does not have must not stay behind
+        if stale.name not in {p.name for p in files}:
+            stale.unlink()
+            print(f"removed {name}/{stale.name} (not in the original)")
     for path in files:
         text = path.read_text(encoding="utf-8")
         debug = DEBUG_PREFIX.get((name, path.name), "")
@@ -129,6 +235,10 @@ def generate(name, parent, sprite, mask, persistent):
             if text.count(old) != 1:
                 raise SystemExit(f"{name}/{path.name}: patch target {old!r} found {text.count(old)} times, expected 1")
             text = text.replace(old, new)
+        compat = COMPAT.get((name, path.name))
+        if compat:
+            text = apply_compat(f"{name}/{path.name}", text, compat)
+            debug = COMPAT_HEADER + debug
         (out / path.name).write_text(f"// Original {name}/{path.name}, copied verbatim by Tools/generate_player_object.py\n{debug}{text}",
                                      encoding="utf-8", newline="\n")
         events.append(event_yy(path))
@@ -140,7 +250,8 @@ def main():
     for name, config in OBJECTS.items():
         generate(name, *config)
     update_yyp(PROJECT / "NYKRA_VerticalSlice.yyp",
-               add_resources=[(n, f"objects/{n}/{n}.yy") for n in OBJECTS])
+               add_resources=[(n, f"objects/{n}/{n}.yy") for n in OBJECTS],
+               add_audio_groups=["MUSIC_GROUP"])  # oControl/Step_0:36 loads it by name; 14 sndMCh_* sounds belong to it
 
 
 if __name__ == "__main__":

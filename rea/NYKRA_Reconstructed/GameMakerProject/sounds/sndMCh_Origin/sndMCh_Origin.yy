@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"sndMCh_Origin",
+  "audioGroupId":{
+    "name":"MUSIC_GROUP",
+    "path":"audiogroups/MUSIC_GROUP",
+  },
+  "bitDepth":1,
+  "channelFormat":1,
+  "compression":1,
+  "compressionQuality":4,
+  "conversionMode":0,
+  "duration":173.750917,
+  "exportDir":"",
+  "name":"sndMCh_Origin",
+  "parent":{
+    "name":"Sounds",
+    "path":"folders/Sounds.yy",
+  },
+  "preload":false,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":48000,
+  "soundFile":"sndMCh_Origin.ogg",
+  "volume":1.0,
+}

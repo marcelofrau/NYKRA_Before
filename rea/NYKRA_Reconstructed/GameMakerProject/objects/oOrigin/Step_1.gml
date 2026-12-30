@@ -7,7 +7,7 @@ var _cw = camera_get_view_width(cam);
 _x = xstart + (mean(xstart, _cx + _cw / 2) - xstart) / 9;
 
 // .c:292-408 (statements 8-0xc): first frame of the cutscene, once the control is in mode 3
-if (game_start == 1) {
+if (oControl.game_start == 1) {
     if (start == 0) {
         if (oControl.mode == 3) {
             start = 1;                                                       // 8

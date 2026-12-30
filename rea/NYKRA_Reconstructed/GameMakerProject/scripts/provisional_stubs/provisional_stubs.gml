@@ -17,3 +17,11 @@ function inv_add_obj(_item, _count, _instance) {
 function col_move(_id, _vsp) {
     log_once("col_move", "STUB col_move: entity not carried by the mover");
 }
+
+// Milestone 4.1a: the author's original oControl/Draw_73 (level editor, F-key) calls map_save. Save V1 (scripts/save_v1) defines
+// load_GENERAL, load_CHARACTER and load_CONTROL, which the original oControl/Other_4 and KeyRelease_118 also call.
+
+/// @description map_save(path): STUB, the level editor (oControl/Draw_73) calls it; it logs and never writes a level file
+function map_save(_path = undefined) {
+    log_note("STUB map_save: the level editor does not save (P6), nothing written");
+}

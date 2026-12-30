@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"sndMCh_RealityN",
+  "audioGroupId":{
+    "name":"MUSIC_GROUP",
+    "path":"audiogroups/MUSIC_GROUP",
+  },
+  "bitDepth":1,
+  "channelFormat":1,
+  "compression":0,
+  "compressionQuality":4,
+  "conversionMode":0,
+  "duration":6.875057,
+  "exportDir":"",
+  "name":"sndMCh_RealityN",
+  "parent":{
+    "name":"Sounds",
+    "path":"folders/Sounds.yy",
+  },
+  "preload":false,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"sndMCh_RealityN.wav",
+  "volume":1.0,
+}

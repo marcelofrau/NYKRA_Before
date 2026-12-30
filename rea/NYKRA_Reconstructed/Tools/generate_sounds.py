@@ -63,11 +63,12 @@ def ogg_info(data):
 def sound_yy(name, filename, info, meta):
     channels, rate, bits, duration = info
     compressed = filename.endswith(".ogg")
+    group = meta.get("group", "audiogroup_default")  # 23/12: the 14 sndMCh_* go to MUSIC_GROUP (plan P75)
     return (
         "{\n"
         '  "$GMSound":"",\n'
         f'  "%Name":"{name}",\n'
-        '  "audioGroupId":{\n    "name":"audiogroup_default",\n    "path":"audiogroups/audiogroup_default",\n  },\n'
+        f'  "audioGroupId":{{\n    "name":"{group}",\n    "path":"audiogroups/{group}",\n  }},\n'
         f'  "bitDepth":{0 if bits == 8 else 1},\n'
         '  "bitRate":128,\n'
         f'  "compression":{1 if compressed else 0},\n'
