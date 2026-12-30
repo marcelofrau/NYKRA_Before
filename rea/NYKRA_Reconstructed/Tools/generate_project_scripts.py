@@ -40,7 +40,9 @@ HAND_SCRIPTS = ["reach_tween", "set_game_screen", "set_controls", "config_get", 
                 "string_n_glitch", "draw_sprite_glitch", "mask_set", "mask_draw", "mask_reset",  # 23/12, plan 3.3e: oPlayer stubs
                 "create_flash", "create_lighting_flash", "create_poly",  # 23/12, plan 3.3e: they spawn oFlash, oFlash_lighting, oFx_poly
                 "save_v1",
-                "snd_click_left", "snd_click_right", "snap_from_json"]  # 23/12, plan 4.1: used by oControl_Pause  # 23/12, plan 3.4c: Save V1, designed from scratch (SAVE_MIGRATION_DESIGN.md), not a reconstruction
+                "snd_click_left", "snd_click_right", "snap_from_json",
+                "config_set", "snd_click_back", "snd_click_enter"]  # 23/12, plan 4.1: used by oControl_Pause; 30/12: config_set and the back/enter clicks for its options page (P68)
+# save_v1 (23/12, plan 3.4c): Save V1, designed from scratch (SAVE_MIGRATION_DESIGN.md), not a reconstruction
 
 GET_2D = re.compile(r"array_get_2D\((\w+),\s*(\w+),\s*(\w+)\)")
 LENGTH_1D = re.compile(r"array_length_1d\(([^()]+)\)")

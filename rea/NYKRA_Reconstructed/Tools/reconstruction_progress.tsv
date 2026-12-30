@@ -121,13 +121,13 @@ globalscript	reset_files		gml_GlobalScript_reset_files	0x14003ec80			ported	scri
 script	reset_files		gml_Script_reset_files	0x14003dd50	phase1	ann	ported	scripts/reset_files/reset_files.gml	
 globalscript	draw_rectangle_view		gml_GlobalScript_draw_rectangle_view	0x14003f880			ported	scripts/draw_rectangle_view/draw_rectangle_view.gml	
 script	draw_rectangle_view		gml_Script_draw_rectangle_view	0x14003ee60	player	ann,lift	ported	scripts/draw_rectangle_view/draw_rectangle_view.gml	
-globalscript	map_save		gml_GlobalScript_map_save	0x1400474b0			todo		
-script	map_save		gml_Script_map_save	0x14003fa60	phase1	ann	decompiled		
+globalscript	map_save		gml_GlobalScript_map_save	0x1400474b0			stub	scripts/provisional_stubs/provisional_stubs.gml	
+script	map_save		gml_Script_map_save	0x14003fa60	phase1	ann	stub	scripts/provisional_stubs/provisional_stubs.gml	
 globalscript	map_load		gml_GlobalScript_map_load	0x14005b210			ported	scripts/map_load/map_load.gml	
 script	_SET_SCENE		gml_Script__SET_SCENE	0x140047690	phase1	ann	ported	scripts/_SET_SCENE/_SET_SCENE.gml	
 script	map_load		gml_Script_map_load	0x14004bac0	phase1	ann,lift	ported	scripts/map_load/map_load.gml	
-globalscript	layer_move_tilemap		gml_GlobalScript_layer_move_tilemap	0x14005c9c0			todo		
-script	layer_move_tilemap		gml_Script_layer_move_tilemap	0x14005b4b0			todo		
+globalscript	layer_move_tilemap		gml_GlobalScript_layer_move_tilemap	0x14005c9c0			stub	scripts/provisional_player_stubs/provisional_player_stubs.gml	
+script	layer_move_tilemap		gml_Script_layer_move_tilemap	0x14005b4b0			stub	scripts/provisional_player_stubs/provisional_player_stubs.gml	
 globalscript	draw_bg_tiled_h		gml_GlobalScript_draw_bg_tiled_h	0x14005fdc0			ported	scripts/draw_bg_tiled_h/draw_bg_tiled_h.gml	
 script	draw_bg_tiled_h		gml_Script_draw_bg_tiled_h	0x14005cba0	parallax	ann,lift	ported	scripts/draw_bg_tiled_h/draw_bg_tiled_h.gml	
 globalscript	clear_objects		gml_GlobalScript_clear_objects	0x140060470			ported	scripts/clear_objects/clear_objects.gml	
@@ -148,12 +148,12 @@ globalscript	easing		gml_GlobalScript_easing	0x140085000			provisional	scripts/e
 script	easing		gml_Script_easing	0x140064100	player	ann,lift	provisional	scripts/easing/easing.gml	
 globalscript	lerp_bounce		gml_GlobalScript_lerp_bounce	0x140086480			todo		
 script	lerp_bounce		gml_Script_lerp_bounce	0x1400851e0	player	ann,lift	decompiled		
-globalscript	string_n		gml_GlobalScript_string_n	0x140086ea0			stub	scripts/provisional_player_stubs/provisional_player_stubs.gml	
-script	string_n		gml_Script_string_n	0x140086660	player	ann,lift	stub	scripts/provisional_player_stubs/provisional_player_stubs.gml	
+globalscript	string_n		gml_GlobalScript_string_n	0x140086ea0			ported	scripts/string_n/string_n.gml	
+script	string_n		gml_Script_string_n	0x140086660	player	ann,lift	ported	scripts/string_n/string_n.gml	
 globalscript	sleep		gml_GlobalScript_sleep	0x1400873b0			ported	scripts/sleep/sleep.gml	
 script	sleep		gml_Script_sleep	0x140087080	player	ann,lift	ported	scripts/sleep/sleep.gml	
-globalscript	inv_create		gml_GlobalScript_inv_create	0x1400877c0			todo		
-script	inv_create		gml_Script_inv_create	0x140087590			todo		
+globalscript	inv_create		gml_GlobalScript_inv_create	0x1400877c0			stub	scripts/provisional_player_stubs/provisional_player_stubs.gml	
+script	inv_create		gml_Script_inv_create	0x140087590			stub	scripts/provisional_player_stubs/provisional_player_stubs.gml	
 globalscript	inv_add		gml_GlobalScript_inv_add	0x1400883d0			todo		
 script	inv_add		gml_Script_inv_add	0x1400879a0			todo		
 globalscript	inv_add_obj		gml_GlobalScript_inv_add_obj	0x140089220			stub	scripts/provisional_stubs/provisional_stubs.gml	
@@ -178,8 +178,8 @@ globalscript	program		gml_GlobalScript_program	0x1400a6d10			todo
 script	program		gml_Script_program	0x14009f460			todo		
 globalscript	merge		gml_GlobalScript_merge	0x1400a77a0			todo		
 script	merge		gml_Script_merge	0x1400a7230			todo		
-globalscript	string_n_glitch		gml_GlobalScript_string_n_glitch	0x1416865a0			stub	scripts/provisional_player_stubs/provisional_player_stubs.gml	
-script	string_n_glitch		gml_Script_string_n_glitch	0x141686700	player	ann,lift	stub	scripts/provisional_player_stubs/provisional_player_stubs.gml	
+globalscript	string_n_glitch		gml_GlobalScript_string_n_glitch	0x1416865a0			ported	scripts/string_n_glitch/string_n_glitch.gml	
+script	string_n_glitch		gml_Script_string_n_glitch	0x141686700	player	ann,lift	ported	scripts/string_n_glitch/string_n_glitch.gml	
 globalscript	draw_sprite_skew		gml_GlobalScript_draw_sprite_skew	0x1400a9290			ported	scripts/draw_sprite_skew/draw_sprite_skew.gml	
 script	draw_sprite_skew		gml_Script_draw_sprite_skew	0x1400a7980	grass_scripts	ann,lift	ported	scripts/draw_sprite_skew/draw_sprite_skew.gml	
 globalscript	draw_trail		gml_GlobalScript_draw_trail	0x1400afc40			todo		
@@ -194,13 +194,13 @@ globalscript	hrnd		gml_GlobalScript_hrnd	0x1400b9aa0			ported	scripts/hrnd/hrnd.
 script	hrnd		gml_Script_hrnd	0x1400b9750	player	ann,lift	ported	scripts/hrnd/hrnd.gml	
 globalscript	reach_tween		gml_GlobalScript_reach_tween	0x1400ba170			original	scripts/reach_tween/reach_tween.gml	yes
 script	reach_tween		gml_Script_reach_tween	0x1400b9c80			original	scripts/reach_tween/reach_tween.gml	yes
-globalscript	save_game		gml_GlobalScript_save_game	0x1400c59e0			stub	scripts/provisional_stubs/provisional_stubs.gml	
+globalscript	save_game		gml_GlobalScript_save_game	0x1400c59e0			project-only	scripts/save_v1/save_v1.gml	
 script	_save_type_rec2		gml_Script__save_type_rec2	0x1400ba350	phase1	ann	decompiled		
 script	_save_type_rec		gml_Script__save_type_rec	0x1400bafa0	phase1	ann	decompiled		
 script	_save_type		gml_Script__save_type	0x1400bca20	phase1	ann	decompiled		
-script	save_game		gml_Script_save_game	0x1400be4a0	phase1	ann	stub	scripts/provisional_stubs/provisional_stubs.gml	
-globalscript	load_game		gml_GlobalScript_load_game	0x1400d2230			stub	scripts/provisional_stubs/provisional_stubs.gml	
-script	load_game		gml_Script_load_game	0x1400c5e00	phase1	ann	stub	scripts/provisional_stubs/provisional_stubs.gml	
+script	save_game		gml_Script_save_game	0x1400be4a0	phase1	ann	project-only	scripts/save_v1/save_v1.gml	
+globalscript	load_game		gml_GlobalScript_load_game	0x1400d2230			project-only	scripts/save_v1/save_v1.gml	
+script	load_game		gml_Script_load_game	0x1400c5e00	phase1	ann	project-only	scripts/save_v1/save_v1.gml	
 globalscript	play_sound		gml_GlobalScript_play_sound	0x1400d2b10			ported	scripts/play_sound/play_sound.gml	
 script	play_sound		gml_Script_play_sound	0x1400d2410	player	ann,lift	ported	scripts/play_sound/play_sound.gml	
 globalscript	snd_step_stone		gml_GlobalScript_snd_step_stone	0x1400d30f0			ported	scripts/snd_step_stone/snd_step_stone.gml	
@@ -223,14 +223,14 @@ globalscript	draw_ui_arrow		gml_GlobalScript_draw_ui_arrow	0x1400d99c0			ported	
 script	draw_ui_arrow		gml_Script_draw_ui_arrow	0x1400d9120	player	ann,lift	ported	scripts/draw_ui_arrow/draw_ui_arrow.gml	
 globalscript	string_shuffle		gml_GlobalScript_string_shuffle	0x1400da2f0			todo		
 script	string_shuffle		gml_Script_string_shuffle	0x1400d9ba0			todo		
-globalscript	snd_click_left		gml_GlobalScript_snd_click_left	0x1400da780			todo		
-script	snd_click_left		gml_Script_snd_click_left	0x1400da4d0			todo		
-globalscript	snd_click_right		gml_GlobalScript_snd_click_right	0x1400dac10			todo		
-script	snd_click_right		gml_Script_snd_click_right	0x1400da960			todo		
-globalscript	snd_click_enter		gml_GlobalScript_snd_click_enter	0x1400db0a0			todo		
-script	snd_click_enter		gml_Script_snd_click_enter	0x1400dadf0			todo		
-globalscript	snd_click_back		gml_GlobalScript_snd_click_back	0x1400db530			todo		
-script	snd_click_back		gml_Script_snd_click_back	0x1400db280			todo		
+globalscript	snd_click_left		gml_GlobalScript_snd_click_left	0x1400da780			ported	scripts/snd_click_left/snd_click_left.gml	
+script	snd_click_left		gml_Script_snd_click_left	0x1400da4d0	ocontrol_pause_fn	ann,lift	ported	scripts/snd_click_left/snd_click_left.gml	
+globalscript	snd_click_right		gml_GlobalScript_snd_click_right	0x1400dac10			ported	scripts/snd_click_right/snd_click_right.gml	
+script	snd_click_right		gml_Script_snd_click_right	0x1400da960	ocontrol_pause_fn	ann,lift	ported	scripts/snd_click_right/snd_click_right.gml	
+globalscript	snd_click_enter		gml_GlobalScript_snd_click_enter	0x1400db0a0			ported	scripts/snd_click_enter/snd_click_enter.gml	
+script	snd_click_enter		gml_Script_snd_click_enter	0x1400dadf0	ocontrol_pause_fn	ann,lift	ported	scripts/snd_click_enter/snd_click_enter.gml	
+globalscript	snd_click_back		gml_GlobalScript_snd_click_back	0x1400db530			ported	scripts/snd_click_back/snd_click_back.gml	
+script	snd_click_back		gml_Script_snd_click_back	0x1400db280	ocontrol_pause_fn	ann,lift	ported	scripts/snd_click_back/snd_click_back.gml	
 globalscript	player_attack_distance		gml_GlobalScript_player_attack_distance	0x1400ddb00			todo		
 script	player_attack_distance		gml_Script_player_attack_distance	0x1400db710			todo		
 globalscript	draw_damageflash_sprite		gml_GlobalScript_draw_damageflash_sprite	0x1400df2c0			todo		
@@ -257,16 +257,16 @@ globalscript	instance_create_one		gml_GlobalScript_instance_create_one	0x1401017
 script	instance_create_one		gml_Script_instance_create_one	0x140101340	player	ann,lift	ported	scripts/instance_create_one/instance_create_one.gml	
 globalscript	goto_map		gml_GlobalScript_goto_map	0x1401026e0			ported	scripts/goto_map/goto_map.gml	
 script	goto_map		gml_Script_goto_map	0x1401019b0	phase1	ann	ported	scripts/goto_map/goto_map.gml	
-globalscript	mask_set		gml_GlobalScript_mask_set	0x140102eb0			stub	scripts/provisional_player_stubs/provisional_player_stubs.gml	
-script	mask_set		gml_Script_mask_set	0x1401028c0	player	ann,lift	stub	scripts/provisional_player_stubs/provisional_player_stubs.gml	
-globalscript	mask_draw		gml_GlobalScript_mask_draw	0x1401034d0			stub	scripts/provisional_player_stubs/provisional_player_stubs.gml	
-script	mask_draw		gml_Script_mask_draw	0x140103090	player	ann,lift	stub	scripts/provisional_player_stubs/provisional_player_stubs.gml	
-globalscript	mask_reset		gml_GlobalScript_mask_reset	0x140103920			stub	scripts/provisional_player_stubs/provisional_player_stubs.gml	
-script	mask_reset		gml_Script_mask_reset	0x1401036b0	player	ann,lift	stub	scripts/provisional_player_stubs/provisional_player_stubs.gml	
-globalscript	create_flash		gml_GlobalScript_create_flash	0x1401040d0			stub	scripts/provisional_player_stubs/provisional_player_stubs.gml	
-script	create_flash		gml_Script_create_flash	0x140103b00	player	ann,lift	stub	scripts/provisional_player_stubs/provisional_player_stubs.gml	
-globalscript	create_lighting_flash		gml_GlobalScript_create_lighting_flash	0x140104880			stub	scripts/provisional_player_stubs/provisional_player_stubs.gml	
-script	create_lighting_flash		gml_Script_create_lighting_flash	0x1401042b0	player	ann,lift	stub	scripts/provisional_player_stubs/provisional_player_stubs.gml	
+globalscript	mask_set		gml_GlobalScript_mask_set	0x140102eb0			ported	scripts/mask_set/mask_set.gml	
+script	mask_set		gml_Script_mask_set	0x1401028c0	player	ann,lift	ported	scripts/mask_set/mask_set.gml	
+globalscript	mask_draw		gml_GlobalScript_mask_draw	0x1401034d0			ported	scripts/mask_draw/mask_draw.gml	
+script	mask_draw		gml_Script_mask_draw	0x140103090	player	ann,lift	ported	scripts/mask_draw/mask_draw.gml	
+globalscript	mask_reset		gml_GlobalScript_mask_reset	0x140103920			ported	scripts/mask_reset/mask_reset.gml	
+script	mask_reset		gml_Script_mask_reset	0x1401036b0	player	ann,lift	ported	scripts/mask_reset/mask_reset.gml	
+globalscript	create_flash		gml_GlobalScript_create_flash	0x1401040d0			ported	scripts/create_flash/create_flash.gml	
+script	create_flash		gml_Script_create_flash	0x140103b00	player	ann,lift	ported	scripts/create_flash/create_flash.gml	
+globalscript	create_lighting_flash		gml_GlobalScript_create_lighting_flash	0x140104880			ported	scripts/create_lighting_flash/create_lighting_flash.gml	
+script	create_lighting_flash		gml_Script_create_lighting_flash	0x1401042b0	player	ann,lift	ported	scripts/create_lighting_flash/create_lighting_flash.gml	
 globalscript	create_spark		gml_GlobalScript_create_spark	0x140105630			ported	scripts/create_spark/create_spark.gml	
 script	create_spark		gml_Script_create_spark	0x140104a60	player	ann,lift	ported	scripts/create_spark/create_spark.gml	
 globalscript	light_point_set		gml_GlobalScript_light_point_set	0x140105d10			todo		
@@ -279,14 +279,14 @@ globalscript	add_utility		gml_GlobalScript_add_utility	0x140109e00			todo
 script	add_utility		gml_Script_add_utility	0x140107dc0			todo		
 globalscript	ini_language		gml_GlobalScript_ini_language	0x14010a220			ported	scripts/ini_language/ini_language.gml	
 script	ini_language		gml_Script_ini_language	0x140109fe0	player	ann,lift	ported	scripts/ini_language/ini_language.gml	
-globalscript	draw_sprite_glitch		gml_GlobalScript_draw_sprite_glitch	0x140112070			stub	scripts/provisional_player_stubs/provisional_player_stubs.gml	
-script	draw_sprite_glitch		gml_Script_draw_sprite_glitch	0x14010a400	player	ann,lift	stub	scripts/provisional_player_stubs/provisional_player_stubs.gml	
+globalscript	draw_sprite_glitch		gml_GlobalScript_draw_sprite_glitch	0x140112070			ported	scripts/draw_sprite_glitch/draw_sprite_glitch.gml	
+script	draw_sprite_glitch		gml_Script_draw_sprite_glitch	0x14010a400	player	ann,lift	ported	scripts/draw_sprite_glitch/draw_sprite_glitch.gml	
 globalscript	open_book		gml_GlobalScript_open_book	0x14011f890			ported	scripts/open_book/open_book.gml	
 script	open_book		gml_Script_open_book	0x140112250	player	ann,lift	ported	scripts/open_book/open_book.gml	
-globalscript	config_set		gml_GlobalScript_config_set	0x140120020			todo		
-script	config_set		gml_Script_config_set	0x14011fce0			todo		
-globalscript	config_get		gml_GlobalScript_config_get	0x140120680			provisional	scripts/config_get/config_get.gml	
-script	config_get		gml_Script_config_get	0x140120200	camera	ann,lift	provisional	scripts/config_get/config_get.gml	
+globalscript	config_set		gml_GlobalScript_config_set	0x140120020			ported	scripts/config_set/config_set.gml	
+script	config_set		gml_Script_config_set	0x14011fce0	ocontrol_pause_fn	ann,lift	ported	scripts/config_set/config_set.gml	
+globalscript	config_get		gml_GlobalScript_config_get	0x140120680			ported	scripts/config_get/config_get.gml	
+script	config_get		gml_Script_config_get	0x140120200	camera	ann,lift	ported	scripts/config_get/config_get.gml	
 globalscript	playerhascontrol		gml_GlobalScript_playerhascontrol	0x140120a80			ported	scripts/playerhascontrol/playerhascontrol.gml	
 script	playerhascontrol		gml_Script_playerhascontrol	0x140120860	player	ann,lift	ported	scripts/playerhascontrol/playerhascontrol.gml	
 globalscript	draw_bg_tiled_hS		gml_GlobalScript_draw_bg_tiled_hS	0x140123f40			todo		
@@ -303,14 +303,14 @@ globalscript	check_block		gml_GlobalScript_check_block	0x14012d1b0			ported	scri
 script	check_block		gml_Script_check_block	0x14012cc90	player	ann,lift	ported	scripts/check_block/check_block.gml	
 globalscript	cubic_interpolate		gml_GlobalScript_cubic_interpolate	0x14012e920			todo		
 script	cubic_interpolate		gml_Script_cubic_interpolate	0x14012d390			todo		
-globalscript	create_poly		gml_GlobalScript_create_poly	0x14012fa20			stub	scripts/provisional_player_stubs/provisional_player_stubs.gml	
-script	create_poly		gml_Script_create_poly	0x14012eb00	player	ann,lift	stub	scripts/provisional_player_stubs/provisional_player_stubs.gml	
+globalscript	create_poly		gml_GlobalScript_create_poly	0x14012fa20			ported	scripts/create_poly/create_poly.gml	
+script	create_poly		gml_Script_create_poly	0x14012eb00	player	ann,lift	ported	scripts/create_poly/create_poly.gml	
 globalscript	create_poly_draw		gml_GlobalScript_create_poly_draw	0x140130b20			todo		
-script	create_poly_draw		gml_Script_create_poly_draw	0x14012fc00			todo		
+script	create_poly_draw		gml_Script_create_poly_draw	0x14012fc00	fxobj	ann,lift	decompiled		
 globalscript	load_planet_info		gml_GlobalScript_load_planet_info	0x140133b10			todo		
 script	load_planet_info		gml_Script_load_planet_info	0x140130d00			todo		
-globalscript	string_wordbreak		gml_GlobalScript_string_wordbreak	0x140135ab0			stub	scripts/provisional_player_stubs/provisional_player_stubs.gml	
-script	string_wordbreak		gml_Script_string_wordbreak	0x140133cf0	player	ann,lift	stub	scripts/provisional_player_stubs/provisional_player_stubs.gml	
+globalscript	string_wordbreak		gml_GlobalScript_string_wordbreak	0x140135ab0			ported	scripts/string_wordbreak/string_wordbreak.gml	
+script	string_wordbreak		gml_Script_string_wordbreak	0x140133cf0	player	ann,lift	ported	scripts/string_wordbreak/string_wordbreak.gml	
 globalscript	real_string		gml_GlobalScript_real_string	0x140136200			ported	scripts/real_string/real_string.gml	
 script	real_string		gml_Script_real_string	0x140135c90	player	ann,lift	ported	scripts/real_string/real_string.gml	
 globalscript	check_array_cell		gml_GlobalScript_check_array_cell	0x140136c00			ported	scripts/check_array_cell/check_array_cell.gml	
@@ -378,14 +378,14 @@ script	_save_ds_list		gml_Script__save_ds_list	0x1401a02a0	phase1	ann	decompiled
 script	save_CHARACTER		gml_Script_save_CHARACTER	0x1401a0c30	phase1	ann	decompiled		
 globalscript	save_CONTROL		gml_GlobalScript_save_CONTROL	0x1401aaa00			todo		
 script	save_CONTROL		gml_Script_save_CONTROL	0x1401a77f0	phase1	ann	decompiled		
-globalscript	load_CHARACTER		gml_GlobalScript_load_CHARACTER	0x1401b9870			todo		
-script	load_CHARACTER		gml_Script_load_CHARACTER	0x1401aabe0	phase1	ann	decompiled		
-globalscript	load_CONTROL		gml_GlobalScript_load_CONTROL	0x1401c2850			todo		
-script	load_CONTROL		gml_Script_load_CONTROL	0x1401b9a50	phase1	ann	decompiled		
+globalscript	load_CHARACTER		gml_GlobalScript_load_CHARACTER	0x1401b9870			project-only	scripts/save_v1/save_v1.gml	
+script	load_CHARACTER		gml_Script_load_CHARACTER	0x1401aabe0	phase1	ann	project-only	scripts/save_v1/save_v1.gml	
+globalscript	load_CONTROL		gml_GlobalScript_load_CONTROL	0x1401c2850			project-only	scripts/save_v1/save_v1.gml	
+script	load_CONTROL		gml_Script_load_CONTROL	0x1401b9a50	phase1	ann	project-only	scripts/save_v1/save_v1.gml	
 globalscript	save_GENERAL		gml_GlobalScript_save_GENERAL	0x1401c38b0			todo		
 script	save_GENERAL		gml_Script_save_GENERAL	0x1401c2a30	phase1	ann	decompiled		
-globalscript	load_GENERAL		gml_GlobalScript_load_GENERAL	0x1401c5450			todo		
-script	load_GENERAL		gml_Script_load_GENERAL	0x1401c3a90	phase1	ann	decompiled		
+globalscript	load_GENERAL		gml_GlobalScript_load_GENERAL	0x1401c5450			project-only	scripts/save_v1/save_v1.gml	
+script	load_GENERAL		gml_Script_load_GENERAL	0x1401c3a90	phase1	ann	project-only	scripts/save_v1/save_v1.gml	
 globalscript	light_point_add		gml_GlobalScript_light_point_add	0x1401c5df0			todo		
 script	light_point_add		gml_Script_light_point_add	0x1401c5630			todo		
 globalscript	model_begin		gml_GlobalScript_model_begin	0x1401c6350			todo		
@@ -400,7 +400,7 @@ script	anon___snap_to_json_parser_gml_GlobalScript_JSON_SCRIPTS_17530___snap_to_
 script	anon___snap_to_json_parser_gml_GlobalScript_JSON_SCRIPTS_54931___snap_to_json_parser_gml_GlobalScript_JSON_SCRIPTS		gml_Script_anon___snap_to_json_parser_gml_GlobalScript_JSON_SCRIPTS_54931___snap_to_json_parser_gml_GlobalScript_JSON_SCRIPTS	0x1401cc450			todo		
 script	anon___snap_to_json_parser_gml_GlobalScript_JSON_SCRIPTS_70352___snap_to_json_parser_gml_GlobalScript_JSON_SCRIPTS		gml_Script_anon___snap_to_json_parser_gml_GlobalScript_JSON_SCRIPTS_70352___snap_to_json_parser_gml_GlobalScript_JSON_SCRIPTS	0x1401cdc10			todo		
 script	__snap_to_json_parser		gml_Script___snap_to_json_parser	0x1401cfad0			todo		
-script	snap_from_json		gml_Script_snap_from_json	0x1401d06d0			todo		
+script	snap_from_json		gml_Script_snap_from_json	0x1401d06d0			ported	scripts/snap_from_json/snap_from_json.gml	
 script	anon___snap_from_json_parser_gml_GlobalScript_JSON_SCRIPTS_110993___snap_from_json_parser_gml_GlobalScript_JSON_SCRIPTS		gml_Script_anon___snap_from_json_parser_gml_GlobalScript_JSON_SCRIPTS_110993___snap_from_json_parser_gml_GlobalScript_JSON_SCRIPTS	0x1401d10c0			todo		
 script	___struct___0___snap_from_json_parser_gml_GlobalScript_JSON_SCRIPTS		gml_Script____struct___0___snap_from_json_parser_gml_GlobalScript_JSON_SCRIPTS	0x1401d3910			todo		
 script	__snap_from_json_parser		gml_Script___snap_from_json_parser	0x1401d3ae0			todo		
@@ -428,10 +428,10 @@ globalscript	model_obj		gml_GlobalScript_model_obj	0x1402119d0			todo
 script	model_obj		gml_Script_model_obj	0x1401fcb90			todo		
 globalscript	scr_load_model_obj		gml_GlobalScript_scr_load_model_obj	0x14021db20			todo		
 script	scr_load_model_obj		gml_Script_scr_load_model_obj	0x140211bb0			todo		
-room	INIT_Create		gml_Room_INIT_Create	0x14021dd00			todo		
-room	rmMM_Create		gml_Room_rmMM_Create	0x14021dd80			todo		
+room	INIT_Create		gml_Room_INIT_Create	0x14021dd00	mainmenu	ann,lift	decompiled		
+room	rmMM_Create		gml_Room_rmMM_Create	0x14021dd80	mainmenu	ann,lift	decompiled		
 room	rmMM_0_Create		gml_RoomCC_rmMM_0_Create	0x14021de50			todo		
-room	rmIntro_Create		gml_Room_rmIntro_Create	0x14021df10			todo		
+room	rmIntro_Create		gml_Room_rmIntro_Create	0x14021df10	mainmenu	ann,lift	decompiled		
 room	rmDEMO_INTRO_Create		gml_Room_rmDEMO_INTRO_Create	0x14021dff0			todo		
 object	oIrn_aenic_dlg_fx	Step_1	gml_Object_oIrn_aenic_dlg_fx_Step_1	0x14021e070			todo		
 object	oIrn_aenic_dlg_fx	PreCreate_0	gml_Object_oIrn_aenic_dlg_fx_PreCreate_0	0x14021e4f0			n/a		
@@ -733,43 +733,43 @@ object	oCamera	Step_2	gml_Object_oCamera_Step_2	0x14063e640	spawn	ann,lift	origi
 object	oCamera	Step_1	gml_Object_oCamera_Step_1	0x140647e20			shell		yes
 object	oCamera	Draw_75	gml_Object_oCamera_Draw_75	0x140647e30			original	objects/oCamera/Draw_75.gml	yes
 object	oCamera	PreCreate_0	gml_Object_oCamera_PreCreate_0	0x140648640			n/a		
-object	oControl	Create_0	gml_Object_oControl_Create_0	0x140648dc0	ocontrol_create	ann,lift	provisional	objects/oControl/Create_0.gml	yes
-object	oControl	Alarm_0	gml_Object_oControl_Alarm_0	0x140655980			shell		yes
-object	oControl	Alarm_1	gml_Object_oControl_Alarm_1	0x140656cb0			shell		yes
-object	oControl	Alarm_2	gml_Object_oControl_Alarm_2	0x140657b60			shell		yes
+object	oControl	Create_0	gml_Object_oControl_Create_0	0x140648dc0	ocontrol_create	ann,lift	original	objects/oControl/Create_0.gml	yes
+object	oControl	Alarm_0	gml_Object_oControl_Alarm_0	0x140655980			original	objects/oControl/Alarm_0.gml	yes
+object	oControl	Alarm_1	gml_Object_oControl_Alarm_1	0x140656cb0			original	objects/oControl/Alarm_1.gml	yes
+object	oControl	Alarm_2	gml_Object_oControl_Alarm_2	0x140657b60			original	objects/oControl/Alarm_2.gml	yes
 object	oControl	Step_1	gml_Object_oControl_Step_1	0x140658310	ocontrol_steps		original	objects/oControl/Step_1.gml	yes
-object	oControl	Step_2	gml_Object_oControl_Step_2	0x14066d690	ocontrol_steps		decompiled		yes
-object	oControl	Step_0	gml_Object_oControl_Step_0	0x14066ef50	ocontrol_steps		decompiled		yes
-object	oControl	Other_2	gml_Object_oControl_Other_2	0x140670e50	ocontrol_create	ann,lift	decompiled		yes
-object	oControl	Other_4	gml_Object_oControl_Other_4	0x140671f60	ocontrol_create	ann,lift	provisional	objects/oControl/Other_4.gml	yes
-object	oControl	Other_10	gml_Object_oControl_Other_10	0x140673d60			shell		yes
-object	oControl	Other_11	gml_Object_oControl_Other_11	0x140673d70			shell		yes
-object	oControl	Other_12	gml_Object_oControl_Other_12	0x140673d80	ocontrol_create	ann,lift	decompiled		yes
-object	oControl	Other_13	gml_Object_oControl_Other_13	0x1406761f0			shell		yes
-object	oControl	Other_14	gml_Object_oControl_Other_14	0x140676200			shell		yes
-object	oControl	Draw_77	gml_Object_oControl_Draw_77	0x140676210			shell		yes
-object	oControl	Draw_72	gml_Object_oControl_Draw_72	0x140677b80	ocontrol_draw	ann,lift	provisional	objects/oControl/Draw_72.gml	yes
+object	oControl	Step_2	gml_Object_oControl_Step_2	0x14066d690	ocontrol_steps		original	objects/oControl/Step_2.gml	yes
+object	oControl	Step_0	gml_Object_oControl_Step_0	0x14066ef50	ocontrol_steps		original	objects/oControl/Step_0.gml	yes
+object	oControl	Other_2	gml_Object_oControl_Other_2	0x140670e50	ocontrol_create	ann,lift	original	objects/oControl/Other_2.gml	yes
+object	oControl	Other_4	gml_Object_oControl_Other_4	0x140671f60	ocontrol_create	ann,lift	original	objects/oControl/Other_4.gml	yes
+object	oControl	Other_10	gml_Object_oControl_Other_10	0x140673d60			original	objects/oControl/Other_10.gml	yes
+object	oControl	Other_11	gml_Object_oControl_Other_11	0x140673d70			original	objects/oControl/Other_11.gml	yes
+object	oControl	Other_12	gml_Object_oControl_Other_12	0x140673d80	ocontrol_create	ann,lift	original	objects/oControl/Other_12.gml	yes
+object	oControl	Other_13	gml_Object_oControl_Other_13	0x1406761f0			original	objects/oControl/Other_13.gml	yes
+object	oControl	Other_14	gml_Object_oControl_Other_14	0x140676200			original	objects/oControl/Other_14.gml	yes
+object	oControl	Draw_77	gml_Object_oControl_Draw_77	0x140676210			original	objects/oControl/Draw_77.gml	yes
+object	oControl	Draw_72	gml_Object_oControl_Draw_72	0x140677b80	ocontrol_draw	ann,lift	original	objects/oControl/Draw_72.gml	yes
 object	oControl	Draw_73	gml_Object_oControl_Draw_73	0x14069cca0	ocontrol_draw	ann,lift	original	objects/oControl/Draw_73.gml	yes
-object	oControl	Draw_0	gml_Object_oControl_Draw_0	0x1407088d0			provisional	objects/oControl/Draw_0.gml	yes
-object	oControl	Draw_75	gml_Object_oControl_Draw_75	0x14070a800			shell		yes
-object	oControl	Draw_76	gml_Object_oControl_Draw_76	0x14070c800			shell		yes
+object	oControl	Draw_0	gml_Object_oControl_Draw_0	0x1407088d0			original	objects/oControl/Draw_0.gml	yes
+object	oControl	Draw_75	gml_Object_oControl_Draw_75	0x14070a800			original	objects/oControl/Draw_75.gml	yes
+object	oControl	Draw_76	gml_Object_oControl_Draw_76	0x14070c800			original	objects/oControl/Draw_76.gml	yes
 object	oControl	KeyRelease_117	gml_Object_oControl_KeyRelease_117	0x14070c810			original	objects/oControl/KeyRelease_117.gml	yes
-object	oControl	KeyRelease_118	gml_Object_oControl_KeyRelease_118	0x14070d550			shell		yes
-object	oControl	Gesture_66	gml_Object_oControl_Gesture_66	0x14070dd70			shell		yes
-object	oControl	Gesture_67	gml_Object_oControl_Gesture_67	0x14070eab0			shell		yes
-object	oControl	Gesture_68	gml_Object_oControl_Gesture_68	0x14070fd20			shell		yes
+object	oControl	KeyRelease_118	gml_Object_oControl_KeyRelease_118	0x14070d550			original	objects/oControl/KeyRelease_118.gml	yes
+object	oControl	Gesture_66	gml_Object_oControl_Gesture_66	0x14070dd70			original	objects/oControl/Gesture_66.gml	yes
+object	oControl	Gesture_67	gml_Object_oControl_Gesture_67	0x14070eab0			original	objects/oControl/Gesture_67.gml	yes
+object	oControl	Gesture_68	gml_Object_oControl_Gesture_68	0x14070fd20			original	objects/oControl/Gesture_68.gml	yes
 object	oControl	PreCreate_0	gml_Object_oControl_PreCreate_0	0x140710c60	ocontrol_create	ann,lift	n/a		
-object	oControl_Pause	Create_0	gml_Object_oControl_Pause_Create_0	0x14071d2a0			todo		
-script	anon_gml_Object_oControl_Pause_Create_0_4554_gml_Object_oControl_Pause_Create_0		gml_Script_anon_gml_Object_oControl_Pause_Create_0_4554_gml_Object_oControl_Pause_Create_0	0x1407113f0			todo		
-script	draw_circle_width_gml_Object_oControl_Pause_Create_0		gml_Script_draw_circle_width_gml_Object_oControl_Pause_Create_0	0x140711dd0			todo		
-script	draw_sigil_gml_Object_oControl_Pause_Create_0		gml_Script_draw_sigil_gml_Object_oControl_Pause_Create_0	0x1407136b0			todo		
-script	__draw_sigil_calcposx_gml_Object_oControl_Pause_Create_0		gml_Script___draw_sigil_calcposx_gml_Object_oControl_Pause_Create_0	0x14071cac0			todo		
-script	__draw_sigil_calcposy_gml_Object_oControl_Pause_Create_0		gml_Script___draw_sigil_calcposy_gml_Object_oControl_Pause_Create_0	0x14071cf00			todo		
-object	oControl_Pause	Alarm_0	gml_Object_oControl_Pause_Alarm_0	0x14071f440			todo		
-object	oControl_Pause	Step_1	gml_Object_oControl_Pause_Step_1	0x1407200b0			todo		
-object	oControl_Pause	Draw_77	gml_Object_oControl_Pause_Draw_77	0x140721fe0			todo		
-object	oControl_Pause	Draw_73	gml_Object_oControl_Pause_Draw_73	0x140722c30			todo		
-object	oControl_Pause	PreCreate_0	gml_Object_oControl_Pause_PreCreate_0	0x140743930			n/a		
+object	oControl_Pause	Create_0	gml_Object_oControl_Pause_Create_0	0x14071d2a0	ocontrol_pause	ann,lift	ported	objects/oControl_Pause/Create_0.gml	
+script	anon_gml_Object_oControl_Pause_Create_0_4554_gml_Object_oControl_Pause_Create_0		gml_Script_anon_gml_Object_oControl_Pause_Create_0_4554_gml_Object_oControl_Pause_Create_0	0x1407113f0	ocontrol_pause_fn	ann,lift	decompiled		
+script	draw_circle_width_gml_Object_oControl_Pause_Create_0		gml_Script_draw_circle_width_gml_Object_oControl_Pause_Create_0	0x140711dd0	ocontrol_pause_fn	ann,lift	decompiled		
+script	draw_sigil_gml_Object_oControl_Pause_Create_0		gml_Script_draw_sigil_gml_Object_oControl_Pause_Create_0	0x1407136b0	ocontrol_pause_fn	ann,lift	decompiled		
+script	__draw_sigil_calcposx_gml_Object_oControl_Pause_Create_0		gml_Script___draw_sigil_calcposx_gml_Object_oControl_Pause_Create_0	0x14071cac0	ocontrol_pause_fn	ann,lift	decompiled		
+script	__draw_sigil_calcposy_gml_Object_oControl_Pause_Create_0		gml_Script___draw_sigil_calcposy_gml_Object_oControl_Pause_Create_0	0x14071cf00	ocontrol_pause_fn	ann,lift	decompiled		
+object	oControl_Pause	Alarm_0	gml_Object_oControl_Pause_Alarm_0	0x14071f440	ocontrol_pause	ann,lift	ported	objects/oControl_Pause/Alarm_0.gml	
+object	oControl_Pause	Step_1	gml_Object_oControl_Pause_Step_1	0x1407200b0	ocontrol_pause	ann,lift	ported	objects/oControl_Pause/Step_1.gml	
+object	oControl_Pause	Draw_77	gml_Object_oControl_Pause_Draw_77	0x140721fe0	ocontrol_pause	ann,lift	ported	objects/oControl_Pause/Draw_77.gml	
+object	oControl_Pause	Draw_73	gml_Object_oControl_Pause_Draw_73	0x140722c30	ocontrol_pause	ann,asm,lift	ported	objects/oControl_Pause/Draw_73.gml	
+object	oControl_Pause	PreCreate_0	gml_Object_oControl_Pause_PreCreate_0	0x140743930	ocontrol_pause	ann,lift	n/a		
 object	PATH	Create_0	gml_Object_PATH_Create_0	0x1407440c0			shell		
 object	PATH	Draw_0	gml_Object_PATH_Draw_0	0x1407449a0			shell		
 object	PATH	PreCreate_0	gml_Object_PATH_PreCreate_0	0x140747060			n/a		
@@ -2049,7 +2049,7 @@ object	DRAW_GNARCIER	Create_0	gml_Object_DRAW_GNARCIER_Create_0	0x141087470	draw
 object	DRAW_GNARCIER	Alarm_0	gml_Object_DRAW_GNARCIER_Alarm_0	0x141087db0	draw_gnarcier	ann,lift	ported	objects/DRAW_GNARCIER/Alarm_0.gml	
 object	DRAW_GNARCIER	Draw_0	gml_Object_DRAW_GNARCIER_Draw_0	0x141088a20	draw_gnarcier	ann,lift	ported	objects/DRAW_GNARCIER/Draw_0.gml	
 object	DRAW_GNARCIER	PreCreate_0	gml_Object_DRAW_GNARCIER_PreCreate_0	0x14108d950	draw_gnarcier	ann,lift	n/a		
-object	parFX	PreCreate_0	gml_Object_parFX_PreCreate_0	0x14108e130	bolt|explode	ann,lift	n/a		
+object	parFX	PreCreate_0	gml_Object_parFX_PreCreate_0	0x14108e130	bolt|explode|fxobj	ann,lift	n/a		
 object	oBolt_iiem	Create_0	gml_Object_oBolt_iiem_Create_0	0x14108e910	bolt_iiem	ann,asm,lift	ported	objects/oBolt_iiem/Create_0.gml	
 object	oBolt_iiem	Draw_0	gml_Object_oBolt_iiem_Draw_0	0x14108f8e0	bolt_iiem	ann,asm,lift	ported	objects/oBolt_iiem/Draw_0.gml	
 object	oBolt_iiem	PreCreate_0	gml_Object_oBolt_iiem_PreCreate_0	0x141096760			n/a		
@@ -2452,15 +2452,15 @@ object	oBullet_MexTreader	Destroy_0	gml_Object_oBullet_MexTreader_Destroy_0	0x14
 object	oBullet_MexTreader	Draw_0	gml_Object_oBullet_MexTreader_Draw_0	0x141388df0			todo		
 object	oBullet_MexTreader	Draw_73	gml_Object_oBullet_MexTreader_Draw_73	0x14138a0b0			todo		
 object	oBullet_MexTreader	PreCreate_0	gml_Object_oBullet_MexTreader_PreCreate_0	0x14138a0e0			n/a		
-object	oIntro	Create_0	gml_Object_oIntro_Create_0	0x14138a8c0			todo		
-object	oIntro	Alarm_0	gml_Object_oIntro_Alarm_0	0x14138d990			todo		
-object	oIntro	Step_0	gml_Object_oIntro_Step_0	0x14138f190			todo		
-object	oIntro	Step_1	gml_Object_oIntro_Step_1	0x141392880			todo		
+object	oIntro	Create_0	gml_Object_oIntro_Create_0	0x14138a8c0	mainmenu	ann,lift	decompiled		
+object	oIntro	Alarm_0	gml_Object_oIntro_Alarm_0	0x14138d990	mainmenu	ann,lift	decompiled		
+object	oIntro	Step_0	gml_Object_oIntro_Step_0	0x14138f190	mainmenu	ann,lift	decompiled		
+object	oIntro	Step_1	gml_Object_oIntro_Step_1	0x141392880	mainmenu	ann,lift	decompiled		
 object	oIntro	Draw_73	gml_Object_oIntro_Draw_73	0x141393120			todo		
-object	oIntro	PreCreate_0	gml_Object_oIntro_PreCreate_0	0x1413be4e0			n/a		
-object	oMM_stars	Create_0	gml_Object_oMM_stars_Create_0	0x1413becc0			todo		
-object	oMM_stars	Draw_0	gml_Object_oMM_stars_Draw_0	0x1413c11d0			todo		
-object	oMM_stars	PreCreate_0	gml_Object_oMM_stars_PreCreate_0	0x1413c2f30			n/a		
+object	oIntro	PreCreate_0	gml_Object_oIntro_PreCreate_0	0x1413be4e0	mainmenu	ann,lift	n/a		
+object	oMM_stars	Create_0	gml_Object_oMM_stars_Create_0	0x1413becc0	mainmenu	ann,lift	decompiled		
+object	oMM_stars	Draw_0	gml_Object_oMM_stars_Draw_0	0x1413c11d0	mainmenu	ann,lift	decompiled		
+object	oMM_stars	PreCreate_0	gml_Object_oMM_stars_PreCreate_0	0x1413c2f30	mainmenu	ann,lift	n/a		
 object	oIiem_Crawler_Test	Create_0	gml_Object_oIiem_Crawler_Test_Create_0	0x1413c3710			todo		
 object	oIiem_Crawler_Test	Step_1	gml_Object_oIiem_Crawler_Test_Step_1	0x1413c54a0			todo		
 object	oIiem_Crawler_Test	Step_2	gml_Object_oIiem_Crawler_Test_Step_2	0x1413cc0b0			todo		
@@ -2583,9 +2583,9 @@ object	oCONTROLS_MODE	Create_0	gml_Object_oCONTROLS_MODE_Create_0	0x14146b480			
 object	oCONTROLS_MODE	Alarm_0	gml_Object_oCONTROLS_MODE_Alarm_0	0x14146bd40			todo		
 object	oCONTROLS_MODE	Draw_73	gml_Object_oCONTROLS_MODE_Draw_73	0x14146c550			todo		
 object	oCONTROLS_MODE	PreCreate_0	gml_Object_oCONTROLS_MODE_PreCreate_0	0x141471800			n/a		
-object	oFlash	Create_0	gml_Object_oFlash_Create_0	0x141471fe0			todo		
-object	oFlash	Draw_73	gml_Object_oFlash_Draw_73	0x141472830			todo		
-object	oFlash	PreCreate_0	gml_Object_oFlash_PreCreate_0	0x1414732a0			n/a		
+object	oFlash	Create_0	gml_Object_oFlash_Create_0	0x141471fe0	fxobj	ann,lift	ported	objects/oFlash/Create_0.gml	
+object	oFlash	Draw_73	gml_Object_oFlash_Draw_73	0x141472830	fxobj	ann,lift	ported	objects/oFlash/Draw_73.gml	
+object	oFlash	PreCreate_0	gml_Object_oFlash_PreCreate_0	0x1414732a0	fxobj	ann,lift	n/a		
 object	oMUSIC_STATION	Create_0	gml_Object_oMUSIC_STATION_Create_0	0x141473a80			todo		
 object	oMUSIC_STATION	PreCreate_0	gml_Object_oMUSIC_STATION_PreCreate_0	0x1414743a0			n/a		
 object	oClose_Train	PreCreate_0	gml_Object_oClose_Train_PreCreate_0	0x141474b80			n/a		
@@ -2602,9 +2602,9 @@ object	oCHAPTER	Alarm_3	gml_Object_oCHAPTER_Alarm_3	0x141481a30			todo
 object	oCHAPTER	Step_1	gml_Object_oCHAPTER_Step_1	0x141482ce0			todo		
 object	oCHAPTER	Draw_73	gml_Object_oCHAPTER_Draw_73	0x141484040			todo		
 object	oCHAPTER	PreCreate_0	gml_Object_oCHAPTER_PreCreate_0	0x141496c50			n/a		
-object	oFlash_lighting	Create_0	gml_Object_oFlash_lighting_Create_0	0x141497430			todo		
-object	oFlash_lighting	Draw_73	gml_Object_oFlash_lighting_Draw_73	0x141497c40			todo		
-object	oFlash_lighting	PreCreate_0	gml_Object_oFlash_lighting_PreCreate_0	0x1414984d0			n/a		
+object	oFlash_lighting	Create_0	gml_Object_oFlash_lighting_Create_0	0x141497430	fxobj	ann,lift	ported	objects/oFlash_lighting/Create_0.gml	
+object	oFlash_lighting	Draw_73	gml_Object_oFlash_lighting_Draw_73	0x141497c40	fxobj	ann,lift	ported	objects/oFlash_lighting/Draw_73.gml	
+object	oFlash_lighting	PreCreate_0	gml_Object_oFlash_lighting_PreCreate_0	0x1414984d0	fxobj	ann,lift	n/a		
 object	oMUSIC_SHIP	Create_0	gml_Object_oMUSIC_SHIP_Create_0	0x141498cb0			todo		
 object	oMUSIC_SHIP	PreCreate_0	gml_Object_oMUSIC_SHIP_PreCreate_0	0x1414995d0			n/a		
 object	oMUSIC_silence1	Create_0	gml_Object_oMUSIC_silence1_Create_0	0x141499db0			todo		
@@ -2647,9 +2647,9 @@ object	oNenmiar	PreCreate_0	gml_Object_oNenmiar_PreCreate_0	0x141507570			n/a
 object	oNenmiar_trail	Create_0	gml_Object_oNenmiar_trail_Create_0	0x141507d50			todo		
 object	oNenmiar_trail	Draw_0	gml_Object_oNenmiar_trail_Draw_0	0x141508560			todo		
 object	oNenmiar_trail	PreCreate_0	gml_Object_oNenmiar_trail_PreCreate_0	0x141509fc0			n/a		
-object	oFx_poly	Create_0	gml_Object_oFx_poly_Create_0	0x14150a7a0			todo		
-object	oFx_poly	Draw_73	gml_Object_oFx_poly_Draw_73	0x14150b280			todo		
-object	oFx_poly	PreCreate_0	gml_Object_oFx_poly_PreCreate_0	0x14150cb50			n/a		
+object	oFx_poly	Create_0	gml_Object_oFx_poly_Create_0	0x14150a7a0	fxobj	ann,lift	ported	objects/oFx_poly/Create_0.gml	
+object	oFx_poly	Draw_73	gml_Object_oFx_poly_Draw_73	0x14150b280	fxobj	ann,lift	ported	objects/oFx_poly/Draw_73.gml	
+object	oFx_poly	PreCreate_0	gml_Object_oFx_poly_PreCreate_0	0x14150cb50	fxobj	ann,lift	n/a		
 object	oFx_poly_draw	Create_0	gml_Object_oFx_poly_draw_Create_0	0x14150d330			todo		
 object	oFx_poly_draw	Draw_0	gml_Object_oFx_poly_draw_Draw_0	0x14150de10			todo		
 object	oFx_poly_draw	PreCreate_0	gml_Object_oFx_poly_draw_PreCreate_0	0x14150f6e0			n/a		
@@ -2707,15 +2707,15 @@ object	oMainMenu_old	Alarm_1	gml_Object_oMainMenu_old_Alarm_1	0x141550630			todo
 object	oMainMenu_old	Alarm_0	gml_Object_oMainMenu_old_Alarm_0	0x141550f60			todo		
 object	oMainMenu_old	Draw_0	gml_Object_oMainMenu_old_Draw_0	0x1415519e0			todo		
 object	oMainMenu_old	PreCreate_0	gml_Object_oMainMenu_old_PreCreate_0	0x1415cadc0			n/a		
-object	oMainMenu	Create_0	gml_Object_oMainMenu_Create_0	0x1415cb5a0			todo		
-object	oMainMenu	Destroy_0	gml_Object_oMainMenu_Destroy_0	0x1415ddd70			todo		
-object	oMainMenu	Alarm_3	gml_Object_oMainMenu_Alarm_3	0x1415df080			todo		
-object	oMainMenu	Alarm_2	gml_Object_oMainMenu_Alarm_2	0x1415df890			todo		
-object	oMainMenu	Alarm_1	gml_Object_oMainMenu_Alarm_1	0x1415e00a0			todo		
-object	oMainMenu	Alarm_0	gml_Object_oMainMenu_Alarm_0	0x1415e09d0			todo		
+object	oMainMenu	Create_0	gml_Object_oMainMenu_Create_0	0x1415cb5a0	mainmenu	ann,lift	decompiled		
+object	oMainMenu	Destroy_0	gml_Object_oMainMenu_Destroy_0	0x1415ddd70	mainmenu	ann,lift	decompiled		
+object	oMainMenu	Alarm_3	gml_Object_oMainMenu_Alarm_3	0x1415df080	mainmenu	ann,lift	decompiled		
+object	oMainMenu	Alarm_2	gml_Object_oMainMenu_Alarm_2	0x1415df890	mainmenu	ann,lift	decompiled		
+object	oMainMenu	Alarm_1	gml_Object_oMainMenu_Alarm_1	0x1415e00a0	mainmenu	ann,lift	decompiled		
+object	oMainMenu	Alarm_0	gml_Object_oMainMenu_Alarm_0	0x1415e09d0	mainmenu	ann,lift	decompiled		
 object	oMainMenu	Draw_0	gml_Object_oMainMenu_Draw_0	0x1415e1450			todo		
-object	oMainMenu	Draw_73	gml_Object_oMainMenu_Draw_73	0x14166c180			todo		
-object	oMainMenu	PreCreate_0	gml_Object_oMainMenu_PreCreate_0	0x14166eac0			n/a		
+object	oMainMenu	Draw_73	gml_Object_oMainMenu_Draw_73	0x14166c180	mainmenu	ann,lift	decompiled		
+object	oMainMenu	PreCreate_0	gml_Object_oMainMenu_PreCreate_0	0x14166eac0	mainmenu	ann,lift	n/a		
 object	oDlg_Quo_Comp1	Create_0	gml_Object_oDlg_Quo_Comp1_Create_0	0x14166f2a0			todo		
 object	oDlg_Quo_Comp1	Other_10	gml_Object_oDlg_Quo_Comp1_Other_10	0x14166fbf0			todo		
 object	oDlg_Quo_Comp1	PreCreate_0	gml_Object_oDlg_Quo_Comp1_PreCreate_0	0x141670790			n/a		

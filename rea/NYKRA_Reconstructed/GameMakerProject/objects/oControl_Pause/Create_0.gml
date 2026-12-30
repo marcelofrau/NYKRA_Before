@@ -29,10 +29,21 @@ op[4][1] = 0;
 op[5][0] = "Controls";
 op[5][1] = 0;
 
-// [37] sigil_struct = an anonymous function (gml_Script_anon_gml_Object_oControl_Pause_Create_0_4554 @ 0x1407113f0).
-// shortcut: the sigil methods are only used by the ptaloth page (ui 3), which is not ported yet (see Draw_73);
-// they are loud stubs. Port them from NativeAnalysis/decompiled/ocontrol_pause_fn_annotated with the ptaloth page.
-sigil_struct = function() { log_note("STUB oControl_Pause.sigil_struct (0x1407113f0)"); };
+// [37] Reconstructed from gml_Script_anon_gml_Object_oControl_Pause_Create_0_4554 @ 0x1407113f0 (ocontrol_pause_fn_annotated).
+// Bound with FUN_1416abf10(&v, 0x1407113f0, 0) (Create_0.c:380): self 0 = unbound, the shape of a constructor. Nothing in the
+// exe reads sigil_struct (only Create_0 names var 0x18c94); the sigils come from snap_from_json. Same fields as a SIGILS line.
+sigil_struct = function() constructor {
+    points = [-1, -1, -1, -1, -1, -1, -1, -1, -1];   // [38] @@NewGMLArray@@ with 9 copies of 0x1420b9880 = -1
+    circle_top = false;      // [39] bool (RValue type 0xd), 0
+    circle_middle = false;   // [40]
+    circle_bottom = false;   // [41]
+    dot_top = false;         // [42]
+    dot_bottom = false;      // [43]
+    spell = "";              // [44] .bss 0x142180940 through FUN_1416ab000 (string from char*) = "" (4 lea, no writes)
+    meaning = "";            // [45]
+    meaning2 = "";           // [46]
+    note = "";               // [47]
+};
 
 file_path = "SIGILS";                     // [50] string at 0x1420b9872; the SIGILS Included File (one JSON object per line)
 sigils = ds_list_create();                // [52]
@@ -51,10 +62,63 @@ while (!file_text_eof(_file)) {               // [63]
 }
 file_text_close(_file);                       // [69]
 
-// [73] draw_circle_width @ 0x140711dd0, [91] draw_sigil @ 0x1407136b0, [285] __draw_sigil_calcposx @ 0x14071cac0,
-// [290] __draw_sigil_calcposy @ 0x14071cf00: methods bound to this instance in the original.
-// shortcut: loud stubs, same reason as sigil_struct above.
-draw_circle_width = function() { log_note("STUB oControl_Pause.draw_circle_width (0x140711dd0)"); };
-draw_sigil = function() { log_note("STUB oControl_Pause.draw_sigil (0x1407136b0)"); };
-__draw_sigil_calcposx = function() { log_note("STUB oControl_Pause.__draw_sigil_calcposx (0x14071cac0)"); return 0; };
-__draw_sigil_calcposy = function() { log_note("STUB oControl_Pause.__draw_sigil_calcposy (0x14071cf00)"); return 0; };
+// [73] Reconstructed from gml_Script_draw_circle_width_gml_Object_oControl_Pause_Create_0 @ 0x140711dd0 (ocontrol_pause_fn_annotated).
+// A ring as a triangle strip: two vertices per step, at radius r - w/2 and r + w/2. Bound to this instance (Create_0.c:541).
+draw_circle_width = function(_x, _y, _r, _w, _seg) {
+    var _step = 360 / _seg;                 // [74] 0x4076800000000000 = 360
+    _x += 1;                                // [76]
+    _y += 1;                                // [77]
+    _w *= 0.5;                              // [78]
+    draw_primitive_begin(pr_trianglestrip); // [80] 0x1420b9890 = 5
+    for (var _i = 0; _i <= 360; _i += _step) {   // [82] compare mode 1, break on "0 < r": loops while _i <= 360
+        draw_vertex(_x + lengthdir_x(_r - _w, _i), _y + lengthdir_y(_r - _w, _i));   // [84] FUN_1416cd800 / FUN_1416cd880
+        draw_vertex(_x + lengthdir_x(_r + _w, _i), _y + lengthdir_y(_r + _w, _i));   // [85]
+    }
+    draw_primitive_end();                   // [88]
+};
+
+// [91] Reconstructed from gml_Script_draw_sigil_gml_Object_oControl_Pause_Create_0 @ 0x1407136b0 (ocontrol_pause_fn_annotated).
+// Draws sigil _n of the SIGILS list in the current colour: a 3x3 point grid (x step _s/2, y step _s, from calcposx/y),
+// each point p with points[p] != -1 linked to points[p] by a line of width _s/7 with round caps, and the top and bottom
+// rings. Bound to this instance (Create_0.c:548). The ptaloth page calls it with _edit = 0 (Draw_73 [296]).
+draw_sigil = function(_n, _x, _y, _s, _edit) {
+    var _w = _s / 7, _sigil = ds_list_find_value(sigils, _n), _s2 = _s * 0.5, _seg = ceil(mean(37, _s / 3.14159));   // [92] 7, 0.5, 0x1420b98a0 = 37, 3.14159 (0x400921f9f01b866e, not pi)
+    _x -= _s2;                              // [93]
+    _y -= _s;                               // [94]
+    if (!_edit) {                           // [96]
+        for (var _i = 0; _i < 9; _i++) {    // [98]
+            var _p = _sigil.points[_i];     // [100]
+            if ((_p + 1) && _i != _p) {     // [102] the YYC tests bool(_p + 1), then _i != _p (.c:440-443)
+                var _x1 = __draw_sigil_calcposx(_i, _x, _s);   // [104]
+                var _y1 = __draw_sigil_calcposy(_i, _y, _s);   // [105]
+                var _x2 = __draw_sigil_calcposx(_p, _x, _s);   // [106]
+                var _y2 = __draw_sigil_calcposy(_p, _y, _s);   // [107]
+                draw_circle(_x1, _y1, _w * 0.5, false);        // [109] outline = .bss 0x142180948 = 0 (4 lea, no writes)
+                draw_line_width(_x1, _y1, _x2, _y2, _w);       // [110]
+                draw_circle(_x2, _y2, _w * 0.5, false);        // [111]
+            }
+        }
+        if (_sigil.circle_top) {
+            draw_circle_width(_x + _s2, _y + _s2, _s2, _w, _seg);        // [115]
+        }
+        if (_sigil.circle_bottom) {
+            draw_circle_width(_x + _s2, _y + _s + _s2, _s2, _w, _seg);   // [117]
+        }
+        exit;                               // [118] (circle_middle, dot_top, dot_bottom are never drawn)
+    }
+    // shortcut: the editor branch ([122]-[281], .c lines 745-2188: mouse picking with point_distance < _w * 0.666, links set
+    // with mouse buttons 1/2, numpad 1-9 via keyboard_lastkey, sigil_edit_p/px/py, toggles of circle_top/circle_bottom) is
+    // not ported. Only _edit = true reaches it, and the only caller (Draw_73 [296]) passes 0. Upgrade: port it from the .c
+    // if a caller with _edit = true is ported.
+    log_note("STUB oControl_Pause.draw_sigil editor branch (_edit = true, 0x1407136b0 [122]-[281])");
+};
+
+// [285] Reconstructed from gml_Script___draw_sigil_calcposx_gml_Object_oControl_Pause_Create_0 @ 0x14071cac0 (ocontrol_pause_fn_annotated).
+__draw_sigil_calcposx = function(_p, _x, _s) {
+    return _x + (((_p mod 3) * _s) * 0.5);  // [287] FUN_141944a50(p, 3) = fmod, *= s, * 0.5 (FUN_140009980), x +
+};
+
+// [290] Reconstructed from gml_Script___draw_sigil_calcposy_gml_Object_oControl_Pause_Create_0 @ 0x14071cf00 (ocontrol_pause_fn_annotated).
+__draw_sigil_calcposy = function(_p, _y, _s) {
+    return _y + ((_p div 3) * _s);          // [292] FUN_141693ca0 (int64) / 3, *= s, y +
+};

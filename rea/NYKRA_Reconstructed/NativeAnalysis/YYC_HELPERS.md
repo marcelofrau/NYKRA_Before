@@ -120,3 +120,18 @@ O elevador não reconstrói laços `for/while`, `with`, `switch` nem acesso a ar
 | `FUN_141700ad0(secção, chave, -1)` | `ini_read_real(secção, chave, -1)`, seguido de `real()` e `round()` | só pelos argumentos e pelos valores do `.lang`; **média** (P47) |
 | `DAT_1420da540` / `da730` / `da550` / `da320` / `da230` / `da340` / `da460` / `da240` | `ini_read_string` / `ini_key_exists` / `ini_close` / `object_get_name` / `round` / `real` / `asset_get_index` / `array_get_2D` | `yyc-dat-symbols.json`; alta |
 | `FUN_141706ee0()` em `Create_0` | `event_inherited()`; o lifter o omite (vira `v70 = ?`), confira no `.c` | `gml_Object_oDlg_Mal1_Create_0.c:120`; alta |
+
+## Pausa: páginas de opções e ptaloth (P68, P69; 30/12/2026)
+| Função | Significado | Evidência |
+|---|---|---|
+| `FUN_1416abf10(&v, fn, self)` | cria um valor função: com `self` 0 é função solta (`sigil_struct`), com `param_1` é método ligado à instância | `ocontrol_pause_annotated/gml_Object_oControl_Pause_Create_0.c:380, 541, 548`; alta |
+| `FUN_1416ab340(self, other, &ret, n, var, args)` | chama o método guardado numa variável (`draw_sigil(...)`) | `Draw_73.c:2852`; alta |
+| `FUN_141693ca0(v)` | conversão para int64; seguido de `>> 4` com o ajuste de sinal é `div 16`, seguido de `/ 3` é `div 3` | `Draw_73.c:2428-2430`, `__draw_sigil_calcposy.c`; alta |
+| `FUN_141944a50(v, n)` | `fmod`, usado como `mod` (confirma a leitura do P23) | `Draw_73.c:2454, 2476`; alta |
+| `@@NewGMLArray@@` | literal de array (`[-1, -1, ...]`) | `gml_Script_anon_..._4554.c`; alta |
+| `FUN_14002e450(arr, i)` + `func_0x1416ba8e0(*p, k)` | leitura `arr[i][k]`; `ba8f0` = tamanho | `Draw_73.c` (página de opções); alta |
+| `FUN_14011fce0` / `FUN_140120200` / `FUN_1400dadf0` / `FUN_1400db280` / `FUN_140135c90` | `config_set` / `config_get` / `snd_click_enter` / `snd_click_back` / `real_string` | `yyc-function-table.json`; alta |
+| `FUN_141700990(str)` | `ini_open(str)`: `config_set` e `config_get` a chamam com `"config"` (`0x1420b3318`, `0x1420b3320`) antes do `ini_write_string`/`ini_read_string` e do `ini_close` | `gml_Script_config_set.c`, `camera_annotated/gml_Script_config_get.c:57`; média |
+| `FUN_1416f8030(self, other, obj)` | **inferido** `instance_activate_object(obj)`: só três chamadas, todas na página de opções (0x4f `oControl`, 0x4e `oCamera`, 0x40 `oPlayer`) antes de `alarm[0] = 1`, cujo `Alarm_0` chama `set_game_screen` no `oControl` e desativa tudo de novo. O asm (`decompiled/room_fn_asm/room_fns.asm`) trata `obj` como os alvos de um `with`: -1 = `self`, -2 = `other`, -3 = todos, e chama `0x1416b9890` na instância | `Draw_73.c` statements 0xde-0xe0; média-alta (P81) |
+| `func_0x1416f8330()` | sem argumentos, no código de criação das salas `INIT` (sempre), `rmMM` (se `oControl.main_menu == 0`) e `rmIntro` (se `oControl.game_start == 0`); provável `room_goto_next()`, não confirmado: o corpo é só `MOV ECX,[0x14219b604]; JMP 0x1417c21c0` (um inteiro global, provavelmente a sala atual, passado adiante) | `mainmenu_annotated/gml_Room_*.c`, `decompiled/room_fn_asm/room_fns.asm`; baixa-média |
+| `.bss` `0x142180940` / `0x142180948` | `""` (ajudante de string) / 0 (cópia de RValue): só `lea`, nenhuma escrita (`find_rip_refs`); ficam além do fim bruto do `.data` (`0xcd800`), então o `read_consts` mostra lixo neles | `sigil_struct`, `draw_sigil`; alta |
