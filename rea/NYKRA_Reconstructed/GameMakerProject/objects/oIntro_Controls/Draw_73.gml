@@ -35,7 +35,7 @@ draw_set_valign(fa_bottom);
 // object 0x4f = 79 = oControl; FUN_1416927d0 = "> 0.5"): true = chr(703) (U+02BF, bytes ca bf at 0x1420cb3c8) + "   - jump",
 // false = "spacebar" (0x1420cb3d4).
 var _b = _vy + _vh;
-var _s = (oControl.CONTROL_MODE > 0.5) ? (chr(703) + "   - jump") : "spacebar";
+var _s = (oControl.CONTROL_MODE > 0.5) ? (chr(703) + " - jump") : "spacebar";   // P78 (user, 28/12): YYC "   - jump", 1 space instead of 3
 var _c1 = merge_colour(0, merge_colour(c_white, make_colour_hsv(random(255), 255, 255), 0.5), fade);
 var _c2 = merge_colour(0, merge_colour(c_white, make_colour_hsv(random(255), 255, 255), 0.5), fade);
 var _c3 = merge_colour(0, merge_colour(c_white, make_colour_hsv(random(255), 255, 255), 0.5), fade);

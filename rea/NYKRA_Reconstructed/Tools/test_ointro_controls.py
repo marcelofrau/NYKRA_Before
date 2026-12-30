@@ -47,7 +47,7 @@ class IntroControlsTests(unittest.TestCase):
         for fragment in (
                 "draw_set_font(FONT_MAIN);", "draw_set_halign(fa_center);", "draw_set_valign(fa_bottom);",
                 "var _b = _vy + _vh;",
-                'var _s = (oControl.CONTROL_MODE > 0.5) ? (chr(703) + "   - jump") : "spacebar";',
+                'var _s = (oControl.CONTROL_MODE > 0.5) ? (chr(703) + " - jump") : "spacebar";',  # P78: YYC has 3 spaces
                 "draw_text_color(_cx, mean(_cy, _b, _b, _b, _b, _b, _b) + 1, _s, _c1, _c2, _c3, _c4, fade);",
                 "fade = reach_tween(fade, (anim == 0) ? 1 : 0, 32);",
                 "if (fade == 1) {", "if (t == 0) {", "t = 1;", "alarm[0] = 230;",
@@ -81,7 +81,7 @@ class ControlsBagTests(unittest.TestCase):
 
     def test_child_create_inherits_then_sets_the_texts(self):
         lines = [l.strip() for l in active(code("objects/oControls_bag/Create_0.gml")).split("\n") if l.strip()]
-        self.assertEqual(lines, ["event_inherited();", 'T1 = chr(701) + "   - Inventory";', 'T2 = "E   - Inventory";',
+        self.assertEqual(lines, ["event_inherited();", 'T1 = chr(701) + " - Inventory";', 'T2 = "E   - Inventory";',  # P78: YYC T1 has 3 spaces
                                  "key = global.key_inv;"])
 
     def test_parent_create_and_alarm(self):
