@@ -66,22 +66,23 @@ class PortedScriptsTests(unittest.TestCase):
 
 
 class ProvisionalControllerTests(unittest.TestCase):
-    def test_saves_stay_disabled_and_stubs_are_loud(self):
-        # START_GAME = 1 as in the shipped YYC; saves are off because the stubs write nothing.
+    def test_stubs_are_loud_and_only_save_v1_writes_saves(self):
+        # START_GAME = 1 as in the shipped YYC. 3.4c (23/12): save_game/load_game/load_* are Save V1 (scripts/save_v1,
+        # test_save_v1_gml.py); the stubs left here write nothing.
         create = read(PROJECT / "objects" / "oControl" / "Create_0.gml")
         self.assertIn("START_GAME = 1;", create)
         stubs = read(PROJECT / "scripts" / "provisional_stubs" / "provisional_stubs.gml")
         functions = re.findall(r"^function (\w+)\([^)]*\)", stubs, re.M)
         # Every stub declares its parameters (GM1019 rejects extra arguments otherwise).
         self.assertIn("function inv_add_obj(_item, _count, _instance)", stubs)
-        self.assertEqual(sorted(functions), ["col_move", "inv_add_obj", "load_game", "save_game"])
+        self.assertEqual(sorted(functions), ["col_move", "inv_add_obj"])
         self.assertEqual(len(re.findall(r'log_(?:once|note)\([^\n]*"STUB ', stubs)), len(functions))
-        # No project code other than the stubs may define these names or write PROFILES.
+        # No project code may write PROFILES (comments may name it); no other file may define these names.
         for path in PROJECT.glob("**/*.gml"):
             if path.name == "provisional_stubs.gml":
                 continue
             text = read(path)
-            self.assertNotIn("PROFILES", text, path)
+            self.assertNotIn("PROFILES", "\n".join(re.sub(r"//.*", "", l) for l in text.split("\n")), path)
             for name in functions:
                 self.assertNotRegex(text, rf"^function {name}\(", path)
 

@@ -11,16 +11,6 @@ function inv_add_obj(_item, _count, _instance) {
     log_once("inv_add_obj", "STUB inv_add_obj: item not added");
 }
 
-/// @description load_game(): STUB, saves are disabled until Save V1 (3.4)
-function load_game() {
-    log_note("STUB load_game: saves are disabled (P6)");
-}
-
-/// @description save_game(): STUB, saves are disabled until Save V1 (3.4)
-function save_game() {
-    log_note("STUB save_game: saves are disabled (P6)");
-}
-
 /// @description col_move(id, vsp): STUB, the riding entity is not carried
 /// parEntity/Step_2 (COLLIDE, .c:3309-3364) calls it when an entity lands on another with mover == 1. The real
 /// gml_Script_col_move is only in NativeAnalysis/decompiled/phase1 (not ported). No mover is in the three levels (plan P24).
