@@ -214,6 +214,11 @@ P42(a), P44(a), P45, P46(a), P47(b, c), P49, P54, P55, P57, P58 e P59 leem um en
 ### §0.7 item 15
 Decompilar `Create_0` e portar; o livro o cria quando o jogador tem no máximo 1 livro.
 
+## F. §7, textos antigos movidos em 30/12
+
+### P15
+`config_get` aproximado, sem o ramo do padrão 1 (antes da correção do item 24).
+
 ## C. Antiga §6 (próximo passo, 24/11)
 
 ## 6. Próximo passo imediato
