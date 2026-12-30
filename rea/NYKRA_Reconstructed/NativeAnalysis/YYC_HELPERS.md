@@ -135,3 +135,16 @@ O elevador não reconstrói laços `for/while`, `with`, `switch` nem acesso a ar
 | `FUN_1416f8030(self, other, obj)` | **inferido** `instance_activate_object(obj)`: só três chamadas, todas na página de opções (0x4f `oControl`, 0x4e `oCamera`, 0x40 `oPlayer`) antes de `alarm[0] = 1`, cujo `Alarm_0` chama `set_game_screen` no `oControl` e desativa tudo de novo. O asm (`decompiled/room_fn_asm/room_fns.asm`) trata `obj` como os alvos de um `with`: -1 = `self`, -2 = `other`, -3 = todos, e chama `0x1416b9890` na instância | `Draw_73.c` statements 0xde-0xe0; média-alta (P81) |
 | `func_0x1416f8330()` | sem argumentos, no código de criação das salas `INIT` (sempre), `rmMM` (se `oControl.main_menu == 0`) e `rmIntro` (se `oControl.game_start == 0`); provável `room_goto_next()`, não confirmado: o corpo é só `MOV ECX,[0x14219b604]; JMP 0x1417c21c0` (um inteiro global, provavelmente a sala atual, passado adiante) | `mainmenu_annotated/gml_Room_*.c`, `decompiled/room_fn_asm/room_fns.asm`; baixa-média |
 | `.bss` `0x142180940` / `0x142180948` | `""` (ajudante de string) / 0 (cópia de RValue): só `lea`, nenhuma escrita (`find_rip_refs`); ficam além do fim bruto do `.data` (`0xcd800`), então o `read_consts` mostra lixo neles | `sigil_struct`, `draw_sigil`; alta |
+
+## Menu principal `oMainMenu` (4.1b; 30/12/2026)
+O `Draw_0` (568 KB) não decompila (timeout de 1.200 s): leia `decompiled/omainmenu_draw0_linear/` (`scripts/DisassembleLinear.java`, varredura linear; o `DisassembleRange.java` segue o fluxo e perdeu 364 KB de casos de `switch`). Contador de statements: `MOV dword ptr [RBP + 0x868],N`.
+| Função | Significado | Evidência |
+|---|---|---|
+| `FUN_14011fbe0(d, s, n)` | `d = s mod n` (o mesmo uso no `open_book`) | `Draw_0` logo e NEA; alta |
+| `FUN_140017bd0(d, s, n)` | `d = s - n` (`n` inteiro) | `Draw_0` entrada; média |
+| `FUN_1416e2370(i)` / `FUN_1416e2320()` / `FUN_1416e2400(n, args)` | `shader_set(i)` / `shader_reset()` / `shader_set_uniform_f` | `Draw_0` [845], [862] (índices 19 e 20 = `i_shd_bloom`, `i_shd_bloom_big` no `asset-order.txt`); média (pelo contexto) |
+| `FUN_1416dc9a0(buf, fmt)` / `func_0x1416dcb00(buf)` | **inferidos** `vertex_begin` / `vertex_end` (ao redor de cada construção de buffer, antes do `vertex_freeze`) | `mainmenu_annotated/gml_Object_oMainMenu_Create_0.c`; média (P89) |
+| `FUN_1416dcd10(buf, x, y, z)` / `FUN_1416dca20(buf, col, a)` | **inferidos** `vertex_position_3d` / `vertex_colour` (pela assinatura) | `mainmenu_fn_annotated/gml_Script_vertex_point_add.c:108, 138`; média (P90) |
+| `FUN_14019f9f0` / `FUN_14019f490` / `FUN_14018b200` / `FUN_1400b8cc0` | `get_text` / `vertex_point_add` / `vertex_dodeca` / `iiem_shake` | `yyc-function-table.json`; alta |
+| `.bss` `0x142182d48`, `0x142182d58`, `0x14217f140` | real 0 (cópia de RValue; 90, 218 e 9 `lea`, nenhuma escrita) | `find_rip_refs.py`; alta |
+| `.bss` `0x14217f610` | `""` (`get_text`, ajudante de string) | `gml_Script_get_text.c:70, 117`; alta |

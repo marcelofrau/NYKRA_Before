@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"sound_voice_JulaakRadio",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"sound_voice_JulaakRadio",
+  "parent":{
+    "name":"Scripts",
+    "path":"folders/Scripts.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

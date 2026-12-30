@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"sndNea_expandclosebegin",
+  "audioGroupId":{
+    "name":"0",
+    "path":"audiogroups/0",
+  },
+  "bitDepth":1,
+  "channelFormat":1,
+  "compression":1,
+  "compressionQuality":4,
+  "conversionMode":0,
+  "duration":11.485805,
+  "exportDir":"",
+  "name":"sndNea_expandclosebegin",
+  "parent":{
+    "name":"Sounds",
+    "path":"folders/Sounds.yy",
+  },
+  "preload":true,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"sndNea_expandclosebegin.ogg",
+  "volume":1.0,
+}

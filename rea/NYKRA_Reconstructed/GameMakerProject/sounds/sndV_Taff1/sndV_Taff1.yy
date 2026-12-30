@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"sndV_Taff1",
+  "audioGroupId":{
+    "name":"0",
+    "path":"audiogroups/0",
+  },
+  "bitDepth":1,
+  "channelFormat":0,
+  "compression":0,
+  "compressionQuality":4,
+  "conversionMode":0,
+  "duration":0.184308,
+  "exportDir":"",
+  "name":"sndV_Taff1",
+  "parent":{
+    "name":"Sounds",
+    "path":"folders/Sounds.yy",
+  },
+  "preload":true,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"sndV_Taff1.wav",
+  "volume":1.0,
+}

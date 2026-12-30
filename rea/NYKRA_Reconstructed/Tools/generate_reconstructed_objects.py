@@ -75,6 +75,9 @@ OBJECTS = {
     # 23/12 (plan 4.1): the pause menu the original oControl/Draw_73 creates on ESC (Index 80, no parent, no sprite):
     # Create_0, Alarm_0, Step_1, Draw_73, Draw_77 from the YYC (decompiled/ocontrol_pause, ocontrol_pause_fn); P68-P70.
     "oControl_Pause": (None, None, False, None),
+    # 30/12 (plan 4.1b): the main menu of rmMM (Index 697, no parent, no sprite, not persistent): Create_0, Alarm_0..3,
+    # Destroy_0 (decompiled/mainmenu) and Draw_0 (asm only, decompiled/omainmenu_draw0_linear); Heptaverse screen P88.
+    "oMainMenu": (None, None, False, None),
 }
 
 

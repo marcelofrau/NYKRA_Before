@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"sndV_Pta4",
+  "audioGroupId":{
+    "name":"0",
+    "path":"audiogroups/0",
+  },
+  "bitDepth":1,
+  "channelFormat":0,
+  "compression":0,
+  "compressionQuality":4,
+  "conversionMode":0,
+  "duration":0.640000,
+  "exportDir":"",
+  "name":"sndV_Pta4",
+  "parent":{
+    "name":"Sounds",
+    "path":"folders/Sounds.yy",
+  },
+  "preload":true,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"sndV_Pta4.wav",
+  "volume":1.0,
+}

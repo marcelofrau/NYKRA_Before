@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"sndNea_glitch",
+  "audioGroupId":{
+    "name":"0",
+    "path":"audiogroups/0",
+  },
+  "bitDepth":0,
+  "channelFormat":1,
+  "compression":0,
+  "compressionQuality":4,
+  "conversionMode":0,
+  "duration":1.499705,
+  "exportDir":"",
+  "name":"sndNea_glitch",
+  "parent":{
+    "name":"Sounds",
+    "path":"folders/Sounds.yy",
+  },
+  "preload":true,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"sndNea_glitch.wav",
+  "volume":1.0,
+}

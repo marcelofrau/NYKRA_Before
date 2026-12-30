@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"sndV_TaffRadio_02",
+  "audioGroupId":{
+    "name":"0",
+    "path":"audiogroups/0",
+  },
+  "bitDepth":1,
+  "channelFormat":0,
+  "compression":0,
+  "compressionQuality":4,
+  "conversionMode":0,
+  "duration":0.282993,
+  "exportDir":"",
+  "name":"sndV_TaffRadio_02",
+  "parent":{
+    "name":"Sounds",
+    "path":"folders/Sounds.yy",
+  },
+  "preload":true,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"sndV_TaffRadio_02.wav",
+  "volume":1.0,
+}

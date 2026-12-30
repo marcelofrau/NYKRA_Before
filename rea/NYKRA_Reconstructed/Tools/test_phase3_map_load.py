@@ -176,7 +176,12 @@ class ProvisionalControllerTests(unittest.TestCase):
         self.assertEqual(names["aBACK"], "GMRAssetLayer")
         instances = [i["objectId"]["name"] for l in room["layers"] if l["resourceType"] == "GMRInstanceLayer"
                      for i in l["instances"]]
-        self.assertIn("oControl", instances)
+        # 30/12 (plan 4.1b): oControl (persistent) sits in INIT, as in the original (rooms-metadata.json, instance 100001);
+        # it reaches rmMAIN through rmMM. See test_mainmenu_41b.BootRoomsTests.
+        self.assertNotIn("oControl", instances)
+        init = load_yy(PROJECT / "rooms" / "INIT" / "INIT.yy")
+        self.assertIn("oControl", [i["objectId"]["name"] for l in init["layers"] if l["resourceType"] == "GMRInstanceLayer"
+                                   for i in l["instances"]])
         resources = {r["id"]["name"] for r in load_yy(PROJECT / "NYKRA_VerticalSlice.yyp")["resources"]}
         for probe in ("oLevelProbe", "oLeavesProbe"):
             self.assertNotIn(probe, instances)

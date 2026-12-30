@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"sndNea_boot",
+  "audioGroupId":{
+    "name":"0",
+    "path":"audiogroups/0",
+  },
+  "bitDepth":1,
+  "channelFormat":0,
+  "compression":1,
+  "compressionQuality":4,
+  "conversionMode":0,
+  "duration":9.150091,
+  "exportDir":"",
+  "name":"sndNea_boot",
+  "parent":{
+    "name":"Sounds",
+    "path":"folders/Sounds.yy",
+  },
+  "preload":true,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"sndNea_boot.ogg",
+  "volume":1.0,
+}

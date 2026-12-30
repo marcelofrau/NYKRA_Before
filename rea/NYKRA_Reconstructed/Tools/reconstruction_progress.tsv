@@ -59,40 +59,40 @@ globalscript	model_add		gml_GlobalScript_model_add	0x140030380			todo
 script	model_add		gml_Script_model_add	0x14002e4d0			todo		
 globalscript	get_material		gml_GlobalScript_get_material	0x140030610			todo		
 script	get_material		gml_Script_get_material	0x140030560			todo		
-globalscript	sound_voice_Pta		gml_GlobalScript_sound_voice_Pta	0x140030bf0			todo		
-script	sound_voice_Pta		gml_Script_sound_voice_Pta	0x1400307f0			todo		
+globalscript	sound_voice_Pta		gml_GlobalScript_sound_voice_Pta	0x140030bf0			ported	scripts/sound_voice_Pta/sound_voice_Pta.gml	
+script	sound_voice_Pta		gml_Script_sound_voice_Pta	0x1400307f0	mainmenu_fn	ann,lift	ported	scripts/sound_voice_Pta/sound_voice_Pta.gml	
 globalscript	sound_voice_Keu		gml_GlobalScript_sound_voice_Keu	0x140031310			ported	scripts/sound_voice_Keu/sound_voice_Keu.gml	
 script	sound_voice_Keu		gml_Script_sound_voice_Keu	0x140030dd0	dialogue_voice	ann,lift	ported	scripts/sound_voice_Keu/sound_voice_Keu.gml	
-globalscript	sound_voice_Taff		gml_GlobalScript_sound_voice_Taff	0x1400319d0			todo		
-script	sound_voice_Taff		gml_Script_sound_voice_Taff	0x1400314f0			todo		
-globalscript	sound_voice_Nanis		gml_GlobalScript_sound_voice_Nanis	0x140031f50			todo		
-script	sound_voice_Nanis		gml_Script_sound_voice_Nanis	0x140031bb0			todo		
+globalscript	sound_voice_Taff		gml_GlobalScript_sound_voice_Taff	0x1400319d0			ported	scripts/sound_voice_Taff/sound_voice_Taff.gml	
+script	sound_voice_Taff		gml_Script_sound_voice_Taff	0x1400314f0	mainmenu_fn	ann,lift	ported	scripts/sound_voice_Taff/sound_voice_Taff.gml	
+globalscript	sound_voice_Nanis		gml_GlobalScript_sound_voice_Nanis	0x140031f50			ported	scripts/sound_voice_Nanis/sound_voice_Nanis.gml	
+script	sound_voice_Nanis		gml_Script_sound_voice_Nanis	0x140031bb0	mainmenu_fn	ann,lift	ported	scripts/sound_voice_Nanis/sound_voice_Nanis.gml	
 globalscript	sound_voice_EO		gml_GlobalScript_sound_voice_EO	0x140032750			todo		
 script	sound_voice_EO		gml_Script_sound_voice_EO	0x140032130			todo		
-globalscript	sound_voice_KIKAROK		gml_GlobalScript_sound_voice_KIKAROK	0x140032c30			todo		
-script	sound_voice_KIKAROK		gml_Script_sound_voice_KIKAROK	0x140032930			todo		
-globalscript	sound_voice_Julaak		gml_GlobalScript_sound_voice_Julaak	0x140033160			todo		
-script	sound_voice_Julaak		gml_Script_sound_voice_Julaak	0x140032e10			todo		
-globalscript	sound_voice_JulaakRadio		gml_GlobalScript_sound_voice_JulaakRadio	0x140033690			todo		
-script	sound_voice_JulaakRadio		gml_Script_sound_voice_JulaakRadio	0x140033340			todo		
-globalscript	sound_voice_Alien1		gml_GlobalScript_sound_voice_Alien1	0x140033bc0			todo		
-script	sound_voice_Alien1		gml_Script_sound_voice_Alien1	0x140033870			todo		
+globalscript	sound_voice_KIKAROK		gml_GlobalScript_sound_voice_KIKAROK	0x140032c30			ported	scripts/sound_voice_KIKAROK/sound_voice_KIKAROK.gml	
+script	sound_voice_KIKAROK		gml_Script_sound_voice_KIKAROK	0x140032930	mainmenu_fn	ann,lift	ported	scripts/sound_voice_KIKAROK/sound_voice_KIKAROK.gml	
+globalscript	sound_voice_Julaak		gml_GlobalScript_sound_voice_Julaak	0x140033160			ported	scripts/sound_voice_Julaak/sound_voice_Julaak.gml	
+script	sound_voice_Julaak		gml_Script_sound_voice_Julaak	0x140032e10	mainmenu_fn	ann,lift	ported	scripts/sound_voice_Julaak/sound_voice_Julaak.gml	
+globalscript	sound_voice_JulaakRadio		gml_GlobalScript_sound_voice_JulaakRadio	0x140033690			ported	scripts/sound_voice_JulaakRadio/sound_voice_JulaakRadio.gml	
+script	sound_voice_JulaakRadio		gml_Script_sound_voice_JulaakRadio	0x140033340	mainmenu_fn	ann,lift	ported	scripts/sound_voice_JulaakRadio/sound_voice_JulaakRadio.gml	
+globalscript	sound_voice_Alien1		gml_GlobalScript_sound_voice_Alien1	0x140033bc0			ported	scripts/sound_voice_Alien1/sound_voice_Alien1.gml	
+script	sound_voice_Alien1		gml_Script_sound_voice_Alien1	0x140033870	mainmenu_fn	ann,lift	ported	scripts/sound_voice_Alien1/sound_voice_Alien1.gml	
 globalscript	sound_voice_VEN_TEMP		gml_GlobalScript_sound_voice_VEN_TEMP	0x140034050			todo		
 script	sound_voice_VEN_TEMP		gml_Script_sound_voice_VEN_TEMP	0x140033da0			todo		
 globalscript	sound_voice_Tsukuru		gml_GlobalScript_sound_voice_Tsukuru	0x1400358f0			todo		
 script	sound_voice_Tsukuru		gml_Script_sound_voice_Tsukuru	0x140034230			todo		
-globalscript	sound_voice_TaffRadio		gml_GlobalScript_sound_voice_TaffRadio	0x140035fb0			todo		
-script	sound_voice_TaffRadio		gml_Script_sound_voice_TaffRadio	0x140035ad0			todo		
-globalscript	sound_voice_Eftren1		gml_GlobalScript_sound_voice_Eftren1	0x140036670			todo		
-script	sound_voice_Eftren1		gml_Script_sound_voice_Eftren1	0x140036190			todo		
-globalscript	sound_voice_Iinenea1		gml_GlobalScript_sound_voice_Iinenea1	0x140036ba0			todo		
-script	sound_voice_Iinenea1		gml_Script_sound_voice_Iinenea1	0x140036850			todo		
-globalscript	sound_voice_Aenic1		gml_GlobalScript_sound_voice_Aenic1	0x1400370d0			todo		
-script	sound_voice_Aenic1		gml_Script_sound_voice_Aenic1	0x140036d80			todo		
-globalscript	sound_voice_BotRadio1		gml_GlobalScript_sound_voice_BotRadio1	0x140037600			todo		
-script	sound_voice_BotRadio1		gml_Script_sound_voice_BotRadio1	0x1400372b0			todo		
-globalscript	sound_voice_Gax		gml_GlobalScript_sound_voice_Gax	0x140037c50			todo		
-script	sound_voice_Gax		gml_Script_sound_voice_Gax	0x1400377e0			todo		
+globalscript	sound_voice_TaffRadio		gml_GlobalScript_sound_voice_TaffRadio	0x140035fb0			ported	scripts/sound_voice_TaffRadio/sound_voice_TaffRadio.gml	
+script	sound_voice_TaffRadio		gml_Script_sound_voice_TaffRadio	0x140035ad0	mainmenu_fn	ann,lift	ported	scripts/sound_voice_TaffRadio/sound_voice_TaffRadio.gml	
+globalscript	sound_voice_Eftren1		gml_GlobalScript_sound_voice_Eftren1	0x140036670			ported	scripts/sound_voice_Eftren1/sound_voice_Eftren1.gml	
+script	sound_voice_Eftren1		gml_Script_sound_voice_Eftren1	0x140036190	mainmenu_fn	ann,lift	ported	scripts/sound_voice_Eftren1/sound_voice_Eftren1.gml	
+globalscript	sound_voice_Iinenea1		gml_GlobalScript_sound_voice_Iinenea1	0x140036ba0			ported	scripts/sound_voice_Iinenea1/sound_voice_Iinenea1.gml	
+script	sound_voice_Iinenea1		gml_Script_sound_voice_Iinenea1	0x140036850	mainmenu_fn	ann,lift	ported	scripts/sound_voice_Iinenea1/sound_voice_Iinenea1.gml	
+globalscript	sound_voice_Aenic1		gml_GlobalScript_sound_voice_Aenic1	0x1400370d0			ported	scripts/sound_voice_Aenic1/sound_voice_Aenic1.gml	
+script	sound_voice_Aenic1		gml_Script_sound_voice_Aenic1	0x140036d80	mainmenu_fn	ann,lift	ported	scripts/sound_voice_Aenic1/sound_voice_Aenic1.gml	
+globalscript	sound_voice_BotRadio1		gml_GlobalScript_sound_voice_BotRadio1	0x140037600			ported	scripts/sound_voice_BotRadio1/sound_voice_BotRadio1.gml	
+script	sound_voice_BotRadio1		gml_Script_sound_voice_BotRadio1	0x1400372b0	mainmenu_fn	ann,lift	ported	scripts/sound_voice_BotRadio1/sound_voice_BotRadio1.gml	
+globalscript	sound_voice_Gax		gml_GlobalScript_sound_voice_Gax	0x140037c50			ported	scripts/sound_voice_Gax/sound_voice_Gax.gml	
+script	sound_voice_Gax		gml_Script_sound_voice_Gax	0x1400377e0	mainmenu_fn	ann,lift	ported	scripts/sound_voice_Gax/sound_voice_Gax.gml	
 globalscript	sound_voice_Holo		gml_GlobalScript_sound_voice_Holo	0x1400382a0			todo		
 script	sound_voice_Holo		gml_Script_sound_voice_Holo	0x140037e30			todo		
 globalscript	sound_voice_VEN		gml_GlobalScript_sound_voice_VEN	0x1400388f0			todo		
@@ -188,8 +188,8 @@ globalscript	draw_bg_tiled_hn		gml_GlobalScript_draw_bg_tiled_hn	0x1400b3260			t
 script	draw_bg_tiled_hn		gml_Script_draw_bg_tiled_hn	0x1400afe20			todo		
 globalscript	draw_bg_tiled_hwave		gml_GlobalScript_draw_bg_tiled_hwave	0x1400b8ae0			ported	scripts/draw_bg_tiled_hwave/draw_bg_tiled_hwave.gml	
 script	draw_bg_tiled_hwave		gml_Script_draw_bg_tiled_hwave	0x1400b3440	parallax	ann,lift	ported	scripts/draw_bg_tiled_hwave/draw_bg_tiled_hwave.gml	
-globalscript	iiem_shake		gml_GlobalScript_iiem_shake	0x1400b9570			todo		
-script	iiem_shake		gml_Script_iiem_shake	0x1400b8cc0			todo		
+globalscript	iiem_shake		gml_GlobalScript_iiem_shake	0x1400b9570			ported	scripts/iiem_shake/iiem_shake.gml	
+script	iiem_shake		gml_Script_iiem_shake	0x1400b8cc0	mainmenu_fn	ann,lift	ported	scripts/iiem_shake/iiem_shake.gml	
 globalscript	hrnd		gml_GlobalScript_hrnd	0x1400b9aa0			ported	scripts/hrnd/hrnd.gml	
 script	hrnd		gml_Script_hrnd	0x1400b9750	player	ann,lift	ported	scripts/hrnd/hrnd.gml	
 globalscript	reach_tween		gml_GlobalScript_reach_tween	0x1400ba170			original	scripts/reach_tween/reach_tween.gml	yes
@@ -367,12 +367,12 @@ globalscript	catenary_SX		gml_GlobalScript_catenary_SX	0x14018a840			todo
 script	catenary_SX		gml_Script_catenary_SX	0x14018a240			todo		
 globalscript	catenary_XS		gml_GlobalScript_catenary_XS	0x14018b020			todo		
 script	catenary_XS		gml_Script_catenary_XS	0x14018aa20			todo		
-globalscript	vertex_dodeca		gml_GlobalScript_vertex_dodeca	0x14019f2b0			todo		
-script	vertex_dodeca		gml_Script_vertex_dodeca	0x14018b200			todo		
-globalscript	vertex_point_add		gml_GlobalScript_vertex_point_add	0x14019f810			todo		
-script	vertex_point_add		gml_Script_vertex_point_add	0x14019f490			todo		
-globalscript	get_text		gml_GlobalScript_get_text	0x1401a00c0			todo		
-script	get_text		gml_Script_get_text	0x14019f9f0			todo		
+globalscript	vertex_dodeca		gml_GlobalScript_vertex_dodeca	0x14019f2b0			ported	scripts/vertex_dodeca/vertex_dodeca.gml	
+script	vertex_dodeca		gml_Script_vertex_dodeca	0x14018b200	mainmenu_fn	ann,lift	ported	scripts/vertex_dodeca/vertex_dodeca.gml	
+globalscript	vertex_point_add		gml_GlobalScript_vertex_point_add	0x14019f810			ported	scripts/vertex_point_add/vertex_point_add.gml	
+script	vertex_point_add		gml_Script_vertex_point_add	0x14019f490	mainmenu_fn	ann,lift	ported	scripts/vertex_point_add/vertex_point_add.gml	
+globalscript	get_text		gml_GlobalScript_get_text	0x1401a00c0			ported	scripts/get_text/get_text.gml	
+script	get_text		gml_Script_get_text	0x14019f9f0	mainmenu_fn	ann,lift	ported	scripts/get_text/get_text.gml	
 globalscript	save_CHARACTER		gml_GlobalScript_save_CHARACTER	0x1401a7550			todo		
 script	_save_ds_list		gml_Script__save_ds_list	0x1401a02a0	phase1	ann	decompiled		
 script	save_CHARACTER		gml_Script_save_CHARACTER	0x1401a0c30	phase1	ann	decompiled		
@@ -2456,7 +2456,7 @@ object	oIntro	Create_0	gml_Object_oIntro_Create_0	0x14138a8c0	mainmenu	ann,lift	
 object	oIntro	Alarm_0	gml_Object_oIntro_Alarm_0	0x14138d990	mainmenu	ann,lift	decompiled		
 object	oIntro	Step_0	gml_Object_oIntro_Step_0	0x14138f190	mainmenu	ann,lift	decompiled		
 object	oIntro	Step_1	gml_Object_oIntro_Step_1	0x141392880	mainmenu	ann,lift	decompiled		
-object	oIntro	Draw_73	gml_Object_oIntro_Draw_73	0x141393120			todo		
+object	oIntro	Draw_73	gml_Object_oIntro_Draw_73	0x141393120	mainmenu_draw	ann	decompiled		
 object	oIntro	PreCreate_0	gml_Object_oIntro_PreCreate_0	0x1413be4e0	mainmenu	ann,lift	n/a		
 object	oMM_stars	Create_0	gml_Object_oMM_stars_Create_0	0x1413becc0	mainmenu	ann,lift	decompiled		
 object	oMM_stars	Draw_0	gml_Object_oMM_stars_Draw_0	0x1413c11d0	mainmenu	ann,lift	decompiled		
@@ -2707,13 +2707,13 @@ object	oMainMenu_old	Alarm_1	gml_Object_oMainMenu_old_Alarm_1	0x141550630			todo
 object	oMainMenu_old	Alarm_0	gml_Object_oMainMenu_old_Alarm_0	0x141550f60			todo		
 object	oMainMenu_old	Draw_0	gml_Object_oMainMenu_old_Draw_0	0x1415519e0			todo		
 object	oMainMenu_old	PreCreate_0	gml_Object_oMainMenu_old_PreCreate_0	0x1415cadc0			n/a		
-object	oMainMenu	Create_0	gml_Object_oMainMenu_Create_0	0x1415cb5a0	mainmenu	ann,lift	decompiled		
-object	oMainMenu	Destroy_0	gml_Object_oMainMenu_Destroy_0	0x1415ddd70	mainmenu	ann,lift	decompiled		
-object	oMainMenu	Alarm_3	gml_Object_oMainMenu_Alarm_3	0x1415df080	mainmenu	ann,lift	decompiled		
-object	oMainMenu	Alarm_2	gml_Object_oMainMenu_Alarm_2	0x1415df890	mainmenu	ann,lift	decompiled		
-object	oMainMenu	Alarm_1	gml_Object_oMainMenu_Alarm_1	0x1415e00a0	mainmenu	ann,lift	decompiled		
-object	oMainMenu	Alarm_0	gml_Object_oMainMenu_Alarm_0	0x1415e09d0	mainmenu	ann,lift	decompiled		
-object	oMainMenu	Draw_0	gml_Object_oMainMenu_Draw_0	0x1415e1450			todo		
+object	oMainMenu	Create_0	gml_Object_oMainMenu_Create_0	0x1415cb5a0	mainmenu	ann,lift	ported	objects/oMainMenu/Create_0.gml	
+object	oMainMenu	Destroy_0	gml_Object_oMainMenu_Destroy_0	0x1415ddd70	mainmenu	ann,lift	ported	objects/oMainMenu/Destroy_0.gml	
+object	oMainMenu	Alarm_3	gml_Object_oMainMenu_Alarm_3	0x1415df080	mainmenu	ann,lift	ported	objects/oMainMenu/Alarm_3.gml	
+object	oMainMenu	Alarm_2	gml_Object_oMainMenu_Alarm_2	0x1415df890	mainmenu	ann,lift	ported	objects/oMainMenu/Alarm_2.gml	
+object	oMainMenu	Alarm_1	gml_Object_oMainMenu_Alarm_1	0x1415e00a0	mainmenu	ann,lift	ported	objects/oMainMenu/Alarm_1.gml	
+object	oMainMenu	Alarm_0	gml_Object_oMainMenu_Alarm_0	0x1415e09d0	mainmenu	ann,lift	ported	objects/oMainMenu/Alarm_0.gml	
+object	oMainMenu	Draw_0	gml_Object_oMainMenu_Draw_0	0x1415e1450	mainmenu_draw	ann,asm	ported	objects/oMainMenu/Draw_0.gml	
 object	oMainMenu	Draw_73	gml_Object_oMainMenu_Draw_73	0x14166c180	mainmenu	ann,lift	decompiled		
 object	oMainMenu	PreCreate_0	gml_Object_oMainMenu_PreCreate_0	0x14166eac0	mainmenu	ann,lift	n/a		
 object	oDlg_Quo_Comp1	Create_0	gml_Object_oDlg_Quo_Comp1_Create_0	0x14166f2a0			todo		

@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"sound_voice_KIKAROK",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"sound_voice_KIKAROK",
+  "parent":{
+    "name":"Scripts",
+    "path":"folders/Scripts.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

@@ -41,7 +41,9 @@ HAND_SCRIPTS = ["reach_tween", "set_game_screen", "set_controls", "config_get", 
                 "create_flash", "create_lighting_flash", "create_poly",  # 23/12, plan 3.3e: they spawn oFlash, oFlash_lighting, oFx_poly
                 "save_v1",
                 "snd_click_left", "snd_click_right", "snap_from_json",
-                "config_set", "snd_click_back", "snd_click_enter"]  # 23/12, plan 4.1: used by oControl_Pause; 30/12: config_set and the back/enter clicks for its options page (P68)
+                "config_set", "snd_click_back", "snd_click_enter",
+                "get_text", "vertex_point_add", "vertex_dodeca", "iiem_shake",  # 30/12, plan 4.1b: oMainMenu (decompiled/mainmenu_fn)
+                "sound_voice_Aenic1", "sound_voice_Alien1", "sound_voice_BotRadio1", "sound_voice_Eftren1", "sound_voice_Gax", "sound_voice_Iinenea1", "sound_voice_Julaak", "sound_voice_JulaakRadio", "sound_voice_KIKAROK", "sound_voice_Nanis", "sound_voice_Pta", "sound_voice_Taff", "sound_voice_TaffRadio"]  # 30/12, 4.1b: the NEA voice blips of oMainMenu Draw_0 [470]  # 23/12, plan 4.1: used by oControl_Pause; 30/12: config_set and the back/enter clicks for its options page (P68)
 # save_v1 (23/12, plan 3.4c): Save V1, designed from scratch (SAVE_MIGRATION_DESIGN.md), not a reconstruction
 
 GET_2D = re.compile(r"array_get_2D\((\w+),\s*(\w+),\s*(\w+)\)")

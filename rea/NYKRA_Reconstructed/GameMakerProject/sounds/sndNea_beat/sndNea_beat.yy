@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"sndNea_beat",
+  "audioGroupId":{
+    "name":"0",
+    "path":"audiogroups/0",
+  },
+  "bitDepth":1,
+  "channelFormat":1,
+  "compression":0,
+  "compressionQuality":4,
+  "conversionMode":0,
+  "duration":2.193991,
+  "exportDir":"",
+  "name":"sndNea_beat",
+  "parent":{
+    "name":"Sounds",
+    "path":"folders/Sounds.yy",
+  },
+  "preload":true,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"sndNea_beat.wav",
+  "volume":1.0,
+}

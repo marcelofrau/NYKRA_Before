@@ -46,6 +46,7 @@ HAND_WRITTEN = {
     "oFlashline",  # 22/12, plan 3.3e (P27): Create_0, Draw_73 from the YYC (generate_reconstructed_objects.py)
     "oFlash", "oFlash_lighting", "oFx_poly",  # 23/12, plan 3.3e (P27): Create_0, Draw_73 from the YYC (generate_reconstructed_objects.py)
     "oControl_Pause",  # 23/12, plan 4.1: pause menu from the YYC (generate_reconstructed_objects.py)
+    "oMainMenu",  # 30/12, plan 4.1b: main menu from the YYC (generate_reconstructed_objects.py)
     "oSave_V1",  # 23/12, plan 3.4c: Save V1 object, not original (generate_reconstructed_objects.py)
     "parControlsTut", "oControls_bag",  # 22/12, plan 0.7 item 15: parent Create_0/Alarm_0/Draw_73, child Create_0 (generate_reconstructed_objects.py)
     "parDialogue",  # plan 0.7 item 6: the 6 original events (Tools/generate_player_object.py)
