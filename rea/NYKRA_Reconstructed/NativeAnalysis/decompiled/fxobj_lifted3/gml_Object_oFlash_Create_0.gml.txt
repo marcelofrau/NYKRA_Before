@@ -1,0 +1,6 @@
+// lifted from gml_Object_oFlash_Create_0.c
+// void gml_Object_oFlash_Create_0(longlong *param_1)
+{
+    c = 0;
+    anim = 1;
+}

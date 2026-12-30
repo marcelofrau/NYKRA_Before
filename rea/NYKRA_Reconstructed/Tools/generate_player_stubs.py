@@ -22,15 +22,7 @@ PROJECT = REA / "GameMakerProject"
 NAME = "provisional_player_stubs"
 # name -> what the stub returns (a GML expression) and why it is not reconstructed yet
 STUBS = {
-    "create_flash": ("noone", "effect (stage 2)"),
-    "create_lighting_flash": ("noone", "effect (stage 2)"),
-    "create_poly": ("noone", "effect (stage 2)"),
-    "draw_sprite_glitch": ("0", "effect (stage 2)"),
     "inv_delete": ("0", "inventory (stage 3)"),
-    "mask_draw": ("0", "effect (stage 2)"),
-    "mask_reset": ("0", "effect (stage 2)"),
-    "mask_set": ("0", "effect (stage 2)"),
-    "string_n_glitch": ("\"\"", "text (stage 3)"),
 }
 SOURCES = ["oPlayer", "oEo", "parNote", "oControl", "oCamera"]
 

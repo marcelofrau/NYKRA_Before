@@ -76,7 +76,28 @@ class EffectsTests(unittest.TestCase):
         stubs = (PROJECT / "scripts/provisional_player_stubs/provisional_player_stubs.gml").read_text(encoding="utf-8")
         for name in ("string_n", "string_wordbreak"):
             self.assertNotIn(f"function {name}(", stubs)
-        self.assertIn("function string_n_glitch(", stubs)  # still a stub
+        self.assertNotIn("function string_n_glitch(", stubs)  # ported 23/12
+
+    def test_player_effect_scripts_and_objects_33e(self):
+        # 23/12: the last oPlayer stubs except inv_delete (the bag system is commented out in the original)
+        stubs = (PROJECT / "scripts/provisional_player_stubs/provisional_player_stubs.gml").read_text(encoding="utf-8")
+        self.assertEqual(re.findall(r"^function (\w+)\(", stubs, re.M), ["stub_log", "inv_delete"])
+        g = active("scripts/string_n_glitch/string_n_glitch.gml")
+        for fragment in ("if (_t == 1) return _text;", "chr(irandom_range(33, 128))", "_i += 1;"):
+            self.assertIn(fragment, g)
+        self.assertIn("gpu_set_blendmode_ext(bm_dest_alpha, bm_inv_dest_alpha);", active("scripts/mask_draw/mask_draw.gml"))
+        self.assertIn("instance_create_depth(CMX, CMY, -1000, oFlash);", active("scripts/create_flash/create_flash.gml"))
+        self.assertIn("instance_create_depth(CMX, CMY, -1000, oFlash_lighting);", active("scripts/create_lighting_flash/create_lighting_flash.gml"))
+        p = active("scripts/create_poly/create_poly.gml")
+        self.assertIn("instance_create_depth(_a[0], _a[1], _a[2], oFx_poly);", p)
+        self.assertIn("_p.glow = _a[12];", p)
+        d = active("objects/oFx_poly/Draw_73.gml")
+        self.assertIn("draw_polygon(x, y, s, ang, lerp(er, sr, anim), c, sqr(ew_a), 1, lerp(ew, sw, anim) * ew_a, 1);", d)
+        self.assertIn("draw_rectangle_view(c, anim);", active("objects/oFlash/Draw_73.gml"))
+        self.assertIn("anim = 1.1;", active("objects/oFlash_lighting/Create_0.gml"))
+        gen = (REA / "Tools/generate_reconstructed_objects.py").read_text(encoding="utf-8")
+        for line in ('"oFlash": (None, None, False, None),', '"oFlash_lighting": ("parFX", None, False, None),', '"oFx_poly": ("parFX", None, False, None),'):
+            self.assertIn(line, gen)
 
 
 if __name__ == "__main__":

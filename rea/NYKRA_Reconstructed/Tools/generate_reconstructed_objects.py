@@ -64,6 +64,11 @@ OBJECTS = {
     "oControls_bag": ("parControlsTut", None, False, None),
     # 22/12 (plan 3.3e, P27): the flash line create_flashline spawns (Index 664, parent parFX, no sprite): Create_0, Draw_73.
     "oFlashline": ("parFX", None, False, None),
+    # 23/12 (plan 3.3e, P27): the objects create_flash (Index 653, no parent), create_lighting_flash (660) and create_poly (673)
+    # spawn; no sprites; Create_0 and Draw_73 from the YYC (decompiled/fxobj).
+    "oFlash": (None, None, False, None),
+    "oFlash_lighting": ("parFX", None, False, None),
+    "oFx_poly": ("parFX", None, False, None),
 }
 
 

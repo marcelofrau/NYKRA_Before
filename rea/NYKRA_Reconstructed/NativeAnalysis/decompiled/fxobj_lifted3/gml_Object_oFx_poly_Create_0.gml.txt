@@ -1,0 +1,16 @@
+// lifted from gml_Object_oFx_poly_Create_0.c
+// void gml_Object_oFx_poly_Create_0(longlong *param_1)
+{
+    s = 7;
+    c = 16776960;
+    sr = 0;
+    er = 32;
+    sw = 10;
+    ew = 0;
+    anim = 1;
+    an = 0.9;
+    ang = 90;
+    ang_add = 0;
+    glow = 0;
+    ew_a = 1;
+}

@@ -8,56 +8,8 @@ function stub_log(_name, _why) {
     log_once(_name, "STUB " + _name + ": " + _why);
 }
 
-/// @description create_flash(...): STUB, effect (stage 2)
-function create_flash(_a0 = undefined, _a1 = undefined) {
-    stub_log("create_flash", "effect (stage 2)");
-    return noone;
-}
-
-/// @description create_lighting_flash(...): STUB, effect (stage 2)
-function create_lighting_flash(_a0 = undefined, _a1 = undefined) {
-    stub_log("create_lighting_flash", "effect (stage 2)");
-    return noone;
-}
-
-/// @description create_poly(...): STUB, effect (stage 2)
-function create_poly(_a0 = undefined, _a1 = undefined, _a2 = undefined, _a3 = undefined, _a4 = undefined, _a5 = undefined, _a6 = undefined, _a7 = undefined, _a8 = undefined, _a9 = undefined, _a10 = undefined, _a11 = undefined, _a12 = undefined) {
-    stub_log("create_poly", "effect (stage 2)");
-    return noone;
-}
-
-/// @description draw_sprite_glitch(...): STUB, effect (stage 2)
-function draw_sprite_glitch(_a0 = undefined, _a1 = undefined, _a2 = undefined, _a3 = undefined, _a4 = undefined, _a5 = undefined, _a6 = undefined, _a7 = undefined, _a8 = undefined, _a9 = undefined) {
-    stub_log("draw_sprite_glitch", "effect (stage 2)");
-    return 0;
-}
-
 /// @description inv_delete(...): STUB, inventory (stage 3)
 function inv_delete(_a0 = undefined, _a1 = undefined, _a2 = undefined) {
     stub_log("inv_delete", "inventory (stage 3)");
     return 0;
-}
-
-/// @description mask_draw(...): STUB, effect (stage 2)
-function mask_draw(_a0 = undefined) {
-    stub_log("mask_draw", "effect (stage 2)");
-    return 0;
-}
-
-/// @description mask_reset(...): STUB, effect (stage 2)
-function mask_reset(_a0 = undefined) {
-    stub_log("mask_reset", "effect (stage 2)");
-    return 0;
-}
-
-/// @description mask_set(...): STUB, effect (stage 2)
-function mask_set(_a0 = undefined, _a1 = undefined, _a2 = undefined, _a3 = undefined) {
-    stub_log("mask_set", "effect (stage 2)");
-    return 0;
-}
-
-/// @description string_n_glitch(...): STUB, text (stage 3)
-function string_n_glitch(_a0 = undefined, _a1 = undefined) {
-    stub_log("string_n_glitch", "text (stage 3)");
-    return "";
 }

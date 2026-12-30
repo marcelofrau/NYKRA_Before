@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"create_poly",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"create_poly",
+  "parent":{
+    "name":"Scripts",
+    "path":"folders/Scripts.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

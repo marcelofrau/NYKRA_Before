@@ -86,7 +86,7 @@ class PlayerObjectTests(unittest.TestCase):
                 self.assertTrue(imported or f"globalvar {name};" in sounds, f"{p.name}: {name}")
                 self.assertFalse(imported and f"globalvar {name};" in sounds, f"{name} is both imported and a placeholder")
         stubs = code("provisional_player_stubs")
-        self.assertIn("function create_poly(_a0 = undefined, _a1 = undefined,", stubs)  # GM1020: all optional (create_spark was ported on 04/12, P57)
+        self.assertIn("function inv_delete(_a0 = undefined", stubs)  # GM1020: all optional (create_poly and the other effects were ported on 23/12)
         self.assertEqual(stubs.count("stub_log(\""), len(re.findall(r"^function (?!stub_log)\w+", stubs, re.M)))
 
     def test_sound_scripts_use_the_imported_sounds(self):

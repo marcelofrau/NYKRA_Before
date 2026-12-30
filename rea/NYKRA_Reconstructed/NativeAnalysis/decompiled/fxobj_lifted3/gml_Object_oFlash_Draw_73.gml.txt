@@ -1,0 +1,9 @@
+// lifted from gml_Object_oFlash_Draw_73.c
+// void gml_Object_oFlash_Draw_73(longlong *param_1,undefined8 param_2)
+{
+    draw_rectangle_view(c, anim);
+    anim *= sc;
+    if (anim <= 0) {
+        instance_destroy();
+    }
+}

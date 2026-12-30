@@ -1,0 +1,20 @@
+// lifted from gml_Object_oFx_poly_Draw_73.c
+// void gml_Object_oFx_poly_Draw_73(longlong *param_1,undefined8 param_2)
+{
+    draw_set_alpha(1);
+    gpu_set_blendmode(1);
+    // ?? puVar6 = (undefined8 *)
+    lerp(ew, sw, anim);
+    draw_polygon(x, y, s, ang, lerp(er, sr, anim), c, sqr(ew_a), 1, puVar6 * v210, 1);
+    gpu_set_blendmode(?);
+    anim *= an;
+    v208 += ang_add;
+    if (anim <= 0) {
+        instance_destroy();
+    }
+    if (ew != 0) {
+        if (anim < 0.1) {
+            ew_a *= an;
+        }
+    }
+}
