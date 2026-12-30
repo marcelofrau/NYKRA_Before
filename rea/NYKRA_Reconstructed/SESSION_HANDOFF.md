@@ -4,9 +4,9 @@ Ponto de retomada. **Este arquivo é reescrito a cada sessão, não empilhado.**
 
 ## 1. Onde estamos
 
-- Branch `reconstruction-attempt-pickle`, com push até o commit de docs depois do commit do 3.4d1. O F5 de 30/12 aprovou os itens 24 e 25 (`2c35b22`, `c52dcdf`), o P84 (`f539143`), a rotação dos logs (`3ee858e`) e o 3.4d1 (item 26).
+- Branch `reconstruction-attempt-pickle`, com push até o commit de docs depois de `40048cc` (3.4d1). O F5 de 30/12 aprovou os itens 24 e 25 (`2c35b22`, `c52dcdf`), o P84 (`f539143`), a rotação dos logs (`3ee858e`) e o 3.4d1 (item 26).
 - O desenho do 3.4d (`SAVE_MIGRATION_DESIGN.md` §9, perfis Heptaverse e histórico de saves) foi aprovado em 30/12 ("manda bala"). A ordem aprovada é 3.4d1 → 4.1c → 3.4d2.
-- 3.4d1 (item 26): F5 do usuário 30/12, linhas 1 e 4-5 "carregou sim / as portas funcionaram normlanente", 6, 8, 10, 11 e 12 "sim"; logs e pasta conferidos pelo assistente (palavras completas no `PORT_LOG.md`). Suíte: 154 testes, só o erro conhecido de `test_save_v1_format`. A IDE do usuário é a `2026.1.1.34` (runtime `2026.1.1.30`).
+- 3.4d1 (item 26, `40048cc`): F5 do usuário 30/12, linhas 1 e 4-5 "carregou sim / as portas funcionaram normlanente", 6, 8, 10, 11 e 12 "sim"; logs e pasta conferidos pelo assistente (palavras completas no `PORT_LOG.md`). Suíte: 154 testes, só o erro conhecido de `test_save_v1_format`. A IDE do usuário é a `2026.1.1.34` (runtime `2026.1.1.30`).
 
 ## 2. Trabalho sem commit
 
@@ -42,7 +42,7 @@ Ponto de retomada. **Este arquivo é reescrito a cada sessão, não empilhado.**
 
 ```text
 Leia rea/NYKRA_Reconstructed/SESSION_HANDOFF.md (inteiro) e o MASTER_RECONSTRUCTION_PLAN.md §0, §0.6, §0.7 (item 26 = 3.4d1 fechado; próximos 4.1c, 3.4d2, 4.1d), §2 (Fase 4, linha 4.1) e §7, e o SAVE_MIGRATION_DESIGN.md §9.
-Estado: o 3.4d1 (perfis hept1..7, histórico só de acréscimo, F8 sem apagar) passou no F5 de 30/12 e está com push. Nada sem commit.
+Estado: o 3.4d1 (perfis hept1..7, histórico só de acréscimo, F8 sem apagar) passou no F5 de 30/12 (40048cc) e está com push. Nada sem commit.
 Próximo: o 4.1c (tela Heptaverse [13-300] do asm linear, ~82 mil linhas, por forks, lendo os 7 perfis do §9.3; capítulos 2-7 apagados), depois o 3.4d2 (tela HISTORY e lixeira) e o 4.1d (oIntro).
 Fluxo: acumule trabalho e me dê uma tabela de F5 com pelo menos ~10 linhas, agrupada por execução do jogo, dizendo quando eu só sigo e quando paro; eu respondo por linha; depois commit por grupo e push. Leia o f5.log (e f5.1..4.log) você mesmo.
 Regras: comandos de linha pelo nykra-runner; builds e F5 são meus; "aceito" só com minhas palavras e o hash; no GML portado, sprites e sons sempre pelo nome, nunca pelo número do original.
